@@ -225,9 +225,11 @@ input,select{font:inherit;font-size:16px;padding:10px;border-radius:10px;border:
         const batch = fs.batch();
         for (const p of SEED) { const d = {...p, pts:0}; batch.set(fs.doc("backup/" + p.id), d); batch.set(fs.doc("players/" + p.id), d); }
         const st = await fs.doc("game/state").get();
-        if (!st.exists) batch.set(fs.doc("game/state"), {phase:"idle", q:-1, bonus:{s:0,e:0}, res:[], win:"", live:null, sound:true, ping:0, dur:0, endsAt:0, auto:true, pts:5, livePts:15, won:0, gap:20, nextAt:0, autoNext:true, showAns:2, sq:[]});
+        if (!st.exists) batch.set(fs.doc("game/state"), {phase:"idle", q:-1, bonus:{s:0,e:0}, res:[], win:"", live:null, sound:true, ping:0, dur:0, endsAt:0, auto:true, pts:5, livePts:15, won:0, gap:10, gap10:true, nextAt:0, autoNext:true, showAns:2, sq:[]});
         await batch.commit();
       }
+      const st2 = await fs.doc("game/state").get();
+      if (st2.exists && !st2.data().gap10) await fs.doc("game/state").set({gap:10, gap10:true}, {merge:true});
     } catch(e) { console.warn("Seed skipped", e); }
     return fs;
   })()) };
@@ -410,7 +412,7 @@ function elfChar(k, f, hr, hat, sk, beard, hair) {
 const lookOf = p => Number.isInteger(p.look) ? p.look : Math.max(0, P.filter(x => x.team === p.team).sort((a,b) => a.name.localeCompare(b.name)).findIndex(x => x.id === p.id));
 const charFor = (p, sz) => `<svg width="${sz}" height="${sz}" viewBox="0 0 100 104" aria-hidden="true">${p.team === "s" ? snowChar(lookOf(p), p.face) : elfChar(lookOf(p), p.face, p.hr, p.hat, p.sk, p.beard, p.hair)}</svg>`;
 
-const DEF = {phase:"idle", q:-1, bonus:{s:0,e:0}, res:[], win:"", live:null, sound:true, ping:0, dur:45, endsAt:0, auto:true, pts:3, livePts:15, won:0, gap:20, nextAt:0, autoNext:true};
+const DEF = {phase:"idle", q:-1, bonus:{s:0,e:0}, res:[], win:"", live:null, sound:true, ping:0, dur:45, endsAt:0, auto:true, pts:3, livePts:15, won:0, gap:10, nextAt:0, autoNext:true};
 
 let pick = {q:-1, i:-1};
 let db = null, S = {...DEF}, P = [], A = [], view = "home", pid = null, loaded = {s:false,p:false,a:false,i:false}, audioReady = false, lastPhaseKey = "";
@@ -747,7 +749,7 @@ async function closeRound() {
   const w = winner(adj);
   await setState({phase: w ? "win" : "reveal", res: right, win: w, won: v, nextAt: w ? 0 : ((S.sq || [])[S.asked || 0] ? Math.max(S.sq[S.asked || 0], Date.now() + 3000) : S.slotEnd ? Math.max(S.slotEnd, Date.now() + 15000) : Date.now() + gapMin() * 60000)});
 }
-const gapMin = () => Number(S.gap) || 20;
+const gapMin = () => Number(S.gap) || 10;
 const showMs = () => (Number(S.showAns) || 1) * 60000;
 const upNext = () => Number.isInteger(S.nextQ) ? S.nextQ : S.q + 1;
 const qLabel = () => (S.asked || S.q + 1) <= MAIN ? `Question ${S.asked || S.q + 1}` : "Bonus question";

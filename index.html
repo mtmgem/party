@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snowmen vs Elves</title>
+<meta name="claude:search" content="A live Christmas party quiz game for two teams, Snowmen and Elves, racing to 100 points. Guests answer multiple-choice questions on their phones, a host screen sends questions and awards points for live challenges, and a TV scoreboard shows team totals, progress bars and each player's initial and points. Festive red, green and gold game-show look, like Kahoot or a holiday trivia night.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--g:#000;--g2:#0b0b0b;--r:#a32d2d;--r2:#e24b4a;--gold:#fac775;--gold2:#ef9f27;--sb:#185fa5;--sl:#e6f1fb;--eb:#3b6d11;--el:#eaf3de;--ink:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--g);color:var(--ink);font:20px/1.5 Fredoka,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,.title{font-family:"Mountains of Christmas",Fredoka,serif;font-weight:700;color:var(--gold);line-height:1.05;margin:0}
+.lights{height:48px;background:repeating-radial-gradient(circle at 20px 14px,transparent 0 0);display:flex;justify-content:space-around;align-items:flex-start;border-top:2px solid #444;margin:0 -2px}
+.lights{position:relative;z-index:2}
+.lights i{position:relative;width:22px;height:34px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;margin-top:9px;background:var(--c);box-shadow:0 0 12px 4px var(--c),0 0 32px 12px var(--c);animation:tw 1.8s infinite alternate}
+.lights i::before{content:"";position:absolute;top:-9px;left:5px;width:12px;height:10px;border-radius:2px;background:#333}
+@keyframes tw{0%{filter:brightness(1.35);opacity:1}100%{filter:brightness(.8);opacity:.7}}
+#scene{display:none}#scene svg{width:100%;height:100%;display:block}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+#moon{display:none!important;position:fixed;z-index:2;pointer-events:none;top:calc(48px + 2vh);left:calc(50% + 15vw);width:clamp(70px,13vh,170px);height:clamp(70px,13vh,170px);border-radius:50%;box-shadow:0 0 40px 12px rgba(253,244,208,.35),0 0 120px 40px rgba(253,244,208,.12)}
+#moon svg{width:100%;height:100%;display:block}
+@media (max-width:899px){#moon{left:auto;right:12px;top:40px;width:60px;height:60px}}
+#stars i{position:absolute;border-radius:50%;background:#fff;animation:star 3s ease-in-out infinite alternate}
+#stars i.big{background:none;border-radius:0;width:0!important;height:0!important}
+#stars i.big::before{content:"✦";position:absolute;transform:translate(-50%,-50%);color:#fff7d6;font-size:var(--s)}
+@keyframes star{0%{opacity:.25}100%{opacity:1}}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#snow b{position:absolute;top:-5vh;color:#fff;animation:fall linear infinite;font-weight:400}
+@keyframes fall{0%{transform:translate(0,-5vh) rotate(0)}50%{transform:translate(3vw,50vh) rotate(180deg)}100%{transform:translate(-1vw,110vh) rotate(360deg)}}
+.wrap{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+.wrap.full{max-width:none;padding:4px 10px 0}
+body.hostv #moon,body.hostv #stars,body.hostv #snow,body.hostv #lights{display:none}
+body.hostv{background:#111}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--r);color:#fff;padding:10px 16px;border-radius:12px;border:2px solid var(--gold);display:none;z-index:9}
+</style>
+</head>
+<body>
+<div id="scene" aria-hidden="true"></div>
+<div id="stars" aria-hidden="true"></div>
+<div id="moon" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#fdf4d0"/><circle cx="34" cy="38" r="9" fill="#efe2b4"/><circle cx="62" cy="62" r="12" fill="#efe2b4"/><circle cx="64" cy="30" r="5" fill="#efe2b4"/><circle cx="36" cy="68" r="5" fill="#efe2b4"/></svg></div>
+<div id="snow" aria-hidden="true"></div>
+<div class="lights" id="lights" aria-hidden="true"></div>
+<main id="app" class="wrap"><p style="text-align:center;margin-top:3rem">Loading the North Pole...</p></main>
+<div class="toast" id="toast" role="status"></div>
+<div id="boom" role="status" aria-live="polite"></div>
+
+<style>
+.home{display:grid;gap:14px;max-width:520px;margin:2rem auto;text-align:center}
+.home a{display:block;padding:18px;border-radius:16px;background:var(--r);color:#fff;text-decoration:none;font-size:20px;font-weight:500;border:3px solid var(--gold)}
+.home p{color:#bcd3f5;margin:0}
+.tv{position:relative;border:6px solid var(--r);margin-top:-8px;outline:3px solid var(--gold);border-radius:20px;padding:20px;background:rgba(0,0,0,.35)}
+.tv h1{text-align:center;font-size:clamp(36px,5vw,64px)}
+.sub{text-align:center;color:#bcd3f5;margin:4px 0 16px}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.team{border-radius:18px;padding:16px;border:3px solid var(--r2)}
+.team.s{background:var(--sl);color:#0c447c}.team.e{background:var(--el);color:#27500a}
+.th{display:flex;align-items:center;gap:12px}
+.tlogo{display:none}
+.th .nm{flex:1;font-size:26px;font-weight:600}
+.th .sc b{font-size:52px;font-weight:600}.th .sc span{font-size:22px}
+.bar{--t:24px;display:flex;align-items:flex-end;gap:0;margin:10px 0 14px}
+.bar .cc{flex:1;height:var(--t);border-radius:999px;overflow:hidden;border:3px solid #7a1a1a;background:#fff}
+.bar .cc i{display:block;height:100%;transition:width .8s;background:repeating-linear-gradient(45deg,#e53935 0 10px,#fff 10px 20px);background-size:28.28px 28.28px;animation:candy 1.4s linear infinite;border-right:3px solid #7a1a1a}
+@keyframes candy{to{background-position:28.28px 0}}
+.bar .hook{height:calc(var(--t) * 3.7);width:auto;margin-bottom:calc(var(--t) * -.35);margin-left:-2px;flex:none}
+.bar .flag{margin-left:8px;align-self:center}
+.flag{background:var(--gold2);color:#412402;font-weight:600;padding:3px 9px;border-radius:9px;font-size:15px}
+.pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:10px 6px}
+.pl .av{display:block;line-height:0}.pl b{font-size:20px;line-height:1.1}
+.pl div{display:flex;flex-direction:column;align-items:center;font-weight:600;font-size:15px}
+.stage{background:#fcebeb;color:#501313;border-radius:18px;padding:18px 20px;margin-bottom:18px;border:3px solid var(--gold2)}
+.stage{position:relative}
+.tv .tmr.big{display:none!important}.tv .stage .nxt:empty{display:none}
+.tv .stage .nxt{display:table;margin:1.4vh auto 0;padding:.15em .9em;border-radius:999px;background:#c62828;color:#fff;border:3px solid var(--gold);font-variant-numeric:tabular-nums}
+.ppq{text-align:center;color:#fff;font-weight:500;font-size:clamp(20px,2.4vw,36px);margin-top:4px}.ppq b{color:var(--gold);font-weight:600}
+.hclock{text-align:center;font-weight:600;color:#fff;background:#c62828;border:3px solid var(--gold);border-radius:999px;display:table;margin:8px auto 0;padding:.1em .8em;font-size:clamp(24px,3vw,48px);font-variant-numeric:tabular-nums}.hclock:empty{display:none}.hclock.low{background:#fff;color:#c62828}
+.stage .nxt{margin-top:12px;font-weight:600;color:#a32d2d;font-size:clamp(22px,2.6vw,40px)}
+.tmr.big{position:absolute;top:12px;right:14px;min-width:2.2em;padding:.1em .45em;border-radius:999px;background:#14420f;color:#fff;font-weight:600;font-size:clamp(28px,4vw,56px);text-align:center;line-height:1.2;border:3px solid var(--gold)}
+.tmr.big:empty{display:none}.tmr.big.low{background:#c62828}.tmr.up{background:#5e5e5e;font-size:clamp(20px,2.4vw,36px)}
+.tmr.ph{text-align:center;font-weight:600;color:var(--gold);margin:-4px 0 10px;font-size:20px}.tmr.ph.low{background:none;color:#ff8a80}.tmr.ph.up{background:none}
+.stage .q{font-size:clamp(24px,3vw,38px);font-weight:600;line-height:1.25}
+.stage .tag{color:var(--r);font-weight:600}
+.ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:12px}
+.ch div{padding:12px 14px;border-radius:12px;color:#fff;font-weight:600;font-size:20px}
+.ch div.no{opacity:.35}.ch div.yes{outline:4px solid var(--gold)}
+.cnt{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-weight:600}
+.win{text-align:center;padding:30px 10px}
+.win h2{font-family:"Mountains of Christmas",serif;font-size:clamp(48px,8vw,96px);color:var(--gold);margin:0}
+#boom{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(10,22,48,.9);z-index:8;text-align:center;padding:20px}
+#boom.on{display:flex;animation:pop .5s ease-out}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+#boom .bx{background:var(--r);border:6px solid var(--gold);border-radius:28px;padding:30px 40px;max-width:900px}
+#boom .ev{color:var(--gold);font-size:clamp(28px,4vw,48px);font-weight:600}
+#boom .who{font-family:"Mountains of Christmas",serif;font-size:clamp(56px,9vw,120px);color:#fff;line-height:1}
+#boom .pts{font-size:clamp(36px,5vw,64px);font-weight:600;color:var(--gold)}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;margin-bottom:8px}
+.hd .logo{width:clamp(160px,32vw,420px);height:auto;justify-self:center}
+@media (min-width:900px){
+ .tv{display:flex;flex-direction:column;padding:1.6vh 2vw}
+ .hd{margin-bottom:0}.hd .logo{width:auto;height:26vh}
+ .tv h1{font-size:10vh}.sub{font-size:3.8vh;margin:0 0 1.2vh}
+ .stage{padding:1.4vh 1.6vw;margin-bottom:1.4vh}.stage .tag{font-size:3.6vh}.stage .q{font-size:6.6vh;line-height:1.15}
+ .ch{grid-template-columns:1fr 1fr;gap:1vh 1vw;margin-top:1vh}.ch div{font-size:5.2vh;padding:1vh 1.2vw}
+ .cnt{font-size:4vh;gap:2vw;margin-top:1vh}
+ .teams{grid-template-columns:1fr 1fr;flex:1}.team{padding:1.6vh 1.4vw}
+ .th .nm{font-size:6.4vh}.th .sc b{font-size:12vh;line-height:1}.th .sc span{font-size:4.6vh}.th svg{width:7vh;height:7vh}
+ .bar{margin:1vh 0 1.6vh;--t:3.4vh}.flag{font-size:3.4vh}
+ .pl{grid-template-columns:repeat(8,minmax(0,1fr))}.pl .av svg{width:9vh;height:9vh}.pl div{font-size:4vh}.pl b{font-size:4.6vh}
+ .win h2{font-size:14vh}
+}
+@media (min-width:900px) and (min-aspect-ratio:2/1){
+ .tv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) minmax(0,1fr);grid-template-areas:"ts title te" "ts stage te";grid-template-rows:auto 1fr;gap:1.2vh 1.4vw;align-items:stretch}
+ .hd,.teams{display:contents}
+ .hd>.logo{display:none}.hd>div{grid-area:title;align-self:center}
+ .team{display:flex;flex-direction:column}.tlogo{display:block;line-height:0}.tlogo svg{height:34vh;width:auto}
+ .stage{grid-area:stage;margin:0;display:flex;flex-direction:column;justify-content:center;padding:2vh 1.6vw}
+ .team.s{grid-area:ts}.team.e{grid-area:te}
+ .tv h1{font-size:9vh}.sub{font-size:4vh}
+ .tmr.big{font-size:4.8vh;top:1vh;right:1vw;line-height:1.15}.tmr.up{font-size:3.6vh}
+ .stage .nxt{font-size:6vh;margin-top:1.6vh;min-height:1.2em}
+ .hclock{font-size:6.4vh;margin-top:1vh}
+ .ppq{font-size:4.4vh;margin-top:.4vh}
+ .cnt.rv{flex-direction:row;gap:3vw}.cnt.rv .got{display:none}
+ .stage .tag{font-size:4vh}.stage .q{font-size:7.6vh;line-height:1.12;margin:.6vh 0 1vh}
+ .ch{gap:1.4vh 1vw}.ch div{font-size:6.4vh;padding:1.6vh 1.2vw}
+ .cnt{font-size:4.4vh;flex-direction:column;gap:.4vh}
+ .th{justify-content:center;gap:.6vw}.th .nm,.th>svg{display:none}.th .sc{display:flex;flex-direction:column;align-items:center;white-space:nowrap}.th .sc b{font-size:17vh;line-height:.95}.th .sc span{font-size:5vh;line-height:1}
+ .bar{--t:4.4vh}.flag{font-size:3.8vh}
+ .pl{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4vh .6vw}.pl .av svg{width:11vh;height:11vh}.pl b{font-size:5.6vh}.pl div{font-size:5vh}
+ .win h2{font-size:16vh}
+}
+.sound{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:2;margin:0;background:transparent;color:#bcd3f5;border:1px solid #bcd3f5;padding:6px 14px;font-size:14px}
+</style>
+
+<style>
+.phone{max-width:440px;margin:0 auto;background:rgba(14,14,14,.9);border:5px solid var(--r2);outline:3px solid var(--gold);border-radius:28px;padding:18px 16px 22px}
+.me{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.me .n{font-size:42px;line-height:1.05;font-weight:600}
+.me>div{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;flex:1}.me .chip{margin-top:0;flex:none;white-space:nowrap;font-size:14px;padding:4px 10px}.me>svg{width:52px;height:52px;flex:none}.me{gap:8px}.me .n{font-size:clamp(22px,6.5vw,40px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.psb{display:grid;gap:10px;margin-top:14px}.psbt{text-align:center;font-family:"Mountains of Christmas",serif;color:var(--gold);font-size:34px;line-height:1}
+.psb .team{padding:10px 12px!important;display:block!important}.psb .tlogo{display:none!important}.psb .th{justify-content:flex-start!important;gap:10px!important}.psb .th>svg{display:block!important;width:44px!important;height:44px!important}.psb .th .nm{display:block!important;font-size:22px!important}.psb .th .sc{display:block!important}.psb .th .sc b{font-size:40px!important;line-height:1!important}.psb .th .sc span{font-size:18px!important}
+.psb .bar{--t:18px!important;margin:6px 0 10px!important}.psb .flag{font-size:14px!important}.psb .pl{grid-template-columns:repeat(auto-fill,minmax(56px,1fr))!important;gap:8px 4px!important}.psb .pl .av svg{width:48px!important;height:48px!important}.psb .pl b{font-size:16px!important}.psb .pl div{font-size:14px!important}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:-2px 0 12px}.mini span{border-radius:12px;padding:6px 8px;text-align:center;font-weight:600;font-size:18px;border:2px solid var(--gold)}.mini b{font-size:26px;display:block;line-height:1.1}.mini span{font-size:16px;line-height:1.2}.mini .s{background:#185fa5;color:#e6f1fb}.mini .e{background:#3b6d11;color:#eaf3de}
+.chip{display:inline-block;margin-top:6px;padding:5px 14px;border-radius:20px;font-weight:600;font-size:17px}
+.qc{background:#fcebeb;border-radius:16px;padding:14px 16px;margin-bottom:14px;color:#501313}
+.qc .tag{font-size:17px;color:var(--r);font-weight:600}
+.qc .q{font-size:26px;font-weight:600;line-height:1.35}
+.ans{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font-size:24px;font-weight:600;padding:18px 16px;margin-bottom:10px;color:#fff;border:4px solid rgba(255,255,255,.25);min-height:56px}
+.ans.sel{border-color:var(--gold);box-shadow:0 0 0 3px #141414,0 0 0 6px var(--gold);transform:scale(1.02)}.ans.dim{opacity:.4}.ans:disabled{cursor:default}
+.who{display:flex;align-items:center;gap:12px;width:100%;padding:8px 14px;margin-bottom:8px;font-size:25px;font-weight:600;color:#fff;border:3px solid var(--gold);min-height:52px}
+.who.s{background:#185fa5}.who.e{background:#3b6d11}
+.wl{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--gold);margin:12px 0 8px}
+.confirm{display:block;width:100%;margin-top:6px;padding:20px;font-size:26px;font-weight:600;background:#c62828;color:#fff;border:4px solid var(--gold);border-radius:16px;min-height:60px}
+.st{text-align:center;color:var(--gold);font-weight:600;font-size:20px;margin-top:6px}
+.big{text-align:center;padding:18px 6px;color:#fff}
+.big b{display:block;font-size:38px;color:var(--gold)}
+</style>
+
+<style>
+.host{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;align-items:start}
+@media (max-width:600px){.hostv .wrap{padding:10px}.host{gap:12px}.card{padding:14px}.btn{font-size:19px;padding:13px}.prow{padding:8px}.prow .nm{flex-basis:100%}.prow .btn.sm{flex:1}form{grid-template-columns:1fr 1fr}form input{grid-column:1/-1}.sched label{flex-wrap:wrap}.hostv h1{font-size:32px!important}}
+.card{background:var(--g2);border:2px solid var(--gold2);border-radius:16px;padding:16px}
+.card h2{margin:0 0 10px;font-size:24px;color:var(--gold)}
+.btn{display:block;width:100%;padding:14px;margin-bottom:10px;font-weight:600;font-size:21px;color:#fff;background:var(--r);border:2px solid var(--gold)}
+.btn.sm{display:inline-block;width:auto;padding:8px 12px;font-size:15px;margin:0}
+.btn.s{background:var(--sb)}.btn.e{background:var(--eb)}.btn.ghost{background:transparent;border-color:#bcd3f5;color:#bcd3f5}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.info{color:#bcd3f5;font-size:18px;margin:0 0 10px}
+form{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;margin-bottom:12px}
+input,select{font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid #bcd3f5;background:#000;color:#fff;min-height:44px}
+.plist{display:grid;gap:8px}
+.prow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:10px;background:#000}
+.prow .nm{flex:1;font-weight:600}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.prow a{color:var(--gold);font-size:15px}
+.stp{display:inline-flex;align-items:center;gap:6px}.stp input{width:70px;text-align:center;font-weight:600}.stp .btn.sm{width:44px;padding:8px 0;font-size:20px}
+.upnext{display:flex;align-items:center;gap:8px;margin:4px 0 6px}.adj{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}.adj .btn.sm{width:100%}
+.adj .btn.minus{background:#c62828;border-color:#ff8a80;color:#fff}.adj .btn.plus{background:#2e7d32;border-color:#97c459;color:#fff}.adj .btn.sm{font-size:18px;padding:10px 0}
+#adjl{display:none}
+.hostv .hclock{display:block;font-size:clamp(26px,7.5vw,38px);line-height:1.1;margin:6px 0 0;padding:0;background:none!important;border:0;border-radius:0;color:#fff;text-align:left;white-space:nowrap}.hostv .hclock.low{color:#ff8a80}.hostv .hclock:empty{display:block}.hostv .hclock:empty::before{content:"No timer running";font-size:22px;opacity:.8}
+.pmw{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#fff}.pmw input{width:86px;text-align:center;font-size:18px}
+.cdcard{order:-1}
+.sched{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:6px 14px;margin-bottom:10px}
+.ngrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ngrid .ans{font-size:19px;padding:12px 10px;margin:0;min-height:52px}
+.ch.many{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:.8vh .6vw!important}.ch.many div{font-size:clamp(16px,3vh,30px)!important;padding:.7vh .8vw!important}
+.iq{background:#000;border-radius:10px;padding:10px;margin-bottom:8px;display:grid;gap:8px;font-size:17px}.iq .btn.sm{justify-self:start}.iqr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.iq .ok{color:#97c459;font-weight:600}
+.fq label{display:block;font-weight:600;margin:12px 0 6px;font-size:20px}.fq input{width:100%;font-size:18px}.fq + .confirm{margin-top:18px}.sched label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0}
+</style>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+(function(){
+  const cfg = {
+    apiKey: "AIzaSyCSlFb8tbAgeSedlo22bNTzOLXX93jwep8",
+    authDomain: "snowmen-vs-elves.firebaseapp.com",
+    projectId: "snowmen-vs-elves",
+    storageBucket: "snowmen-vs-elves.firebasestorage.app",
+    messagingSenderId: "844072679723",
+    appId: "1:844072679723:web:cc24794b71901db7bead6e"
+  };
+  const SEED = [
+    {id:"aj0001",look:4,name:"AJ",tag:"Aj",team:"e"},{id:"ali001",face:3,look:3,name:"Ali",team:"s"},
+    {id:"andr01",look:3,name:"Andria",tag:"An",team:"e"},{id:"brit01",look:5,name:"Brittany",team:"e"},
+    {id:"chel01",look:5,name:"Chelsea",team:"s"},{id:"cono01",face:6,look:0,name:"Conor",tag:"Con",team:"s"},
+    {id:"coop01",look:0,name:"Cooper",tag:"Coo",team:"e"},{id:"gary01",look:2,name:"Gary",team:"e"},
+    {id:"jeff01",look:6,name:"Jeff",team:"e"},{id:"kayt01",look:4,name:"Kaytee",tag:"K",team:"s"},
+    {id:"lulu01",look:2,name:"Lulu",team:"s"},{id:"nick01",face:0,look:6,name:"Nick",team:"s"},
+    {id:"sand01",look:1,name:"Sandy",team:"s"},{id:"stev01",look:1,name:"Steve",team:"e"}
+  ];
+  let ready = null;
+  window.claude = { use: () => ready || (ready = (async () => {
+    if (!window.firebase) throw new Error("Firebase did not load");
+    if (!firebase.apps.length) firebase.initializeApp(cfg);
+    const fs = firebase.firestore();
+    try {
+      const b = await fs.collection("backup").limit(1).get();
+      if (b.empty) {
+        const batch = fs.batch();
+        for (const p of SEED) { const d = {...p, pts:0}; batch.set(fs.doc("backup/" + p.id), d); batch.set(fs.doc("players/" + p.id), d); }
+        const st = await fs.doc("game/state").get();
+        if (!st.exists) batch.set(fs.doc("game/state"), {phase:"idle", q:-1, bonus:{s:0,e:0}, res:[], win:"", live:null, sound:true, ping:0, dur:0, endsAt:0, auto:true, pts:5, livePts:15, won:0, gap:20, nextAt:0, autoNext:true, showAns:2, sq:[]});
+        await batch.commit();
+      }
+    } catch(e) { console.warn("Seed skipped", e); }
+    return fs;
+  })()) };
+})();
+</script>
+<script>
+{
+const BASE = location.origin + location.pathname;
+const BASEQ = [
+ {q:"The first song ever played in space was...", c:["Jingle Bells","Silent Night","Deck the Halls","Joy to the World"], a:0},
+ {q:"In Japan, a hugely popular Christmas dinner is a bucket of...", c:["Sushi","KFC fried chicken","Pizza","Ramen"], a:1},
+ {q:"Which country started the tradition of the Christmas tree?", c:["England","Switzerland","Germany","Norway"], a:2},
+ {q:"Add up every gift in 'The Twelve Days of Christmas.' How many?", c:["78","144","12","364"], a:3},
+ {q:"Rudolph the Red-Nosed Reindeer was created in 1939 for which store?", c:["Macy's","Sears","Montgomery Ward","Woolworth"], a:2},
+ {q:"Which reindeer's name means 'thunder'?", c:["Blitzen","Donner","Comet","Vixen"], a:1},
+ {q:"In Norway, people hide these on Christmas Eve so witches can't steal them:", c:["Shoes","Spoons","Brooms","Candles"], a:2},
+ {q:"The poinsettia, a classic Christmas plant, is native to...", c:["Mexico","Italy","China","Brazil"], a:0},
+ {q:"What's the family's last name in Home Alone?", c:["McAllister","McCallister","McCarthy","Mitchell"], a:1},
+ {q:"What's the best-selling single of all time?", c:["Jingle Bell Rock","All I Want for Christmas Is You","White Christmas","Silent Night"], a:2},
+ {q:"A candy cane's shape is said to represent a...", c:["Walking stick","Shepherd's crook","Letter J","Hook for stockings"], a:1},
+ {q:"Which drink company's 1930s ads helped make Santa's red suit famous?", c:["Pepsi","Coca-Cola","Dr Pepper","A&W"], a:1},
+ {q:"How many reindeer pull the sleigh in the 1823 poem 'A Visit from St. Nicholas'?", c:["Six","Eight","Nine","Twelve"], a:1},
+ {q:"What's the name of the Grinch's dog?", c:["Max","Buddy","Rex","Scout"], a:0},
+ {q:"In the movie Elf, what does Buddy pour on his spaghetti?", c:["Chocolate sauce","Maple syrup","Sprinkles","Marshmallows"], a:1},
+ {q:"In the song, Frosty the Snowman has a nose made of a...", c:["Carrot","Button","Coal lump","Pinecone"], a:1},
+ {q:"Which country gives London a giant Christmas tree for Trafalgar Square every year?", c:["Sweden","Canada","Norway","Germany"], a:2},
+ {q:"How many points does a snowflake have?", c:["Four","Five","Six","Eight"], a:2},
+ {q:"Dutch children leave carrots in their shoes for Sinterklaas's...", c:["Reindeer","Horse","Donkey","Elves"], a:1},
+ {q:"The stop-motion TV special 'Rudolph the Red-Nosed Reindeer' first aired in...", c:["1954","1964","1974","1984"], a:1}
+];
+let Q = BASEQ;
+const FQ = [
+ {k:"movie", l:"Your favorite Christmas movie?", ph:"Elf, Home Alone...", t:a => `Whose favorite Christmas movie is ${a}?`},
+ {k:"gift", l:"Best gift you ever got as a kid?", ph:"A red bike", t:a => `Whose best gift as a kid was: ${a}?`},
+ {k:"talent", l:"A hidden talent?", ph:"I can juggle", t:a => `Who has this hidden talent: ${a}?`},
+ {k:"place", l:"Coolest place you've ever been?", ph:"Iceland", t:a => `Who has been to ${a}?`},
+ {k:"fact", l:"Something about you nobody here knows?", ph:"I met Shaq once", t:a => `Who told us: "${a}"?`}
+];
+let I = [], CQ = [], formFor = null, formDone = false;
+function rebuildQ() {
+  const names = P.map(p => p.name).sort((a,b) => a.localeCompare(b));
+  Q = BASEQ.concat(CQ.map(c => c.who ? {q: c.q, c: names, a: names.indexOf(c.ans)} : {q: c.q, c: c.c, a: c.a}));
+}
+const cs = (i, item) => item.c.length > 4 ? "background:#1f3b63;color:#fff" : `background:${COL[i]};color:${TXT[i]}`;
+const MAIN = 5, GOAL = 100;
+const qpts = () => Number(S.pts) || 3, lpts = () => Number(S.livePts) || 15;
+const COL = ["#43a047","#f2b632","#7cc4f0","#f4f4f4"];
+const TXT = ["#fff","#412402","#0c2f4f","#141414"];
+const ICO = ["bell","moon","home","world"];
+const TEAM = {s:"Snowmen", e:"Elves"};
+const SNOW = '<svg width="SZ" height="SZ" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#185FA5"/><circle cx="50" cy="66" r="22" fill="#fff"/><circle cx="50" cy="38" r="16" fill="#fff"/><rect x="36" y="14" width="28" height="12" rx="2" fill="#2C2C2C"/><rect x="31" y="25" width="38" height="5" rx="2" fill="#2C2C2C"/><circle cx="44" cy="35" r="2.5" fill="#2C2C2C"/><circle cx="56" cy="35" r="2.5" fill="#2C2C2C"/><path d="M50 40 L62 43 L50 45 Z" fill="#D85A30"/><rect x="34" y="50" width="32" height="5" rx="2" fill="#E24B4A"/></svg>';
+const ELF = '<svg width="SZ" height="SZ" viewBox="70 20 540 290" aria-hidden="true"><circle cx="340" cy="165" r="140" fill="#3B6D11"/><circle cx="340" cy="165" r="128" fill="#EAF3DE"/><path d="M248 196 L214 150 L262 172 Z" fill="#F5C4B3" stroke="#993C1D" stroke-width="3"/><path d="M432 196 L466 150 L418 172 Z" fill="#F5C4B3" stroke="#993C1D" stroke-width="3"/><ellipse cx="340" cy="200" rx="88" ry="82" fill="#F5C4B3" stroke="#993C1D" stroke-width="3"/><path d="M258 150 Q300 30 410 52 Q378 80 422 150 Z" fill="#3B6D11" stroke="#173404" stroke-width="3"/><circle cx="412" cy="52" r="14" fill="#EF9F27" stroke="#854F0B" stroke-width="3"/><rect x="248" y="138" width="184" height="26" rx="13" fill="#E24B4A" stroke="#791F1F" stroke-width="3"/><circle cx="308" cy="196" r="9" fill="#2C2C2C"/><circle cx="372" cy="196" r="9" fill="#2C2C2C"/><circle cx="288" cy="224" r="12" fill="#F09595"/><circle cx="392" cy="224" r="12" fill="#F09595"/><path d="M310 240 Q340 266 370 240" fill="none" stroke="#712B13" stroke-width="5" stroke-linecap="round"/></svg>';
+const LOGO = t => {
+  const O = "#1b1b1b";
+  const face = `
+    <path d="M86 118 L102 124" stroke="${O}" stroke-width="5" stroke-linecap="round"/><path d="M134 118 L118 124" stroke="${O}" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="96" cy="131" r="5.5" fill="${O}"/><circle cx="124" cy="131" r="5.5" fill="${O}"/>
+    <circle cx="82" cy="148" r="8" fill="#f09595"/><circle cx="138" cy="148" r="8" fill="#f09595"/>
+    <path d="M90 154 Q110 178 130 154 Z" fill="#fff" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>`;
+  const snow = `
+    <circle cx="110" cy="126" r="46" fill="#fff" stroke="${O}" stroke-width="5"/>
+    <path d="M66 162 Q110 184 154 162 L156 176 Q110 198 64 176 Z" fill="#e24b4a" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M140 172 L152 204 L134 200 L130 176 Z" fill="#e24b4a" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>
+    <g transform="rotate(-10 110 80)"><rect x="80" y="34" width="60" height="50" rx="6" fill="${O}"/><rect x="62" y="80" width="96" height="14" rx="7" fill="${O}"/><rect x="80" y="66" width="60" height="10" fill="#e24b4a"/></g>
+    ${face}
+    <path d="M108 138 L146 144 L108 148 Z" fill="#f08a24" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>`;
+  const elf = `
+    <path d="M66 122 L28 94 L72 112 Z" fill="#f5c4b3" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M154 122 L192 94 L148 112 Z" fill="#f5c4b3" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="110" cy="126" r="46" fill="#f5c4b3" stroke="${O}" stroke-width="5"/>
+    <path d="M62 102 Q72 40 132 34 Q168 32 182 52 Q150 50 150 70 L158 102 Z" fill="#3b8c11" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="184" cy="52" r="11" fill="#fac775" stroke="${O}" stroke-width="4"/>
+    <rect x="58" y="94" width="104" height="18" rx="9" fill="#e24b4a" stroke="${O}" stroke-width="4"/>
+    ${face}
+    <path d="M110 136 q7 8 0 13" stroke="${O}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  const snowBody = `
+    <path d="M82 158 L46 120 M54 128 l-14 -2 M50 124 l-2 -14" stroke="#6b3e1f" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <path d="M138 158 L174 120 M166 128 l14 -2 M170 124 l2 -14" stroke="#6b3e1f" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <circle cx="110" cy="232" r="44" fill="#fff" stroke="${O}" stroke-width="5"/>
+    <circle cx="110" cy="166" r="34" fill="#fff" stroke="${O}" stroke-width="5"/>
+    <circle cx="110" cy="158" r="4.5" fill="${O}"/><circle cx="110" cy="174" r="4.5" fill="${O}"/><circle cx="110" cy="190" r="4.5" fill="${O}"/>
+    <circle cx="110" cy="222" r="4.5" fill="${O}"/><circle cx="110" cy="240" r="4.5" fill="${O}"/>`;
+  const elfBody = `
+    <path d="M86 140 Q64 124 56 102" stroke="${O}" stroke-width="18" stroke-linecap="round" fill="none"/><path d="M86 140 Q64 124 56 102" stroke="#3b8c11" stroke-width="11" stroke-linecap="round" fill="none"/>
+    <path d="M134 140 Q156 124 164 102" stroke="${O}" stroke-width="18" stroke-linecap="round" fill="none"/><path d="M134 140 Q156 124 164 102" stroke="#3b8c11" stroke-width="11" stroke-linecap="round" fill="none"/>
+    <circle cx="55" cy="97" r="9" fill="#f5c4b3" stroke="${O}" stroke-width="4"/><circle cx="165" cy="97" r="9" fill="#f5c4b3" stroke="${O}" stroke-width="4"/>
+    <path d="M90 214 V248 M130 214 V248" stroke="${O}" stroke-width="18" stroke-linecap="round"/>
+    <path d="M90 214 V248 M130 214 V248" stroke="#e24b4a" stroke-width="11" stroke-linecap="round"/>
+    <path d="M94 246 Q80 258 64 252 Q60 244 66 246" fill="#3b8c11" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M126 246 Q140 258 156 252 Q160 244 154 246" fill="#3b8c11" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M84 132 H136 L152 216 H68 Z" fill="#3b8c11" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="74" y="182" width="72" height="12" fill="${O}"/><rect x="101" y="179" width="18" height="18" rx="2" fill="#fac775" stroke="${O}" stroke-width="3"/>
+    <path d="M82 132 L92 146 L102 132 L110 146 L118 132 L128 146 L138 132 Z" fill="#e24b4a" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>`;
+  return `<svg class="logo" viewBox="-24 0 268 332" role="img" aria-label="${TEAM[t]} logo">
+    ${t==="s" ? snowBody : elfBody}
+    <g transform="translate(27.5 0) scale(0.75)">${t==="s" ? snow : elf}</g>
+    <path d="M-20 264 H240 L224 293 L240 322 H-20 L-4 293 Z" fill="#e24b4a" stroke="${O}" stroke-width="5" stroke-linejoin="round"/>
+    <text x="110" y="309" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="${t==="s"?40:50}" fill="#fff" stroke="${O}" stroke-width="5" paint-order="stroke" letter-spacing="2">${TEAM[t].toUpperCase()}</text>
+  </svg>`;
+};
+const icon = (t,sz) => (t==="s"?SNOW:ELF).replace(/SZ/g, sz);
+
+const CO = "#1b1b1b";
+const CHK = `<circle cx="35" cy="69" r="4.5" fill="#f09595"/><circle cx="65" cy="69" r="4.5" fill="#f09595"/>`;
+const ln = (d,w) => `<path d="${d}" stroke="${CO}" stroke-width="${w||3}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+const eyes = (r) => `<circle cx="43" cy="60" r="${r||3}" fill="${CO}"/><circle cx="57" cy="60" r="${r||3}" fill="${CO}"/>`;
+const FACES = [
+  () => ln("M37 52 L46 56",3.2) + ln("M63 52 L54 56",3.2) + eyes() + CHK + `<path d="M41 71 Q50 82 59 71 Z" fill="#fff" stroke="${CO}" stroke-width="2.5" stroke-linejoin="round"/>`,
+  () => ln("M38 54 Q43 49 48 53") + ln("M52 53 Q57 49 62 54") + eyes() + CHK + ln("M40 70 Q50 81 60 70",3),
+  () => ln("M38 53 Q43 50 48 53") + ln("M52 52 L62 51") + ln("M39 61 Q43 57 47 61") + `<circle cx="57" cy="60" r="3" fill="${CO}"/>` + CHK + ln("M42 72 Q52 78 60 69",3),
+  () => ln("M37 50 Q43 45 48 50") + ln("M52 50 Q57 45 63 50") + eyes(3.6) + `<circle cx="44" cy="58.5" r="1.2" fill="#fff"/><circle cx="58" cy="58.5" r="1.2" fill="#fff"/>` + CHK + `<ellipse cx="50" cy="74" rx="4" ry="5" fill="${CO}"/>`,
+  () => ln("M38 53 Q43 50 48 53") + ln("M52 53 Q57 50 62 53") + ln("M39 62 Q43 56 47 62") + ln("M53 62 Q57 56 61 62") + CHK + `<path d="M40 69 Q50 85 60 69 Z" fill="${CO}"/><path d="M45 76 Q50 81 55 76 Q50 73 45 76 Z" fill="#f08080"/>`,
+  () => ln("M37 50 Q43 46 48 51") + ln("M52 55 L62 53") + eyes() + CHK + ln("M44 72 Q54 76 60 68",3),
+  () => `<path d="M35 56 H49 L47 64 Q42 67 37 64 Z M51 56 H65 L63 64 Q58 67 53 64 Z" fill="${CO}"/>` + ln("M35 56 H65",2.5) + CHK + ln("M41 71 Q50 79 59 71",3),
+  () => ln("M38 51 Q43 47 48 51") + ln("M52 51 Q57 47 62 51") + `<circle cx="43" cy="60" r="3" fill="${CO}"/><circle cx="58" cy="61" r="3" fill="${CO}"/>` + CHK + ln("M40 70 Q50 78 60 70",3) + `<path d="M47 73 Q47 81 51.5 81 Q56 81 55 73 Z" fill="#f08080" stroke="${CO}" stroke-width="2"/>`
+];
+const face = k => FACES[((k % 8) + 8) % 8]();
+const SM = [
+  {hat:"top", sc:"#e24b4a", nose:"carrot"}, {hat:"beanie", c:"#e24b4a", sc:"#43a047", nose:"button"}, {hat:"muffs", c:"#2f86d6", sc:"#8e44ad", nose:"berry"}, {hat:"santa", sc:"#43a047", nose:"up"},
+  {hat:"bowler", c:"#7a4a22", sc:"#f2b632", nose:"stub"}, {hat:"beanie", c:"#43a047", sc:"#e24b4a", nose:"droop"}, {hat:"crown", sc:"#2f86d6", nose:"long"}, {hat:"cap", c:"#f08a24", sc:"#16a39a", nose:"front"}
+];
+const EL = [
+  {hat:"classic", hc:"#3b8c11", bc:"#e24b4a", sk:"#f5c4b3"}, {hat:"jester", hc:"#e24b4a", c2:"#3b8c11", bc:"#f2b632", sk:"#e8b48f", hair:"bangs", hr:"#6b3e1f"},
+  {hat:"classic", hc:"#e24b4a", bc:"#fff", sk:"#c68a5e", stripe:1, glasses:1}, {hat:"cone", hc:"#3b8c11", bc:"#f2b632", sk:"#8d5a3b", hair:"tails", hr:"#1b1b1b"},
+  {hat:"antlers", hc:"#14420f", bc:"#e24b4a", sk:"#f5c4b3", hair:"tails", hr:"#c0392b", freck:1}, {hat:"beret", hc:"#e24b4a", bc:"#fff", sk:"#c68a5e", glasses:1, freck:1},
+  {hat:"beanie", hc:"#3b8c11", bc:"#fff", sk:"#e8b48f", stripe:1, hair:"bangs", hr:"#e8c35a"}, {hat:"jester", hc:"#8e44ad", c2:"#f2b632", bc:"#3b8c11", sk:"#8d5a3b", glasses:1}
+];
+function snowHat(h) {
+  const st = `stroke="${CO}" stroke-width="2.5" stroke-linejoin="round"`;
+  if (h.hat === "top") return `<g transform="rotate(-8 50 36)"><rect x="34" y="12" width="32" height="26" rx="3" fill="${CO}"/><rect x="26" y="35" width="48" height="7" rx="3.5" fill="${CO}"/><rect x="34" y="29" width="32" height="5" fill="#e24b4a"/></g>`;
+  if (h.hat === "beanie") return `<path d="M25 46 Q26 17 50 15 Q74 17 75 46 Z" fill="${h.c}" ${st}/><rect x="22" y="40" width="56" height="10" rx="5" fill="#fff" ${st}/><circle cx="50" cy="13" r="6.5" fill="#fff" ${st}/>`;
+  if (h.hat === "muffs") return `<path d="M23 54 Q23 22 50 22 Q77 22 77 54" stroke="${CO}" stroke-width="7" fill="none"/><path d="M23 54 Q23 22 50 22 Q77 22 77 54" stroke="${h.c}" stroke-width="4" fill="none"/><circle cx="23" cy="58" r="9" fill="${h.c}" ${st}/><circle cx="77" cy="58" r="9" fill="${h.c}" ${st}/>`;
+  if (h.hat === "santa") return `<path d="M24 45 Q34 8 70 16 L86 38 L68 31 L76 45 Z" fill="#e24b4a" ${st}/><rect x="21" y="40" width="58" height="10" rx="5" fill="#fff" ${st}/><circle cx="86" cy="39" r="6.5" fill="#fff" ${st}/>`;
+  if (h.hat === "bowler") return `<path d="M32 40 Q32 15 50 15 Q68 15 68 40 Z" fill="${h.c}" ${st}/><ellipse cx="50" cy="40" rx="29" ry="5.5" fill="${h.c}" ${st}/><rect x="32" y="33" width="36" height="4" fill="${CO}"/>`;
+  if (h.hat === "crown") return `<path d="M27 43 L29 18 L40 31 L50 13 L60 31 L71 18 L73 43 Z" fill="#f2b632" ${st}/><circle cx="50" cy="35" r="3.5" fill="#e24b4a"/><circle cx="38" cy="37" r="2.5" fill="#2f86d6"/><circle cx="62" cy="37" r="2.5" fill="#43a047"/>`;
+  return `<path d="M25 45 Q25 18 50 18 Q75 18 75 45 Z" fill="${h.c}" ${st}/><path d="M50 40 Q74 37 90 44 Q74 50 50 47 Z" fill="${h.c}" ${st}/><circle cx="50" cy="18" r="3" fill="${CO}"/>`;
+}
+function snowNose(n) {
+  const st = `stroke="${CO}" stroke-width="2" stroke-linejoin="round"`, OR = "#f08a24", lines = (a) => `<path d="${a}" stroke="#b35a10" stroke-width="1.2" fill="none"/>`;
+  if (n === "button") return `<circle cx="50" cy="66" r="4.2" fill="${CO}"/><circle cx="48.6" cy="64.6" r="1.2" fill="#666"/>`;
+  if (n === "berry") return `<circle cx="50" cy="66" r="5" fill="#e53935" ${st}/><circle cx="48.4" cy="64.4" r="1.4" fill="#fff" opacity=".8"/>`;
+  if (n === "up") return `<path d="M49 63 Q62 64 70 56 Q63 66 49 69 Z" fill="${OR}" ${st}/>` + lines("M55 64 l1 3 M60 62 l1 3");
+  if (n === "stub") return `<path d="M48 63 L59 65.5 Q60 66.5 59 67.5 L48 69 Z" fill="${OR}" ${st}/>`;
+  if (n === "droop") return `<path d="M49 63 Q62 66 66 77 Q58 71 49 69 Z" fill="${OR}" ${st}/>` + lines("M55 66 l-1 3 M60 69 l-2 2");
+  if (n === "long") return `<path d="M49 63 L82 66.5 L49 69 Z" fill="${OR}" ${st}/>` + lines("M58 64 l0 4 M66 65 l0 3 M73 65.5 l0 2");
+  if (n === "front") return `<circle cx="50" cy="66" r="5.2" fill="${OR}" ${st}/><circle cx="50" cy="66" r="1.8" fill="#b35a10"/>` + lines("M45.5 64 L48.5 65.4 M54.5 64 L51.5 65.4 M50 61 L50 64");
+  return `<path d="M49 63 L68 66 L49 69 Z" fill="${OR}" ${st}/>`;
+}
+function snowChar(k, f) {
+  const h = SM[k % SM.length];
+  return `<circle cx="50" cy="62" r="28" fill="#fff" stroke="${CO}" stroke-width="3"/>${face(Number.isInteger(f) ? f : k)}
+    ${snowNose(h.nose)}
+    <path d="M23 83 Q50 95 77 83 L78 90 Q50 102 22 90 Z" fill="${h.sc}" stroke="${CO}" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M65 89 L71 100 L62 99 L59 90 Z" fill="${h.sc}" stroke="${CO}" stroke-width="2.5" stroke-linejoin="round"/>${snowHat(h)}`;
+}
+function elfHat(e, st) {
+  const band = `<rect x="20" y="44" width="60" height="10" rx="5" fill="${e.bc}" ${st}/>`, bell = (x, y) => `<circle cx="${x}" cy="${y}" r="5.5" fill="#f2b632" ${st}/>`;
+  if (e.hat === "cowboy") return `<path d="M31 46 Q29 20 40 18 Q50 25 60 18 Q71 20 69 46 Z" fill="#8b5a2b" ${st}/><path d="M31 38 Q50 42 69 38 L69.5 44 Q50 48 30.5 44 Z" fill="#4a2c17" ${st}/><path d="M5 37 Q9 55 50 55 Q91 55 95 37 Q85 48 50 46 Q15 48 5 37 Z" fill="#8b5a2b" ${st}/>`;
+  if (e.hat === "fire") return `<path d="M27 47 Q26 17 50 15 Q74 17 73 47 Z" fill="#d32f2f" ${st}/><path d="M50 15 V46 M38 18 Q36 32 37 46 M62 18 Q64 32 63 46" fill="none" stroke="${CO}" stroke-width="1.6"/><path d="M12 50 Q50 37 88 50 Q93 55 86 56 Q50 46 14 56 Q7 55 12 50 Z" fill="#d32f2f" ${st}/><path d="M40 22 Q50 17 60 22 L58 39 Q50 43 42 39 Z" fill="#f2b632" ${st}/><path d="M45 16 Q50 9 55 16 Q50 14 45 16 Z" fill="#f2b632" stroke="${CO}" stroke-width="1.6" stroke-linejoin="round"/><text x="50" y="34" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="10" fill="${CO}">1</text>`;
+  if (e.hat === "jester") return `<path d="M24 47 Q20 26 6 18 Q30 16 50 40 Z" fill="${e.hc}" ${st}/><path d="M76 47 Q80 26 94 18 Q70 16 50 40 Z" fill="${e.c2}" ${st}/><path d="M22 48 Q50 28 78 48 Z" fill="${e.hc}" ${st}/>${band}${bell(6,18)}${bell(94,18)}`;
+  if (e.hat === "cone") return `<path d="M25 48 L50 9 L75 48 Z" fill="${e.hc}" ${st}/><path d="M33 33 L67 33 L64 27 L36 27 Z M41 22 L59 22 L57 17 L43 17 Z" fill="${e.bc}" opacity=".9"/>${band}<path d="M50 1 l2.6 5.4 6 .6-4.4 4 1.2 5.8-5.4-3-5.4 3 1.2-5.8-4.4-4 6-.6z" fill="#f2b632" ${st}/>`;
+  if (e.hat === "antlers") return `<g stroke="#6b3e1f" stroke-width="5" stroke-linecap="round" fill="none"><path d="M34 40 L26 16 M28 22 L16 16 M30 28 L40 14"/><path d="M66 40 L74 16 M72 22 L84 16 M70 28 L60 14"/></g><path d="M23 54 Q50 24 77 54" stroke="${CO}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M23 54 Q50 24 77 54" stroke="${e.bc}" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="50" cy="38" r="4" fill="#f2b632" ${st}/>`;
+  if (e.hat === "beret") return `<ellipse cx="46" cy="42" rx="32" ry="13" fill="${e.hc}" ${st} transform="rotate(-8 46 42)"/><circle cx="44" cy="29" r="3" fill="${e.hc}" ${st}/><path d="M66 38 q8 -10 16 -4 q-6 2 -6 8 q-6 -6 -10 -4z M66 38 q-2 -12 6 -14 q0 6 4 8 q-6 2 -10 6z" fill="#2e7d32" ${st}/><circle cx="68" cy="40" r="3" fill="#e24b4a"/><circle cx="73" cy="42" r="3" fill="#e24b4a"/>`;
+  if (e.hat === "beanie") return `<path d="M24 48 Q25 18 50 16 Q75 18 76 48 Z" fill="${e.hc}" ${st}/>${e.stripe ? `<path d="M26 36 Q50 28 74 36 L75 42 Q50 34 25 42 Z M31 25 Q50 19 69 25 L71 30 Q50 24 29 30 Z" fill="#fff"/>` : ""}${band}<circle cx="50" cy="14" r="7" fill="#fff" ${st}/>`;
+  return `<path d="M22 50 Q28 13 58 11 Q79 10 88 22 Q71 22 71 32 L78 50 Z" fill="${e.hc}" ${st}/>${e.stripe ? `<path d="M31 33 Q48 24 66 26 L68 33 Q50 31 33 40 Z" fill="#fff"/><path d="M44 18 Q58 13 74 16 L74 22 Q60 19 46 24 Z" fill="#fff"/>` : ""}${band}${bell(88,22)}`;
+}
+function elfChar(k, f, hr, hat, sk, beard, hair) {
+  const e = {...EL[k % EL.length], ...(hr ? {hr} : {}), ...(hat ? {hat} : {}), ...(sk ? {sk} : {}), ...(beard ? {beard} : {}), ...(hair ? {hair} : {})}, st = `stroke="${CO}" stroke-width="2.5" stroke-linejoin="round"`;
+  let out = `<path d="M26 62 L7 46 L29 55 Z" fill="${e.sk}" ${st}/><path d="M74 62 L93 46 L71 55 Z" fill="${e.sk}" ${st}/>`;
+  if (e.hair === "tails") out += `<circle cx="22" cy="74" r="7" fill="${e.hr}" ${st}/><circle cx="78" cy="74" r="7" fill="${e.hr}" ${st}/>`;
+  out += `<circle cx="50" cy="63" r="27" fill="${e.sk}" stroke="${CO}" stroke-width="3"/>`;
+  if (e.beard) out += `<path d="M24 60 Q23 93 50 96 Q77 93 76 60 Q73 71 64 72 Q50 66 36 72 Q27 71 24 60 Z" fill="${e.beard}" ${st}/>`;
+  if (e.hair === "bangs") out += `<path d="M26 57 Q33 46 41 54 Q47 45 55 53 Q63 45 74 57 L74 50 L26 50 Z" fill="${e.hr}" ${st}/>`;
+  out += face(Number.isInteger(f) ? f : k + 3);
+  if (e.freck) out += `<g fill="#9a5a3a"><circle cx="32" cy="64" r="1.2"/><circle cx="36" cy="63" r="1.2"/><circle cx="64" cy="63" r="1.2"/><circle cx="68" cy="64" r="1.2"/></g>`;
+  if (e.glasses) out += `<g fill="none" stroke="${CO}" stroke-width="2.2"><circle cx="43" cy="60" r="6.5"/><circle cx="57" cy="60" r="6.5"/><path d="M49.5 60 h1"/></g>`;
+  out += elfHat(e, st);
+  return out;
+}
+const lookOf = p => Number.isInteger(p.look) ? p.look : Math.max(0, P.filter(x => x.team === p.team).sort((a,b) => a.name.localeCompare(b.name)).findIndex(x => x.id === p.id));
+const charFor = (p, sz) => `<svg width="${sz}" height="${sz}" viewBox="0 0 100 104" aria-hidden="true">${p.team === "s" ? snowChar(lookOf(p), p.face) : elfChar(lookOf(p), p.face, p.hr, p.hat, p.sk, p.beard, p.hair)}</svg>`;
+
+const DEF = {phase:"idle", q:-1, bonus:{s:0,e:0}, res:[], win:"", live:null, sound:true, ping:0, dur:45, endsAt:0, auto:true, pts:3, livePts:15, won:0, gap:20, nextAt:0, autoNext:true};
+
+let pick = {q:-1, i:-1};
+let db = null, S = {...DEF}, P = [], A = [], view = "home", pid = null, loaded = {s:false,p:false,a:false,i:false}, audioReady = false, lastPhaseKey = "";
+const app = document.getElementById("app");
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast = m => { const t = document.getElementById("toast"); t.textContent = m; t.style.display = "block"; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = "none", 2600); };
+const tot = t => P.filter(p => p.team === t).reduce((s,p) => s + (p.pts||0), 0) + ((S.bonus||{})[t]||0);
+const linkFor = id => (BASE || "") + "#p-" + id;
+const playLink = () => (BASE || "") + "#play";
+
+document.getElementById("lights").innerHTML = Array.from({length:18}, (_,i) => `<i style="--c:${["#ff4d4d","#ffc233","#4da6ff","#7dff6a","#ff7ad9"][i%5]};animation-delay:${((i*7)%10)*.2}s"></i>`).join("");
+{
+  const R = n => ((Math.sin(n*12.9898)*43758.5453)%1+1)%1;
+  const tree = (x, y, h, c) => { const w = h*.42; let g = `<rect x="${x-h*.04}" y="${y-h*.12}" width="${h*.08}" height="${h*.14}" fill="#4a2c17"/>`;
+    for (let i = 0; i < 3; i++) { const ty = y - h*.12 - i*h*.26, tw = w*(1-i*.25);
+      g += `<path d="M${x-tw} ${ty} L${x} ${ty-h*.42} L${x+tw} ${ty} Z" fill="${c}"/><path d="M${x-tw*.55} ${ty-h*.18} Q${x} ${ty-h*.08} ${x+tw*.55} ${ty-h*.18} L${x} ${ty-h*.42} Z" fill="#f4f8ff" opacity=".92"/>`; }
+    return g; };
+  const house = (x, y, s, roof) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-40" y="-50" width="80" height="50" fill="#b5523b"/><rect x="18" y="-92" width="12" height="28" fill="#7a3426"/><path d="M-50 -48 L0 -88 L50 -48 Z" fill="${roof}"/><path d="M-54 -46 Q-30 -56 0 -90 Q30 -56 54 -46 Q30 -52 0 -80 Q-30 -52 -54 -46 Z" fill="#fff"/><rect x="-26" y="-38" width="16" height="16" fill="#ffd54a"/><rect x="10" y="-38" width="16" height="16" fill="#ffd54a"/><rect x="-6" y="-26" width="12" height="26" fill="#5a2a1a"/><path d="M24 -96 q-8 -14 4 -26 q10 -12 0 -26" stroke="#dfe7f5" stroke-width="5" fill="none" opacity=".55"/></g>`;
+  let stars = ""; for (let i = 0; i < 70; i++) stars += `<circle cx="${(R(i+1)*1600).toFixed(0)}" cy="${(R(i+101)*420).toFixed(0)}" r="${(0.8+R(i+201)*2).toFixed(1)}" fill="#fff" opacity="${(.4+R(i+301)*.6).toFixed(2)}"/>`;
+  let far = "", near = "";
+  for (let i = 0; i < 26; i++) far += tree(20 + i*62 + R(i+5)*30, 640 + R(i+9)*30, 70 + R(i+13)*50, "#1f5a3a");
+  for (let i = 0; i < 12; i++) near += tree(40 + i*140 + R(i+50)*60, 800 + R(i+60)*40, 130 + R(i+70)*90, "#14452b");
+  document.getElementById("scene").innerHTML = `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".6" stop-color="#1b3466"/><stop offset="1" stop-color="#4f6fa8"/></linearGradient></defs>
+    <rect width="1600" height="900" fill="url(#sky)"/>${stars}
+    <circle cx="1290" cy="150" r="70" fill="#fdf4d0"/><circle cx="1290" cy="150" r="110" fill="#fdf4d0" opacity=".12"/>
+    <path d="M0 600 Q200 520 420 580 T860 560 T1300 590 T1600 560 V900 H0 Z" fill="#c9d8f0"/>
+    ${far}
+    <path d="M0 700 Q260 630 560 690 T1120 670 T1600 690 V900 H0 Z" fill="#e3ecfa"/>
+    ${house(330, 705, 1.1, "#3b2a5a")}${house(1180, 690, .9, "#2a4a3a")}${house(760, 690, .7, "#5a2a3a")}
+    ${near}
+    <path d="M0 820 Q300 770 700 810 T1600 800 V900 H0 Z" fill="#f7faff"/>
+  </svg>`;
+}
+document.getElementById("stars").innerHTML = Array.from({length:120}, (_,i) => { const r = n => ((Math.sin(i*57.31+n)*9999)%1+1)%1; const big = r(7) > .78, sz = (1.6 + r(3)*2.8).toFixed(1);
+  return `<i class="${big?"big":""}" style="left:${(r(1)*100).toFixed(2)}%;top:${(r(2)*100).toFixed(2)}%;width:${sz}px;height:${sz}px;--s:${(16+r(4)*18).toFixed(0)}px;animation-delay:-${(r(5)*3).toFixed(1)}s;animation-duration:${(2+r(6)*3).toFixed(1)}s"></i>`; }).join("");
+document.getElementById("snow").innerHTML = Array.from({length:55}, (_,i) => { const r = n => ((Math.sin(i*99.13+n)*10000)%1+1)%1; return `<b style="left:${(r(1)*100).toFixed(1)}%;font-size:${(16+r(2)*30).toFixed(0)}px;opacity:${(.5+r(3)*.5).toFixed(2)};animation-duration:${(9+r(4)*12).toFixed(1)}s;animation-delay:-${(r(5)*20).toFixed(1)}s">${r(6)>.5?"❄":"❅"}</b>`; }).join("");
+
+function ini(p) {
+  if (p.tag) return String(p.tag).slice(0,3);
+  const mates = P.filter(x => x.id !== p.id);
+  const n = (p.name || "?").trim();
+  const one = n.charAt(0).toUpperCase();
+  return mates.some(m => (m.name||"").trim().charAt(0).toUpperCase() === one) ? (one + (n.charAt(1)||"")).slice(0,2) : one;
+}
+
+function route() {
+  const h = location.hash.slice(1);
+  formFor = null;
+  if (h.startsWith("p-")) { pid = h.slice(2); try { localStorage.setItem("pid", pid); } catch(e) {} view = "play"; }
+  else if (h === "form") { view = "form"; try { pid = localStorage.getItem("pid"); } catch(e) {} }
+  else if (h === "tv") view = "tv";
+  else if (h === "host") view = "host";
+  else if (h === "play") { view = "play"; try { pid = localStorage.getItem("pid"); } catch(e) {} }
+  else view = "home";
+  document.body.classList.toggle("hostv", view === "host");
+  if (view === "host") buildHost();
+  render();
+}
+
+function boom(l) {
+  const el = document.getElementById("boom");
+  el.innerHTML = `<div class="bx">${icon(l.t,140)}<div class="ev">⭐ ${esc(l.name)} winner!</div><div class="who">${TEAM[l.t]||""}</div><div class="pts">+${Number(l.v)||0} points</div></div>`;
+  el.classList.remove("on"); void el.offsetWidth; el.classList.add("on");
+  chime();
+  clearTimeout(boom.h); boom.h = setTimeout(() => el.classList.remove("on"), 5000);
+}
+
+function chime() {
+  if (S.sound === false || view !== "tv") return;
+  try {
+    const ac = chime.ac || (chime.ac = new (window.AudioContext || window.webkitAudioContext)());
+    if (ac.state === "suspended") ac.resume();
+    [784, 988, 1175, 1568].forEach((f,i) => {
+      const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i*0.15;
+      o.type = "triangle"; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.3, t+0.02); g.gain.exponentialRampToValueAtTime(0.0001, t+0.9);
+      o.connect(g).connect(ac.destination); o.start(t); o.stop(t+1);
+    });
+  } catch(e) {}
+}
+
+function teamCard(t) {
+  const list = P.filter(p => p.team === t).sort((a,b) => (b.pts||0) - (a.pts||0));
+  const v = tot(t), pct = Math.min(100, Math.round(v / GOAL * 100));
+  const fill = t === "s" ? "#185fa5" : "#3b6d11", trk = t === "s" ? "#b5d4f4" : "#c0dd97";
+  return `<section class="team ${t}">
+    <div class="th">${icon(t,56)}<div class="tlogo">${LOGO(t)}</div><div class="nm">${TEAM[t]}</div><div class="sc"><b>${v}</b><span> / ${GOAL}</span></div></div>
+    <div class="bar"><div class="cc"><i style="width:${pct}%"></i></div><span class="flag">★ ${GOAL}</span></div>
+    <div class="pl">${list.map(p => `<div><i class="av">${charFor(p,62)}</i><b>${esc(ini(p))}</b>${p.pts||0}</div>`).join("") || "<p>No players yet</p>"}</div>
+  </section>`;
+}
+
+function tvStage() {
+  if (S.phase === "win") return `<div class="win">${icon(S.win,120)}<h2>${TEAM[S.win] || ""} win!</h2><p class="sub" style="font-size:22px">First to ${GOAL}. Claim your prize at the tree!</p></div>`;
+  const item = Q[S.q];
+  if (!item || S.phase === "idle") return `<div class="stage"><div class="q">Get ready! The next question is coming soon.</div><div class="nxt"></div></div>`;
+  const num = qLabel();
+  const here = A.filter(a => a.q === S.q);
+  if (S.phase === "question") {
+    const c = t => here.filter(a => (P.find(p => p.id === a.pid)||{}).team === t).length;
+    const n = t => P.filter(p => p.team === t).length;
+    return `<div class="stage"><span class="tmr big"></span><div class="tag">★ ${num} · ${qpts()} points each</div><div class="q">${esc(item.q)}</div>
+      <div class="ch${item.c.length > 4 ? " many" : ""}">${item.c.map((x,i) => `<div style="${cs(i,item)}">${esc(x)}</div>`).join("")}</div>
+      <div class="cnt"><span>⛄ Snowmen: ${c("s")} of ${n("s")} answered</span><span>🧝 Elves: ${c("e")} of ${n("e")} answered</span></div></div>`;
+  }
+  const right = (S.res||[]).map(id => P.find(p => p.id === id)).filter(Boolean);
+  return `<div class="stage"><div class="tag">★ ${num} · Answer</div><div class="q">${esc(item.q)}</div>
+    <div class="ch${item.c.length > 4 ? " many" : ""}">${item.c.map((x,i) => `<div class="${i===item.a?"yes":"no"}" style="${cs(i,item)}">${esc(x)}</div>`).join("")}</div>
+    <div class="cnt rv"><span>⛄ +${right.filter(p=>p.team==="s").length*(S.won||qpts())} Snowmen</span><span>🧝 +${right.filter(p=>p.team==="e").length*(S.won||qpts())} Elves</span><span class="got">Got it: ${right.map(p => esc(p.name)).join(", ") || "nobody"}</span></div><div class="nxt"></div></div>`;
+}
+
+function fitTV() {
+  const tv = app.querySelector(".tv"); if (!tv) return;
+  tv.style.zoom = 1;
+  if (innerWidth < 900) return;
+  const avail = innerHeight - tv.getBoundingClientRect().top - 6, h = tv.scrollHeight;
+  if (h > avail) tv.style.zoom = Math.max(0.5, avail / h).toFixed(3);
+}
+addEventListener("resize", () => { if (view === "tv") fitTV(); });
+
+function renderTV() {
+  app.classList.add("full");
+  app.innerHTML = `<div class="tv">
+    <header class="hd">${LOGO("s")}<div><h1>Snowmen vs Elves</h1><p class="sub">★ Race to ${GOAL} ★</p><div class="ppq">Each right answer = <b>${qpts()} points</b></div><div class="hclock"></div></div>${LOGO("e")}</header>
+    ${tvStage()}
+    <div class="teams">${teamCard("s")}${teamCard("e")}</div></div>`;
+  fitTV(); requestAnimationFrame(fitTV);
+}
+
+const psb = () => `<div class="psb"><div class="psbt">Scoreboard</div>${teamCard("s")}${teamCard("e")}</div>`;
+function renderPlay() {
+  const me = P.find(p => p.id === pid);
+  if (!me) {
+    if (!loaded.p) { app.innerHTML = `<div class="phone"><div class="big"><b>Connecting...</b></div></div>`; return; }
+    const grp = t => P.filter(p => p.team === t).sort((a,b) => a.name.localeCompare(b.name)).map(p => `<button class="who ${t}" data-act="me" data-id="${esc(p.id)}">${charFor(p,44)}<span>${esc(p.name)}</span></button>`).join("");
+    app.innerHTML = `<div class="phone"><div class="big" style="padding-bottom:6px"><b>Who are you?</b>Tap your name</div>
+      <div class="wl">${icon("s",36)} Snowmen</div>${grp("s")}<div class="wl">${icon("e",36)} Elves</div>${grp("e")}</div>`;
+    return;
+  }
+  const chip = me.team === "s" ? "background:#185fa5;color:#e6f1fb" : "background:#3b6d11;color:#eaf3de";
+  let body = "";
+  const item = Q[S.q];
+  if (S.phase === "win") body = `<div class="big"><b>${TEAM[S.win]} win!</b>${S.win === me.team ? "That's your team. Go claim your prize!" : "Great game! Look at the TV."}</div>`;
+  else if (S.phase === "question" && item) {
+    const mine = A.find(a => a.q === S.q && a.pid === me.id);
+    const num = qLabel();
+    const chosen = mine ? mine.c : (pick.q === S.q ? pick.i : -1);
+    const tup = timeLeft() === 0;
+    body = `<div class="qc"><div class="tag">★ ${num} · ${qpts()} points</div><div class="q">${esc(item.q)}</div></div><div class="tmr ph"></div>
+      <div class="${item.c.length > 4 ? "ngrid" : ""}">${item.c.map((x,i) => `<button class="ans ${chosen < 0 ? "" : (chosen===i?"sel":"dim")}" style="${cs(i,item)}" data-act="ans" data-i="${i}" ${mine || tup ? "disabled" : ""}>${esc(x)}</button>`).join("")}</div>
+      ${mine ? `<div class="st">🔒 Locked in! Waiting for all players to answer...</div>${psb()}`
+        : tup ? `<div class="st">⏰ Time's up! Watch the TV for the answer.</div>`
+        : chosen < 0 ? `<div class="st">Tap your answer</div>`
+        : `<button class="confirm" data-act="confirm">Lock in: ${esc(item.c[chosen])}</button><div class="st" style="font-size:14px">Tap a different color to change it</div>`}`;
+  } else if (S.phase === "reveal" && item) {
+    const mine = A.find(a => a.q === S.q && a.pid === me.id);
+    const ok = (S.res||[]).includes(me.id);
+    body = `<div class="qc"><div class="q">${esc(item.q)}</div><div style="margin-top:8px">Answer: <b>${esc(item.c[item.a])}</b></div></div>
+      <div class="big"><b style="${ok ? "font-size:48px;color:#7dff6a" : ""}">${ok ? "Correct! 🎉" : (mine ? "Not this time" : "You missed this one")}</b>${ok ? `+${S.won||qpts()} points for the ${TEAM[me.team]}` : ""}</div>${psb()}`;
+  } else body = `<div class="big"><b>You're in!</b>Hang tight. When it's quiz time, the question will show up right here.</div>`;
+  app.innerHTML = `<div class="phone"><div class="me">${charFor(me,76)}<div><div class="n">${esc(me.name)}</div><span class="chip" style="${chip}">Team ${TEAM[me.team]}</span></div></div><div class="mini"><span class="s">⛄ Snowmen <b>${tot("s")}</b></span><span class="e">🧝 Elves <b>${tot("e")}</b></span></div>${body}</div>`;
+}
+
+function buildHost() {
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:12px">Host controls</h1>
+  <div class="host">
+    <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
+      <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>
+      <button class="btn" data-act="close">Close round and score now</button>
+      <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px">Points per right answer
+        <span class="stp"><button type="button" class="btn sm ghost" data-act="pts" data-k="pts" data-v="-1" aria-label="Fewer points">−</button><input type="number" id="qp" min="1" max="100" inputmode="numeric" aria-label="Points per right answer"><button type="button" class="btn sm ghost" data-act="pts" data-k="pts" data-v="1" aria-label="More points">+</button></span></label>
+      <button class="btn ghost" data-act="copytext">Copy quiz text for the group chat</button>
+      <div class="upnext"><button class="btn sm ghost" data-act="prevq" aria-label="Previous question">◀</button><span id="upn" class="info" style="margin:0;flex:1"></span><button class="btn sm ghost" data-act="nextq" aria-label="Skip ahead a question">▶</button></div>
+    </div>
+    <div class="card cdcard"><h2>Countdown</h2><div class="hclock"></div><p class="info" id="adjl" style="margin-top:8px"></p>
+      <div class="adj">${[-300,-60,-30,30,60,300].map(v=>`<button class="btn sm ${v<0?"minus":"plus"}" data-act="adj" data-v="${v}">${v<0?"−":"+"}${Math.abs(v)>=60?Math.abs(v)/60+" min":Math.abs(v)+" sec"}</button>`).join("")}</div>
+      <div class="row2" style="margin-top:10px"><button class="btn ghost" data-act="cdstart" id="cdstart">Start countdown</button><button class="btn ghost" data-act="cdstop">Stop countdown</button></div></div>
+    <div class="card" hidden><h2>Live challenge winner</h2><p class="info">Ornament toss, wrapping race and other live challenges.</p>
+      <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px">Points for winning
+        <span class="stp"><button type="button" class="btn sm ghost" data-act="pts" data-k="livePts" data-v="-5" aria-label="Fewer points">−</button><input type="number" id="lp" min="1" max="200" inputmode="numeric" aria-label="Live challenge points"><button type="button" class="btn sm ghost" data-act="pts" data-k="livePts" data-v="5" aria-label="More points">+</button></span></label>
+      <select id="chal" aria-label="Which challenge" style="width:100%;margin-bottom:10px"><option>Ornament toss</option><option>Wrapping race</option><option>Ugly sweater</option><option>Live challenge</option></select>
+      <div class="row2"><button class="btn s" data-act="live" data-t="s" id="lvS">+15 Snowmen</button><button class="btn e" data-act="live" data-t="e" id="lvE">+15 Elves</button></div>
+      <div class="row2"><button class="btn ghost" data-act="undo" data-t="s">Undo Snowmen</button><button class="btn ghost" data-act="undo" data-t="e">Undo Elves</button></div>
+      <p class="info" id="hscore"></p></div>
+    <div class="card"><h2>Settings and schedule</h2>
+      
+      <label class="info" style="display:none">Time to answer
+        <select id="dur" aria-label="Time to answer"><option value="0">Until the next question</option><option value="20">20 seconds</option><option value="30">30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option><option value="90">90 seconds</option></select></label>
+      <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><input type="checkbox" id="auto" style="min-height:0;width:22px;height:22px"> Score automatically when time runs out or everyone has answered</label>
+      <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px">Show the answer on the TV for
+        <select id="showAns" aria-label="How long the answer stays on the TV">${[1,2,3,4,5].map(v=>`<option value="${v}">${v} minute${v>1?"s":""}</option>`).join("")}</select></label>
+      <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px">Next question every
+        <select id="gap" aria-label="Minutes between questions">${[5,10,15,20,25,30].map(v=>`<option value="${v}">${v} minutes</option>`).join("")}</select></label>
+      <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><input type="checkbox" id="autoNext" style="min-height:0;width:22px;height:22px"> Send the next question automatically when the countdown ends</label>
+      <h2 style="margin-top:14px">Party schedule</h2><p class="info">Set a time for up to 15 questions. Each one stays open until the next one goes up.</p>
+      <div class="sched">${Array.from({length:15},(_,i)=>`<label class="info">Question ${i+1} <span class="pmw"><input type="text" inputmode="numeric" placeholder="3:45" maxlength="5" autocomplete="off" id="sq${i}"><span>PM</span></span></label>`).join("")}</div>
+      <button class="btn ghost" data-act="fillsched">Fill the empty ones every <span class="fgap">20</span> minutes</button>
+      <div class="row2"><button class="btn" data-act="sched">Save schedule</button><button class="btn ghost" data-act="unsched">Clear schedule</button></div></div>
+    <div class="card"><h2>TV and sound</h2><p class="info" id="hsnd"></p>
+      <div class="row2"><button class="btn" data-act="sound" id="hsndb">Chime off</button><button class="btn ghost" data-act="ping">Test chime</button></div>
+      <button class="btn ghost" data-act="clear">Clear question from TV</button>
+      <p class="info">On the TV computer, click anywhere on the scoreboard once after opening it. Browsers need one click before they'll play sound.</p>
+      <a class="btn" href="#tv" style="text-align:center;text-decoration:none">Open TV scoreboard</a>
+      <button class="btn ghost" data-act="reset" id="hreset">Reset game to 0</button></div>
+    <div class="card"><h2>Guest form answers</h2><p class="info">Guests answer 5 quick questions before the party. Tap Add to quiz to turn an answer into a "Who at this party...?" question.</p>
+      <button class="btn ghost" data-act="copyform">Copy form link for the group chat</button>
+      <p class="info" id="fstat"></p><div id="intk"></div></div>
+    <div class="card"><h2>Guests</h2>
+      <form id="addf"><input id="nm" placeholder="Guest name" aria-label="Guest name" autocomplete="off"><select id="tm" aria-label="Team"><option value="s">Snowmen</option><option value="e">Elves</option></select><button class="btn sm" type="submit">Add</button></form>
+      <div class="plist" id="hplist"></div></div>
+  </div>`;
+  document.getElementById("addf").addEventListener("submit", addPlayer);
+  document.getElementById("dur").addEventListener("change", e => setState({dur: Number(e.target.value)}));
+  document.getElementById("qp").addEventListener("change", e => { const v = Math.max(1, Math.min(100, Math.round(Number(e.target.value)) || 1)); setState({pts: v}); toast(`Right answers now worth ${v} points`); });
+  document.getElementById("lp").addEventListener("change", e => { const v = Math.max(1, Math.min(200, Math.round(Number(e.target.value)) || 1)); setState({livePts: v}); toast(`Live challenges now worth ${v} points`); });
+  document.getElementById("auto").addEventListener("change", e => setState({auto: e.target.checked}));
+  document.getElementById("autoNext").addEventListener("change", e => setState({autoNext: e.target.checked}));
+  document.getElementById("showAns").addEventListener("change", e => { setState({showAns: Number(e.target.value)}); toast(`Answers stay on the TV for ${e.target.value} min`); });
+  document.getElementById("gap").addEventListener("change", e => { const g = Number(e.target.value); setState(S.nextAt ? {gap:g, nextAt: Date.now() + g*60000} : {gap:g}); });
+}
+
+function renderHost() {
+  const st = document.getElementById("hstat"); if (!st) return buildHost(), renderHost();
+  const n = upNext();
+  st.innerHTML = S.phase === "question" ? `${qLabel()} is live. ${A.filter(a=>a.q===S.q).length} of ${P.length} answered. <span class="tmr"></span>`
+    : S.phase === "reveal" ? `${qLabel()} scored.` : S.phase === "win" ? `${TEAM[S.win]} won! Reset to play again.` : "Ready to start.";
+  document.getElementById("hnext").textContent = n >= Q.length ? "No more questions" : `Send next question now`;
+  document.getElementById("upn").textContent = n >= Q.length ? "No questions left" : `Up next (#${n+1} of ${Q.length}): ${Q[n].q}`;
+  const act = S.phase === "question" && S.endsAt ? "answer timer" : S.nextAt ? "next-question countdown" : "";
+  document.getElementById("adjl").textContent = act === "answer timer" ? "Time left to answer this question. The buttons change it." : act ? "Time until the next question. The buttons change it." : "No timer is running right now.";
+  const sqv = S.sq || []; for (let i = 0; i < 15; i++) { const el = document.getElementById("sq" + i); if (el && document.activeElement !== el && !el.dataset.dirty) el.value = sqv[i] ? pmv(sqv[i]) : ""; } document.querySelectorAll(".fgap").forEach(e => e.textContent = gapMin());
+  const ds = document.getElementById("dur"); if (document.activeElement !== ds) ds.value = String(S.dur === 0 ? 0 : (S.dur || 45));
+  document.getElementById("auto").checked = S.auto !== false;
+  document.getElementById("autoNext").checked = S.autoNext !== false;
+  const gs = document.getElementById("gap"); if (document.activeElement !== gs) gs.value = String(gapMin());
+  const sa = document.getElementById("showAns"); if (document.activeElement !== sa) sa.value = String(Number(S.showAns) || 1);
+  document.getElementById("cdstart").textContent = `Start ${gapMin()}-minute countdown`;
+  for (const [id,v] of [["qp",qpts()],["lp",lpts()]]) { const el = document.getElementById(id); if (document.activeElement !== el) el.value = String(v); }
+  document.getElementById("lvS").textContent = `+${lpts()} Snowmen`; document.getElementById("lvE").textContent = `+${lpts()} Elves`;
+  const on = S.sound !== false;
+  document.getElementById("hsnd").textContent = on ? "Chime is ON for new questions and live challenges." : "Chime is OFF.";
+  document.getElementById("hsndb").textContent = on ? "Turn chime off" : "Turn chime on";
+  document.getElementById("hscore").textContent = `Score: Snowmen ${tot("s")}, Elves ${tot("e")}`;
+  renderIntake();
+  document.getElementById("hplist").innerHTML = P.slice().sort((a,b)=>a.team.localeCompare(b.team)||a.name.localeCompare(b.name)).map(p => `<div class="prow">
+    <span class="dot" style="background:${p.team==="s"?"#378add":"#97c459"}"></span><span class="nm">${esc(p.name)} · ${p.pts||0}</span>
+    <button class="btn sm ghost" data-act="copylink" data-id="${esc(p.id)}">Copy link</button>
+    <a href="${esc(linkFor(p.id))}" target="_blank" rel="noopener">Open</a>
+    <button class="btn sm ghost" data-act="del" data-id="${esc(p.id)}" aria-label="Remove ${esc(p.name)}">✕</button></div>`).join("") || `<p class="info">No guests yet.</p>`;
+}
+
+function renderForm() {
+  const me = P.find(p => p.id === pid);
+  if (!me) {
+    formFor = null;
+    if (!loaded.p) { app.innerHTML = `<div class="phone"><div class="big"><b>Connecting...</b></div></div>`; return; }
+    const grp = t => P.filter(p => p.team === t).sort((a,b) => a.name.localeCompare(b.name)).map(p => `<button class="who ${t}" data-act="me" data-id="${esc(p.id)}">${charFor(p,44)}<span>${esc(p.name)}</span></button>`).join("");
+    app.innerHTML = `<div class="phone"><div class="big" style="padding-bottom:6px"><b>Before the party</b>Tap your name to answer 5 quick questions</div>
+      <div class="wl">${icon("s",36)} Snowmen</div>${grp("s")}<div class="wl">${icon("e",36)} Elves</div>${grp("e")}</div>`;
+    return;
+  }
+  const key = me.id + (formDone ? "d" : "f") + (loaded.i ? "1" : "0");
+  if (formFor === key) return;
+  formFor = key;
+  const mine = (I.find(x => x.pid === me.id) || {}).a || {};
+  const head = `<div class="me">${charFor(me,76)}<div><div class="n">${esc(me.name)}</div><span class="chip" style="${me.team === "s" ? "background:#185fa5;color:#e6f1fb" : "background:#3b6d11;color:#eaf3de"}">Team ${TEAM[me.team]}</span></div></div>`;
+  if (formDone) { app.innerHTML = `<div class="phone">${head}<div class="big"><b>Thanks! 🎄</b>Your answers might show up in the party quiz. Don't tell anyone what you wrote!</div><button class="btn ghost" data-act="fedit">Change my answers</button></div>`; return; }
+  app.innerHTML = `<div class="phone">${head}<div class="qc"><div class="q" style="font-size:22px">Answer what you like. Skip any you don't. Short answers work best.</div></div>
+    <div class="fq">${FQ.map(f => `<label for="f-${f.k}">${esc(f.l)}</label><input id="f-${f.k}" maxlength="80" autocomplete="off" placeholder="${esc(f.ph)}" value="${esc(mine[f.k] || "")}">`).join("")}</div>
+    <button class="confirm" data-act="fsave">Save my answers</button></div>`;
+}
+
+function renderIntake() {
+  const box = document.getElementById("intk"); if (!box) return;
+  const done = new Set(I.map(x => x.pid)), wait = P.filter(p => !done.has(p.id)).map(p => p.name).sort();
+  document.getElementById("fstat").textContent = `${I.filter(x => P.some(p => p.id === x.pid)).length} of ${P.length} guests filled it out.` + (wait.length && P.length ? ` Still waiting on: ${wait.join(", ")}.` : "");
+  if (box.contains(document.activeElement)) return;
+  const sig = JSON.stringify([I, CQ.map(c => c.src), P.map(p => p.id + p.name), upNext()]);
+  if (box.dataset.sig === sig) return; box.dataset.sig = sig;
+  const rows = [];
+  for (const x of I.slice().sort((a,b) => (a.name||"").localeCompare(b.name||""))) {
+    const nm = (P.find(p => p.id === x.pid) || {}).name || x.name;
+    for (const f of FQ) {
+      const ans = ((x.a || {})[f.k] || "").trim(); if (!ans) continue;
+      const src = x.pid + ":" + f.k, ci = CQ.findIndex(c => c.src === src), n = BASEQ.length + ci;
+      rows.push(`<div class="iq"><div><b>${esc(nm)}</b> · ${esc(f.l)} <b style="color:var(--gold)">${esc(ans)}</b></div>` + (ci >= 0
+        ? `<div class="iqr"><span class="ok">✓ In the quiz${upNext() === n ? " (up next)" : ""}</span><button class="btn sm ghost" data-act="askq" data-n="${n}">Ask this next</button></div>`
+        : `<input aria-label="Quiz question" value="${esc(f.t(ans))}"><button class="btn sm" data-act="addq" data-src="${esc(src)}">Add to quiz</button>`) + `</div>`);
+    }
+  }
+  box.innerHTML = rows.join("") || `<p class="info">No answers yet.</p>`;
+}
+
+function render() {
+  if (!db) return;
+  if (view !== "tv") app.classList.remove("full");
+  if (view === "tv") renderTV(); else if (view === "play") renderPlay(); else if (view === "host") renderHost(); else if (view === "form") renderForm();
+  else app.innerHTML = `<div class="home"><h1 style="font-size:52px">Snowmen vs Elves</h1><p>Pick a screen</p>
+    <a href="#tv">TV scoreboard</a><a href="#host">Host controls</a><a href="#play">Play (guest)</a><a href="#form">Guest form (before the party)</a></div>`;
+  const key = S.phase + S.q;
+  if (key !== lastPhaseKey) { if (S.phase === "question" && lastPhaseKey) chime(); lastPhaseKey = key; }
+}
+
+async function write(path, data, how) {
+  try { const d = db.doc(path); if (how === "del") await d.delete(); else if (how === "upd") await d.update(data); else await d.set(data); return true; }
+  catch(e) { toast("Couldn't save. Check your connection."); return false; }
+}
+const setState = o => write("game/state", {...DEF, ...S, ...o});
+
+function winner(adj) {
+  for (const t of ["s","e"]) if (tot(t) + (adj?.[t]||0) >= GOAL) return t;
+  return "";
+}
+
+async function addPlayer(e) {
+  e.preventDefault();
+  const nm = document.getElementById("nm"), name = nm.value.trim();
+  if (!name) { toast("Type a name first"); return; }
+  const id = Math.random().toString(36).slice(2,8);
+  const team = document.getElementById("tm").value, used = P.filter(p => p.team === team).map(lookOf);
+  let look = [0,1,2,3,4,5,6,7].find(k => !used.includes(k)); if (look === undefined) look = used.length % 8;
+  if (await write("players/" + id, {id, name, team, pts: 0, look})) nm.value = "";
+}
+
+const closing = {}, allIn_t = {};
+async function closeRound() {
+  if (S.phase !== "question" || closing[S.q]) return;
+  closing[S.q] = true;
+  const item = Q[S.q], right = A.filter(a => a.q === S.q && a.c === item.a).map(a => a.pid).filter(id => P.some(p => p.id === id));
+  const adj = {s:0,e:0};
+  const v = qpts();
+  for (const id of right) { const p = P.find(x => x.id === id); adj[p.team] += v; await write("players/" + id, {pts:(p.pts||0) + v}, "upd"); }
+  const w = winner(adj);
+  await setState({phase: w ? "win" : "reveal", res: right, win: w, won: v, nextAt: w ? 0 : ((S.sq || [])[S.asked || 0] ? Math.max(S.sq[S.asked || 0], Date.now() + 3000) : S.slotEnd ? Math.max(S.slotEnd, Date.now() + 15000) : Date.now() + gapMin() * 60000)});
+}
+const gapMin = () => Number(S.gap) || 20;
+const showMs = () => (Number(S.showAns) || 1) * 60000;
+const upNext = () => Number.isInteger(S.nextQ) ? S.nextQ : S.q + 1;
+const qLabel = () => (S.asked || S.q + 1) <= MAIN ? `Question ${S.asked || S.q + 1}` : "Bonus question";
+const sentFor = {};
+async function sendNext() {
+  const n = upNext();
+  if (S.phase === "win" || n < 0 || n >= Q.length) return;
+  const first = !(S.asked > 0);
+  const untilNext = true;
+  const sql = S.sq || [], k = S.asked || 0, nextSlot = sql[k + 1] && sql[k + 1] > Date.now() + 60000 ? sql[k + 1] : 0;
+  const slot = nextSlot || Date.now() + gapMin() * 60000, ends = Math.max(Date.now() + 60000, slot - showMs());
+  await setState({phase:"question", q:n, res:[], endsAt: ends, nextAt: 0, nextQ: n + 1, asked: (S.asked || 0) + 1, wasFirst: first, slotEnd: slot});
+}
+const hhmm = ts => { const d = new Date(ts); return `${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`; };
+const pmv = ts => { const d = new Date(ts); return `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2,"0")}`; };
+const atTime = (v, after) => { if (!v) return 0; const mt = String(v).trim().match(/^(\d{1,2})(?::?(\d{2}))?$/); if (!mt) return 0; const h = Number(mt[1]) % 12 + 12, m = Number(mt[2] || 0); if (Number(mt[1]) > 12 || m > 59) return 0; const d = new Date(); d.setHours(h, m, 0, 0); let t = d.getTime(); const base = after || Date.now() - 60000; while (t < base) t += 86400000; return t; };
+const mmss = ms => { const t = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(t/60)}:${String(t%60).padStart(2,"0")}`; };
+const timeLeft = () => S.phase === "question" && S.endsAt ? Math.max(0, Math.ceil((S.endsAt - Date.now()) / 1000)) : null;
+let wasUp = false;
+setInterval(() => {
+  const left = timeLeft();
+  document.querySelectorAll(".tmr").forEach(el => {
+    if (left === null) { el.textContent = ""; return; }
+    el.textContent = left > 0 ? (el.classList.contains("ph") ? `⏱ ${mmss(left*1000)} left to answer` : el.classList.contains("big") ? mmss(left*1000) : `⏱ ${mmss(left*1000)} left`) : "Time's up!";
+    el.classList.toggle("low", left > 0 && left <= 10);
+    el.classList.toggle("up", left === 0);
+  });
+  const up = left === 0;
+  if (up !== wasUp) { wasUp = up; if (view === "play") render(); }
+  if (up && view === "tv" && S.auto !== false) setTimeout(closeRound, 1500);
+  const waiting = (S.phase === "reveal" || S.phase === "idle") && S.nextAt;
+  document.querySelectorAll(".hclock").forEach(el => {
+    const q = timeLeft();
+    el.textContent = q !== null ? (q > 0 ? `⏱ ${mmss(q*1000)} to answer` : "⏱ Time's up!") : waiting && (S.phase !== "reveal" || view !== "tv") ? (S.nextAt > Date.now() ? `⏰ Next question ${mmss(S.nextAt - Date.now())}` : "⏰ Next question now!") : "";
+    if (view === "host") el.textContent = el.textContent.replace(/^⏱ (.+) to answer$/, "Time left $1").replace("⏱ ", "").replace("⏰ ", "");
+    el.classList.toggle("low", q !== null && q > 0 && q <= 10);
+  });
+  document.querySelectorAll(".nxt").forEach(el => {
+    if (!el.textContent && waiting && view === "tv") requestAnimationFrame(fitTV);
+    el.textContent = waiting ? (S.nextAt > Date.now() ? `⏰ Next question in ${mmss(S.nextAt - Date.now())}` : "⏰ Next question coming up!") : "";
+  });
+  if (waiting && Date.now() >= S.nextAt && view === "tv" && S.autoNext !== false && Q[upNext()] && !sentFor[S.nextAt]) { sentFor[S.nextAt] = true; sendNext(); }
+  const allIn = S.phase === "question" && P.length > 0 && P.every(p => A.some(a => a.q === S.q && a.pid === p.id));
+  if (allIn && view === "tv" && S.auto !== false && !closing[S.q] && !allIn_t[S.q]) { allIn_t[S.q] = true; setTimeout(closeRound, 2000); }
+}, 250);
+
+let busy = false;
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-act]"); if (!b || busy) return;
+  const act = b.dataset.act;
+  if (act === "ans") {
+    if (S.phase !== "question" || !pid || A.some(a => a.q === S.q && a.pid === pid)) return;
+    pick = {q:S.q, i:Number(b.dataset.i)}; render();
+    try { if (navigator.wakeLock && !window.__wl) window.__wl = await navigator.wakeLock.request("screen"); } catch(err) {}
+    return;
+  }
+  if (act === "me") {
+    pid = b.dataset.id; try { localStorage.setItem("pid", pid); } catch(err) {}
+    render(); return;
+  }
+  if (act === "confirm") {
+    if (S.phase !== "question" || !pid || pick.q !== S.q || pick.i < 0) return;
+    if (timeLeft() === 0) { toast("Time's up!"); render(); return; }
+    b.disabled = true; b.textContent = "Locking in...";
+    if (!(await write(`answers/${S.q}-${pid}`, {pid, q:S.q, c:pick.i}))) render();
+    return;
+  }
+  if (act === "fedit") { formDone = false; formFor = null; render(); return; }
+  if (act === "copytext" || act === "copylink" || act === "copyform") {
+    const txt = act === "copytext" ? `🎄 Quiz time! Tap to answer: ${playLink()}` : act === "copyform" ? `🎄 Before the party, answer 5 quick questions (takes a minute, don't share your answers!): ${(BASE || "") + "#form"}` : linkFor(b.dataset.id);
+    try { await navigator.clipboard.writeText(txt); toast("Copied"); } catch(err) { toast(txt); }
+    return;
+  }
+  busy = true;
+  try {
+    if (act === "fsave") {
+      const me = P.find(p => p.id === pid); if (!me) return;
+      const a = {}; for (const f of FQ) { const v = (document.getElementById("f-" + f.k) || {}).value; if (v && v.trim()) a[f.k] = v.trim().slice(0,80); }
+      if (!Object.keys(a).length) { toast("Answer at least one question"); return; }
+      b.disabled = true; b.textContent = "Saving...";
+      if (await write("intake/" + me.id, {pid: me.id, name: me.name, a, at: Date.now()})) { formDone = true; formFor = null; render(); } else { b.disabled = false; b.textContent = "Save my answers"; }
+    } else if (act === "addq") {
+      const [owner, k] = b.dataset.src.split(":"), x = I.find(i => i.pid === owner);
+      const q = (b.closest(".iq").querySelector("input").value || "").trim();
+      const name = ((P.find(p => p.id === owner) || {}).name) || (x && x.name);
+      if (!q) toast("Type a question first");
+      else if (P.length < 2) toast("Add more guests first");
+      else if (await write("cq/" + Math.random().toString(36).slice(2,10), {q, who: true, ans: name, at: Date.now(), src: b.dataset.src})) toast("Added to the quiz");
+    } else if (act === "askq") {
+      const n = Number(b.dataset.n);
+      if (Q[n]) { await setState({nextQ: n}); toast("Up next: " + Q[n].q); }
+    } else if (act === "next") {
+      const n = upNext();
+      if (S.phase === "win") toast("Game over. Reset to play again.");
+      else if (n >= Q.length) toast("No more questions");
+      else await sendNext();
+    } else if (act === "pts") {
+      const k = b.dataset.k, cur = k === "pts" ? qpts() : lpts(), v = Math.max(1, cur + Number(b.dataset.v));
+      await setState({[k]: v}); toast(k === "pts" ? `Right answers now worth ${v} points` : `Live challenges now worth ${v} points`);
+    } else if (act === "prevq" || act === "nextq") {
+      const n = Math.min(Q.length - 1, Math.max(0, upNext() + (act === "nextq" ? 1 : -1)));
+      await setState({nextQ: n});
+    } else if (act === "adj") {
+      const v = Number(b.dataset.v) * 1000;
+      if (S.phase === "question" && S.endsAt) await setState({endsAt: Math.max(Date.now() + 5000, S.endsAt + v)});
+      else if (S.nextAt) await setState({nextAt: Math.max(Date.now() + 5000, S.nextAt + v)});
+      else toast("No timer is running");
+    } else if (act === "sched") {
+      const sq = []; let prev = 0;
+      for (let i = 0; i < 15; i++) { const el = document.getElementById("sq" + i); const v = el && el.value; if (el) delete el.dataset.dirty; if (!v) continue; const t = atTime(v, prev ? prev + 60000 : undefined); if (!t) { toast(`Question ${i+1}: type a time like 3:45`); return; } sq.push(t); prev = t; }
+      if (!sq.length) toast("Pick a time for question 1");
+      else { await setState({sq, sch1: 0, sch1End: 0, sch2: 0, ...(S.asked > 0 ? {} : {nextAt: sq[0], autoNext: true, nextQ: Number.isInteger(S.nextQ) ? S.nextQ : 0})}); toast(`Schedule saved: ${sq.length} questions`); }
+    } else if (act === "fillsched") {
+      const e0 = document.getElementById("sq0");
+      if (!e0 || !e0.value) toast("Set question 1's time first");
+      else if (!atTime(e0.value)) toast("Type question 1's time like 3:45");
+      else { let t = atTime(e0.value); for (let i = 1; i < 15; i++) { const el = document.getElementById("sq" + i); if (el.value && atTime(el.value, t)) t = atTime(el.value, t); else { t += gapMin() * 60000; el.value = pmv(t); el.dataset.dirty = "1"; } } toast("Filled in. Tap Save schedule."); }
+    } else if (act === "unsched") {
+      await setState({sq: [], sch1: 0, sch1End: 0, sch2: 0, nextAt: S.asked > 0 ? S.nextAt : 0}); toast("Schedule cleared");
+    } else if (act === "cdstart") {
+      await setState({nextAt: Date.now() + gapMin() * 60000}); toast(`Next question in ${gapMin()} minutes`);
+    } else if (act === "cdstop") {
+      await setState({nextAt: 0}); toast("Countdown stopped");
+    } else if (act === "close") {
+      if (S.phase !== "question") { toast("No question is open"); }
+      else await closeRound();
+    } else if (act === "live" || act === "undo") {
+      const t = b.dataset.t, bo = {s:0, e:0, ...(S.bonus||{})};
+      bo[t] = Math.max(0, bo[t] + (act === "live" ? lpts() : -lpts()));
+      const prev = S.bonus || {s:0,e:0}, adj = {s:bo.s-(prev.s||0), e:bo.e-(prev.e||0)};
+      const w = act === "live" ? winner(adj) : "";
+      const live = act === "live" ? {t, v:lpts(), name:(document.getElementById("chal")||{}).value || "Live challenge", at:Date.now()} : (S.live || null);
+      await setState(w ? {bonus:bo, live, phase:"win", win:w} : {bonus:bo, live});
+      toast(act === "live" ? `+${lpts()} ${TEAM[t]}` : `Took back ${lpts()} from ${TEAM[t]}`);
+    } else if (act === "sound") {
+      await setState({sound: S.sound === false});
+    } else if (act === "ping") {
+      await setState({ping: Date.now()}); toast("Chime sent to the TV");
+    } else if (act === "clear") {
+      if (S.phase === "win") toast("Game over. Reset to play again.");
+      else { await setState({phase:"idle"}); toast("TV is back to the scoreboard"); }
+    } else if (act === "del") {
+      await write("players/" + b.dataset.id, null, "del");
+    } else if (act === "reset") {
+      if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Tap again to reset everything to 0"; busy = false; return; }
+      for (const p of P) if (p.pts) await write("players/" + p.id, {pts:0}, "upd");
+      for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del");
+      const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound"]) if (S[k] !== undefined) keep[k] = S[k];
+      const s0 = (keep.sq || [])[0]; if (s0 && s0 > Date.now()) keep.nextAt = s0;
+      await write("game/state", {...DEF, ...keep});
+      toast("Game reset. Your settings and schedule were kept.");
+    }
+  } finally { busy = false; }
+});
+
+window.addEventListener("hashchange", route);
+const unlock = () => { try { const ac = chime.ac || (chime.ac = new (window.AudioContext || window.webkitAudioContext)()); if (ac.state === "suspended") ac.resume(); audioReady = true; } catch(e) {} };
+["pointerdown","keydown","touchstart"].forEach(ev => addEventListener(ev, unlock, {passive:true}));
+
+(async () => {
+  const fail = setTimeout(() => { if (!db) app.innerHTML = `<p style="text-align:center;margin-top:3rem">Couldn't connect to the game. Check your internet connection, then reload.</p>`; }, 10000);
+  try { db = window.claude && await window.claude.use("db"); } catch(e) { db = null; }
+  if (!db) return;
+  clearTimeout(fail);
+  let seenLive = null, seenPing = 0;
+  db.doc("game/state").onSnapshot(s => {
+    S = s.exists ? {...DEF, ...s.data()} : {...DEF};
+    const at = S.live && S.live.at;
+    if (loaded.s && at && at !== seenLive && view === "tv") boom(S.live);
+    if (loaded.s && S.ping && S.ping !== seenPing) chime();
+    seenLive = at; seenPing = S.ping; loaded.s = true; render();
+  }, () => toast("Lost connection"));
+  db.collection("players").onSnapshot(s => { P = s.docs.map(d => ({...d.data(), id: d.id})); rebuildQ(); loaded.p = true; render(); });
+  db.collection("answers").onSnapshot(s => { A = s.docs.map(d => d.data()); loaded.a = true; render(); });
+  db.collection("intake").onSnapshot(s => { I = s.docs.map(d => d.data()); loaded.i = true; render(); });
+  db.collection("cq").onSnapshot(s => { CQ = s.docs.map(d => ({...d.data(), id: d.id})).sort((a,b) => (a.at||0) - (b.at||0)); rebuildQ(); render(); });
+  route();
+})();
+}
+</script>
+</body>
+</html>

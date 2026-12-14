@@ -693,9 +693,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121413611</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121413616</div>
 <script>
-(function(){const BUILD="121413611";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121413616";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1927,6 +1927,7 @@ const dn = p => (p && (p.sn || p.name)) || "";
 let rvFor = "", rvStage = "";
 let resetPid = "";
 let pvObj = null, pickSel = null, welcomed = false;
+const takenAv = (meId, kidK) => { const t = new Set(); P.forEach(p => { if (p.id !== meId && Number.isInteger(p.av)) t.add(p.av); }); Object.entries(S.kids || {}).forEach(([k, v]) => { if (k !== kidK && Number.isInteger(v)) t.add(v); }); return t; };
 const onboarding = p => !!p && (!p.sn || p.av == null || !p.rv);
 function renderReveal(me) {
   const ob = revPrev ? (pvObj && pvObj.id === me.id ? pvObj : (pvObj = {...me, sn: "", av: null, rv: false})) : me;
@@ -1955,10 +1956,10 @@ function renderReveal(me) {
     return;
   }
   if (stage === "pick") {
-    pickSel = null;
+    const tk = takenAv(ob.id); if (pickSel != null && tk.has(pickSel)) pickSel = null;
     app.innerHTML = `<div class="phone">${WIFI}<div class="big" style="padding-bottom:4px"><b style="font-size:30px">Pick your character</b>Hi ${esc(ob.sn)}! Tap the one that's most you.</div>
-      <div class="avgrid">${Array.from({length: AV.n}, (_, i) => `<button class="avb" data-act="avpick" data-i="${i}" aria-label="Character ${i+1}">${AV.draw(i)}</button>`).join("")}</div>
-      <div class="avbar"><button class="confirm" data-act="avsave" id="avgo" disabled>This is me!</button></div></div>`;
+      <div class="avgrid">${Array.from({length: AV.n}, (_, i) => i).filter(i => !tk.has(i)).map(i => `<button class="avb${pickSel === i ? " sel" : ""}" data-act="avpick" data-i="${i}" aria-label="Character ${i+1}">${AV.draw(i)}</button>`).join("")}</div>
+      <div class="avbar"><button class="confirm" data-act="avsave" id="avgo"${pickSel == null ? " disabled" : ""}>This is me!</button></div></div>`;
     return;
   }
   sgReveal(ob, async () => {
@@ -2034,7 +2035,7 @@ function renderKids() {
   const k = ks.find(x => x.k === kidSel);
   if (kidDone) h = `<div class="phone kidsv"><div class="big"><b style="font-size:40px">All set, ${esc(kidDone)}! 🎉</b>Look for yourself on the TV! 📺</div></div>`;
   else if (k) h = `<div class="phone kidsv"><button class="btn ghost sm" data-act="kback">← Back</button><div class="big" style="padding-bottom:4px"><b style="font-size:34px">Hi ${esc(k.name)}!</b>Tap the one that's most you.</div>
-      <div class="avgrid">${Array.from({length: AV.n}, (_, i) => `<button class="avb${kidPick === i ? " sel" : ""}" data-act="kpick" data-i="${i}" aria-label="Character ${i+1}">${AV.draw(i)}</button>`).join("")}</div>
+      <div class="avgrid">${(tkK => Array.from({length: AV.n}, (_, i) => i).filter(i => !tkK.has(i)))(takenAv("", kidSel)).map(i => `<button class="avb${kidPick === i ? " sel" : ""}" data-act="kpick" data-i="${i}" aria-label="Character ${i+1}">${AV.draw(i)}</button>`).join("")}</div>
       <div class="avbar"><button class="confirm" data-act="ksave" id="kgo"${kidPick == null ? " disabled" : ""}>This is me!</button></div></div>`;
   else h = `<div class="phone kidsv"><div class="big"><b style="font-size:38px">Pick your character! ⭐</b>Tap your name</div>
       <div class="kidlist">${ks.map(x => `<button class="kidb ${x.av != null ? x.team : ""}" data-act="ksel" data-k="${x.k}"${x.team ? "" : " disabled"}><i>${x.av != null ? charFor(x, 64) : "❔"}</i><span>${esc(x.name)}<small>${!x.team ? "Team not set" : x.av != null ? "Team " + TEAM[x.team] + " · ✓ done" : "Tap to start"}</small></span></button>`).join("")}</div>
@@ -2517,7 +2518,9 @@ document.addEventListener("click", async e => {
   if (act === "kback") { kidRev = null; kidSel = null; kidPick = null; render(); window.scrollTo(0, 0); return; }
   if (act === "kpick") { kidPick = Number(b.dataset.i); document.querySelectorAll(".avb").forEach(x => x.classList.toggle("sel", x === b)); const g = document.getElementById("kgo"); if (g) g.disabled = false; return; }
   if (act === "ksave") {
-    if (kidPick == null || !kidSel) return; b.disabled = true;
+    if (kidPick == null || !kidSel) return;
+    if (takenAv("", kidSel).has(kidPick)) { toast("Someone just picked that one! Pick another."); kidPick = null; render(); return; }
+    b.disabled = true;
     const nm = (KIDS.find(x => x.k === kidSel) || {}).name || "";
     const kt = (kidAll().find(x => x.k === kidSel) || {}).team;
     if (await setState({kids: {...(S.kids || {}), [kidSel]: kidPick}})) { kidRev = {id: "kid-" + kidSel, name: nm, sn: nm, team: kt, av: kidPick}; kidSel = null; kidPick = null; render(); window.scrollTo(0, 0); }
@@ -2563,6 +2566,7 @@ document.addEventListener("click", async e => {
   if (act === "avsave") {
     if (pickSel == null) { toast("Tap a character first"); return; }
     const me = revPrev ? pvObj : P.find(p => p.id === pid); if (!me) return;
+    if (!revPrev && takenAv(me.id).has(pickSel)) { toast("Someone just picked that one! Pick another."); pickSel = null; rvFor = ""; render(); return; }
     if (revPrev) { me.av = pickSel; rvFor = ""; render(); return; }
     if (await write("players/" + me.id, {av: pickSel}, "upd")) { try { await db.doc("backup/" + me.id).update({av: pickSel}); } catch(e) {} me.av = pickSel; rvFor = ""; render(); }
     return;

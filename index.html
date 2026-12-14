@@ -643,7 +643,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 24: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 25: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>
@@ -684,7 +684,7 @@ function buildHost() {
       <a class="btn" href="#tv" style="text-align:center;text-decoration:none">Open TV scoreboard</a>
       <button class="btn ghost" data-act="reset" id="hreset">Reset game to 0</button></div>
     <div class="card"><h2>Practice run</h2><p class="info">Play as Chelsea on your phone. These buttons answer for everyone else so you can watch the TV react.</p>
-      <button class="btn" data-act="pstart" style="background:#2e7d32">1. Start a practice round</button>
+      <button class="btn" data-act="pstart" style="background:#2e7d32">1. Start a fresh practice game</button><p class="info" style="margin:-4px 0 10px">Scores reset to 0. When Chelsea answers a question, everyone else answers it too.</p>
       <button class="btn ghost" data-act="psim" data-k="1">2. Everyone else answers the trivia question</button>
       <button class="btn ghost" data-act="psim" data-k="2">3. Everyone else answers the "Who" question</button>
       <button class="btn ghost" data-act="pclear">Done practicing: clear it all</button></div>
@@ -883,6 +883,14 @@ setInterval(() => {
     el.textContent = waiting ? (S.nextAt > Date.now() ? `⏰ ${nl} in ${mmss(S.nextAt - Date.now())}` : `⏰ ${nl} coming up!`) : "";
   });
   if (waiting && Date.now() >= S.nextAt && view === "tv" && S.autoNext !== false && Q[upNext()] && !sentFor[S.nextAt]) { sentFor[S.nextAt] = true; sendNext(); }
+  if (S.practice && S.phase === "question" && view === "tv") for (const qi of [S.q, S.q2]) {
+    const key = "pa" + S.asked + "-" + qi, item = Q[qi];
+    if (!item || allIn_t[key] || !A.some(a => a.q === qi && a.pid === "chel01")) continue;
+    allIn_t[key] = true;
+    (async () => { for (const p of P) { if (p.id === "chel01" || A.some(a => a.q === qi && a.pid === p.id)) continue;
+      const c = Math.random() < 0.64 ? item.a : (item.a + 1 + Math.floor(Math.random() * (item.c.length - 1))) % item.c.length;
+      await write(`answers/${qi}-${p.id}`, {pid: p.id, q: qi, c}); } })();
+  }
   if (S.phase === "question" && view === "tv" && S.auto !== false && P.length > 0) for (const k of [1, 2]) {
     const qi = k === 1 ? S.q : S.q2, key = `${S.asked}-${qi}-${k}`;
     if (!Q[qi] || (k === 1 ? S.c1 : S.c2) || allIn_t[key]) continue;
@@ -942,8 +950,12 @@ document.addEventListener("click", async e => {
         for (let t = 0; t < 20 && !CQ.some(c => c.sample); t++) await new Promise(r => setTimeout(r, 250));
         if (!CQ.some(c => c.sample)) { CQ = CQ.concat([{id:"sample1", q:"Who has been to Iceland?", who:true, ans:"Steve", at:Date.now(), src:"sample:1", sample:true}, {id:"sample2", q:"Whose favorite Christmas movie is Elf?", who:true, ans:"Lulu", at:Date.now()+1, src:"sample:2", sample:true}]); rebuildQ(); }
       }
-      if (S.phase === "win") toast("Game over. Tap Done practicing first.");
-      else { await sendNext(); toast("Practice round started. Open Chelsea's link on your phone."); }
+      for (const p of P) if (p.pts) await write("players/" + p.id, {pts:0}, "upd");
+      for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del");
+      A = [];
+      const keep = {}; for (const k of ["showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1"]) if (S[k] !== undefined) keep[k] = S[k];
+      S = {...DEF, ...keep, sq: [], practice: true}; await write("game/state", S);
+      await sendNext(); toast("Practice started: 20 minutes. Everyone else answers when Chelsea does.");
     } else if (act === "psim") {
       const k = Number(b.dataset.k), qi = k === 1 ? S.q : S.q2;
       if (S.phase !== "question" || !Q[qi]) toast(k === 2 ? "No Who question in this round" : "Start a practice round first");

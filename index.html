@@ -772,8 +772,15 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 form{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;margin-bottom:12px}
 input,select{font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid #bcd3f5;background:#000;color:#fff;min-height:44px}
 .plist{display:grid;gap:8px}
-.prow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:10px;background:#000}
-.prow .nm{flex:1;font-weight:600}
+.prow{display:flex!important;flex-direction:column;align-items:stretch;gap:10px;padding:12px 14px!important;border-radius:12px;background:#000}
+.prow .ptop{display:flex;align-items:center;gap:10px}
+.prow .nm{flex:1 1 auto!important;font-weight:700;font-size:22px;line-height:1.2;min-width:0;overflow-wrap:anywhere}
+.prow .nm small{font-weight:500;font-size:.8em;opacity:.7}
+.prow .pp{font-weight:700;font-size:18px;white-space:nowrap;opacity:.85}
+.prow .pinv{width:100%;margin:0;background:var(--gold);color:#000;border-color:var(--gold);font-weight:700}
+.prow .pbtns{display:flex;gap:6px;flex-wrap:nowrap}
+.prow .pbtns .btn.sm{flex:1 1 0!important;min-width:0;padding:9px 4px!important;font-size:14px!important;border-radius:14px!important;text-align:center;text-decoration:none;white-space:nowrap}
+.prow .pbtns .btn.sm.px{flex:0 0 46px!important;padding:9px 0!important}
 .dot{width:12px;height:12px;border-radius:50%;display:inline-block}
 .prow a{color:var(--gold);font-size:15px}
 .stp{display:inline-flex;align-items:center;gap:6px}.stp input{width:70px;text-align:center;font-weight:600}.stp .btn.sm{width:44px;padding:8px 0;font-size:20px}
@@ -1836,12 +1843,9 @@ function renderHost() {
   document.getElementById("hscore").textContent = `Score: Snowmen ${tot("s")}, Elves ${tot("e")}`;
   renderIntake();
   document.getElementById("hplist").innerHTML = P.slice().sort((a,b)=>a.team.localeCompare(b.team)||a.name.localeCompare(b.name)).map(p => `<div class="prow">
-    <span class="dot" style="background:${p.team==="s"?"#378add":"#97c459"}"></span><span class="nm">${esc(p.name)}${p.sn ? ` (${esc(p.sn)})` : ""} · ${p.pts||0}</span>
-    <button class="btn sm ghost" data-act="copylink" data-id="${esc(p.id)}">Copy link</button>
-    <button class="btn sm ghost" data-act="copyflink" data-id="${esc(p.id)}">Form link</button>
-    ${p.sn ? `<button class="btn sm ghost" data-act="snclear" data-id="${esc(p.id)}" title="Make them redo their name, character and reveal">Redo setup</button>` : ""}
-    <a href="${esc(linkFor(p.id))}" target="_blank" rel="noopener">Open</a>
-    <button class="btn sm ghost" data-act="del" data-id="${esc(p.id)}" aria-label="Remove ${esc(p.name)}">✕</button></div>`).join("") || `<p class="info">No guests yet.</p>`;
+    <div class="ptop"><span class="dot" style="background:${p.team==="s"?"#378add":"#97c459"}"></span><span class="nm">${esc(p.name)}${p.sn ? ` <small>(${esc(p.sn)})</small>` : ""}</span><span class="pp">${p.pts||0} pts</span></div>
+    <button class="btn pinv" data-act="copylink" data-id="${esc(p.id)}">Copy invite link</button>
+    <div class="pbtns"><button class="btn sm ghost" data-act="copyflink" data-id="${esc(p.id)}">Form link</button>${p.sn ? `<button class="btn sm ghost" data-act="snclear" data-id="${esc(p.id)}" title="Make them redo their name, character and reveal">Redo</button>` : ""}<a class="btn sm ghost" href="${esc(linkFor(p.id))}" target="_blank" rel="noopener">Open</a><button class="btn sm ghost px" data-act="del" data-id="${esc(p.id)}" aria-label="Remove ${esc(p.name)}">✕</button></div></div>`).join("") || `<p class="info">No guests yet.</p>`;
 }
 
 function renderForm() {
@@ -2109,7 +2113,7 @@ document.addEventListener("click", async e => {
   if (act === "fedit") { formDone = false; formFor = null; render(); return; }
   if (act === "copytext" || act === "copylink" || act === "copyform" || act === "copyflink") {
     const txt = act === "copytext" ? `🎄 Quiz time! Tap to answer: ${playLink()}` : act === "copyform" ? `🎄 Before the party, answer 5 quick questions (takes a minute, don't share your answers!): ${(BASE || "") + "#form"}` : act === "copyflink" ? `🎄 Before the party, answer 5 quick questions (takes a minute, don't share your answers!): ${formLink(b.dataset.id)}` : linkFor(b.dataset.id);
-    try { await navigator.clipboard.writeText(txt); toast("Copied"); } catch(err) { toast(txt); }
+    const who = act === "copylink" ? P.find(x => x.id === b.dataset.id) : null; try { await navigator.clipboard.writeText(txt); toast(who ? `Copied ${who.name}'s invite link` : "Copied"); } catch(err) { toast(txt); }
     return;
   }
   busy = true;

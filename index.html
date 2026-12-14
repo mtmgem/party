@@ -429,7 +429,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v62</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v63</div>
 <script>
 (function(){
   try {
@@ -604,6 +604,11 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 @keyframes fish{0%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,-250%) rotate(-30deg)}100%{transform:translate(-50%,-50%) rotate(20deg);opacity:0}}
 @keyframes deer{from{transform:translate(-50%,-50%) translateX(0)}to{transform:translate(-50%,-50%) translateX(60vw)}}
 @keyframes flash{from{opacity:.85}to{opacity:0}}
+.tv .fort{margin-top:1vh;border-radius:14px;overflow:hidden;line-height:0}.tv .team.s .fort{background:linear-gradient(#0b2a55,#1d4f86)}.tv .team.e .fort{background:linear-gradient(#0d2b06,#2f6d10)}.tv .fort svg{width:100%;height:auto;max-height:22vh;display:block;margin:0 auto}
+.tv .fort .newp{animation:newp 1.2s cubic-bezier(.2,1.6,.4,1);transform-box:fill-box;transform-origin:50% 100%}
+@keyframes newp{0%{transform:translateY(-40px) scale(.4);opacity:0}60%{opacity:1;transform:translateY(4px) scale(1.15)}100%{transform:none}}
+#actors .afx.carry{left:85%;top:55%;z-index:3}
+.psb .fort{display:none}
 .quake{animation:quake .7s}
 @keyframes quake{0%,100%{transform:none}15%{transform:translate(-8px,4px)}30%{transform:translate(7px,-5px)}45%{transform:translate(-6px,-3px)}60%{transform:translate(5px,4px)}80%{transform:translate(-3px,2px)}}
 .th-e .sg-rays{background:repeating-conic-gradient(from 0deg,#e24b4a 0 10deg,#fff 10deg 20deg,#2e7d32 20deg 30deg)!important;opacity:.55!important;animation:gspin2 6s linear infinite!important}
@@ -1098,6 +1103,96 @@ function chime() {
 }
 
 
+// Forts that build up piece by piece. viewBox 0 0 400 220. pieces drawn in order; progress p (0..1) shows first ceil(p*n)
+const FO = "#1b1b1b";
+function snowPieces() {
+  const P = [];
+  const blk = (x, y, w = 38, h = 22) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#ffffff" stroke="#8fb8de" stroke-width="2.5"/><path d="M${x + 5} ${y + 5} h${w - 14}" stroke="#e3f0fb" stroke-width="3" stroke-linecap="round"/>`;
+  P.push(`<path d="M0 205 Q60 185 130 196 Q200 182 270 195 Q340 184 400 200 V220 H0 Z" fill="#f4f9ff" stroke="#bcd6ee" stroke-width="2"/>`);
+  for (let i = 0; i < 8; i++) P.push(blk(48 + i * 38, 178));
+  for (let i = 0; i < 7; i++) P.push(blk(67 + i * 38, 156));
+  P.push(blk(48, 134, 60, 22), blk(292, 134, 60, 22));
+  P.push(blk(48, 112, 60, 22), blk(292, 112, 60, 22));
+  P.push(blk(48, 90, 60, 22), blk(292, 90, 60, 22));
+  const cren = x => [0, 1, 2].map(i => `<rect x="${x + i * 22}" y="76" width="16" height="16" rx="3" fill="#fff" stroke="#8fb8de" stroke-width="2.5"/>`).join("");
+  P.push(cren(48), cren(292));
+  P.push(`<path d="M172 200 V162 Q200 132 228 162 V200 Z" fill="#1d4f86" stroke="#0b2a55" stroke-width="3"/>`);
+  for (let i = 0; i < 4; i++) P.push(blk(124 + i * 38, 134));
+  P.push(`<rect x="170" y="70" width="60" height="64" rx="6" fill="#fff" stroke="#8fb8de" stroke-width="2.5"/><rect x="190" y="90" width="20" height="24" rx="10" fill="#1d4f86"/>`);
+  P.push(`<path d="M164 72 L200 24 L236 72 Z" fill="#d6ecff" stroke="#8fb8de" stroke-width="3" stroke-linejoin="round"/>`);
+  P.push(`<path d="M200 24 V4" stroke="#6b4423" stroke-width="3"/><path d="M200 5 L226 11 L200 18 Z" fill="#2f86d6" stroke="${FO}" stroke-width="1.5"/><text x="208" y="16" font-size="8" fill="#fff">❄</text>`);
+  P.push([60, 74, 88, 304, 318, 332, 182, 196, 210].map((x, i) => `<path d="M${x} ${i < 6 ? 92 : 72} l4 ${10 + (i % 3) * 4} l4 -${10 + (i % 3) * 4} Z" fill="#cfe8ff" stroke="#8fb8de" stroke-width="1"/>`).join(""));
+  P.push(`<g transform="translate(350 150)"><circle cx="15" cy="40" r="15" fill="#fff" stroke="${FO}" stroke-width="2"/><circle cx="15" cy="17" r="11" fill="#fff" stroke="${FO}" stroke-width="2"/><circle cx="11" cy="15" r="1.5" fill="${FO}"/><circle cx="19" cy="15" r="1.5" fill="${FO}"/><path d="M15 18 l8 2 l-8 2 z" fill="#f08a24"/><rect x="6" y="2" width="18" height="6" fill="#222"/><rect x="3" y="7" width="24" height="3" fill="#222"/></g>`);
+  P.push([[20, 196], [32, 196], [26, 186], [376, 200]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7" fill="#fff" stroke="#8fb8de" stroke-width="2"/>`).join(""));
+  P.push(`<path d="M48 90 Q120 110 170 72 Q200 60 230 72 Q280 110 352 90" fill="none" stroke="#555" stroke-width="1.5"/>` + Array.from({length: 11}, (_, i) => { const t = i / 10, x = 48 + t * 304, y = 90 - Math.sin(t * Math.PI) * 18 + (t > .4 && t < .6 ? 0 : 6); return `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="3.5" fill="${["#e53935", "#43a047", "#f2b632", "#2f86d6"][i % 4]}"/>`; }).join(""));
+  return P;
+}
+function elfPieces() {
+  const P = [];
+  const log = (x, y, w, r = 0) => `<g transform="rotate(${r} ${x + w / 2} ${y + 9})"><rect x="${x}" y="${y}" width="${w}" height="18" rx="9" fill="#8d5a3b" stroke="#4e2f18" stroke-width="2.5"/><path d="M${x + 10} ${y + 6} h${w - 26}" stroke="#a9744e" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="${x + w - 6}" cy="${y + 9}" rx="6" ry="8.5" fill="#d7a76f" stroke="#4e2f18" stroke-width="2"/><circle cx="${x + w - 6}" cy="${y + 9}" r="3" fill="none" stroke="#8d5a3b" stroke-width="1.2"/></g>`;
+  P.push(`<path d="M0 204 Q80 190 160 198 Q240 188 320 198 Q370 192 400 200 V220 H0 Z" fill="#5d4037"/><path d="M0 204 Q80 190 160 198 Q240 188 320 198 Q370 192 400 200" fill="none" stroke="#43a047" stroke-width="6"/>`);
+  for (let i = 0; i < 4; i++) P.push(log(50 + i * 75, 182, 80));
+  for (let i = 0; i < 4; i++) P.push(log(62 + i * 70, 164, 76));
+  for (let i = 0; i < 3; i++) P.push(log(80 + i * 85, 146, 84));
+  P.push([60, 74, 326, 340].map(x => `<rect x="${x}" y="70" width="9" height="80" rx="3" fill="#a0632b" stroke="#4e2f18" stroke-width="2"/><path d="M${x} 72 l4.5 -10 l4.5 10 z" fill="#a0632b" stroke="#4e2f18" stroke-width="1.5"/>`).join(""));
+  P.push(`<rect x="52" y="96" width="48" height="8" fill="#8d5a3b" stroke="#4e2f18" stroke-width="2"/><rect x="318" y="96" width="48" height="8" fill="#8d5a3b" stroke="#4e2f18" stroke-width="2"/>`);
+  P.push(`<path d="M172 200 V160 Q200 140 228 160 V200 Z" fill="#6d4c41" stroke="#3e2723" stroke-width="3"/><path d="M186 154 V200 M200 150 V200 M214 154 V200" stroke="#3e2723" stroke-width="2"/><circle cx="220" cy="180" r="2.5" fill="#f2b632"/>`);
+  P.push(log(110, 128, 180), log(130, 110, 140));
+  P.push(`<path d="M100 114 L200 48 L300 114 Z" fill="#2e7d32" stroke="#1b5e20" stroke-width="3" stroke-linejoin="round"/>`);
+  P.push(`<path d="M120 106 L200 58 L280 106 Z" fill="#388e3c"/><path d="M140 100 L200 66 L260 100" fill="none" stroke="#66bb6a" stroke-width="3"/>` + [[150, 96], [176, 82], [226, 82], [250, 96], [200, 72]].map(([x, y]) => `<path d="M${x - 8} ${y} l8 -10 l8 10" fill="none" stroke="#1b5e20" stroke-width="2"/>`).join(""));
+  P.push(`<g transform="translate(40 40)"><path d="M0 34 L18 0 L36 34 Z" fill="#2e7d32" stroke="#1b5e20" stroke-width="2"/><path d="M4 24 L18 -2" stroke="#66bb6a" stroke-width="2"/></g><g transform="translate(320 40)"><path d="M0 34 L18 0 L36 34 Z" fill="#2e7d32" stroke="#1b5e20" stroke-width="2"/></g>`);
+  P.push([[64, 62], [344, 62], [150, 116], [250, 116], [200, 52]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="5" ry="7" fill="#8d6e63" stroke="#4e2f18" stroke-width="1.5"/><path d="M${x - 4} ${y - 2} h8 M${x - 4} ${y + 2} h8" stroke="#4e2f18" stroke-width="1"/>`).join(""));
+  P.push([[22, 196], [372, 194], [150, 200]].map(([x, y]) => `<path d="M${x - 9} ${y - 6} Q${x} ${y - 20} ${x + 9} ${y - 6} Z" fill="#e53935" stroke="${FO}" stroke-width="1.5"/><rect x="${x - 3}" y="${y - 7}" width="6" height="8" fill="#fff8e1" stroke="${FO}" stroke-width="1"/><circle cx="${x - 3}" cy="${y - 12}" r="1.5" fill="#fff"/><circle cx="${x + 3}" cy="${y - 10}" r="1.5" fill="#fff"/>`).join(""));
+  P.push(`<path d="M240 160 V138" stroke="#222" stroke-width="2"/><rect x="234" y="138" width="12" height="16" rx="2" fill="#f2b632" stroke="${FO}" stroke-width="1.5"/><circle cx="240" cy="146" r="4" fill="#fff59d"/>`);
+  P.push(`<path d="M200 48 V6" stroke="#fff" stroke-width="4"/><path d="M200 48 V6" stroke="#e53935" stroke-width="4" stroke-dasharray="4 4"/><path d="M201 7 L228 13 L201 20 Z" fill="#43a047" stroke="${FO}" stroke-width="1.5"/><text x="208" y="18" font-size="8">🔔</text>`);
+  P.push(`<path d="M60 70 Q130 92 200 50 Q270 92 344 70" fill="none" stroke="#2e7d32" stroke-width="4"/>` + Array.from({length: 13}, (_, i) => { const t = i / 12, x = 60 + t * 284, y = 70 + Math.sin(t * Math.PI * 2) * 0 + (t < .5 ? t * 2 * -10 : (1 - t) * 2 * -10) + 10; return `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="3.5" fill="${i % 2 ? "#e53935" : "#f2b632"}"/>`; }).join(""));
+  P.push(`<g transform="translate(345 150)"><circle cx="15" cy="15" r="10" fill="#f6d2bb" stroke="${FO}" stroke-width="2"/><path d="M5 12 L-4 5 L6 18 M25 12 L34 5 L24 18" fill="#f6d2bb" stroke="${FO}" stroke-width="1.5"/><path d="M5 9 Q15 -10 30 0 L22 9 Z" fill="#43a047" stroke="${FO}" stroke-width="1.5"/><rect x="7" y="25" width="16" height="22" rx="4" fill="#2e7d32" stroke="${FO}" stroke-width="2"/><circle cx="12" cy="15" r="1.4" fill="${FO}"/><circle cx="18" cy="15" r="1.4" fill="${FO}"/></g>`);
+  return P;
+}
+
+
+
+const FORT_P = {s: snowPieces(), e: elfPieces()}, FORT_MIN = 110;
+const FORT = {shown: {s: -1, e: -1}, carrying: {s: false, e: false}, fresh: {s: -1, e: -1}};
+function fortTarget(t) {
+  const n = FORT_P[t].length;
+  if (S.phase === "win" && S.win === t) return n;
+  if (!S.buildStart) return 1;
+  return Math.max(1, Math.min(n, 1 + Math.floor((Date.now() - S.buildStart) / (FORT_MIN * 60000) * (n - 1))));
+}
+function fortSvg(t) {
+  const k = FORT.shown[t] < 0 ? fortTarget(t) : FORT.shown[t];
+  return `<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">${FORT_P[t].slice(0, k).map((g, i) => i === FORT.fresh[t] ? `<g class="newp">${g}</g>` : g).join("")}</svg>`;
+}
+function fortPaint(t) { const el = document.querySelector(`.tv .team.${t} .fort`); if (el) el.innerHTML = fortSvg(t); }
+async function fortTick() {
+  if (view !== "tv") return;
+  for (const t of ["s", "e"]) {
+    const tg = fortTarget(t);
+    if (FORT.shown[t] < 0 || tg < FORT.shown[t]) { FORT.shown[t] = tg; FORT.fresh[t] = -1; fortPaint(t); continue; }
+    if (tg > FORT.shown[t] && !FORT.carrying[t]) {
+      if (tg - FORT.shown[t] > 3) { FORT.shown[t] = tg - 1; fortPaint(t); }
+      FORT.carrying[t] = true;
+      const free = P.filter(p => p.team === t && !ACT.busy.has(p.id) && spotOf(p.id));
+      const fe = document.querySelector(`.tv .team.${t} .fort`);
+      try {
+        if (free.length && fe && !document.getElementById("wino")) {
+          const A = new Actor(apick(free)), r = aR(fe);
+          const mat = t === "s" ? apick(["🧊", "⚪", "❄️"]) : apick(["🪵", "🌲", "🍂", "🪨"]);
+          const carry = document.createElement("div"); carry.className = "afx carry"; carry.textContent = mat; carry.style.fontSize = (A.h * .55) + "px"; A.el.appendChild(carry);
+          A.say(t === "s" ? apick(["One more snow block!", "Building our castle!", "Coming through! ❄️"]) : apick(["Got another log!", "More wood for the fort!", "Fresh from the forest! 🌲"]), 2500);
+          await A.to(r.left + r.width * arnd(.25, .7) - A.w / 2, r.top + r.height * .45 - A.h / 2, 3500);
+          carry.remove(); afx("✨", A.cx(), A.y + A.h * .6, "pop", 900);
+          FORT.shown[t]++; FORT.fresh[t] = FORT.shown[t] - 1; fortPaint(t);
+          await A.hop(2); await A.say(t === "s" ? "Looking good!" : "Sturdy!", 1800);
+          await A.home();
+        } else { FORT.shown[t]++; FORT.fresh[t] = FORT.shown[t] - 1; fortPaint(t); }
+      } catch (e) { FORT.shown[t] = tg; fortPaint(t); }
+      FORT.carrying[t] = false;
+    }
+  }
+}
+
 /* ===== TV character antics ===== */
 const AROLE = ["artist","cowboy","cowboy","cool","cool","farmer","baseball","blonde","rich","football","golf","golf","rock","skier","grill","tennis","fisher","garden","hockey","wine","chef","runner","surfer","book","hunter","coffee","gamer","shopper","pilot","dog","baker","fire","photo","mechanic","singer","lumber","cheer","basketball","hiker","doctor"];
 const ACT = { busy: new Map(), layer: null, timer: null, obs: null };
@@ -1308,6 +1403,7 @@ window.__act = {get ACT() { return ACT; }, Actor, AROLEACT, APAIR, get P() { ret
 function startActors() {
   if (ACT.timer) return;
   const loop = () => { ACT.timer = setTimeout(() => { runAction(); loop(); }, arnd(2000, 3200)); };
+  setInterval(fortTick, 2500); setTimeout(fortTick, 300);
   loop();
   ACT.obs = new MutationObserver(() => hideBusy()); ACT.obs.observe(document.getElementById("app"), {childList: true, subtree: true});
 }
@@ -1320,6 +1416,7 @@ function teamCard(t) {
     <div class="th">${icon(t,56)}<div class="tlogo">${LOGO(t)}</div><div class="nm">${TEAM[t]}</div><div class="sc"><b>${v}</b><span> / ${GOAL}</span></div></div>
     <div class="bar"><div class="cc"><i style="width:${pct}%"></i></div><span class="flag">${GOAL}</span></div>
     <div class="pl">${list.map(p => `<div data-pid="${esc(p.id)}"><i class="av">${charFor(p,62)}</i><b class="${p.sn ? "snm" : ""}">${esc(p.sn || ini(p))}</b>${p.pts||0}</div>`).join("") || "<p>No players yet</p>"}</div>
+  <div class="fort">${fortSvg(t)}</div>
   </section>`;
 }
 
@@ -1532,7 +1629,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 62: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 63: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>
@@ -1789,7 +1886,7 @@ async function sendNext() {
   const untilNext = true;
   const sql = S.sq || [], k = S.asked || 0, nextSlot = sql[k + 1] && sql[k + 1] > Date.now() + 60000 ? sql[k + 1] : 0;
   const ends = nextSlot ? Math.max(Date.now() + 60000, nextSlot - showMs()) : Date.now() + gapMin() * 60000, slot = nextSlot || ends + showMs();
-  await setState({phase:"question", q:n, q2:g, res:[], res2:[], c1:false, c2:false, used: used.concat(g >= 0 ? [n, g] : [n]), endsAt: ends, nextAt: 0, nextQ: nn, asked: (S.asked || 0) + 1, wasFirst: first, slotEnd: slot});
+  await setState({phase:"question", q:n, q2:g, res:[], res2:[], c1:false, c2:false, used: used.concat(g >= 0 ? [n, g] : [n]), endsAt: ends, nextAt: 0, nextQ: nn, asked: (S.asked || 0) + 1, wasFirst: first, slotEnd: slot, buildStart: S.buildStart || Date.now()});
 }
 const hhmm = ts => { const d = new Date(ts); return `${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`; };
 const pmv = ts => { const d = new Date(ts); return `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2,"0")}`; };

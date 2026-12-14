@@ -422,7 +422,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v55</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v56</div>
 <script>
 (function(){
   try {
@@ -569,8 +569,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 @keyframes avflash{0%{opacity:0}25%{opacity:.95}100%{opacity:0}}
 @keyframes avstar{0%{opacity:0;transform:translate(0,0) scale(1.4)}30%{opacity:1}100%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(.3)}}
 @keyframes avin{0%{opacity:0;transform:scale(.2) rotate(-25deg)}60%{opacity:1;transform:scale(1.2) rotate(6deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
-.welc{text-align:center;padding:8px 4px 4px}.welc .wk{color:#C9A45C;letter-spacing:4px;font-size:12px;font-weight:800;margin-top:6px}
+.welc{text-align:center;padding:8px 4px 4px}.welc .wk{color:#C9A45C;letter-spacing:3px;font-size:26px;font-weight:800;margin-top:6px}
 .welc h1{font-family:"Mountains of Christmas",serif;color:var(--gold);font-size:36px;line-height:1.05;margin:8px 0 10px}
+.welc .ehat{height:1.2em;width:auto;vertical-align:-.2em}
 .welc .wlg{gap:14px!important;margin:6px 0 10px!important}.welc .wl{line-height:0;display:block}.welc .wl svg{height:120px;width:auto;display:block}.welc .wlg i{font-size:26px}
 .welc .wvs{display:flex;align-items:center;justify-content:center;gap:8px;font-size:22px;margin:4px 0 12px}.welc .wvs b:first-of-type{color:#7fc0ff}.welc .wvs b:last-of-type{color:#9be36a}.welc .wvs i{color:#C9A45C;font-style:normal;font-weight:800}.welc .ws{font-size:30px}
 .welc p{font-size:18px;line-height:1.45;margin:0 0 12px;color:#eee}.welc .wsteps{text-align:left;background:#1b1b1b;border:2px solid #5a4a30;border-radius:14px;padding:12px 16px;color:#fff}
@@ -1122,7 +1123,7 @@ function renderReveal(me) {
       <h1>Welcome to Matt &amp; Chelsea's 2026 Christmas Party! 🎄</h1>
       <div class="wvs wlg"><span class="wl">${LOGO("s")}</span><i>vs</i><span class="wl">${LOGO("e")}</span></div>
       <p>This Christmas, everyone at the party plays on a team. Answer questions on your phone, win points for your team, and winners receive prizes! 🎁</p>
-      <p class="wsteps">First, let's get you set up:<br>1. Pick a screen name<br>2. Pick your character<br>3. Find out your team! ❄️</p>
+      <p class="wsteps">First, let's get you set up:<br>1. Pick a screen name<br>2. Pick your character<br>3. Find out your team! ❄️ <svg class="ehat" viewBox="0 0 40 34" aria-hidden="true"><path d="M5 26 Q8 4 26 3 L37 12 L28 13 Q33 19 33 26 Z" fill="#43a047" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"/><circle cx="37" cy="12" r="3.5" fill="#f2b632" stroke="#1b1b1b" stroke-width="1.5"/><rect x="3" y="24" width="32" height="7" rx="3" fill="#e24b4a" stroke="#1b1b1b" stroke-width="1.8"/></svg></p>
       <button class="confirm" data-act="welgo">Let's go!</button></div></div>`;
     return;
   }
@@ -1249,7 +1250,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 55: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 56: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>

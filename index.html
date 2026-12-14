@@ -381,7 +381,7 @@ V.push(
 window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?{...o,snow:1}:team==="e"?{...o,elf:1}:{...o});}};
 })();
 </script>
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v41</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v42</div>
 <div id="boom" role="status" aria-live="polite"></div>
 
 <style>
@@ -1016,7 +1016,7 @@ function renderReveal(me) {
   if (stage === "name") {
     app.innerHTML = `<div class="phone">${WIFI}<div class="big"><b>Hi ${esc(ob.name)}! 🎄</b>Welcome to Snowmen vs Elves.</div>
       <div class="big" style="padding-top:0"><b style="font-size:28px">Pick a screen name</b>This is what everyone sees on the TV. 10 characters or less.</div>
-      <input id="snin" class="snin" maxlength="10" autocomplete="off" autocapitalize="words" placeholder="${esc(ob.name.slice(0,10))}" value="">
+      <input id="snin" class="snin" maxlength="10" autocomplete="off" autocapitalize="words" value="">
       <div class="sncount" id="sncnt">0 / 10</div>
       <button class="confirm" data-act="snsave">Next</button></div>`;
     const inp = document.getElementById("snin"), c = document.getElementById("sncnt");
@@ -1111,7 +1111,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 41: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 42: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>

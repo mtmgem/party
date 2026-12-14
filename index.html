@@ -48,7 +48,7 @@ body.hostv{background:#111}
 <div class="lights" id="lights" aria-hidden="true"></div>
 <main id="app" class="wrap"><p style="text-align:center;margin-top:3rem">Loading the North Pole...</p></main>
 <div class="toast" id="toast" role="status"></div>
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v30</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v31</div>
 <div id="boom" role="status" aria-live="polite"></div>
 
 <style>
@@ -446,6 +446,7 @@ const app = document.getElementById("app");
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const toast = m => { const t = document.getElementById("toast"); t.textContent = m; t.style.display = "block"; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = "none", 2600); };
 const tot = t => P.filter(p => p.team === t).reduce((s,p) => s + (p.pts||0), 0) + ((S.bonus||{})[t]||0);
+const formLink = id => (BASE || "") + "#f-" + id;
 const linkFor = id => (BASE || "") + "#p-" + id;
 const playLink = () => (BASE || "") + "#play";
 
@@ -489,6 +490,7 @@ function route() {
   const h = location.hash.slice(1);
   formFor = null;
   if (h.startsWith("p-")) { pid = h.slice(2); try { localStorage.setItem("pid", pid); } catch(e) {} view = "play"; }
+  else if (h.startsWith("f-")) { pid = h.slice(2); view = "form"; }
   else if (h === "form") { view = "form"; try { pid = localStorage.getItem("pid"); } catch(e) {} }
   else if (h === "tv") view = "tv";
   else if (h === "host") view = "host";
@@ -644,7 +646,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 30: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 31: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>
@@ -690,7 +692,7 @@ function buildHost() {
       <button class="btn ghost" data-act="psim" data-k="2">3. Everyone else answers the "Who" question</button>
       <button class="btn ghost" data-act="pclear">Done practicing: clear it all</button></div>
     <div class="card"><h2>Guest form answers</h2><p class="info">Guests answer 5 quick questions before the party. Tap Add to quiz to turn an answer into a "Who at this party...?" question.</p>
-      <button class="btn ghost" data-act="copyform">Copy form link for the group chat</button>
+      <p class="info">Each guest has a personal form link. Use "Form link" next to their name in the Guests list below.</p>
       <p class="info" id="fstat"></p><div id="intk"></div></div>
     <div class="card"><h2>Guests</h2>
       <form id="addf"><input id="nm" placeholder="Guest name" aria-label="Guest name" autocomplete="off"><select id="tm" aria-label="Team"><option value="s">Snowmen</option><option value="e">Elves</option></select><button class="btn sm" type="submit">Add</button></form>
@@ -732,6 +734,7 @@ function renderHost() {
   document.getElementById("hplist").innerHTML = P.slice().sort((a,b)=>a.team.localeCompare(b.team)||a.name.localeCompare(b.name)).map(p => `<div class="prow">
     <span class="dot" style="background:${p.team==="s"?"#378add":"#97c459"}"></span><span class="nm">${esc(p.name)} · ${p.pts||0}</span>
     <button class="btn sm ghost" data-act="copylink" data-id="${esc(p.id)}">Copy link</button>
+    <button class="btn sm ghost" data-act="copyflink" data-id="${esc(p.id)}">Form link</button>
     <a href="${esc(linkFor(p.id))}" target="_blank" rel="noopener">Open</a>
     <button class="btn sm ghost" data-act="del" data-id="${esc(p.id)}" aria-label="Remove ${esc(p.name)}">✕</button></div>`).join("") || `<p class="info">No guests yet.</p>`;
 }
@@ -741,9 +744,7 @@ function renderForm() {
   if (!me) {
     formFor = null;
     if (!loaded.p) { app.innerHTML = `<div class="phone">${WIFI}<div class="big"><b>Connecting...</b></div></div>`; return; }
-    const grp = t => P.filter(p => p.team === t).sort((a,b) => a.name.localeCompare(b.name)).map(p => `<button class="who ${t}" data-act="me" data-id="${esc(p.id)}">${charFor(p,44)}<span>${esc(p.name)}</span></button>`).join("");
-    app.innerHTML = `<div class="phone">${WIFI}<div class="big" style="padding-bottom:6px"><b>Before the party</b>Tap your name to answer 5 quick questions</div>
-      <div class="wl">${icon("s",36)} Snowmen</div>${grp("s")}<div class="wl">${icon("e",36)} Elves</div>${grp("e")}</div>`;
+    app.innerHTML = `<div class="phone">${WIFI}<div class="big"><b>Before the party</b>Please open the personal link Matt sent you.</div></div>`;
     return;
   }
   const key = me.id + (formDone ? "d" : "f") + (loaded.i ? "1" : "0");
@@ -922,8 +923,8 @@ document.addEventListener("click", async e => {
     return;
   }
   if (act === "fedit") { formDone = false; formFor = null; render(); return; }
-  if (act === "copytext" || act === "copylink" || act === "copyform") {
-    const txt = act === "copytext" ? `🎄 Quiz time! Tap to answer: ${playLink()}` : act === "copyform" ? `🎄 Before the party, answer 5 quick questions (takes a minute, don't share your answers!): ${(BASE || "") + "#form"}` : linkFor(b.dataset.id);
+  if (act === "copytext" || act === "copylink" || act === "copyform" || act === "copyflink") {
+    const txt = act === "copytext" ? `🎄 Quiz time! Tap to answer: ${playLink()}` : act === "copyform" ? `🎄 Before the party, answer 5 quick questions (takes a minute, don't share your answers!): ${(BASE || "") + "#form"}` : act === "copyflink" ? `🎄 Before the party, answer 5 quick questions (takes a minute, don't share your answers!): ${formLink(b.dataset.id)}` : linkFor(b.dataset.id);
     try { await navigator.clipboard.writeText(txt); toast("Copied"); } catch(err) { toast(txt); }
     return;
   }

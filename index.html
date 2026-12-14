@@ -1789,20 +1789,6 @@ function buildHost() {
       <div class="row2"><button class="btn s" data-act="live" data-t="s" id="lvS">+15 Snowmen</button><button class="btn e" data-act="live" data-t="e" id="lvE">+15 Elves</button></div>
       <div class="row2"><button class="btn ghost" data-act="undo" data-t="s">Undo Snowmen</button><button class="btn ghost" data-act="undo" data-t="e">Undo Elves</button></div>
       <p class="info" id="hscore"></p></div>
-    <div class="card"><h2>Settings and schedule</h2>
-      
-      <label class="info" style="display:none">Time to answer
-        <select id="dur" aria-label="Time to answer"><option value="0">Until the next question</option><option value="20">20 seconds</option><option value="30">30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option><option value="90">90 seconds</option></select></label>
-      <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><input type="checkbox" id="auto" style="min-height:0;width:22px;height:22px"> Score automatically when time runs out or everyone has answered</label>
-      <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px">Show the answer on the TV for
-        <select id="showAns" aria-label="How long the answer stays on the TV">${[1,2,3,4,5].map(v=>`<option value="${v}">${v} minute${v>1?"s":""}</option>`).join("")}</select></label>
-      <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px">Time to answer
-        <select id="gap" aria-label="Minutes between questions">${[5,10,15,20,25,30].map(v=>`<option value="${v}">${v} minutes</option>`).join("")}</select></label>
-      <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><input type="checkbox" id="autoNext" style="min-height:0;width:22px;height:22px"> Send the next question automatically when the countdown ends</label>
-      <h2 style="margin-top:14px">Party schedule</h2><p class="info">Set a time for up to 10 question sets. Each one stays open until the next one goes up.</p>
-      <div class="sched">${Array.from({length:10},(_,i)=>`<label class="info">Question Set ${i+1} <span class="pmw"><input type="text" inputmode="numeric" placeholder="3:45" maxlength="5" autocomplete="off" id="sq${i}"><span>PM</span></span></label>`).join("")}</div>
-      <button class="btn ghost" data-act="fillsched">Fill the empty ones every <span class="fgap">20</span> minutes</button>
-      <div class="row2"><button class="btn" data-act="sched">Save schedule</button><button class="btn ghost" data-act="unsched">Clear schedule</button></div></div>
     <div class="card"><h2>TV and sound</h2><p class="info" id="hsnd"></p>
       <div class="row2"><button class="btn" data-act="sound" id="hsndb">Chime off</button><button class="btn ghost" data-act="ping">Test chime</button></div>
       <button class="btn ghost" data-act="clear">Clear question from TV</button>
@@ -1817,6 +1803,20 @@ function buildHost() {
     <div class="card"><h2>Guests</h2>
       <form id="addf"><input id="nm" placeholder="Guest name" aria-label="Guest name" autocomplete="off"><select id="tm" aria-label="Team"><option value="s">Snowmen</option><option value="e">Elves</option></select><button class="btn sm" type="submit">Add</button></form>
       <div class="plist" id="hplist"></div></div>
+    <div class="card"><h2>Settings and schedule</h2>
+      
+      <label class="info" style="display:none">Time to answer
+        <select id="dur" aria-label="Time to answer"><option value="0">Until the next question</option><option value="20">20 seconds</option><option value="30">30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option><option value="90">90 seconds</option></select></label>
+      <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><input type="checkbox" id="auto" style="min-height:0;width:22px;height:22px"> Score automatically when time runs out or everyone has answered</label>
+      <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px">Show the answer on the TV for
+        <select id="showAns" aria-label="How long the answer stays on the TV">${[1,2,3,4,5].map(v=>`<option value="${v}">${v} minute${v>1?"s":""}</option>`).join("")}</select></label>
+      <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px">Time to answer
+        <select id="gap" aria-label="Minutes between questions">${[5,10,15,20,25,30].map(v=>`<option value="${v}">${v} minutes</option>`).join("")}</select></label>
+      <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><input type="checkbox" id="autoNext" style="min-height:0;width:22px;height:22px"> Send the next question automatically when the countdown ends</label>
+      <h2 style="margin-top:14px">Party schedule</h2><p class="info">Set a time for up to 10 question sets. Each one stays open until the next one goes up.</p>
+      <div class="sched">${Array.from({length:10},(_,i)=>`<label class="info">Question Set ${i+1} <span class="pmw"><input type="text" inputmode="numeric" placeholder="3:45" maxlength="5" autocomplete="off" id="sq${i}"><span>PM</span></span></label>`).join("")}</div>
+      <button class="btn ghost" data-act="fillsched">Fill the empty ones every <span class="fgap">20</span> minutes</button>
+      <div class="row2"><button class="btn" data-act="sched">Save schedule</button><button class="btn ghost" data-act="unsched">Clear schedule</button></div></div>
   </div>`;
   document.getElementById("addf").addEventListener("submit", addPlayer);
   document.getElementById("dur").addEventListener("change", e => setState({dur: Number(e.target.value)}));

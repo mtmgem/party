@@ -693,9 +693,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121413601</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121413606</div>
 <script>
-(function(){const BUILD="121413601";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121413606";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -2325,7 +2325,7 @@ async function write(path, data, how) {
 const BOOT = Date.now();
 function flashNew() { document.querySelectorAll(".nqflash").forEach(e => e.remove());
   const f = document.createElement("div"); f.className = "nqflash"; f.innerHTML = `<div class="nqin"><b>GET READY!</b><span>New questions!</span></div>`;
-  document.body.appendChild(f); setTimeout(() => f.classList.add("out"), 4600); setTimeout(() => f.remove(), 5400); }
+  document.body.appendChild(f); setTimeout(() => f.classList.add("out"), 9200); setTimeout(() => f.remove(), 10000); }
 function modal(html) { closeModal(); const m = document.createElement("div"); m.className = "qmodal"; m.innerHTML = `<div class="qmbox">${html}</div>`; document.body.appendChild(m); document.body.style.overflow = "hidden"; return m; }
 function closeModal() { document.querySelectorAll(".qmodal").forEach(e => e.remove()); document.body.style.overflow = ""; }
 function openAddQ() {

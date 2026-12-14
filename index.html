@@ -627,7 +627,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:12px">Host controls</h1>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 5: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>
@@ -920,7 +920,8 @@ document.addEventListener("click", async e => {
       if (!CQ.some(c => c.sample)) {
         await write("cq/sample1", {q: "Who has been to Iceland?", who: true, ans: "Steve", at: Date.now(), src: "sample:1", sample: true});
         await write("cq/sample2", {q: "Whose favorite Christmas movie is Elf?", who: true, ans: "Lulu", at: Date.now() + 1, src: "sample:2", sample: true});
-        await new Promise(r => setTimeout(r, 1200));
+        for (let t = 0; t < 20 && !CQ.some(c => c.sample); t++) await new Promise(r => setTimeout(r, 250));
+        if (!CQ.some(c => c.sample)) { CQ = CQ.concat([{id:"sample1", q:"Who has been to Iceland?", who:true, ans:"Steve", at:Date.now(), src:"sample:1", sample:true}, {id:"sample2", q:"Whose favorite Christmas movie is Elf?", who:true, ans:"Lulu", at:Date.now()+1, src:"sample:2", sample:true}]); rebuildQ(); }
       }
       if (S.phase === "win") toast("Game over. Tap Done practicing first.");
       else { await sendNext(); toast("Practice round started. Open Chelsea's link on your phone."); }

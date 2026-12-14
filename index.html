@@ -638,13 +638,33 @@ V.push(
 );
 }
 
+{
+const O = OL;
+const kt = c => torso(c) + L("M50 99 Q60 108 70 99", 2.5);
+const hardhat = c => `<path d="M30 50 Q30 20 60 19 Q90 20 90 50 Z" fill="${c}" stroke="${O}" stroke-width="2.8"/><rect x="24" y="46" width="72" height="8" rx="4" fill="${c}" stroke="${O}" stroke-width="2.5"/><path d="M60 19 V46" stroke="${O}" stroke-width="2"/>`;
+const headlamp = c => `<path d="M30 50 Q30 20 60 19 Q90 20 90 50 Z" fill="${c}" stroke="${O}" stroke-width="2.8"/><rect x="24" y="46" width="72" height="8" rx="4" fill="${c}" stroke="${O}" stroke-width="2.5"/><circle cx="60" cy="34" r="8" fill="#fff59d" stroke="${O}" stroke-width="2.2"/><path d="M52 28 L36 10 M68 28 L84 10" stroke="#fff59d" stroke-width="3" opacity=".7"/>`;
+const blocks = `<g transform="translate(80 98)">` + [[0,18,"#8d6e63"],[18,18,"#e53935"],[9,0,"#43a047"]].map(([x,y,c]) => `<rect x="${x}" y="${y}" width="17" height="17" fill="${c}" stroke="${O}" stroke-width="2"/><rect x="${x+3}" y="${y+3}" width="5" height="5" fill="rgba(255,255,255,.35)"/><rect x="${x+10}" y="${y+10}" width="4" height="4" fill="rgba(0,0,0,.2)"/>`).join("") + `</g>`;
+const pick = c => `<path d="M108 134 L86 84" stroke="#8d6e63" stroke-width="5" stroke-linecap="round"/><path d="M70 86 Q86 70 104 78 Q92 80 88 86 Q84 84 70 86 Z" fill="${c}" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/>`;
+const gem = (x, y, c) => `<path d="M${x-8} ${y-2} L${x-4} ${y-8} H${x+4} L${x+8} ${y-2} L${x} ${y+8} Z" fill="${c}" stroke="${O}" stroke-width="1.8" stroke-linejoin="round"/><path d="M${x-8} ${y-2} H${x+8} M${x-3} ${y-8} L${x} ${y+8} L${x+3} ${y-8}" stroke="rgba(255,255,255,.6)" stroke-width="1"/>`;
+const toolbelt = c => torso(c) + `<rect x="22" y="118" width="76" height="8" fill="#6d4c41" stroke="${O}" stroke-width="2"/><rect x="30" y="118" width="12" height="14" rx="2" fill="#8d6e63" stroke="${O}" stroke-width="1.8"/><rect x="78" y="118" width="12" height="14" rx="2" fill="#8d6e63" stroke="${O}" stroke-width="1.8"/><rect x="56" y="119" width="8" height="6" fill="#fdd835" stroke="${O}" stroke-width="1.2"/>` + L("M50 99 Q60 108 70 99", 2.5);
+const hammer = `<path d="M106 134 L96 92" stroke="#a0632b" stroke-width="5" stroke-linecap="round"/><rect x="84" y="80" width="26" height="12" rx="2" transform="rotate(-14 97 86)" fill="#78909c" stroke="${O}" stroke-width="2.2"/>`;
+const lantern = `<path d="M92 96 Q100 86 108 96" fill="none" stroke="${O}" stroke-width="2.5"/><rect x="88" y="96" width="24" height="6" rx="2" fill="#424242" stroke="${O}" stroke-width="2"/><rect x="90" y="102" width="20" height="24" rx="3" fill="#ffe082" stroke="${O}" stroke-width="2.2"/><path d="M100 108 q-5 7 0 12 q5 -5 0 -12z" fill="#ff9800"/><rect x="88" y="126" width="24" height="6" rx="2" fill="#424242" stroke="${O}" stroke-width="2"/>`;
+const chest = `<g transform="translate(78 104)"><rect x="0" y="10" width="38" height="20" fill="#a0632b" stroke="${O}" stroke-width="2.2"/><path d="M0 10 Q0 0 19 0 Q38 0 38 10 Z" fill="#8d5524" stroke="${O}" stroke-width="2.2"/><rect x="15" y="8" width="8" height="9" fill="#fdd835" stroke="${O}" stroke-width="1.5"/><path d="M8 2 V30 M30 2 V30" stroke="#5d4037" stroke-width="2"/></g>` + gem(90, 100, "#26c6da") + gem(106, 98, "#e53935");
+V.push(
+ ["Block builder",{hair:"short",hairc:"#6b3e1f",skin:SK[1],eyes:"big",mouth:"grin",shirtSvg:toolbelt("#ff7043"),hatSvg:hardhat("#fdd835"),front:blocks}],
+ ["Cave explorer",{hair:"short",hairc:"#2b1d14",skin:SK[2],eyes:"dot",mouth:"open",shirtSvg:kt("#5d4037"),hatSvg:headlamp("#e53935"),front:pick("#9e9e9e")+gem(20,118,"#ab47bc")}],
+ ["Gem miner",{hair:"ponytail",hairc:BR,skin:SK[0],eyes:"lashhappy",mouth:"grin",shirtSvg:kt("#7e57c2"),hatSvg:headlamp("#26a69a"),front:lantern+gem(18,120,"#26c6da")}],
+ ["Crafter",{hair:"pigtails",hairc:"#b5482a",skin:SK[1],eyes:"big",mouth:"grin",shirtSvg:toolbelt("#43a047"),front:chest}],
+);
+}
+
 window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?{...o,snow:1}:team==="e"?{...o,elf:1}:{...o});}};
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121413570</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121413580</div>
 <script>
-(function(){const BUILD="121413570";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121413580";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1353,7 +1373,7 @@ function chime() {
 // Forts that build up piece by piece. viewBox 0 0 400 220. pieces drawn in order; progress p (0..1) shows first ceil(p*n)
 const FO = "#1b1b1b";
 /* ===== TV character antics ===== */
-const AROLE = ["artist","cowboy","cowboy","cool","cool","farmer","baseball","blonde","rich","football","golf","golf","rock","skier","grill","tennis","fisher","garden","hockey","wine","chef","runner","surfer","book","hunter","coffee","gamer","shopper","pilot","dog","baker","fire","photo","mechanic","singer","lumber","cheer","basketball","hiker","doctor","soccer","soccer","volley","swim","cycle","box","bowl","yoga","pickle","fan","coffee","coffee","coffee","shopper","fashion","fashion","fashion","travel","travel","beach","travel","chicken","farmer","farmer","bee","flower","flower","flower","garden","book","book","book","book","paraglide","paraglide","baseball","baseball","baseball","baseball","baseball","dino","unicorn","space","hero","hero","hero","beach","magic","hero","skate","cheer","slime","gamer","magic","singer","dino","dog","truck","treat","fan"];
+const AROLE = ["artist","cowboy","cowboy","cool","cool","farmer","baseball","blonde","rich","football","golf","golf","rock","skier","grill","tennis","fisher","garden","hockey","wine","chef","runner","surfer","book","hunter","coffee","gamer","shopper","pilot","dog","baker","fire","photo","mechanic","singer","lumber","cheer","basketball","hiker","doctor","soccer","soccer","volley","swim","cycle","box","bowl","yoga","pickle","fan","coffee","coffee","coffee","shopper","fashion","fashion","fashion","travel","travel","beach","travel","chicken","farmer","farmer","bee","flower","flower","flower","garden","book","book","book","book","paraglide","paraglide","baseball","baseball","baseball","baseball","baseball","dino","unicorn","space","hero","hero","hero","beach","magic","hero","skate","cheer","slime","gamer","magic","singer","dino","dog","truck","treat","fan","build","mine","mine","build"];
 const ACT = { busy: new Map(), layer: null, timer: null, obs: null, talk: {until: 0, g: 0}, gid: 0 };
 const asleep = ms => new Promise(r => setTimeout(r, ms));
 const arnd = (a, b) => a + Math.random() * (b - a);
@@ -1527,6 +1547,8 @@ const AROLEACT = {
   async slime(a) { await a.say("Look at my slime! 🟢", 2200); afx("🟢", a.cx() + 40, a.y + 30, "big", 1800); await a.wiggle(1500); await a.say("Ewww, it's sticky!", 1800); },
   async truck(a) { await a.say("Vroom vroom! 🛻", 2000); await afly("🛻", a.cx(), a.y + a.h * .8, a.cx() + (a.cx() < innerWidth / 2 ? 350 : -350), a.y + a.h * .8, 1600, 30, 36, false); await a.hop(2); },
   async treat(a) { await a.say("Ice cream in winter?! 🍦", 2400); afx("🍦", a.cx() + 40, a.y + 20, "", 3000); await a.wiggle(1500); await a.say("Brain freeze!", 1800); },
+  async build(a) { await a.say("Let's build something! 🧱", 2200); for (let i = 0; i < 4; i++) { afx("🧱", a.cx() + 40, a.y + a.h * .6 - i * 22, "", 5000); await asleep(500); } await a.say("Ta-da! A tower!", 2000); await a.hop(2); },
+  async mine(a) { await a.say("Digging for treasure! ⛏️", 2200); for (let i = 0; i < 4; i++) { afx("💥", a.cx() + 40, a.y + a.h * .7, "pop", 500); await a.wiggle(400); } afx(apick(["💎", "🪙", "💎"]), a.cx() + 40, a.y + 10, "big", 2000); await a.say("I found a gem!", 2000); await a.hop(2); },
   async coffee(a) { await a.say("Need more coffee ☕", 2400); afx("☕", a.cx() + 30, a.y + 20, "", 4000); await asleep(1500); await a.hop(3); await a.say("Okay, I'm awake!", 2000); },
   async book(a) { a.pose("lay"); afx("📖", a.cx(), a.y + a.h * .5, "", 6000); await a.say("Just one more chapter...", 2600); await asleep(4000); a.pose("lay", false); },
   async doctor(a) { const nap = [...ACT.busy.values()].find(x => x !== a && x.el.classList.contains("lay")); await a.say("Is there a doctor in the house? Oh wait, me! 🩺", 3000); if (nap) { await a.to(nap.x + nap.w, nap.y, 2500); await a.say("Wake up! You'll miss a question!", 2600); } },

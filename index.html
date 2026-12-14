@@ -54,8 +54,19 @@ body.hostv{background:#111}
 @keyframes nqbg{0%{background:#fff}33.3%{background:#1db954}66.6%{background:#e3192b}}
 @keyframes nqtx{0%{color:#e3192b}33.3%{color:#fff}66.6%{color:#fff}}
 @keyframes nqpop{from{transform:scale(.94) rotate(-2deg)}to{transform:scale(1.06) rotate(2deg)}}
-.unr{font-weight:700;font-size:20px;margin:4px 0 8px}.unq{border-radius:12px;padding:10px 12px;margin:0 0 8px;font-size:18px;line-height:1.3;color:#fff}.unq i{display:block;font-style:normal;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px;opacity:.9}.unq.triv{background:#13301a;border:2px solid #43a047}.unq.triv i{color:#9be36a}.unq.who{background:#3a1015;border:2px solid #e53935}.unq.who i{color:#ff8a80}
+.unr{font-weight:700;font-size:20px;margin:4px 0 8px}.unq{border-radius:12px;padding:10px 12px;margin:0 0 8px;font-size:18px;line-height:1.3;color:#fff}.unq i{display:block;font-style:normal;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px;opacity:.9}.unq.qt{background:#13301a;border:2px solid #43a047}.unq.qt i{color:#9be36a}.unq.qw{background:#3a1015;border:2px solid #e53935}.unq.qw i{color:#ff8a80}
 .upnav{display:flex;align-items:center;gap:10px}.upnav span{flex:1;text-align:center;font-size:15px;opacity:.8}.upnav .btn.sm{min-width:56px}
+.qmodal{position:fixed;inset:0;z-index:99990;background:rgba(0,0,0,.75);display:flex;align-items:flex-end;justify-content:center}
+.qmbox{background:#111;border:2px solid var(--gold);border-bottom:0;border-radius:18px 18px 0 0;width:100%;max-width:560px;max-height:92vh;overflow:auto;padding:16px 16px calc(24px + env(safe-area-inset-bottom));color:#fff;font-family:Fredoka,sans-serif;-webkit-overflow-scrolling:touch}
+.qmh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.qmh b{font-size:24px;color:var(--gold)}
+.qtabs{display:flex;gap:6px;margin-bottom:10px}.qtabs button{flex:1;padding:10px;border-radius:10px;border:2px solid #555;background:#1a1a1a;color:#fff;font:600 16px Fredoka,sans-serif}.qtabs button.on{border-color:var(--gold);background:#3a2e12}
+.qlab{display:block;font-size:15px;opacity:.85;margin:10px 0 4px}.qmbox textarea,.qmbox input[type=text],.qmbox select{width:100%;box-sizing:border-box;font:17px Fredoka,sans-serif;padding:10px;border-radius:10px;border:2px solid #555;background:#000;color:#fff}
+.aqo{display:flex;align-items:center;gap:10px;margin:6px 0}.aqo input[type=radio]{width:24px;height:24px;accent-color:#4cff6a;flex:none}
+.aqnx{display:flex;align-items:center;gap:10px;margin:14px 0;font-size:17px}.aqnx input{width:22px;height:22px;accent-color:#4cff6a}
+.qol{display:flex;flex-direction:column;gap:6px}.qoi{display:flex;align-items:center;gap:10px;background:#1c1c1c;border:2px solid #333;border-radius:12px;padding:8px 10px;font-size:16px;line-height:1.25}
+.qoi.first{border-color:#4caf50;background:#13260f}.qoi.drag{border-color:var(--gold);background:#3a2e12;box-shadow:0 6px 20px rgba(0,0,0,.6);transform:scale(1.02);position:relative;z-index:2}
+.qoh{font-size:24px;padding:6px 8px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;color:var(--gold)}.qon{min-width:38px;font-weight:700;font-size:14px;opacity:.85}.qoi.first .qon{color:#7dff6a}.qot{flex:1}.qot em{opacity:.6;font-size:13px}
+.qodone{margin-top:16px;opacity:.5;font-size:14px}.qodone b{display:block;margin-bottom:4px}.qodone div{padding:3px 0;border-top:1px solid #333}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--r);color:#fff;padding:10px 16px;border-radius:12px;border:2px solid var(--gold);display:none;z-index:9}
 </style>
 </head>
@@ -447,9 +458,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121410192</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121410222</div>
 <script>
-(function(){const BUILD="121410192";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121410222";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1798,7 +1809,7 @@ function buildHost() {
       <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><span style="flex:1">Points per right answer<small style="display:block;opacity:.75;font-size:14px">same for both questions</small></span>
         <span class="stp"><button type="button" class="btn sm ghost" data-act="pts" data-k="pts" data-v="-1" aria-label="Fewer points">−</button><input type="number" id="qp" min="1" max="100" inputmode="numeric" aria-label="Points per right answer"><button type="button" class="btn sm ghost" data-act="pts" data-k="pts" data-v="1" aria-label="More points">+</button></span></label>
       <button class="btn ghost" data-act="copytext">Copy the quiz link for the group chat</button>
-      <h3 class="hsub">Up next</h3><div id="upn"></div><div class="upnav"><button class="btn sm ghost" data-act="prevq" aria-label="Previous trivia question">◀</button><span></span><button class="btn sm ghost" data-act="nextq" aria-label="Next trivia question">▶</button></div>
+      <h3 class="hsub">Up next</h3><div id="upn"></div><div class="upnav"><button class="btn sm ghost" data-act="prevq" aria-label="Previous trivia question">◀</button><span></span><button class="btn sm ghost" data-act="nextq" aria-label="Next trivia question">▶</button></div><div class="row2" style="margin-top:10px"><button class="btn ghost" data-act="qadd">＋ Add a question</button><button class="btn ghost" data-act="qorder">☰ Reorder</button></div>
     </div>
     <div class="card cdcard"><h2>Countdown</h2><div class="hclock"></div><p class="info" id="adjl" style="margin-top:8px"></p>
       <div class="adj">${[-300,-60,-30,30,60,300].map(v=>`<button class="btn sm ${v<0?"minus":"plus"}" data-act="adj" data-v="${v}">${v<0?"−":"+"}${Math.abs(v)>=60?Math.abs(v)/60+" min":Math.abs(v)+" sec"}</button>`).join("")}</div>
@@ -1869,9 +1880,9 @@ function renderHost() {
     : S.phase === "reveal" ? `<div class="rt">✅ Round ${rnd} is scored</div><div class="rq"><span>Answers are showing on the TV</span></div>`
     : S.phase === "win" ? `<div class="rt">🏆 ${TEAM[S.win]} won!</div><div class="rq"><span>Reset the game to play again</span></div>`
     : `<div class="rt">${rnd ? `Waiting for round ${rnd + 1}` : "Ready for round 1"}</div>`;
-  document.getElementById("hnext").textContent = n >= BASEQ.length ? "No more rounds" : `Send round ${rnd + 1} now`;
-  { const used = S.used || []; let g = -1; for (let i = BASEQ.length; i < Q.length; i++) if (i !== n && !used.includes(i)) { g = i; break; }
-    document.getElementById("upn").innerHTML = n >= BASEQ.length ? `<p class="info">No trivia questions left</p>` : `<div class="unr">Round ${rnd + 1}</div><div class="unq triv"><i>🎄 Trivia · #${n + 1} of ${BASEQ.length}</i>${esc(Q[n].q)}</div><div class="unq who"><i>⭐ Who at this party?</i>${g >= 0 ? esc(Q[g].q) : "None left"}</div>`; }
+  document.getElementById("hnext").textContent = n >= Q.length ? "No more rounds" : `Send round ${rnd + 1} now`;
+  { const g = nextW();
+    document.getElementById("upn").innerHTML = n >= Q.length ? `<p class="info">No trivia questions left</p>` : `<div class="unr">Round ${rnd + 1}</div><div class="unq qt"><i>🎄 Trivia</i>${esc(Q[n].q)}</div><div class="unq qw"><i>⭐ Who at this party?</i>${g >= 0 ? esc(Q[g].q) : "None left"}</div>`; }
   const act = S.phase === "question" && S.endsAt ? "answer timer" : S.nextAt ? "next-question countdown" : "";
   document.getElementById("adjl").textContent = act === "answer timer" ? "Time left to answer this question. The buttons change it." : act ? "Time until the next question. The buttons change it." : "No timer is running right now.";
   const sqv = S.sq || []; for (let i = 0; i < 10; i++) { const el = document.getElementById("sq" + i); if (el && document.activeElement !== el && !el.dataset.dirty) el.value = sqv[i] ? pmv(sqv[i]) : ""; } document.querySelectorAll(".fgap").forEach(e => e.textContent = gapMin());
@@ -2006,6 +2017,53 @@ const BOOT = Date.now();
 function flashNew() { document.querySelectorAll(".nqflash").forEach(e => e.remove());
   const f = document.createElement("div"); f.className = "nqflash"; f.innerHTML = `<div class="nqin"><b>GET READY!</b><span>New questions!</span></div>`;
   document.body.appendChild(f); setTimeout(() => f.classList.add("out"), 4600); setTimeout(() => f.remove(), 5400); }
+function modal(html) { closeModal(); const m = document.createElement("div"); m.className = "qmodal"; m.innerHTML = `<div class="qmbox">${html}</div>`; document.body.appendChild(m); document.body.style.overflow = "hidden"; return m; }
+function closeModal() { document.querySelectorAll(".qmodal").forEach(e => e.remove()); document.body.style.overflow = ""; }
+function openAddQ() {
+  const names = P.map(p => p.name).sort((a,b) => a.localeCompare(b));
+  const m = modal(`<div class="qmh"><b>Add a question</b><button class="btn sm ghost" data-x>✕</button></div>
+    <div class="qtabs"><button class="on" data-k="t">🎄 Trivia</button><button data-k="w">⭐ Who at this party?</button></div>
+    <label class="qlab">Question</label><textarea id="aq" rows="3" maxlength="140" placeholder="Type the question"></textarea>
+    <div id="aqT"><label class="qlab">Answers (tap the circle next to the right one)</label>${[0,1,2,3].map(i => `<div class="aqo"><input type="radio" name="aqc" value="${i}"${i === 0 ? " checked" : ""} aria-label="Answer ${i+1} is right"><input type="text" id="aqo${i}" maxlength="40" placeholder="Answer ${i+1}"></div>`).join("")}</div>
+    <div id="aqW" hidden><label class="qlab">Who's the answer?</label><select id="aqg">${names.map(n => `<option>${esc(n)}</option>`).join("")}</select></div>
+    <label class="aqnx"><input type="checkbox" id="aqnext" checked> Ask it in the next round</label>
+    <button class="btn" id="aqsave" style="background:#2e7d32">Save question</button>`);
+  let kind = "t";
+  m.querySelector("[data-x]").onclick = closeModal;
+  m.querySelectorAll(".qtabs button").forEach(b => b.onclick = () => { kind = b.dataset.k; m.querySelectorAll(".qtabs button").forEach(x => x.classList.toggle("on", x === b)); m.querySelector("#aqT").hidden = kind !== "t"; m.querySelector("#aqW").hidden = kind !== "w"; });
+  m.querySelector("#aqsave").onclick = async () => {
+    const q = m.querySelector("#aq").value.trim(); if (!q) { toast("Type the question first"); return; }
+    const id = "h" + Date.now().toString(36); let d;
+    if (kind === "t") { const c = [0,1,2,3].map(i => m.querySelector("#aqo" + i).value.trim()); if (c.some(x => !x)) { toast("Fill in all 4 answers"); return; }
+      d = {q, c, a: Number(m.querySelector('input[name="aqc"]:checked').value), at: Date.now(), src: "host"}; }
+    else d = {q, who: true, ans: m.querySelector("#aqg").value, at: Date.now(), src: "host"};
+    if (!await write("cq/" + id, d)) return;
+    if (m.querySelector("#aqnext").checked) { if (kind === "t") await setState({ordT: [id, ...ordered("t").map(qKey).filter(Boolean)], nextQ: null}); else await setState({ordW: [id, ...ordered("w").map(qKey).filter(Boolean)]}); }
+    closeModal(); toast(m.querySelector("#aqnext").checked ? "Saved. It's up next." : "Question saved");
+  };
+}
+function openOrder(kind) {
+  const used = S.used || [], list = ordered(kind), up = list.filter(i => !used.includes(i)), done = list.filter(i => used.includes(i));
+  const m = modal(`<div class="qmh"><b>Question order</b><button class="btn sm" data-x style="background:#2e7d32;color:#fff;border-color:#2e7d32">Done</button></div>
+    <div class="qtabs"><button class="${kind === "t" ? "on" : ""}" data-k="t">🎄 Trivia</button><button class="${kind === "w" ? "on" : ""}" data-k="w">⭐ Who at this party?</button></div>
+    <p class="info" style="margin:6px 0 10px">Drag ☰ to change the order. The top one goes in the next round.</p>
+    <div class="qol" id="qol">${up.map((i, k) => `<div class="qoi" data-k="${esc(qKey(i))}"><span class="qoh" aria-label="Drag">☰</span><span class="qon"></span><span class="qot">${esc(Q[i].q)}${CQ[i - BL()] && CQ[i - BL()].src === "host" ? ' <em>(yours)</em>' : ""}</span></div>`).join("") || '<p class="info">None left</p>'}</div>
+    ${done.length ? `<div class="qodone"><b>Already asked</b>${done.map(i => `<div>${esc(Q[i].q)}</div>`).join("")}</div>` : ""}`);
+  m.querySelector("[data-x]").onclick = closeModal;
+  m.querySelectorAll(".qtabs button").forEach(b => b.onclick = () => openOrder(b.dataset.k));
+  const ol = m.querySelector("#qol"), num = () => ol.querySelectorAll(".qoi").forEach((e, k) => { e.querySelector(".qon").textContent = k === 0 ? "Next" : k + 1; e.classList.toggle("first", k === 0); });
+  num();
+  const save = async () => { const keys = [...ol.querySelectorAll(".qoi")].map(e => e.dataset.k); const rest = ordered(kind).filter(i => used.includes(i)).map(qKey);
+    await setState(kind === "t" ? {ordT: [...keys, ...rest], nextQ: null} : {ordW: [...keys, ...rest]}); toast("Order saved"); };
+  ol.querySelectorAll(".qoh").forEach(h => {
+    h.addEventListener("pointerdown", e => { e.preventDefault(); const it = h.closest(".qoi"); it.classList.add("drag"); h.setPointerCapture(e.pointerId); let moved = false;
+      const mv = ev => { const y = ev.clientY, sib = [...ol.querySelectorAll(".qoi:not(.drag)")]; let before = null; for (const sEl of sib) { const r = sEl.getBoundingClientRect(); if (y < r.top + r.height / 2) { before = sEl; break; } }
+        if (before !== it.nextElementSibling || (!before && it !== ol.lastElementChild)) { ol.insertBefore(it, before); moved = true; num(); }
+        const box = m.querySelector(".qmbox"), br = box.getBoundingClientRect(); if (y < br.top + 60) box.scrollTop -= 12; else if (y > br.bottom - 60) box.scrollTop += 12; };
+      const upf = () => { it.classList.remove("drag"); h.removeEventListener("pointermove", mv); h.removeEventListener("pointerup", upf); h.removeEventListener("pointercancel", upf); if (moved) save(); };
+      h.addEventListener("pointermove", mv); h.addEventListener("pointerup", upf); h.addEventListener("pointercancel", upf); });
+  });
+}
 async function tvCheck() { const el = document.getElementById("tvstat"); if (!el || !db) return;
   try { const d = await db.doc("backup/_tv").get(), t = d.exists ? d.data() : null, age = t ? Date.now() - t.at : Infinity;
     if (age < 45000) { el.className = "tvstat ok"; el.innerHTML = t.snd ? "✅ TV is connected and sound is on" : "✅ TV is connected<br><small>🔇 Sound is off until someone clicks the TV screen once</small>"; }
@@ -2055,17 +2113,24 @@ async function closeOne(k) {
 }
 const gapMin = () => Number(S.gap) || 20;
 const showMs = () => (Number(S.showAns) || 1) * 60000;
-const upNext = () => Number.isInteger(S.nextQ) ? S.nextQ : S.q + 1;
+const BL = () => BASEQ.length;
+const isWho = i => i >= BL() && !!(CQ[i - BL()] || {}).who;
+const qKey = i => i < BL() ? "b" + i : (CQ[i - BL()] || {}).id;
+const qIdx = k => { if (!k) return -1; if (/^b\d+$/.test(k)) { const i = +k.slice(1); return i < BL() ? i : -1; } const j = CQ.findIndex(c => c.id === k); return j < 0 ? -1 : BL() + j; };
+function ordered(kind) { const all = []; for (let i = 0; i < Q.length; i++) if (kind === "w" ? isWho(i) : !isWho(i)) all.push(i);
+  const ord = (kind === "w" ? S.ordW : S.ordT) || [], out = [];
+  for (const k of ord) { const i = qIdx(k); if (i >= 0 && all.includes(i) && !out.includes(i)) out.push(i); }
+  for (const i of all) if (!out.includes(i)) out.push(i); return out; }
+const nextW = () => { const used = S.used || []; const f = ordered("w").find(i => !used.includes(i)); return f === undefined ? -1 : f; };
+const upNext = () => { const used = S.used || []; if (Number.isInteger(S.nextQ) && Q[S.nextQ] && !isWho(S.nextQ) && !used.includes(S.nextQ)) return S.nextQ;
+  const f = ordered("t").find(i => !used.includes(i)); return f === undefined ? Q.length : f; };
 const qLabel = () => (S.asked || S.q + 1) <= MAIN ? `Question ${S.asked || S.q + 1}` : "Bonus question";
 const sentFor = {};
 async function sendNext() {
   const used = S.used || [];
   let n = upNext();
-  while (used.includes(n) && n < Q.length) n++;
   if (S.phase === "win" || n < 0 || n >= Q.length) return;
-  let g = -1;
-  for (let i = BASEQ.length; i < Q.length; i++) if (i !== n && !used.includes(i)) { g = i; break; }
-  let nn = n + 1; while (nn === g || used.includes(nn)) nn++;
+  const g = nextW(), nn = null;
   const first = !(S.asked > 0);
   const untilNext = true;
   const sql = S.sq || [], k = S.asked || 0, nextSlot = sql[k + 1] && sql[k + 1] > Date.now() + 60000 ? sql[k + 1] : 0;
@@ -2244,9 +2309,13 @@ document.addEventListener("click", async e => {
     } else if (act === "pts") {
       const k = b.dataset.k, cur = k === "pts" ? qpts() : lpts(), v = Math.max(1, cur + Number(b.dataset.v));
       await setState({[k]: v}); toast(k === "pts" ? `Right answers now worth ${v} points` : `Live challenges now worth ${v} points`);
+    } else if (act === "qadd") { busy = false; openAddQ(); return;
+    } else if (act === "qorder") { busy = false; openOrder("t"); return;
     } else if (act === "prevq" || act === "nextq") {
-      const n = Math.min(BASEQ.length - 1, Math.max(0, upNext() + (act === "nextq" ? 1 : -1)));
-      await setState({nextQ: n});
+      const used = S.used || [], cur = upNext(), ord = ordered("t"), un = ord.filter(i => !used.includes(i) && i !== cur), keys = ord.map(qKey);
+      if (!un.length) toast("No other trivia questions left");
+      else { const pick = act === "nextq" ? un[0] : un[un.length - 1], ck = qKey(cur), pk = qKey(pick), nk = keys.filter(k => k !== pk && k !== ck);
+        const out = act === "nextq" ? [pk, ...nk.filter(k => qIdx(k) >= 0), ck] : [pk, ck, ...nk]; await setState({ordT: out, nextQ: null}); }
     } else if (act === "adj") {
       const v = Number(b.dataset.v) * 1000;
       if (S.paused) { const pz = {...S.paused}; if (pz.e) pz.e = Math.max(5000, pz.e + v); else pz.n = Math.max(5000, pz.n + v); await setState({paused: pz}); }

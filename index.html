@@ -458,9 +458,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121411104</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121411145</div>
 <script>
-(function(){const BUILD="121411104";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121411145";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -562,7 +562,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 .avgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 90px}
 .avb{background:radial-gradient(circle at 50% 40%,#3a3226,#1a1712);border:3px solid #5a4a30;border-radius:14px;padding:4px;cursor:pointer;touch-action:manipulation}
 .avb svg{width:100%;height:auto;display:block}.avb.sel{border-color:#4cff6a;box-shadow:0 0 0 3px #4cff6a,0 0 22px rgba(76,255,106,.85),0 0 40px rgba(76,255,106,.45);transform:scale(1.04);animation:avglow 1.6s ease-in-out infinite}@keyframes avglow{0%,100%{box-shadow:0 0 0 3px #4cff6a,0 0 16px rgba(76,255,106,.7),0 0 30px rgba(76,255,106,.3)}50%{box-shadow:0 0 0 3px #4cff6a,0 0 28px rgba(76,255,106,1),0 0 52px rgba(76,255,106,.55)}}@media (prefers-reduced-motion:reduce){.avb.sel{animation:none}}
-.qc.rok{border:5px solid #2e9e3a!important;box-shadow:0 0 0 2px #7dff6a}.qc.rno{border:5px solid #d32f2f!important;box-shadow:0 0 0 2px #ff8a80}.qx{margin-top:6px;font-size:16px;line-height:1.35;color:#5a3b2e;font-style:italic}.pnxt{margin:14px 0 4px;padding:12px 14px;text-align:center;border:3px solid var(--gold);border-radius:16px;background:#1c1712;color:#f3e3c3;font-size:20px;font-weight:600}.pnxt .pnc{color:var(--gold);font-size:40px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1;margin-top:4px}.avbar{position:sticky;bottom:8px;z-index:6}.avbar .confirm:disabled{opacity:.45}.avbar .confirm{background:#2e7d32;border-color:#7dff6a}
+.qc.rok{border:5px solid #2e9e3a!important;box-shadow:0 0 0 2px #7dff6a}.qc.rno{border:5px solid #d32f2f!important;box-shadow:0 0 0 2px #ff8a80}.qx{margin-top:6px;font-size:16px;line-height:1.35;color:#5a3b2e;font-style:italic}.kidlist{display:grid;gap:12px;margin:10px 0 24px}.kidb{display:flex;align-items:center;gap:14px;width:100%;padding:10px 16px;border-radius:18px;border:4px solid var(--gold);color:#fff;font-size:30px;font-weight:700;text-align:left;background:#333}.kidb.s{background:#185fa5}.kidb.e{background:#3b6d11}.kidb i{width:70px;height:70px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:40px;background:rgba(255,255,255,.15);border-radius:14px}.kidb span{display:flex;flex-direction:column}.kidb small{font-size:16px;font-weight:600;opacity:.85}.kexit{display:block;width:100%;margin-top:30px;padding:14px;border-radius:12px;border:2px dashed #666;background:transparent;color:#888;font-size:14px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}.kexit.hold{border-color:var(--gold);color:var(--gold);background:linear-gradient(90deg,rgba(201,164,92,.35) 0,rgba(201,164,92,.35) 100%) no-repeat;animation:kfill 3s linear forwards}@keyframes kfill{from{background-size:0 100%}to{background-size:100% 100%}}.tv .pl .kidc b{font-size:.8em}.pnxt{margin:14px 0 4px;padding:12px 14px;text-align:center;border:3px solid var(--gold);border-radius:16px;background:#1c1712;color:#f3e3c3;font-size:20px;font-weight:600}.pnxt .pnc{color:var(--gold);font-size:40px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1;margin-top:4px}.avbar{position:sticky;bottom:8px;z-index:6}.avbar .confirm:disabled{opacity:.45}.avbar .confirm{background:#2e7d32;border-color:#7dff6a}
 .sg-globe.glowE{animation:glowE 1.4s ease-in-out infinite alternate}.sg-globe.glowS{animation:glowS 1.4s ease-in-out infinite alternate}
 @keyframes glowE{0%{filter:drop-shadow(0 0 30px rgba(80,255,60,1)) drop-shadow(0 0 60px rgba(60,200,40,.9)) brightness(1.15)}100%{filter:drop-shadow(0 0 14px rgba(80,255,60,.8)) drop-shadow(0 0 34px rgba(60,200,40,.6)) brightness(1.05)}}
 @keyframes glowS{0%{filter:drop-shadow(0 0 30px rgba(255,255,255,1)) drop-shadow(0 0 60px rgba(200,230,255,.95)) brightness(1.2)}100%{filter:drop-shadow(0 0 14px rgba(255,255,255,.85)) drop-shadow(0 0 34px rgba(200,230,255,.6)) brightness(1.06)}}
@@ -1130,6 +1130,7 @@ function route() {
   else if (h === "reveal-e" || h === "reveal-s") { view = "play"; revPrev = h.slice(7); pid = null; rvFor = ""; rvStage = ""; pvObj = null; welcomed = false; }
   else if (h === "win-e" || h === "win-s") { view = "tv"; winPrev = h.slice(4); }
   else if (h === "host") view = "host";
+  else if (h === "kids") { view = "kids"; kidSel = null; kidPick = null; kidDone = ""; }
   else if (h === "play") { view = "play"; try { pid = localStorage.getItem("pid"); } catch(e) {} }
   else if (h === "menu") view = "menu";
   else view = "home";
@@ -1368,7 +1369,7 @@ async function runAction() {
   if (Date.now() > ACT.nextFight) { snowballFight(); return; }
   const cap = Math.random() < 0.55 ? 1 : 2;
   if (ACT.busy.size >= cap) return;
-  const free = P.filter(p => !ACT.busy.has(p.id) && spotOf(p.id));
+  const free = P.concat(kidsTV()).filter(p => !ACT.busy.has(p.id) && spotOf(p.id));
   if (!free.length) return;
   const g = ++ACT.gid;
   const room = cap - ACT.busy.size;
@@ -1531,7 +1532,7 @@ const STYLES = {
 async function snowballFight(force) {
   ACT.fight = true;
   for (let i = 0; i < 60 && ACT.busy.size; i++) await asleep(500);
-  let pool = P.filter(p => !ACT.busy.has(p.id) && spotOf(p.id));
+  let pool = P.concat(kidsTV()).filter(p => !ACT.busy.has(p.id) && spotOf(p.id));
   if (pool.length < 2 || view !== "tv" || !pool.some(p => p.team === "s") || !pool.some(p => p.team === "e")) { ACT.fight = false; ACT.nextFight = Date.now() + 60000; return; }
   const names = Object.keys(STYLES).filter(n => n !== ACT.lastFight), kind = force || apick(names); ACT.lastFight = kind; const st = STYLES[kind];
   const fighters = [], loops = []; let end = Infinity, full = false;
@@ -1580,6 +1581,11 @@ function startActors() {
   ACT.obs = new MutationObserver(() => hideBusy()); ACT.obs.observe(document.getElementById("app"), {childList: true, subtree: true});
 }
 
+/* Kids: no phones, TV only. Each kid goes on their parent's team; their character is saved in game/state.kids */
+const KIDS = [{k:"walker", name:"Walker", par:"conor"}, {k:"cohen", name:"Cohen", par:"kaytee"}, {k:"hayes", name:"Hayes", par:"andria"}, {k:"theo", name:"Theo", par:"aj"}];
+const kidAll = () => KIDS.map(x => { const p = P.find(q => (q.name || "").trim().toLowerCase() === x.par); const av = (S.kids || {})[x.k];
+  return {...x, id: "kid-" + x.k, team: p ? p.team : "", parName: p ? p.name : x.par, av: Number.isInteger(av) ? av : null, kid: true, tag: x.name}; });
+const kidsTV = () => kidAll().filter(x => x.team && x.av != null);
 function teamCard(t) {
   const list = P.filter(p => p.team === t).sort((a,b) => (b.pts||0) - (a.pts||0));
   const v = tot(t), pct = Math.min(100, Math.round(v / GOAL * 100));
@@ -1587,7 +1593,7 @@ function teamCard(t) {
   return `<section class="team ${t}">
     <div class="th">${icon(t,56)}<div class="tlogo">${LOGO(t)}</div><div class="nm">${TEAM[t]}</div><div class="sc"><b>${v}</b><span> / ${GOAL}</span></div></div>
     <div class="bar"><div class="cc"><i style="width:${pct}%"></i></div><span class="flag">${GOAL}</span></div>
-    <div class="pl">${list.map(p => `<div data-pid="${esc(p.id)}"><i class="av">${charFor(p,62)}</i><b class="${p.sn ? "snm" : ""}">${esc(p.sn || ini(p))}</b>${p.pts||0}</div>`).join("") || "<p>No players yet</p>"}</div>
+    <div class="pl">${list.map(p => `<div data-pid="${esc(p.id)}"><i class="av">${charFor(p,62)}</i><b class="${p.sn ? "snm" : ""}">${esc(p.sn || ini(p))}</b>${p.pts||0}</div>`).join("") || "<p>No players yet</p>"}${kidsTV().filter(k => k.team === t).map(k => `<div data-pid="${esc(k.id)}" class="kidc"><i class="av">${charFor(k,62)}</i><b class="snm">${esc(k.name)}</b>⭐</div>`).join("")}</div>
   </section>`;
 }
 
@@ -1744,6 +1750,25 @@ function playReveal(containerElement,{team='s',name='Guest',onNext=()=>{}}={}){
  raf=requestAnimationFrame(frame);containerElement.sgCleanup=()=>{stopped=true;cancelAnimationFrame(raf);window.removeEventListener('resize',resize)};return stage.querySelector('#character');
 }
 
+let kidSel = null, kidPick = null, kidDone = "", kidHtml = "";
+function renderKids() {
+  const ks = kidAll(); let h;
+  const k = ks.find(x => x.k === kidSel);
+  if (kidDone) h = `<div class="phone kidsv"><div class="big"><b style="font-size:40px">All set, ${esc(kidDone)}! 🎉</b>Look for yourself on the TV! 📺</div></div>`;
+  else if (k) h = `<div class="phone kidsv"><button class="btn ghost sm" data-act="kback">← Back</button><div class="big" style="padding-bottom:4px"><b style="font-size:34px">Hi ${esc(k.name)}!</b>Pick your character. You're on Team ${TEAM[k.team] || "?"}!</div>
+      <div class="avgrid">${Array.from({length: AV.n}, (_, i) => `<button class="avb${kidPick === i ? " sel" : ""}" data-act="kpick" data-i="${i}" aria-label="Character ${i+1}">${AV.draw(i, k.team)}</button>`).join("")}</div>
+      <div class="avbar"><button class="confirm" data-act="ksave" id="kgo"${kidPick == null ? " disabled" : ""}>This is me!</button></div></div>`;
+  else h = `<div class="phone kidsv"><div class="big"><b style="font-size:38px">Kids, pick your character! ⭐</b>Tap your name</div>
+      <div class="kidlist">${ks.map(x => `<button class="kidb ${x.team}" data-act="ksel" data-k="${x.k}"${x.team ? "" : " disabled"}><i>${x.av != null ? charFor(x, 64) : "❔"}</i><span>${esc(x.name)}<small>${x.team ? "Team " + TEAM[x.team] : "Team not set"}${x.av != null ? " · ✓ picked" : ""}</small></span></button>`).join("")}</div>
+      <button class="kexit" id="kexit">Grown-ups: press and hold 3 seconds to exit</button></div>`;
+  if (h === kidHtml && app.querySelector(".kidsv")) return;
+  app.innerHTML = h; kidHtml = h;
+  const ex = document.getElementById("kexit");
+  if (ex) { let t = null; const go = e => { e.preventDefault(); ex.classList.add("hold"); t = setTimeout(() => { location.hash = "host"; }, 3000); };
+    const stop = () => { clearTimeout(t); ex.classList.remove("hold"); };
+    ex.addEventListener("touchstart", go, {passive: false}); ex.addEventListener("mousedown", go);
+    ["touchend","touchcancel","mouseup","mouseleave"].forEach(ev => ex.addEventListener(ev, stop)); ex.addEventListener("contextmenu", e => e.preventDefault()); }
+}
 function renderPlay() {
   if (resetPid) { const rp = P.find(p => p.id === resetPid); if (!rp) { if (loaded.p) resetPid = ""; return; } const id = resetPid; resetPid = ""; rp.sn = ""; rp.av = null; rp.rv = false;
     write("players/" + id, {sn: "", av: null, rv: false}, "upd"); try { db.doc("backup/" + id).update({sn: "", av: null, rv: false}).catch(() => {}); } catch(e) {} }
@@ -1843,6 +1868,9 @@ function buildHost() {
     <div class="card"><h2>Practice run</h2><p class="info">Pick who you're playing as. Everyone else answers for you automatically, so you're always the last one to answer and can watch the TV react.</p>
       <div class="pasrow"><label class="info" for="pas">Play as</label><select id="pas" aria-label="Play as"></select><a class="btn sm" id="pasgo" href="#">Play</a></div>
       <button class="btn" data-act="pstart" style="background:#2e7d32">Start a fresh practice game</button><p class="info" style="margin:-4px 0 10px">Scores reset to 0. As soon as a question goes up, everyone else answers it, and you answer last. When you're done, tap <b>Reset game to 0</b> in the TV screen section to clear it all.</p></div>
+    <div class="card"><h2>Kids (TV only)</h2><p class="info">Theo, Cohen, Walker and Hayes show up on the TV on their parent's team. They don't answer or score.</p>
+      <a class="btn" href="#kids" style="display:block;text-align:center;background:#2e7d32">Open kids character picker</a><p class="info" style="margin-top:6px">Hand them your phone. To get back, press and hold the button at the bottom for 3 seconds.</p>
+      <div class="plist" id="hkids"></div></div>
     <div class="card"><h2>Guests</h2>
       <form id="addf"><input id="nm" placeholder="Guest name" aria-label="Guest name" autocomplete="off"><select id="tm" aria-label="Team"><option value="s">Snowmen</option><option value="e">Elves</option></select><button class="btn sm" type="submit">Add</button></form>
       <div class="plist" id="hplist"></div></div>
@@ -1905,6 +1933,7 @@ function renderHost() {
   const pas = document.getElementById("pas"), me = S.pAs || "chel01";
   if (pas && document.activeElement !== pas) { pas.innerHTML = P.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(p => `<option value="${esc(p.id)}"${p.id === me ? " selected" : ""}>${esc(p.name)} (${p.team === "s" ? "Snowmen" : "Elves"})</option>`).join(""); }
   const pg = document.getElementById("pasgo"); if (pg) pg.href = linkFor(me).replace("#", "?host=1#");
+  const hk = document.getElementById("hkids"); if (hk) hk.innerHTML = kidAll().map(k => `<div class="prow"><div class="ptop"><span class="dot" style="background:${k.team==="s"?"#378add":k.team==="e"?"#97c459":"#888"}"></span><span class="nm">${esc(k.name)} <small>(with ${esc(k.parName)}${k.team ? ", " + TEAM[k.team] : ", parent not found"})</small></span><span class="pp">${k.av != null ? "✓ picked" : "not picked"}</span></div>${k.av != null ? `<div class="pbtns"><button class="btn sm ghost" data-act="kredo" data-k="${k.k}">Redo</button></div>` : ""}</div>`).join("");
   document.getElementById("hplist").innerHTML = P.slice().sort((a,b)=>a.team.localeCompare(b.team)||a.name.localeCompare(b.name)).map(p => `<div class="prow">
     <div class="ptop"><span class="dot" style="background:${p.team==="s"?"#378add":"#97c459"}"></span><span class="nm">${esc(p.name)}${p.sn ? ` <small>(${esc(p.sn)})</small>` : ""}</span><span class="pp">${p.pts||0} pts</span></div>
     <div class="pbtns"><button class="btn sm pinv" data-act="copylink" data-id="${esc(p.id)}">Invite</button><button class="btn sm ghost" data-act="copyflink" data-id="${esc(p.id)}">Questionnaire</button></div>
@@ -1999,7 +2028,7 @@ function winOverlay() {
 function render() {
   if (!db) return;
   if (view !== "tv") app.classList.remove("full");
-  if (view === "tv") renderTV(); else if (view === "play") renderPlay(); else if (view === "host") renderHost(); else if (view === "form") renderForm();
+  if (view === "tv") renderTV(); else if (view === "play") renderPlay(); else if (view === "kids") renderKids(); else if (view === "host") renderHost(); else if (view === "form") renderForm();
   else if (view === "home") app.innerHTML = `<div class="phone">${WIFI}<div class="welc"><div class="wk">MATT &amp; CHELSEA'S</div><h1>2026 Christmas Party 🎄</h1>
     <div class="wvs wlg"><span class="wl">${LOGO("s")}</span><i>vs</i><span class="wl">${LOGO("e")}</span></div>
     <p>Please open the personal link Matt texted you. It has your name in it.</p></div></div>`;
@@ -2205,6 +2234,17 @@ document.addEventListener("click", async e => {
     try { if (navigator.wakeLock && !window.__wl) window.__wl = await navigator.wakeLock.request("screen"); } catch(err) {}
     return;
   }
+  if (act === "ksel") { kidSel = b.dataset.k; kidPick = (S.kids || {})[kidSel]; if (!Number.isInteger(kidPick)) kidPick = null; render(); window.scrollTo(0, 0); return; }
+  if (act === "kback") { kidSel = null; kidPick = null; render(); window.scrollTo(0, 0); return; }
+  if (act === "kpick") { kidPick = Number(b.dataset.i); document.querySelectorAll(".avb").forEach(x => x.classList.toggle("sel", x === b)); const g = document.getElementById("kgo"); if (g) g.disabled = false; return; }
+  if (act === "ksave") {
+    if (kidPick == null || !kidSel) return; b.disabled = true;
+    const nm = (KIDS.find(x => x.k === kidSel) || {}).name || "";
+    if (await setState({kids: {...(S.kids || {}), [kidSel]: kidPick}})) { kidDone = nm; kidSel = null; kidPick = null; render(); window.scrollTo(0, 0); setTimeout(() => { kidDone = ""; if (view === "kids") render(); }, 3500); }
+    else b.disabled = false;
+    return;
+  }
+  if (act === "kredo") { const kk = {...(S.kids || {})}; delete kk[b.dataset.k]; await setState({kids: kk}); toast("Cleared. They can pick again."); return; }
   if (act === "pnext") {
     if (busy) return; busy = true; b.disabled = true;
     try { if (S.phase !== "reveal") return; if (upNext() < 0 || upNext() >= Q.length) { toast("No more questions"); return; } await sendNext(); }
@@ -2291,7 +2331,7 @@ document.addEventListener("click", async e => {
       try { const all = await db.collection("answers").get(); for (const d of all.docs) await d.ref.delete(); } catch(err) { for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del"); }
       try { const ps = await db.collection("players").get(); for (const d of ps.docs) if (d.data().pts) await d.ref.update({pts: 0}); } catch(err) {}
       A = []; pick = {q:-1, i:-1};
-      const keep = {}; for (const k of ["showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs"]) if (S[k] !== undefined) keep[k] = S[k];
+      const keep = {}; for (const k of ["showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids"]) if (S[k] !== undefined) keep[k] = S[k];
       const pool = [...Array(BASEQ.length).keys()].filter(i => i !== 0 && i !== 5), startQ = pool[Math.floor(Math.random() * pool.length)];
       S = {...DEF, ...keep, sq: [], practice: true, nextQ: startQ}; await write("game/state", S);
       await sendNext(); toast(`Practice started. Play as ${(P.find(p => p.id === (S.pAs || "chel01")) || {}).name || "your guest"}.`);
@@ -2312,7 +2352,7 @@ document.addEventListener("click", async e => {
       for (const c of CQ.filter(c => c.sample)) await write("cq/" + c.id, null, "del");
       for (const p of P) if (p.pts) await write("players/" + p.id, {pts:0}, "upd");
       for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del");
-      const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs"]) if (S[k] !== undefined) keep[k] = S[k];
+      const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids"]) if (S[k] !== undefined) keep[k] = S[k];
       S = {...DEF, ...keep}; await write("game/state", S);
       b.dataset.sure = ""; b.textContent = "Done practicing: clear it all"; toast("Practice cleared. Scores are back to 0.");
     } else if (act === "next") {
@@ -2388,7 +2428,7 @@ document.addEventListener("click", async e => {
       for (const p of P) if (p.pts) await write("players/" + p.id, {pts:0}, "upd");
       for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del");
       for (const c of CQ.filter(c => c.sample)) await write("cq/" + c.id, null, "del");
-      const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","ordT","ordW"]) if (S[k] !== undefined) keep[k] = S[k];
+      const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","ordT","ordW","kids"]) if (S[k] !== undefined) keep[k] = S[k];
       const s0 = (keep.sq || [])[0]; if (s0 && s0 > Date.now()) keep.nextAt = s0;
       await write("game/state", {...DEF, ...keep});
       toast("Game reset. Practice cleared, settings and schedule kept.");

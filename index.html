@@ -1841,7 +1841,7 @@ function renderHost() {
   renderIntake();
   document.getElementById("hplist").innerHTML = P.slice().sort((a,b)=>a.team.localeCompare(b.team)||a.name.localeCompare(b.name)).map(p => `<div class="prow">
     <div class="ptop"><span class="dot" style="background:${p.team==="s"?"#378add":"#97c459"}"></span><span class="nm">${esc(p.name)}${p.sn ? ` <small>(${esc(p.sn)})</small>` : ""}</span><span class="pp">${p.pts||0} pts</span></div>
-    <div class="pbtns"><button class="btn sm pinv" data-act="copylink" data-id="${esc(p.id)}">Copy invite link</button><button class="btn sm ghost" data-act="copyflink" data-id="${esc(p.id)}">Questionnaire</button></div>
+    <div class="pbtns"><button class="btn sm pinv" data-act="copylink" data-id="${esc(p.id)}">Invite</button><button class="btn sm ghost" data-act="copyflink" data-id="${esc(p.id)}">Questionnaire</button></div>
     <div class="pbtns">${p.sn ? `<button class="btn sm ghost" data-act="snclear" data-id="${esc(p.id)}" title="Make them redo their name, character and reveal">Redo</button>` : ""}<a class="btn sm ghost" href="${esc(linkFor(p.id))}" target="_blank" rel="noopener">Open</a><button class="btn sm ghost px" data-act="del" data-id="${esc(p.id)}" aria-label="Remove ${esc(p.name)}">✕</button></div></div>`).join("") || `<p class="info">No guests yet.</p>`;
 }
 

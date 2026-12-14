@@ -48,7 +48,7 @@ body.hostv{background:#111}
 <div class="lights" id="lights" aria-hidden="true"></div>
 <main id="app" class="wrap"><p style="text-align:center;margin-top:3rem">Loading the North Pole...</p></main>
 <div class="toast" id="toast" role="status"></div>
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v29</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v30</div>
 <div id="boom" role="status" aria-live="polite"></div>
 
 <style>
@@ -593,9 +593,9 @@ const psb = () => `<div class="psb"><div class="psbt">Scoreboard</div>${teamCard
 function renderPlay() {
   const me = P.find(p => p.id === pid);
   if (!me) {
-    if (!loaded.p) { app.innerHTML = `<div class="phone"><div class="big"><b>Connecting...</b></div></div>`; return; }
+    if (!loaded.p) { app.innerHTML = `<div class="phone">${WIFI}<div class="big"><b>Connecting...</b></div></div>`; return; }
     const grp = t => P.filter(p => p.team === t).sort((a,b) => a.name.localeCompare(b.name)).map(p => `<button class="who ${t}" data-act="me" data-id="${esc(p.id)}">${charFor(p,44)}<span>${esc(p.name)}</span></button>`).join("");
-    app.innerHTML = `<div class="phone"><div class="big" style="padding-bottom:6px"><b>Who are you?</b>Tap your name</div>
+    app.innerHTML = `<div class="phone">${WIFI}<div class="big" style="padding-bottom:6px"><b>Who are you?</b>Tap your name</div>
       <div class="wl">${icon("s",36)} Snowmen</div>${grp("s")}<div class="wl">${icon("e",36)} Elves</div>${grp("e")}</div>`;
     return;
   }
@@ -640,11 +640,11 @@ function renderPlay() {
     body = `<div class="qc"><div class="q">${esc(item.q)}</div><div style="margin-top:8px">Answer: <b>${esc(item.c[item.a])}</b></div></div>
       <div class="big"><b style="${ok ? "font-size:48px;color:#7dff6a" : ""}">${ok ? "Correct! 🎉" : (mine ? "Wrong" : "You missed this one")}</b>${ok ? `+${S.won||qpts()} points for the ${TEAM[me.team]}` : ""}</div>${psb()}`;
   } else body = `<div class="big"><b>You're in!</b>Hang tight. When it's quiz time, the question will show up right here.</div>`;
-  app.innerHTML = `<div class="phone"><div class="wifi" style="text-align:center;font-size:clamp(12px,3.6vw,15px);white-space:nowrap;padding:6px 8px;margin-bottom:8px;border:1px solid #C9A45C;border-radius:10px;color:#ead9b0">📶 Wifi: <b>Benny</b> · Password: <b>2065502247</b></div><div class="me">${charFor(me,76)}<div><div class="n">${esc(me.name)}</div><span class="chip" style="${chip}">Team ${TEAM[me.team]}</span></div></div><div class="mini"><span class="s">⛄ Snowmen <b>${tot("s")}</b></span><span class="e">🧝 Elves <b>${tot("e")}</b></span></div>${body}</div>`;
+  app.innerHTML = `<div class="phone">${WIFI}<div class="me">${charFor(me,76)}<div><div class="n">${esc(me.name)}</div><span class="chip" style="${chip}">Team ${TEAM[me.team]}</span></div></div><div class="mini"><span class="s">⛄ Snowmen <b>${tot("s")}</b></span><span class="e">🧝 Elves <b>${tot("e")}</b></span></div>${body}</div>`;
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 29: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 30: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>
@@ -740,9 +740,9 @@ function renderForm() {
   const me = P.find(p => p.id === pid);
   if (!me) {
     formFor = null;
-    if (!loaded.p) { app.innerHTML = `<div class="phone"><div class="big"><b>Connecting...</b></div></div>`; return; }
+    if (!loaded.p) { app.innerHTML = `<div class="phone">${WIFI}<div class="big"><b>Connecting...</b></div></div>`; return; }
     const grp = t => P.filter(p => p.team === t).sort((a,b) => a.name.localeCompare(b.name)).map(p => `<button class="who ${t}" data-act="me" data-id="${esc(p.id)}">${charFor(p,44)}<span>${esc(p.name)}</span></button>`).join("");
-    app.innerHTML = `<div class="phone"><div class="big" style="padding-bottom:6px"><b>Before the party</b>Tap your name to answer 5 quick questions</div>
+    app.innerHTML = `<div class="phone">${WIFI}<div class="big" style="padding-bottom:6px"><b>Before the party</b>Tap your name to answer 5 quick questions</div>
       <div class="wl">${icon("s",36)} Snowmen</div>${grp("s")}<div class="wl">${icon("e",36)} Elves</div>${grp("e")}</div>`;
     return;
   }
@@ -751,8 +751,8 @@ function renderForm() {
   formFor = key;
   const mine = (I.find(x => x.pid === me.id) || {}).a || {};
   const head = `<div class="me">${charFor(me,76)}<div><div class="n">${esc(me.name)}</div><span class="chip" style="${me.team === "s" ? "background:#185fa5;color:#e6f1fb" : "background:#3b6d11;color:#eaf3de"}">Team ${TEAM[me.team]}</span></div></div>`;
-  if (formDone) { app.innerHTML = `<div class="phone"><div class="wifi" style="text-align:center;font-size:clamp(12px,3.6vw,15px);white-space:nowrap;padding:6px 8px;margin-bottom:8px;border:1px solid #C9A45C;border-radius:10px;color:#ead9b0">📶 Wifi: <b>Benny</b> · Password: <b>2065502247</b></div>${head}<div class="big"><b>Thanks! 🎄</b>Your answers might show up in the party quiz. Don't tell anyone what you wrote!</div><button class="btn ghost" data-act="fedit">Change my answers</button></div>`; return; }
-  app.innerHTML = `<div class="phone"><div class="wifi" style="text-align:center;font-size:clamp(12px,3.6vw,15px);white-space:nowrap;padding:6px 8px;margin-bottom:8px;border:1px solid #C9A45C;border-radius:10px;color:#ead9b0">📶 Wifi: <b>Benny</b> · Password: <b>2065502247</b></div>${head}<div class="qc"><div class="q" style="font-size:22px">Answer what you like. Skip any you don't. Short answers work best.</div></div>
+  if (formDone) { app.innerHTML = `<div class="phone">${WIFI}${head}<div class="big"><b>Thanks! 🎄</b>Your answers might show up in the party quiz. Don't tell anyone what you wrote!</div><button class="btn ghost" data-act="fedit">Change my answers</button></div>`; return; }
+  app.innerHTML = `<div class="phone">${WIFI}${head}<div class="qc"><div class="q" style="font-size:22px">Answer what you like. Skip any you don't. Short answers work best.</div></div>
     <div class="fq">${FQ.map(f => `<label for="f-${f.k}">${esc(f.l)}</label><input id="f-${f.k}" maxlength="80" autocomplete="off" placeholder="${esc(f.ph)}" value="${esc(mine[f.k] || "")}">`).join("")}</div>
     <button class="confirm" data-act="fsave">Save my answers</button></div>`;
 }
@@ -810,6 +810,7 @@ async function addPlayer(e) {
 }
 
 const closing = {}, allIn_t = {};
+const WIFI = `<div class="wifi" style="text-align:center;font-size:clamp(12px,3.6vw,15px);white-space:nowrap;padding:6px 8px;margin:-8px -6px 8px;position:sticky;top:0;z-index:5;background:#141414;border:1px solid #C9A45C;border-radius:10px;color:#ead9b0">📶 Wifi: <b>Benny</b> · Password: <b>2065502247</b></div>`;
 const incr = v => (window.firebase && firebase.firestore && firebase.firestore.FieldValue) ? firebase.firestore.FieldValue.increment(v) : null;
 function curTarget() {
   if (S.phase !== "question" || !pid) return -1;

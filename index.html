@@ -49,7 +49,7 @@ body.hostv{background:#111}
 <div class="lights" id="lights" aria-hidden="true"></div>
 <main id="app" class="wrap"><p style="text-align:center;margin-top:3rem">Loading the North Pole...</p></main>
 <div class="toast" id="toast" role="status"></div>
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v35</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v36</div>
 <div id="boom" role="status" aria-live="polite"></div>
 
 <style>
@@ -461,6 +461,7 @@ const charFor = (p, sz) => `<svg width="${sz}" height="${sz}" viewBox="0 0 100 1
 const DEF = {phase:"idle", q:-1, q2:-1, res2:[], c1:false, c2:false, bonus:{s:0,e:0}, res:[], win:"", live:null, sound:true, ping:0, dur:45, endsAt:0, auto:true, pts:3, livePts:15, won:0, gap:20, nextAt:0, autoNext:true};
 
 let pick = {q:-1, i:-1};
+let winPrev = "";
 let db = null, S = {...DEF}, P = [], A = [], view = "home", pid = null, loaded = {s:false,p:false,a:false,i:false}, audioReady = false, lastPhaseKey = "";
 const app = document.getElementById("app");
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -507,12 +508,13 @@ function ini(p) {
 }
 
 function route() {
-  const h = location.hash.slice(1);
+  const h = location.hash.slice(1); winPrev = "";
   formFor = null;
   if (h.startsWith("p-")) { pid = h.slice(2); try { localStorage.setItem("pid", pid); } catch(e) {} view = "play"; }
   else if (h.startsWith("f-")) { pid = h.slice(2); view = "form"; }
   else if (h === "form") { view = "form"; try { pid = localStorage.getItem("pid"); } catch(e) {} }
   else if (h === "tv") view = "tv";
+  else if (h === "win-e" || h === "win-s") { view = "tv"; winPrev = h.slice(4); }
   else if (h === "host") view = "host";
   else if (h === "play") { view = "play"; try { pid = localStorage.getItem("pid"); } catch(e) {} }
   else view = "home";
@@ -666,7 +668,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 35: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 36: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>
@@ -823,18 +825,19 @@ function fullBody(p) {
 }
 let winKey = "", winShut = "";
 function winOverlay() {
-  const on = S.phase === "win" && S.win && (view === "tv" || view === "play");
-  const key = on ? S.win + ":" + P.filter(p => p.team === S.win).length : "";
+  const W = winPrev || S.win;
+  const on = (winPrev || (S.phase === "win" && S.win)) && (view === "tv" || view === "play");
+  const key = on ? W + ":" + P.filter(p => p.team === W).length : "";
   let el = document.getElementById("wino");
   if (!on || winShut === key) { if (el) el.remove(); winKey = ""; return; }
   if (el && winKey === key) return;
   winKey = key;
   if (!el) { el = document.createElement("div"); el.id = "wino"; document.body.appendChild(el); }
-  el.className = "wino " + S.win + (view === "play" ? " ph" : "");
-  const crew = P.filter(p => p.team === S.win).sort((a,b) => a.name.localeCompare(b.name));
+  el.className = "wino " + W + (view === "play" ? " ph" : "");
+  const crew = P.filter(p => p.team === W).sort((a,b) => a.name.localeCompare(b.name));
   const cols = ["#e3c27a","#e24b4a","#ffffff","#43a047","#2f86d6","#f2b632"];
   const conf = Array.from({length: 90}, (_, i) => `<i style="left:${(i*37)%100}%;background:${cols[i%6]};animation-duration:${2.2+((i*13)%20)/10}s;animation-delay:-${(i*7)%30/10}s;width:${8+(i%3)*4}px;height:${12+(i%4)*4}px"></i>`).join("");
-  el.innerHTML = `<div class="conf">${conf}</div><div class="wbox"><div class="wt">🎉 ${TEAM[S.win]} win! 🎉</div>
+  el.innerHTML = `<div class="conf">${conf}</div><div class="wbox"><div class="wt">🎉 ${TEAM[W]} win! 🎉</div>
     <div class="crew">${crew.map((p,i) => `<div class="fb" style="animation-delay:${(i%4)*0.12}s"><div class="jmp" style="animation-delay:${(i%4)*0.12}s">${fullBody(p)}</div><div class="fn">${esc(p.name)}</div></div>`).join("")}</div>
     <div class="ws">First to ${GOAL}! 🏆</div>${view === "play" ? `<button class="btn ghost" data-act="wshut" style="margin-top:12px">Close</button>` : ""}</div>`;
   const b = el.querySelector("[data-act=wshut]"); if (b) b.onclick = () => { winShut = key; winOverlay(); };

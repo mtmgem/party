@@ -49,7 +49,7 @@ body.hostv{background:#111}
 <div class="lights" id="lights" aria-hidden="true"></div>
 <main id="app" class="wrap"><p style="text-align:center;margin-top:3rem">Loading the North Pole...</p></main>
 <div class="toast" id="toast" role="status"></div>
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v34</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v35</div>
 <div id="boom" role="status" aria-live="polite"></div>
 
 <style>
@@ -666,7 +666,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 34: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 35: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>
@@ -1009,12 +1009,15 @@ document.addEventListener("click", async e => {
       const n = Number(b.dataset.n);
       if (Q[n]) { await setState({nextQ: n}); toast("Up next: " + Q[n].q); }
     } else if (act === "pstart") {
-      if (!CQ.some(c => c.sample)) {
-        await write("cq/sample1", {q: "Who has been to Iceland?", who: true, ans: "Steve", at: Date.now(), src: "sample:1", sample: true});
-        await write("cq/sample2", {q: "Whose favorite Christmas movie is Elf?", who: true, ans: "Lulu", at: Date.now() + 1, src: "sample:2", sample: true});
-        for (let t = 0; t < 20 && !CQ.some(c => c.sample); t++) await new Promise(r => setTimeout(r, 250));
-        if (!CQ.some(c => c.sample)) { CQ = CQ.concat([{id:"sample1", q:"Who has been to Iceland?", who:true, ans:"Steve", at:Date.now(), src:"sample:1", sample:true}, {id:"sample2", q:"Whose favorite Christmas movie is Elf?", who:true, ans:"Lulu", at:Date.now()+1, src:"sample:2", sample:true}]); rebuildQ(); }
-      }
+      const SQ = [["Who has been to Iceland?","Steve"],["Whose favorite Christmas movie is Elf?","Lulu"],["Who can juggle?","Conor"],["Whose best gift as a kid was a red bike?","Gary"],
+        ["Who once met a famous athlete?","Kaytee"],["Who has run a marathon?","AJ"],["Whose favorite Christmas movie is Home Alone?","Brittany"],["Who has been to Hawaii more than 5 times?","Nick"],
+        ["Who can play the piano?","Andria"],["Who has been skydiving?","Jeff"],["Who has never seen Star Wars?","Sandy"],["Who once lived in Alaska?","Cooper"],
+        ["Whose dream vacation is Japan?","Ali"],["Who can do a cartwheel?","Chelsea"],["Who has been on TV?","Steve"],["Who collects snow globes?","Lulu"],
+        ["Who has a black belt?","Gary"],["Who has been to Disneyland more than 10 times?","Kaytee"],["Who has met a president?","AJ"],["Whose first concert was Britney Spears?","Brittany"]];
+      const t0 = Date.now(), have = new Set(CQ.map(c => c.id)), add = [];
+      for (let i = 0; i < SQ.length; i++) { const id = "sample" + (i + 1); if (!have.has(id)) { const d = {q: SQ[i][0], who: true, ans: SQ[i][1], at: t0 + i, src: "sample:" + (i + 1), sample: true}; await write("cq/" + id, d); add.push({id, ...d}); } }
+      for (let t = 0; t < 20 && add.length && !add.every(a => CQ.some(c => c.id === a.id)); t++) await new Promise(r => setTimeout(r, 250));
+      const miss = add.filter(a => !CQ.some(c => c.id === a.id)); if (miss.length) { CQ = CQ.concat(miss); rebuildQ(); }
       for (const p of P) if (p.pts) await write("players/" + p.id, {pts:0}, "upd");
       try { const all = await db.collection("answers").get(); for (const d of all.docs) await d.ref.delete(); } catch(err) { for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del"); }
       try { const ps = await db.collection("players").get(); for (const d of ps.docs) if (d.data().pts) await d.ref.update({pts: 0}); } catch(err) {}

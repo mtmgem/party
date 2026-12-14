@@ -437,9 +437,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121409560</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121409591</div>
 <script>
-(function(){const BUILD="121409560";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121409591";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1792,7 +1792,7 @@ function buildHost() {
     </div>
     <div class="card cdcard"><h2>Countdown</h2><div class="hclock"></div><p class="info" id="adjl" style="margin-top:8px"></p>
       <div class="adj">${[-300,-60,-30,30,60,300].map(v=>`<button class="btn sm ${v<0?"minus":"plus"}" data-act="adj" data-v="${v}">${v<0?"−":"+"}${Math.abs(v)>=60?Math.abs(v)/60+" min":Math.abs(v)+" sec"}</button>`).join("")}</div>
-      <div class="row2" style="margin-top:10px"><button class="btn ghost" data-act="cdstart" id="cdstart">Start countdown</button><button class="btn ghost" data-act="cdstop">Stop countdown</button></div></div>
+      <div class="row2" style="margin-top:10px"><button class="btn ghost" data-act="cdstart" id="cdstart">Start countdown</button><button class="btn" data-act="cdpause" id="cdpause" style="background:#f9a825;color:#000">⏸ Pause</button></div></div>
     <div class="card" hidden><h2>Live challenge winner</h2><p class="info">Ornament toss, wrapping race and other live challenges.</p>
       <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px">Points for winning
         <span class="stp"><button type="button" class="btn sm ghost" data-act="pts" data-k="livePts" data-v="-5" aria-label="Fewer points">−</button><input type="number" id="lp" min="1" max="200" inputmode="numeric" aria-label="Live challenge points"><button type="button" class="btn sm ghost" data-act="pts" data-k="livePts" data-v="5" aria-label="More points">+</button></span></label>
@@ -1865,6 +1865,7 @@ function renderHost() {
   const gs = document.getElementById("gap"); if (document.activeElement !== gs) gs.value = String(gapMin());
   const sa = document.getElementById("showAns"); if (document.activeElement !== sa) sa.value = String(Number(S.showAns) || 1);
   document.getElementById("cdstart").textContent = `Start ${gapMin()}-minute countdown`;
+  const cp = document.getElementById("cdpause"); if (cp && !cp.classList.contains("fbwork") && !cp.classList.contains("fbok") && !cp.classList.contains("fbno")) { cp.textContent = S.paused ? "▶ Resume" : "⏸ Pause"; cp.style.background = S.paused ? "#2e7d32" : "#f9a825"; cp.style.color = S.paused ? "#fff" : "#000"; }
   for (const [id,v] of [["qp",qpts()],["lp",lpts()]]) { const el = document.getElementById(id); if (document.activeElement !== el) el.value = String(v); }
   document.getElementById("lvS").textContent = `+${lpts()} Snowmen`; document.getElementById("lvE").textContent = `+${lpts()} Elves`;
   const on = S.sound !== false;
@@ -2031,7 +2032,7 @@ async function closeOne(k) {
   const both = k === 1 ? (!q2ok() || S.c2) : S.c1;
   const patch = k === 1 ? {c1:true, res:right, won:v} : {c2:true, res2:right, won:v};
   if (!w && !both) { await setState(patch); return; }
-  await setState({...patch, phase: w ? "win" : "reveal", win: w, nextAt: w ? 0 : ((S.sq || [])[S.asked || 0] ? Math.max(S.sq[S.asked || 0], Date.now() + 3000) : Date.now() + showMs())});
+  await setState({...patch, paused: null, phase: w ? "win" : "reveal", win: w, nextAt: w ? 0 : ((S.sq || [])[S.asked || 0] ? Math.max(S.sq[S.asked || 0], Date.now() + 3000) : Date.now() + showMs())});
 }
 const gapMin = () => Number(S.gap) || 20;
 const showMs = () => (Number(S.showAns) || 1) * 60000;
@@ -2050,7 +2051,7 @@ async function sendNext() {
   const untilNext = true;
   const sql = S.sq || [], k = S.asked || 0, nextSlot = sql[k + 1] && sql[k + 1] > Date.now() + 60000 ? sql[k + 1] : 0;
   const ends = nextSlot ? Math.max(Date.now() + 60000, nextSlot - showMs()) : Date.now() + gapMin() * 60000, slot = nextSlot || ends + showMs();
-  await setState({phase:"question", q:n, q2:g, res:[], res2:[], c1:false, c2:false, used: used.concat(g >= 0 ? [n, g] : [n]), endsAt: ends, nextAt: 0, nextQ: nn, asked: (S.asked || 0) + 1, wasFirst: first, slotEnd: slot, buildStart: S.buildStart || Date.now()});
+  await setState({paused:null, phase:"question", q:n, q2:g, res:[], res2:[], c1:false, c2:false, used: used.concat(g >= 0 ? [n, g] : [n]), endsAt: ends, nextAt: 0, nextQ: nn, asked: (S.asked || 0) + 1, wasFirst: first, slotEnd: slot, buildStart: S.buildStart || Date.now()});
 }
 const hhmm = ts => { const d = new Date(ts); return `${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`; };
 const pmv = ts => { const d = new Date(ts); return `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2,"0")}`; };
@@ -2076,6 +2077,7 @@ setInterval(() => {
     setTimeout(() => { if (view === "tv" && !was !== !el.textContent) fitTV(); }, 0);
     el.textContent = q !== null ? (q > 0 ? `⏱ ${mmss(q*1000)} to answer` : "⏱ Time's up!") : waiting && (S.phase !== "reveal" || view !== "tv") ? (S.nextAt > Date.now() ? `⏰ ${nl} ${mmss(S.nextAt - Date.now())}` : `⏰ ${nl} now!`) : "";
     if (view === "host") el.textContent = el.textContent.replace(/^⏱ (.+) to answer$/, "Time left $1").replace("⏱ ", "").replace("⏰ ", "");
+    if (S.paused) el.textContent = view === "host" ? `⏸ Paused at ${mmss(S.paused.e || S.paused.n)}` : `⏸ Paused ${mmss(S.paused.e || S.paused.n)}`;
     el.classList.toggle("low", q !== null && q > 0 && q <= 10);
     el.classList.toggle("nx", q === null && !!el.textContent);
   });
@@ -2228,7 +2230,8 @@ document.addEventListener("click", async e => {
       await setState({nextQ: n});
     } else if (act === "adj") {
       const v = Number(b.dataset.v) * 1000;
-      if (S.phase === "question" && S.endsAt) await setState({endsAt: Math.max(Date.now() + 5000, S.endsAt + v)});
+      if (S.paused) { const pz = {...S.paused}; if (pz.e) pz.e = Math.max(5000, pz.e + v); else pz.n = Math.max(5000, pz.n + v); await setState({paused: pz}); }
+      else if (S.phase === "question" && S.endsAt) await setState({endsAt: Math.max(Date.now() + 5000, S.endsAt + v)});
       else if (S.nextAt) await setState({nextAt: Math.max(Date.now() + 5000, S.nextAt + v)});
       else toast("No timer is running");
     } else if (act === "sched") {
@@ -2244,9 +2247,12 @@ document.addEventListener("click", async e => {
     } else if (act === "unsched") {
       await setState({sq: [], sch1: 0, sch1End: 0, sch2: 0, nextAt: S.asked > 0 ? S.nextAt : 0}); toast("Schedule cleared");
     } else if (act === "cdstart") {
-      await setState({nextAt: Date.now() + gapMin() * 60000}); toast(`Next question in ${gapMin()} minutes`);
-    } else if (act === "cdstop") {
-      await setState({nextAt: 0}); toast("Countdown stopped");
+      await setState({paused: null, nextAt: Date.now() + gapMin() * 60000}); toast(`Next question in ${gapMin()} minutes`);
+    } else if (act === "cdpause") {
+      if (S.paused) { const pz = S.paused, now = Date.now(); await setState({endsAt: pz.e ? now + pz.e : S.endsAt, nextAt: pz.n ? now + pz.n : S.nextAt, paused: null}); toast("Countdown resumed"); }
+      else { const now = Date.now(), e = S.phase === "question" && S.endsAt > now ? S.endsAt - now : 0, n = S.nextAt > now ? S.nextAt - now : 0;
+        if (!e && !n) { b.dataset.fail = "1"; toast("No countdown is running"); }
+        else { await setState({paused: {e, n}, endsAt: e ? 0 : S.endsAt, nextAt: n ? 0 : S.nextAt}); toast("Countdown paused"); } }
     } else if (act === "close") {
       if (S.phase !== "question") { toast("No question is open"); }
       else await closeRound();

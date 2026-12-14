@@ -777,7 +777,7 @@ input,select{font:inherit;font-size:16px;padding:10px;border-radius:10px;border:
 .prow .nm{flex:1 1 auto!important;font-weight:700;font-size:22px;line-height:1.2;min-width:0;overflow-wrap:anywhere}
 .prow .nm small{font-weight:500;font-size:.8em;opacity:.7}
 .prow .pp{font-weight:700;font-size:18px;white-space:nowrap;opacity:.85}
-.prow .pinv{width:100%;margin:0;background:var(--gold);color:#000;border-color:var(--gold);font-weight:700}
+.prow .pbtns .btn.sm.pinv{background:var(--gold);color:#000;border-color:var(--gold);font-weight:700}
 .prow .pbtns{display:flex;gap:6px;flex-wrap:nowrap}
 .prow .pbtns .btn.sm{flex:1 1 0!important;min-width:0;padding:9px 4px!important;font-size:14px!important;border-radius:14px!important;text-align:center;text-decoration:none;white-space:nowrap}
 .prow .pbtns .btn.sm.px{flex:0 0 46px!important;padding:9px 0!important}
@@ -1841,8 +1841,8 @@ function renderHost() {
   renderIntake();
   document.getElementById("hplist").innerHTML = P.slice().sort((a,b)=>a.team.localeCompare(b.team)||a.name.localeCompare(b.name)).map(p => `<div class="prow">
     <div class="ptop"><span class="dot" style="background:${p.team==="s"?"#378add":"#97c459"}"></span><span class="nm">${esc(p.name)}${p.sn ? ` <small>(${esc(p.sn)})</small>` : ""}</span><span class="pp">${p.pts||0} pts</span></div>
-    <button class="btn pinv" data-act="copylink" data-id="${esc(p.id)}">Copy invite link</button>
-    <div class="pbtns"><button class="btn sm ghost" data-act="copyflink" data-id="${esc(p.id)}">Form link</button>${p.sn ? `<button class="btn sm ghost" data-act="snclear" data-id="${esc(p.id)}" title="Make them redo their name, character and reveal">Redo</button>` : ""}<a class="btn sm ghost" href="${esc(linkFor(p.id))}" target="_blank" rel="noopener">Open</a><button class="btn sm ghost px" data-act="del" data-id="${esc(p.id)}" aria-label="Remove ${esc(p.name)}">✕</button></div></div>`).join("") || `<p class="info">No guests yet.</p>`;
+    <div class="pbtns"><button class="btn sm pinv" data-act="copylink" data-id="${esc(p.id)}">Copy invite link</button><button class="btn sm ghost" data-act="copyflink" data-id="${esc(p.id)}">Questionnaire</button></div>
+    <div class="pbtns">${p.sn ? `<button class="btn sm ghost" data-act="snclear" data-id="${esc(p.id)}" title="Make them redo their name, character and reveal">Redo</button>` : ""}<a class="btn sm ghost" href="${esc(linkFor(p.id))}" target="_blank" rel="noopener">Open</a><button class="btn sm ghost px" data-act="del" data-id="${esc(p.id)}" aria-label="Remove ${esc(p.name)}">✕</button></div></div>`).join("") || `<p class="info">No guests yet.</p>`;
 }
 
 function renderForm() {

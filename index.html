@@ -240,12 +240,18 @@ const GOLFCAP = c => `<path d="M31 50 Q30 22 60 21 Q90 22 89 50 Z" fill="${c}" s
 function avatar2(o) {
   if (o.snow) { o = {...o, skin: "#ffffff", nose: o.nose === "red" ? "red" : "carrot", earrings: 0}; }
   const skin = o.skin || "#f1c27d", hc = o.hairc || "#6b3e1f", hair = HAIR[o.hair || "none"];
-  const ears = o.snow ? "" : o.elf ? `<path d="M36 60 L4 40 L32 78 Z" fill="${o.skin || "#f1c27d"}" stroke="${OL}" stroke-width="2.8" stroke-linejoin="round"/><path d="M31 60 L14 49 L30 71 Z" fill="#f08a8a" opacity=".55"/><path d="M84 60 L116 40 L88 78 Z" fill="${o.skin || "#f1c27d"}" stroke="${OL}" stroke-width="2.8" stroke-linejoin="round"/><path d="M89 60 L106 49 L90 71 Z" fill="#f08a8a" opacity=".55"/>` : `<circle cx="32" cy="66" r="6" fill="${skin}" stroke="${OL}" stroke-width="2.5"/><circle cx="88" cy="66" r="6" fill="${skin}" stroke="${OL}" stroke-width="2.5"/>`;
+  const ears = o.snow ? "" : o.elf ? `<path d="M36 56 Q16 50 2 34 Q8 58 32 80 Z" fill="${o.skin || "#f1c27d"}" stroke="${OL}" stroke-width="2.8" stroke-linejoin="round"/><path d="M31 59 Q18 54 9 43 Q14 60 30 73 Z" fill="#f08a8a" opacity=".6"/>` +
+    `<path d="M84 56 Q104 50 118 34 Q112 58 88 80 Z" fill="${o.skin || "#f1c27d"}" stroke="${OL}" stroke-width="2.8" stroke-linejoin="round"/><path d="M89 59 Q102 54 111 43 Q106 60 90 73 Z" fill="#f08a8a" opacity=".6"/>` +
+    `<circle cx="3" cy="35" r="3.2" fill="#f2b632" stroke="${OL}" stroke-width="1.2"/><circle cx="117" cy="35" r="3.2" fill="#f2b632" stroke="${OL}" stroke-width="1.2"/>` : `<circle cx="32" cy="66" r="6" fill="${skin}" stroke="${OL}" stroke-width="2.5"/><circle cx="88" cy="66" r="6" fill="${skin}" stroke="${OL}" stroke-width="2.5"/>`;
   const earrings = o.earrings ? `<circle cx="32" cy="75" r="3.2" fill="#f2b632" stroke="${OL}" stroke-width="1.2"/><circle cx="88" cy="75" r="3.2" fill="#f2b632" stroke="${OL}" stroke-width="1.2"/>` : "";
   const face = `<rect x="52" y="84" width="16" height="16" fill="${skin}" stroke="${OL}" stroke-width="2.5"/><circle cx="60" cy="62" r="28" fill="${skin}" stroke="${o.snow ? "#9fc3e3" : OL}" stroke-width="3"/>` +
     `<circle cx="46" cy="72" r="4.5" fill="#f08a8a" opacity=".5"/><circle cx="74" cy="72" r="4.5" fill="#f08a8a" opacity=".5"/>` +
     (o.snow ? `<path d="M36 76 Q60 98 84 76" fill="none" stroke="#cfe3f5" stroke-width="4" stroke-linecap="round"/><circle cx="44" cy="50" r="2" fill="#e3effa"/><circle cx="78" cy="56" r="1.6" fill="#e3effa"/>` : "");
   const golf = o.golf;
+  const elfFace = o.elf ? `<circle cx="45" cy="73" r="6.5" fill="#ff6b6b" opacity=".45"/><circle cx="75" cy="73" r="6.5" fill="#ff6b6b" opacity=".45"/>` +
+    [[41,70],[44,74],[48,71],[72,71],[76,74],[79,70]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="1" fill="#b5652f"/>`).join("") +
+    `<path d="M43 52 Q48 47 54 51" fill="none" stroke="${OL}" stroke-width="2" stroke-linecap="round"/><path d="M66 51 Q72 47 77 52" fill="none" stroke="${OL}" stroke-width="2" stroke-linecap="round"/>` : "";
+  const elfHat = o.elf && !o.hatSvg && (!o.hat || o.hat === "none") ? `<path d="M30 46 Q34 8 72 6 Q96 6 108 24 L96 28 Q100 36 92 46 Z" fill="#43a047" stroke="${OL}" stroke-width="2.8" stroke-linejoin="round"/><circle cx="108" cy="24" r="5.5" fill="#f2b632" stroke="${OL}" stroke-width="2"/><rect x="26" y="40" width="68" height="10" rx="5" fill="#e24b4a" stroke="${OL}" stroke-width="2.5"/>` : "";
   let hat = "";
   if (o.hatSvg) hat = o.hatSvg;
   else if (o.hat === "visor") hat = VISOR(o.hc || "#fff");
@@ -254,9 +260,10 @@ function avatar2(o) {
   const mask = o.hat === "football" ? `<g transform="${HAT_T}">${HATS.footballMask()}</g>` : "";
   const bow = o.bow ? `<path d="M72 34 L82 28 L82 40 Z M92 34 L82 28 L82 40 Z" fill="#e53935" stroke="${OL}" stroke-width="2" stroke-linejoin="round" transform="translate(-4 2)"/><circle cx="78" cy="36" r="3" fill="#c62828" stroke="${OL}" stroke-width="1.5"/>` : "";
   const item = o.item && o.item !== "none" ? A.ITEMS[o.item]() : "";
-  return `<svg viewBox="0 0 120 134" xmlns="http://www.w3.org/2000/svg">${golf ? GOLF.back() : ""}${o.back || ""}${hair.b(hc)}${o.shirtSvg || SHIRT[o.shirt || "tee"](o.sc || "#2f86d6")}${o.elf ? `<path d="M38 99 Q60 108 82 99 L86 104 L78 111 L72 106 L66 113 L60 107 L54 113 L48 106 L42 111 L34 104 Z" fill="#e24b4a" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>` : ""}${ears}${earrings}${face}` +
+  return `<svg viewBox="0 0 120 134" xmlns="http://www.w3.org/2000/svg">${golf ? GOLF.back() : ""}${o.back || ""}${hair.b(hc)}${o.shirtSvg || SHIRT[o.shirt || "tee"](o.sc || "#2f86d6")}${o.elf ? `<path d="M34 98 Q60 109 86 98 L90 104 L60 112 L30 104 Z" fill="#2e7d32" stroke="${OL}" stroke-width="2.2" stroke-linejoin="round"/>` +
+    [[34,104,"#e24b4a"],[45,107,"#2e7d32"],[56,109,"#e24b4a"],[64,109,"#2e7d32"],[75,107,"#e24b4a"],[86,104,"#2e7d32"]].map(([x,y,c]) => `<path d="M${x-6} ${y-3} L${x+6} ${y-3} L${x} ${y+9} Z" fill="${c}" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/><circle cx="${x}" cy="${y+10}" r="2.4" fill="#f2b632" stroke="${OL}" stroke-width="1"/>`).join("") : ""}${ears}${earrings}${face}` +
     `<g transform="${FACE_T}">${EYES2[o.eyes || "dot"]()}${BEARDS[o.beard || "none"]()}${NOSE2[o.nose || "button"]()}${MOUTHS2[o.mouth || "smile"]()}</g>${o.face || ""}` +
-    `${hair.f(hc)}${bow}<g transform="${FACE_T}">${GLASSES[o.glasses || "none"]()}</g>${mask}${hat}${golf ? GOLF.front() : ""}${item}${o.front || ""}</svg>`;
+    `${hair.f(hc)}${elfFace}${bow}<g transform="${FACE_T}">${GLASSES[o.glasses || "none"]()}</g>${mask}${hat}${elfHat}${golf ? GOLF.front() : ""}${item}${o.front || ""}</svg>`;
 }
 
 
@@ -422,7 +429,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v57</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v58</div>
 <script>
 (function(){
   try {
@@ -1264,7 +1271,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 57: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 58: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>

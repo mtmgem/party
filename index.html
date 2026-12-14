@@ -135,14 +135,16 @@ body.hostv{background:#111}
  .pl{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4vh .6vw}.pl .av svg{width:11vh;height:11vh}.pl b{font-size:5.6vh}.pl div{font-size:5vh}
  .win h2{font-size:16vh}
 }
-.stage.duo .qbox+.qbox{border-top:3px dashed #e8a7a7;margin-top:1.2vh;padding-top:1.2vh}
-.stage.duo .q{font-size:clamp(20px,4.4vh,40px)!important;line-height:1.15!important;margin:.3vh 0 .6vh!important}
-.stage.duo .tag{font-size:clamp(16px,2.8vh,28px)!important}
+.stage.duo .qbox+.qbox{border-top:3px dashed #e8a7a7;margin-top:1.4vh;padding-top:1.4vh}
+.stage.duo .q{font-size:clamp(20px,5.2vh,96px)!important;line-height:1.15!important;margin:.3vh 0 .6vh!important}
+.stage.duo .tag{font-size:clamp(16px,3vh,56px)!important}
 .stage.duo .ch{gap:.8vh .8vw!important;margin-top:.6vh!important}
-.stage.duo .ch div{font-size:clamp(16px,3.4vh,32px)!important;padding:.7vh 1vw!important}
+.stage.duo .ch div{font-size:clamp(16px,4.2vh,76px)!important;padding:.8vh 1vw!important}
 .stage.duo .ch.many div{font-size:clamp(13px,2.2vh,22px)!important;padding:.5vh .6vw!important}
-.stage.duo .cnt{font-size:clamp(14px,2.6vh,26px)!important;flex-direction:row!important;gap:2vw!important;margin-top:.6vh!important}
+.stage.duo .cnt{font-size:clamp(14px,2.8vh,54px)!important;flex-direction:row!important;gap:2vw!important;margin-top:.6vh!important}
 .stage.duo .cnt .got{display:inline!important}
+.stage.duo .whoask{font-weight:600;color:#a32d2d;font-size:clamp(16px,3.6vh,66px);margin:.4vh 0}
+.stage.duo .whoans{font-size:clamp(22px,6vh,110px);font-weight:600;margin:.4vh 0}.stage.duo .whoans b{color:#2e7d32}
 .stage.duo .done{font-weight:600;color:#2e7d32}
 .sound{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:2;margin:0;background:transparent;color:#bcd3f5;border:1px solid #bcd3f5;padding:6px 14px;font-size:14px}
 </style>
@@ -534,12 +536,12 @@ function tvBox(qi, k) {
     const here = A.filter(a => a.q === qi);
     const c = t => here.filter(a => (P.find(p => p.id === a.pid)||{}).team === t).length, n = t => P.filter(p => p.team === t).length;
     return `<div class="qbox"><div class="tag">★ ${label} · ${qpts()} points each</div><div class="q">${esc(item.q)}</div>
-      <div class="ch${many}">${item.c.map((x,i) => `<div style="${cs(i,item)}">${esc(x)}</div>`).join("")}</div>
+      ${many ? `<div class="whoask">Answer on your phone 📱</div>` : `<div class="ch">${item.c.map((x,i) => `<div style="${cs(i,item)}">${esc(x)}</div>`).join("")}</div>`}
       <div class="cnt"><span>⛄ ${c("s")} of ${n("s")} answered</span><span>🧝 ${c("e")} of ${n("e")} answered</span></div></div>`;
   }
   const right = list.map(id => P.find(p => p.id === id)).filter(Boolean), v = S.won || qpts();
   return `<div class="qbox"><div class="tag">★ ${label} · Answer</div><div class="q">${esc(item.q)}</div>
-    <div class="ch${many}">${item.c.map((x,i) => `<div class="${i===item.a?"yes":"no"}" style="${cs(i,item)}">${esc(x)}</div>`).join("")}</div>
+    ${many ? `<div class="whoans">It's <b>${esc(item.c[item.a])}</b>! 🎉</div>` : `<div class="ch">${item.c.map((x,i) => `<div class="${i===item.a?"yes":"no"}" style="${cs(i,item)}">${esc(x)}</div>`).join("")}</div>`}
     <div class="cnt"><span>⛄ +${right.filter(p=>p.team==="s").length*v}</span><span>🧝 +${right.filter(p=>p.team==="e").length*v}</span><span class="got">Got it: ${right.map(p => esc(p.name)).join(", ") || "nobody"}</span></div></div>`;
 }
 function tvStage() {
@@ -636,7 +638,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 6: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 7: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>
@@ -863,7 +865,8 @@ setInterval(() => {
   if (up && view === "tv" && S.auto !== false) setTimeout(closeRound, 1500);
   const waiting = (S.phase === "reveal" || S.phase === "idle") && S.nextAt;
   document.querySelectorAll(".hclock").forEach(el => {
-    const q = timeLeft();
+    const q = timeLeft(), was = el.textContent;
+    setTimeout(() => { if (view === "tv" && !was !== !el.textContent) fitTV(); }, 0);
     el.textContent = q !== null ? (q > 0 ? `⏱ ${mmss(q*1000)} to answer` : "⏱ Time's up!") : waiting && (S.phase !== "reveal" || view !== "tv") ? (S.nextAt > Date.now() ? `⏰ Next question ${mmss(S.nextAt - Date.now())}` : "⏰ Next question now!") : "";
     if (view === "host") el.textContent = el.textContent.replace(/^⏱ (.+) to answer$/, "Time left $1").replace("⏱ ", "").replace("⏰ ", "");
     el.classList.toggle("low", q !== null && q > 0 && q <= 10);

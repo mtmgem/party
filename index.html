@@ -70,7 +70,7 @@ body.hostv{background:#111}
 @keyframes candy{to{background-position:28.28px 0}}
 .bar .hook{height:calc(var(--t) * 3.7);width:auto;margin-bottom:calc(var(--t) * -.35);margin-left:-2px;flex:none}
 .bar .flag{margin-left:8px;align-self:center}
-.flag{background:none;color:inherit;font-weight:600;padding:0 4px;font-size:15px}
+.flag{background:none;color:inherit;font-weight:600;padding:0 4px;font-size:22px;line-height:1}
 .pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:10px 6px}
 .pl .av{display:block;line-height:0}.pl b{font-size:20px;line-height:1.1}
 .pl div{display:flex;flex-direction:column;align-items:center;font-weight:600;font-size:15px}
@@ -110,7 +110,7 @@ body.hostv{background:#111}
  .cnt{font-size:4vh;gap:2vw;margin-top:1vh}
  .teams{grid-template-columns:1fr 1fr;flex:1}.team{padding:1.6vh 1.4vw}
  .th .nm{font-size:6.4vh}.th .sc b{font-size:12vh;line-height:1}.th .sc span{font-size:4.6vh}.th svg{width:7vh;height:7vh}
- .bar{margin:1vh 0 1.6vh;--t:3.4vh}.flag{font-size:3.4vh}
+ .bar{margin:1vh 0 1.6vh;--t:3.4vh}.flag{font-size:4.6vh}
  .pl{grid-template-columns:repeat(8,minmax(0,1fr))}.pl .av svg{width:9vh;height:9vh}.pl div{font-size:4vh}.pl b{font-size:4.6vh}
  .win h2{font-size:14vh}
 }
@@ -131,7 +131,7 @@ body.hostv{background:#111}
  .ch{gap:1.4vh 1vw}.ch div{font-size:6.4vh;padding:1.6vh 1.2vw}
  .cnt{font-size:4.4vh;flex-direction:column;gap:.4vh}
  .th{justify-content:center;gap:.6vw}.th .nm,.th>svg{display:none}.th .sc{display:flex;flex-direction:column;align-items:center;white-space:nowrap}.th .sc b{font-size:17vh;line-height:.95}.th .sc span{font-size:5vh;line-height:1}
- .bar{--t:4.4vh}.flag{font-size:3.8vh}
+ .bar{--t:4.4vh}.flag{font-size:5.4vh}
  .pl{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4vh .6vw}.pl .av svg{width:11vh;height:11vh}.pl b{font-size:5.6vh}.pl div{font-size:5vh}
  .win h2{font-size:16vh}
 }
@@ -156,7 +156,7 @@ body.hostv{background:#111}
 .me>div{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;flex:1}.me .chip{margin-top:0;flex:none;white-space:nowrap;font-size:14px;padding:4px 10px}.me>svg{width:52px;height:52px;flex:none}.me{gap:8px}.me .n{font-size:clamp(22px,6.5vw,40px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .psb{display:grid;gap:10px;margin-top:14px}.psbt{text-align:center;font-family:"Mountains of Christmas",serif;color:var(--gold);font-size:34px;line-height:1}
 .psb .team{padding:10px 12px!important;display:block!important}.psb .tlogo{display:none!important}.psb .th{justify-content:flex-start!important;gap:10px!important}.psb .th>svg{display:block!important;width:44px!important;height:44px!important}.psb .th .nm{display:block!important;font-size:22px!important}.psb .th .sc{display:block!important}.psb .th .sc b{font-size:40px!important;line-height:1!important}.psb .th .sc span{font-size:18px!important}
-.psb .bar{--t:18px!important;margin:6px 0 10px!important}.psb .flag{font-size:14px!important}.psb .pl{grid-template-columns:repeat(auto-fill,minmax(56px,1fr))!important;gap:8px 4px!important}.psb .pl .av svg{width:48px!important;height:48px!important}.psb .pl b{font-size:16px!important}.psb .pl div{font-size:14px!important}
+.psb .bar{--t:18px!important;margin:6px 0 10px!important}.psb .flag{font-size:20px!important}.psb .pl{grid-template-columns:repeat(auto-fill,minmax(56px,1fr))!important;gap:8px 4px!important}.psb .pl .av svg{width:48px!important;height:48px!important}.psb .pl b{font-size:16px!important}.psb .pl div{font-size:14px!important}
 .mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:-2px 0 12px}.mini span{border-radius:12px;padding:6px 8px;text-align:center;font-weight:600;font-size:18px;border:2px solid var(--gold)}.mini b{font-size:26px;display:block;line-height:1.1}.mini span{font-size:16px;line-height:1.2}.mini .s{background:#185fa5;color:#e6f1fb}.mini .e{background:#3b6d11;color:#eaf3de}
 .chip{display:inline-block;margin-top:6px;padding:5px 14px;border-radius:20px;font-weight:600;font-size:17px}
 .qc{background:#fcebeb;border-radius:16px;padding:14px 16px;margin-bottom:14px;color:#501313}
@@ -526,7 +526,7 @@ function teamCard(t) {
   const fill = t === "s" ? "#185fa5" : "#3b6d11", trk = t === "s" ? "#b5d4f4" : "#c0dd97";
   return `<section class="team ${t}">
     <div class="th">${icon(t,56)}<div class="tlogo">${LOGO(t)}</div><div class="nm">${TEAM[t]}</div><div class="sc"><b>${v}</b><span> / ${GOAL}</span></div></div>
-    <div class="bar"><div class="cc"><i style="width:${pct}%"></i></div><span class="flag">★ ${GOAL}</span></div>
+    <div class="bar"><div class="cc"><i style="width:${pct}%"></i></div><span class="flag">${GOAL}</span></div>
     <div class="pl">${list.map(p => `<div><i class="av">${charFor(p,62)}</i><b>${esc(ini(p))}</b>${p.pts||0}</div>`).join("") || "<p>No players yet</p>"}</div>
   </section>`;
 }
@@ -643,7 +643,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 23: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 24: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>

@@ -951,7 +951,7 @@ document.addEventListener("click", async e => {
       for (const c of CQ.filter(c => c.sample)) await write("cq/" + c.id, null, "del");
       for (const p of P) if (p.pts) await write("players/" + p.id, {pts:0}, "upd");
       for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del");
-      const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20"]) if (S[k] !== undefined) keep[k] = S[k];
+      const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1"]) if (S[k] !== undefined) keep[k] = S[k];
       S = {...DEF, ...keep}; await write("game/state", S);
       b.dataset.sure = ""; b.textContent = "Done practicing: clear it all"; toast("Practice cleared. Scores are back to 0.");
     } else if (act === "next") {
@@ -1010,7 +1010,7 @@ document.addEventListener("click", async e => {
       if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Tap again to reset everything to 0"; busy = false; return; }
       for (const p of P) if (p.pts) await write("players/" + p.id, {pts:0}, "upd");
       for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del");
-      const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20"]) if (S[k] !== undefined) keep[k] = S[k];
+      const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1"]) if (S[k] !== undefined) keep[k] = S[k];
       const s0 = (keep.sq || [])[0]; if (s0 && s0 > Date.now()) keep.nextAt = s0;
       await write("game/state", {...DEF, ...keep});
       toast("Game reset. Your settings and schedule were kept.");

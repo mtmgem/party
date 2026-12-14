@@ -295,7 +295,7 @@ function rebuildQ() {
   Q = BASEQ.concat(CQ.map(c => c.who ? {q: c.q, c: names, a: names.indexOf(c.ans)} : {q: c.q, c: c.c, a: c.a}));
 }
 const cs = (i, item) => item.c.length > 4 ? "background:#1f3b63;color:#fff" : `background:${COL[i]};color:${TXT[i]}`;
-const MAIN = 5, GOAL = 300;
+const MAIN = 99, GOAL = 300;
 const qpts = () => Number(S.pts) || 3, lpts = () => Number(S.livePts) || 15;
 const COL = ["#111111","#C9A45C","#5c0b16","#f5efe2"];
 const TXT = ["#C9A45C","#111111","#ead9b0","#14213d"];

@@ -693,9 +693,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121413595</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121413596</div>
 <script>
-(function(){const BUILD="121413595";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121413596";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -2022,7 +2022,11 @@ let kidSel = null, kidPick = null, kidDone = "", kidHtml = "", kidRev = null;
 function renderKids() {
   if (kidRev) { if (app.querySelector("#sgbox")) return; const ob = kidRev; kidHtml = "";
     sgReveal(ob, async () => { kidRev = null; kidDone = ob.name; render(); window.scrollTo(0, 0); setTimeout(() => { kidDone = ""; if (view === "kids") render(); }, 3500); }); return; }
-  const ks = kidAll(); let h;
+  const ks0 = kidAll(), kE = ks0.filter(x => x.team === "e"), kS = ks0.filter(x => x.team === "s"), ks = [];
+  /* Staggered: Elf, Snowman, Elf, Snowman */
+  for (let i = 0; i < Math.max(kE.length, kS.length); i++) { if (kE[i]) ks.push(kE[i]); if (kS[i]) ks.push(kS[i]); }
+  ks0.forEach(x => { if (!ks.includes(x)) ks.push(x); });
+  let h;
   const k = ks.find(x => x.k === kidSel);
   if (kidDone) h = `<div class="phone kidsv"><div class="big"><b style="font-size:40px">All set, ${esc(kidDone)}! 🎉</b>Look for yourself on the TV! 📺</div></div>`;
   else if (k) h = `<div class="phone kidsv"><button class="btn ghost sm" data-act="kback">← Back</button><div class="big" style="padding-bottom:4px"><b style="font-size:34px">Hi ${esc(k.name)}!</b>Tap the one that's most you.</div>

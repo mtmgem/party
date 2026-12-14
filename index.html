@@ -429,7 +429,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v58</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v59</div>
 <script>
 (function(){
   try {
@@ -558,6 +558,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 .cdown .cdn.pop{animation:cdpop .95s ease-out forwards}
 @keyframes cdpop{0%{transform:scale(3);opacity:0}25%{transform:scale(1);opacity:1}80%{transform:scale(.9);opacity:1}100%{transform:scale(.6);opacity:0}}
 @keyframes cdpulse{from{transform:scale(1)}to{transform:scale(1.05)}}
+.pl b.snm{font-size:clamp(12px,1.05vw,2.8vh)!important;white-space:nowrap;max-width:100%;overflow:hidden;margin:.3vh 0 .2vh}
 .quake{animation:quake .7s}
 @keyframes quake{0%,100%{transform:none}15%{transform:translate(-8px,4px)}30%{transform:translate(7px,-5px)}45%{transform:translate(-6px,-3px)}60%{transform:translate(5px,4px)}80%{transform:translate(-3px,2px)}}
 .th-e .sg-rays{background:repeating-conic-gradient(from 0deg,#e24b4a 0 10deg,#fff 10deg 20deg,#2e7d32 20deg 30deg)!important;opacity:.55!important;animation:gspin2 6s linear infinite!important}
@@ -1058,7 +1059,7 @@ function teamCard(t) {
   return `<section class="team ${t}">
     <div class="th">${icon(t,56)}<div class="tlogo">${LOGO(t)}</div><div class="nm">${TEAM[t]}</div><div class="sc"><b>${v}</b><span> / ${GOAL}</span></div></div>
     <div class="bar"><div class="cc"><i style="width:${pct}%"></i></div><span class="flag">${GOAL}</span></div>
-    <div class="pl">${list.map(p => `<div><i class="av">${charFor(p,62)}</i><b>${esc(ini(p))}</b>${p.pts||0}</div>`).join("") || "<p>No players yet</p>"}</div>
+    <div class="pl">${list.map(p => `<div><i class="av">${charFor(p,62)}</i><b class="${p.sn ? "snm" : ""}">${esc(p.sn || ini(p))}</b>${p.pts||0}</div>`).join("") || "<p>No players yet</p>"}</div>
   </section>`;
 }
 
@@ -1271,7 +1272,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 58: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 59: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>

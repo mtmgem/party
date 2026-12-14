@@ -135,6 +135,15 @@ body.hostv{background:#111}
  .pl{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4vh .6vw}.pl .av svg{width:11vh;height:11vh}.pl b{font-size:5.6vh}.pl div{font-size:5vh}
  .win h2{font-size:16vh}
 }
+.stage.duo .qbox+.qbox{border-top:3px dashed #e8a7a7;margin-top:1.2vh;padding-top:1.2vh}
+.stage.duo .q{font-size:clamp(20px,4.4vh,40px)!important;line-height:1.15!important;margin:.3vh 0 .6vh!important}
+.stage.duo .tag{font-size:clamp(16px,2.8vh,28px)!important}
+.stage.duo .ch{gap:.8vh .8vw!important;margin-top:.6vh!important}
+.stage.duo .ch div{font-size:clamp(16px,3.4vh,32px)!important;padding:.7vh 1vw!important}
+.stage.duo .ch.many div{font-size:clamp(13px,2.2vh,22px)!important;padding:.5vh .6vw!important}
+.stage.duo .cnt{font-size:clamp(14px,2.6vh,26px)!important;flex-direction:row!important;gap:2vw!important;margin-top:.6vh!important}
+.stage.duo .cnt .got{display:inline!important}
+.stage.duo .done{font-weight:600;color:#2e7d32}
 .sound{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:2;margin:0;background:transparent;color:#bcd3f5;border:1px solid #bcd3f5;padding:6px 14px;font-size:14px}
 </style>
 
@@ -412,7 +421,7 @@ function elfChar(k, f, hr, hat, sk, beard, hair) {
 const lookOf = p => Number.isInteger(p.look) ? p.look : Math.max(0, P.filter(x => x.team === p.team).sort((a,b) => a.name.localeCompare(b.name)).findIndex(x => x.id === p.id));
 const charFor = (p, sz) => `<svg width="${sz}" height="${sz}" viewBox="0 0 100 104" aria-hidden="true">${p.team === "s" ? snowChar(lookOf(p), p.face) : elfChar(lookOf(p), p.face, p.hr, p.hat, p.sk, p.beard, p.hair)}</svg>`;
 
-const DEF = {phase:"idle", q:-1, bonus:{s:0,e:0}, res:[], win:"", live:null, sound:true, ping:0, dur:45, endsAt:0, auto:true, pts:3, livePts:15, won:0, gap:20, nextAt:0, autoNext:true};
+const DEF = {phase:"idle", q:-1, q2:-1, res2:[], c1:false, c2:false, bonus:{s:0,e:0}, res:[], win:"", live:null, sound:true, ping:0, dur:45, endsAt:0, auto:true, pts:3, livePts:15, won:0, gap:20, nextAt:0, autoNext:true};
 
 let pick = {q:-1, i:-1};
 let db = null, S = {...DEF}, P = [], A = [], view = "home", pid = null, loaded = {s:false,p:false,a:false,i:false}, audioReady = false, lastPhaseKey = "";
@@ -506,7 +515,27 @@ function teamCard(t) {
   </section>`;
 }
 
+const q2ok = () => Number.isInteger(S.q2) && S.q2 >= 0 && !!Q[S.q2];
+const isWhoQ = i => i >= BASEQ.length;
+function tvBox(qi, k) {
+  const item = Q[qi], closed = k === 1 ? !!S.c1 : !!S.c2, list = (k === 1 ? S.res : S.res2) || [];
+  const label = k === 1 ? qLabel() : (isWhoQ(qi) ? "Who at this party?" : "Bonus trivia");
+  const many = item.c.length > 4 ? " many" : "";
+  if (!closed) {
+    const here = A.filter(a => a.q === qi);
+    const c = t => here.filter(a => (P.find(p => p.id === a.pid)||{}).team === t).length, n = t => P.filter(p => p.team === t).length;
+    return `<div class="qbox"><div class="tag">★ ${label} · ${qpts()} points each</div><div class="q">${esc(item.q)}</div>
+      <div class="ch${many}">${item.c.map((x,i) => `<div style="${cs(i,item)}">${esc(x)}</div>`).join("")}</div>
+      <div class="cnt"><span>⛄ ${c("s")} of ${n("s")} answered</span><span>🧝 ${c("e")} of ${n("e")} answered</span></div></div>`;
+  }
+  const right = list.map(id => P.find(p => p.id === id)).filter(Boolean), v = S.won || qpts();
+  return `<div class="qbox"><div class="tag">★ ${label} · Answer</div><div class="q">${esc(item.q)}</div>
+    <div class="ch${many}">${item.c.map((x,i) => `<div class="${i===item.a?"yes":"no"}" style="${cs(i,item)}">${esc(x)}</div>`).join("")}</div>
+    <div class="cnt"><span>⛄ +${right.filter(p=>p.team==="s").length*v}</span><span>🧝 +${right.filter(p=>p.team==="e").length*v}</span><span class="got">Got it: ${right.map(p => esc(p.name)).join(", ") || "nobody"}</span></div></div>`;
+}
 function tvStage() {
+  if (S.phase !== "win" && S.phase !== "idle" && Q[S.q] && q2ok())
+    return `<div class="stage duo">${S.phase === "question" ? `<span class="tmr big"></span>` : ""}${tvBox(S.q, 1)}${tvBox(S.q2, 2)}<div class="nxt"></div></div>`;
   if (S.phase === "win") return `<div class="win">${icon(S.win,120)}<h2>${TEAM[S.win] || ""} win!</h2><p class="sub" style="font-size:22px">First to ${GOAL}. Claim your prize at the tree!</p></div>`;
   const item = Q[S.q];
   if (!item || S.phase === "idle") return `<div class="stage"><div class="q">Get ready! The next question is coming soon.</div><div class="nxt"></div></div>`;
@@ -557,6 +586,26 @@ function renderPlay() {
   let body = "";
   const item = Q[S.q];
   if (S.phase === "win") body = `<div class="big"><b>${TEAM[S.win]} win!</b>${S.win === me.team ? "That's your team. Go claim your prize!" : "Great game! Look at the TV."}</div>`;
+  else if ((S.phase === "question" || S.phase === "reveal") && item && q2ok()) {
+    const v = S.won || qpts();
+    const result = k => { const qi = k === 1 ? S.q : S.q2, it = Q[qi], closed = S.phase === "reveal" || (k === 1 ? S.c1 : S.c2), mine = A.find(a => a.q === qi && a.pid === me.id), ok = ((k === 1 ? S.res : S.res2) || []).includes(me.id);
+      return `<div class="qc"><div class="q" style="font-size:19px">${esc(it.q)}</div>` + (closed
+        ? `<div style="margin-top:6px">Answer: <b>${esc(it.c[it.a])}</b></div><div style="margin-top:4px;font-weight:600;font-size:22px;color:${ok ? "#2e7d32" : "#a32d2d"}">${ok ? `Correct! 🎉 +${v} for the ${TEAM[me.team]}` : (mine ? "Not this time" : "You missed this one")}</div>`
+        : `<div style="margin-top:6px;font-weight:600">${mine ? "🔒 Locked in" : "⏰ No answer"}</div>`) + `</div>`; };
+    const cur = S.phase === "question" ? curTarget() : -1;
+    if (cur >= 0) {
+      const it = Q[cur], two = cur === S.q2, label = two ? (isWhoQ(cur) ? "Who at this party?" : "Bonus trivia") : qLabel();
+      const chosen = pick.q === cur ? pick.i : -1, tup = timeLeft() === 0;
+      body = `${two ? `<div class="st" style="margin:-4px 0 8px">✓ Trivia locked in. One more!</div>` : ""}<div class="qc"><div class="tag">★ ${label} · ${qpts()} points</div><div class="q">${esc(it.q)}</div></div><div class="tmr ph"></div>
+        <div class="${it.c.length > 4 ? "ngrid" : ""}">${it.c.map((x,i) => `<button class="ans ${chosen < 0 ? "" : (chosen===i?"sel":"dim")}" style="${cs(i,it)}" data-act="ans" data-i="${i}" ${tup ? "disabled" : ""}>${esc(x)}</button>`).join("")}</div>
+        ${tup ? `<div class="st">⏰ Time's up! Watch the TV for the answer.</div>`
+          : chosen < 0 ? `<div class="st">Tap your answer</div>`
+          : `<button class="confirm" data-act="confirm">Lock in: ${esc(it.c[chosen])}</button><div class="st" style="font-size:14px">Tap a different one to change it</div>`}`;
+    } else {
+      const open = S.phase === "question" && (!S.c1 || !S.c2);
+      body = `${open ? `<div class="st" style="margin-bottom:10px">🔒 Locked in! Waiting for all players to answer...</div>` : ""}${result(1)}${result(2)}${psb()}`;
+    }
+  }
   else if (S.phase === "question" && item) {
     const mine = A.find(a => a.q === S.q && a.pid === me.id);
     const num = qLabel();
@@ -638,7 +687,7 @@ function buildHost() {
 function renderHost() {
   const st = document.getElementById("hstat"); if (!st) return buildHost(), renderHost();
   const n = upNext();
-  st.innerHTML = S.phase === "question" ? `${qLabel()} is live. ${A.filter(a=>a.q===S.q).length} of ${P.length} answered. <span class="tmr"></span>`
+  st.innerHTML = S.phase === "question" ? `${qLabel()} is live. ${A.filter(a=>a.q===S.q).length} of ${P.length} answered${S.c1 ? " (scored)" : ""}.${q2ok() ? ` Who question: ${A.filter(a=>a.q===S.q2).length} of ${P.length} answered${S.c2 ? " (scored)" : ""}.` : ""} <span class="tmr"></span>`
     : S.phase === "reveal" ? `${qLabel()} scored.` : S.phase === "win" ? `${TEAM[S.win]} won! Reset to play again.` : "Ready to start.";
   document.getElementById("hnext").textContent = n >= Q.length ? "No more questions" : `Send next question now`;
   document.getElementById("upn").textContent = n >= Q.length ? "No questions left" : `Up next (#${n+1} of ${Q.length}): ${Q[n].q}`;
@@ -721,7 +770,7 @@ async function write(path, data, how) {
   try { const d = db.doc(path); if (how === "del") await d.delete(); else if (how === "upd") await d.update(data); else await d.set(data); return true; }
   catch(e) { toast("Couldn't save. Check your connection."); return false; }
 }
-const setState = o => write("game/state", {...DEF, ...S, ...o});
+const setState = o => { S = {...DEF, ...S, ...o}; return write("game/state", S); };
 
 function winner(adj) {
   for (const t of ["s","e"]) if (tot(t) + (adj?.[t]||0) >= GOAL) return t;
@@ -739,15 +788,28 @@ async function addPlayer(e) {
 }
 
 const closing = {}, allIn_t = {};
-async function closeRound() {
-  if (S.phase !== "question" || closing[S.q]) return;
-  closing[S.q] = true;
-  const item = Q[S.q], right = A.filter(a => a.q === S.q && a.c === item.a).map(a => a.pid).filter(id => P.some(p => p.id === id));
+const incr = v => (window.firebase && firebase.firestore && firebase.firestore.FieldValue) ? firebase.firestore.FieldValue.increment(v) : null;
+function curTarget() {
+  if (S.phase !== "question" || !pid) return -1;
+  if (!S.c1 && Q[S.q] && !A.some(a => a.q === S.q && a.pid === pid)) return S.q;
+  if (q2ok() && !S.c2 && !A.some(a => a.q === S.q2 && a.pid === pid)) return S.q2;
+  return -1;
+}
+async function closeRound() { await closeOne(1); if (q2ok()) await closeOne(2); }
+async function closeOne(k) {
+  const qi = k === 1 ? S.q : S.q2, key = `${S.asked}-${qi}-${k}`;
+  if (S.phase !== "question" || !Q[qi] || (k === 1 ? S.c1 : S.c2) || closing[key]) return;
+  closing[key] = true;
+  const item = Q[qi], right = A.filter(a => a.q === qi && a.c === item.a).map(a => a.pid).filter(id => P.some(p => p.id === id));
   const adj = {s:0,e:0};
   const v = qpts();
-  for (const id of right) { const p = P.find(x => x.id === id); adj[p.team] += v; await write("players/" + id, {pts:(p.pts||0) + v}, "upd"); }
+  for (const id of right) adj[P.find(x => x.id === id).team] += v;
   const w = winner(adj);
-  await setState({phase: w ? "win" : "reveal", res: right, win: w, won: v, nextAt: w ? 0 : ((S.sq || [])[S.asked || 0] ? Math.max(S.sq[S.asked || 0], Date.now() + 3000) : S.slotEnd ? Math.max(S.slotEnd, Date.now() + 15000) : Date.now() + gapMin() * 60000)});
+  for (const id of right) { const p = P.find(x => x.id === id), inc = incr(v); await write("players/" + id, {pts: inc || (p.pts||0) + v}, "upd"); p.pts = (p.pts||0) + v; }
+  const both = k === 1 ? (!q2ok() || S.c2) : S.c1;
+  const patch = k === 1 ? {c1:true, res:right, won:v} : {c2:true, res2:right, won:v};
+  if (!w && !both) { await setState(patch); return; }
+  await setState({...patch, phase: w ? "win" : "reveal", win: w, nextAt: w ? 0 : ((S.sq || [])[S.asked || 0] ? Math.max(S.sq[S.asked || 0], Date.now() + 3000) : S.slotEnd ? Math.max(S.slotEnd, Date.now() + 15000) : Date.now() + gapMin() * 60000)});
 }
 const gapMin = () => Number(S.gap) || 20;
 const showMs = () => (Number(S.showAns) || 1) * 60000;
@@ -755,13 +817,18 @@ const upNext = () => Number.isInteger(S.nextQ) ? S.nextQ : S.q + 1;
 const qLabel = () => (S.asked || S.q + 1) <= MAIN ? `Question ${S.asked || S.q + 1}` : "Bonus question";
 const sentFor = {};
 async function sendNext() {
-  const n = upNext();
+  const used = S.used || [];
+  let n = upNext();
+  while (used.includes(n) && n < Q.length) n++;
   if (S.phase === "win" || n < 0 || n >= Q.length) return;
+  let g = -1;
+  for (let i = BASEQ.length; i < Q.length; i++) if (i !== n && !used.includes(i)) { g = i; break; }
+  let nn = n + 1; while (nn === g || used.includes(nn)) nn++;
   const first = !(S.asked > 0);
   const untilNext = true;
   const sql = S.sq || [], k = S.asked || 0, nextSlot = sql[k + 1] && sql[k + 1] > Date.now() + 60000 ? sql[k + 1] : 0;
   const slot = nextSlot || Date.now() + gapMin() * 60000, ends = Math.max(Date.now() + 60000, slot - showMs());
-  await setState({phase:"question", q:n, res:[], endsAt: ends, nextAt: 0, nextQ: n + 1, asked: (S.asked || 0) + 1, wasFirst: first, slotEnd: slot});
+  await setState({phase:"question", q:n, q2:g, res:[], res2:[], c1:false, c2:false, used: used.concat(g >= 0 ? [n, g] : [n]), endsAt: ends, nextAt: 0, nextQ: nn, asked: (S.asked || 0) + 1, wasFirst: first, slotEnd: slot});
 }
 const hhmm = ts => { const d = new Date(ts); return `${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`; };
 const pmv = ts => { const d = new Date(ts); return `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2,"0")}`; };
@@ -792,8 +859,11 @@ setInterval(() => {
     el.textContent = waiting ? (S.nextAt > Date.now() ? `⏰ Next question in ${mmss(S.nextAt - Date.now())}` : "⏰ Next question coming up!") : "";
   });
   if (waiting && Date.now() >= S.nextAt && view === "tv" && S.autoNext !== false && Q[upNext()] && !sentFor[S.nextAt]) { sentFor[S.nextAt] = true; sendNext(); }
-  const allIn = S.phase === "question" && P.length > 0 && P.every(p => A.some(a => a.q === S.q && a.pid === p.id));
-  if (allIn && view === "tv" && S.auto !== false && !closing[S.q] && !allIn_t[S.q]) { allIn_t[S.q] = true; setTimeout(closeRound, 2000); }
+  if (S.phase === "question" && view === "tv" && S.auto !== false && P.length > 0) for (const k of [1, 2]) {
+    const qi = k === 1 ? S.q : S.q2, key = `${S.asked}-${qi}-${k}`;
+    if (!Q[qi] || (k === 1 ? S.c1 : S.c2) || allIn_t[key]) continue;
+    if (P.every(p => A.some(a => a.q === qi && a.pid === p.id))) { allIn_t[key] = true; setTimeout(() => closeOne(k), 2000); }
+  }
 }, 250);
 
 let busy = false;
@@ -801,8 +871,8 @@ document.addEventListener("click", async e => {
   const b = e.target.closest("[data-act]"); if (!b || busy) return;
   const act = b.dataset.act;
   if (act === "ans") {
-    if (S.phase !== "question" || !pid || A.some(a => a.q === S.q && a.pid === pid)) return;
-    pick = {q:S.q, i:Number(b.dataset.i)}; render();
+    const tq = curTarget(); if (tq < 0) return;
+    pick = {q:tq, i:Number(b.dataset.i)}; render();
     try { if (navigator.wakeLock && !window.__wl) window.__wl = await navigator.wakeLock.request("screen"); } catch(err) {}
     return;
   }
@@ -811,10 +881,10 @@ document.addEventListener("click", async e => {
     render(); return;
   }
   if (act === "confirm") {
-    if (S.phase !== "question" || !pid || pick.q !== S.q || pick.i < 0) return;
+    if (pick.i < 0 || pick.q !== curTarget()) return;
     if (timeLeft() === 0) { toast("Time's up!"); render(); return; }
     b.disabled = true; b.textContent = "Locking in...";
-    if (!(await write(`answers/${S.q}-${pid}`, {pid, q:S.q, c:pick.i}))) render();
+    if (!(await write(`answers/${pick.q}-${pid}`, {pid, q:pick.q, c:pick.i}))) render();
     return;
   }
   if (act === "fedit") { formDone = false; formFor = null; render(); return; }

@@ -638,7 +638,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 7: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 8: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>
@@ -864,16 +864,17 @@ setInterval(() => {
   if (up !== wasUp) { wasUp = up; if (view === "play") render(); }
   if (up && view === "tv" && S.auto !== false) setTimeout(closeRound, 1500);
   const waiting = (S.phase === "reveal" || S.phase === "idle") && S.nextAt;
+  const nl = (() => { const u = S.used || []; for (let i = BASEQ.length; i < Q.length; i++) if (!u.includes(i)) return "Next 2 questions"; return "Next question"; })();
   document.querySelectorAll(".hclock").forEach(el => {
     const q = timeLeft(), was = el.textContent;
     setTimeout(() => { if (view === "tv" && !was !== !el.textContent) fitTV(); }, 0);
-    el.textContent = q !== null ? (q > 0 ? `⏱ ${mmss(q*1000)} to answer` : "⏱ Time's up!") : waiting && (S.phase !== "reveal" || view !== "tv") ? (S.nextAt > Date.now() ? `⏰ Next question ${mmss(S.nextAt - Date.now())}` : "⏰ Next question now!") : "";
+    el.textContent = q !== null ? (q > 0 ? `⏱ ${mmss(q*1000)} to answer` : "⏱ Time's up!") : waiting && (S.phase !== "reveal" || view !== "tv") ? (S.nextAt > Date.now() ? `⏰ ${nl} ${mmss(S.nextAt - Date.now())}` : `⏰ ${nl} now!`) : "";
     if (view === "host") el.textContent = el.textContent.replace(/^⏱ (.+) to answer$/, "Time left $1").replace("⏱ ", "").replace("⏰ ", "");
     el.classList.toggle("low", q !== null && q > 0 && q <= 10);
   });
   document.querySelectorAll(".nxt").forEach(el => {
     if (!el.textContent && waiting && view === "tv") requestAnimationFrame(fitTV);
-    el.textContent = waiting ? (S.nextAt > Date.now() ? `⏰ Next question in ${mmss(S.nextAt - Date.now())}` : "⏰ Next question coming up!") : "";
+    el.textContent = waiting ? (S.nextAt > Date.now() ? `⏰ ${nl} in ${mmss(S.nextAt - Date.now())}` : `⏰ ${nl} coming up!`) : "";
   });
   if (waiting && Date.now() >= S.nextAt && view === "tv" && S.autoNext !== false && Q[upNext()] && !sentFor[S.nextAt]) { sentFor[S.nextAt] = true; sendNext(); }
   if (S.phase === "question" && view === "tv" && S.auto !== false && P.length > 0) for (const k of [1, 2]) {

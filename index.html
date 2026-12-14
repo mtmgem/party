@@ -693,9 +693,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121413634</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121413639</div>
 <script>
-(function(){const BUILD="121413634";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121413639";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1809,7 +1809,7 @@ async function snowballFight(force) {
   const loop = async a => { let k = 0;
     while (Date.now() < end) {
       const [x, y] = zone(a, typeof st.zone === "function" ? st.zone(a, k) : st.zone);
-      await a.to(x, y, arnd(...(st.move || [700, 1400])), st.mode || "run"); if (Date.now() >= end) break;
+      await a.to(x, y, arnd(...(st.move || [700, 1400])) * 1.8, st.mode || "walk"); if (Date.now() >= end) break;
       const t = foeFor(a); if (t) await throwAt(a, t, {arc: st.arc ? arnd(...st.arc) : arnd(60, 180), hit: st.hit ?? .6});
       if (Math.random() < .22) a.say(apick(Math.random() < .2 ? (a.p.team === "s" ? S_TAUNTS : E_TAUNTS) : TAUNTS), 2800);
       const n = fighters.length, slow = full ? (st.fast ? [80, 300] : [250, 900]) : [Math.max(300, 2600 - n * 220), Math.max(800, 4000 - n * 300)];

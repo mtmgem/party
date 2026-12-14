@@ -39,6 +39,7 @@ h1,.title{font-family:"Mountains of Christmas",Fredoka,serif;font-weight:700;col
 body.hostv #moon,body.hostv #stars,body.hostv #snow,body.hostv #lights{display:none}
 body.hostv{background:#111}
 .btn.fbwork{opacity:.75}.btn.fbok{background:#2e7d32!important;color:#fff!important;border-color:#7dff6a!important;animation:fbpop .35s}.btn.fbno{background:#8a2a2a!important;color:#fff!important;border-color:#ff9a9a!important;animation:fbpop .35s}@keyframes fbpop{0%{transform:scale(.94)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+#hostBack{position:fixed;top:calc(env(safe-area-inset-top) + 8px);left:10px;z-index:50;background:rgba(0,0,0,.8);color:var(--gold);border:2px solid var(--gold);border-radius:999px;padding:8px 14px;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.5)}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--r);color:#fff;padding:10px 16px;border-radius:12px;border:2px solid var(--gold);display:none;z-index:9}
 </style>
 </head>
@@ -1102,6 +1103,10 @@ function route() {
   else if (h === "menu") view = "menu";
   else view = "home";
   document.body.classList.toggle("hostv", view === "host");
+  let isHost = false; try { if (view === "host") localStorage.setItem("svHost", "1"); isHost = localStorage.getItem("svHost") === "1"; } catch(e) { isHost = view === "host"; }
+  let hb = document.getElementById("hostBack");
+  if (!hb) { hb = document.createElement("a"); hb.id = "hostBack"; hb.href = "#host"; hb.textContent = "← Host"; document.body.appendChild(hb); }
+  hb.style.display = isHost && (view === "play" || view === "form") ? "block" : "none";
   if (view === "host") buildHost();
   render();
 }
@@ -1848,7 +1853,7 @@ function renderHost() {
   document.getElementById("hplist").innerHTML = P.slice().sort((a,b)=>a.team.localeCompare(b.team)||a.name.localeCompare(b.name)).map(p => `<div class="prow">
     <div class="ptop"><span class="dot" style="background:${p.team==="s"?"#378add":"#97c459"}"></span><span class="nm">${esc(p.name)}${p.sn ? ` <small>(${esc(p.sn)})</small>` : ""}</span><span class="pp">${p.pts||0} pts</span></div>
     <div class="pbtns"><button class="btn sm pinv" data-act="copylink" data-id="${esc(p.id)}">Invite</button><button class="btn sm ghost" data-act="copyflink" data-id="${esc(p.id)}">Questionnaire</button></div>
-    <div class="pbtns">${p.sn ? `<button class="btn sm ghost" data-act="snclear" data-id="${esc(p.id)}" title="Make them redo their name, character and reveal">Redo</button>` : ""}<a class="btn sm ghost" href="${esc(linkFor(p.id))}" target="_blank" rel="noopener">Open</a><button class="btn sm ghost px" data-act="del" data-id="${esc(p.id)}" aria-label="Remove ${esc(p.name)}">✕</button></div></div>`).join("") || `<p class="info">No guests yet.</p>`;
+    <div class="pbtns">${p.sn ? `<button class="btn sm ghost" data-act="snclear" data-id="${esc(p.id)}" title="Make them redo their name, character and reveal">Redo</button>` : ""}<a class="btn sm ghost" href="${esc(linkFor(p.id))}">Open</a><button class="btn sm ghost px" data-act="del" data-id="${esc(p.id)}" aria-label="Remove ${esc(p.name)}">✕</button></div></div>`).join("") || `<p class="info">No guests yet.</p>`;
 }
 
 function renderForm() {

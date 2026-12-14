@@ -1780,8 +1780,8 @@ function buildHost() {
       <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px">Time to answer
         <select id="gap" aria-label="Minutes between questions">${[5,10,15,20,25,30].map(v=>`<option value="${v}">${v} minutes</option>`).join("")}</select></label>
       <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><input type="checkbox" id="autoNext" style="min-height:0;width:22px;height:22px"> Send the next question automatically when the countdown ends</label>
-      <h2 style="margin-top:14px">Party schedule</h2><p class="info">Set a time for up to 15 questions. Each one stays open until the next one goes up.</p>
-      <div class="sched">${Array.from({length:15},(_,i)=>`<label class="info">Question ${i+1} <span class="pmw"><input type="text" inputmode="numeric" placeholder="3:45" maxlength="5" autocomplete="off" id="sq${i}"><span>PM</span></span></label>`).join("")}</div>
+      <h2 style="margin-top:14px">Party schedule</h2><p class="info">Set a time for up to 10 question sets. Each one stays open until the next one goes up.</p>
+      <div class="sched">${Array.from({length:10},(_,i)=>`<label class="info">Question Set ${i+1} <span class="pmw"><input type="text" inputmode="numeric" placeholder="3:45" maxlength="5" autocomplete="off" id="sq${i}"><span>PM</span></span></label>`).join("")}</div>
       <button class="btn ghost" data-act="fillsched">Fill the empty ones every <span class="fgap">20</span> minutes</button>
       <div class="row2"><button class="btn" data-act="sched">Save schedule</button><button class="btn ghost" data-act="unsched">Clear schedule</button></div></div>
     <div class="card"><h2>TV and sound</h2><p class="info" id="hsnd"></p>
@@ -1821,7 +1821,7 @@ function renderHost() {
   document.getElementById("upn").textContent = n >= Q.length ? "No questions left" : `Up next (#${n+1} of ${Q.length}): ${Q[n].q}`;
   const act = S.phase === "question" && S.endsAt ? "answer timer" : S.nextAt ? "next-question countdown" : "";
   document.getElementById("adjl").textContent = act === "answer timer" ? "Time left to answer this question. The buttons change it." : act ? "Time until the next question. The buttons change it." : "No timer is running right now.";
-  const sqv = S.sq || []; for (let i = 0; i < 15; i++) { const el = document.getElementById("sq" + i); if (el && document.activeElement !== el && !el.dataset.dirty) el.value = sqv[i] ? pmv(sqv[i]) : ""; } document.querySelectorAll(".fgap").forEach(e => e.textContent = gapMin());
+  const sqv = S.sq || []; for (let i = 0; i < 10; i++) { const el = document.getElementById("sq" + i); if (el && document.activeElement !== el && !el.dataset.dirty) el.value = sqv[i] ? pmv(sqv[i]) : ""; } document.querySelectorAll(".fgap").forEach(e => e.textContent = gapMin());
   const ds = document.getElementById("dur"); if (document.activeElement !== ds) ds.value = String(S.dur === 0 ? 0 : (S.dur || 45));
   document.getElementById("auto").checked = S.auto !== false;
   document.getElementById("autoNext").checked = S.autoNext !== false;
@@ -2186,14 +2186,14 @@ document.addEventListener("click", async e => {
       else toast("No timer is running");
     } else if (act === "sched") {
       const sq = []; let prev = 0;
-      for (let i = 0; i < 15; i++) { const el = document.getElementById("sq" + i); const v = el && el.value; if (el) delete el.dataset.dirty; if (!v) continue; const t = atTime(v, prev ? prev + 60000 : undefined); if (!t) { toast(`Question ${i+1}: type a time like 3:45`); return; } sq.push(t); prev = t; }
+      for (let i = 0; i < 10; i++) { const el = document.getElementById("sq" + i); const v = el && el.value; if (el) delete el.dataset.dirty; if (!v) continue; const t = atTime(v, prev ? prev + 60000 : undefined); if (!t) { toast(`Question set ${i+1}: type a time like 5:00`); return; } sq.push(t); prev = t; }
       if (!sq.length) toast("Pick a time for question 1");
       else { await setState({sq, sch1: 0, sch1End: 0, sch2: 0, ...(S.asked > 0 ? {} : {nextAt: sq[0], autoNext: true, nextQ: Number.isInteger(S.nextQ) ? S.nextQ : 0})}); toast(`Schedule saved: ${sq.length} questions`); }
     } else if (act === "fillsched") {
       const e0 = document.getElementById("sq0");
-      if (!e0 || !e0.value) toast("Set question 1's time first");
-      else if (!atTime(e0.value)) toast("Type question 1's time like 3:45");
-      else { let t = atTime(e0.value); for (let i = 1; i < 15; i++) { const el = document.getElementById("sq" + i); if (el.value && atTime(el.value, t)) t = atTime(el.value, t); else { t += gapMin() * 60000; el.value = pmv(t); el.dataset.dirty = "1"; } } toast("Filled in. Tap Save schedule."); }
+      if (!e0 || !e0.value) toast("Set question set 1's time first");
+      else if (!atTime(e0.value)) toast("Type question set 1's time like 5:00");
+      else { let t = atTime(e0.value); for (let i = 1; i < 10; i++) { const el = document.getElementById("sq" + i); if (el.value && atTime(el.value, t)) t = atTime(el.value, t); else { t += gapMin() * 60000; el.value = pmv(t); el.dataset.dirty = "1"; } } toast("Filled in. Tap Save schedule."); }
     } else if (act === "unsched") {
       await setState({sq: [], sch1: 0, sch1End: 0, sch2: 0, nextAt: S.asked > 0 ? S.nextAt : 0}); toast("Schedule cleared");
     } else if (act === "cdstart") {

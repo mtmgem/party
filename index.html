@@ -421,7 +421,7 @@ V.push(
 window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?{...o,snow:1}:team==="e"?{...o,elf:1}:{...o});}};
 })();
 </script>
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v44</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v45</div>
 <div id="boom" role="status" aria-live="polite"></div>
 
 <style>
@@ -514,6 +514,10 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 .sg-character .avT{opacity:0}.sg-revealed .sg-character .avN{animation:avout .5s 1.6s forwards}.sg-revealed .sg-character .avT{animation:avin .8s 1.6s forwards}
 @keyframes avout{to{opacity:0}}@keyframes avin{0%{opacity:0;transform:scale(.6)}60%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
 .sg-character .avT{transform-box:fill-box;transform-origin:center}
+.welc{text-align:center;padding:8px 4px 4px}.welc .wk{color:#C9A45C;letter-spacing:4px;font-size:12px;font-weight:800;margin-top:6px}
+.welc h1{font-family:"Mountains of Christmas",serif;color:var(--gold);font-size:36px;line-height:1.05;margin:8px 0 10px}
+.welc .wvs{display:flex;align-items:center;justify-content:center;gap:8px;font-size:22px;margin:4px 0 12px}.welc .wvs b:first-of-type{color:#7fc0ff}.welc .wvs b:last-of-type{color:#9be36a}.welc .wvs i{color:#C9A45C;font-style:normal;font-weight:800}.welc .ws{font-size:30px}
+.welc p{font-size:18px;line-height:1.45;margin:0 0 12px;color:#eee}.welc .wsteps{text-align:left;background:#1b1b1b;border:2px solid #5a4a30;border-radius:14px;padding:12px 16px;color:#fff}
 .globe-wrap{text-align:center;padding:6px 0 4px;overflow:clip;margin:0 -16px;padding-left:16px;padding-right:16px}
 .globe-wrap .gtitle{font-family:"Mountains of Christmas",serif;font-weight:700;color:var(--gold);font-size:34px;line-height:1.1;margin-bottom:6px;transition:opacity .5s}
 .globe{width:min(78vw,300px);height:auto;overflow:visible}
@@ -941,7 +945,7 @@ function route() {
   else if (h.startsWith("f-")) { pid = h.slice(2); view = "form"; }
   else if (h === "form") { view = "form"; try { pid = localStorage.getItem("pid"); } catch(e) {} }
   else if (h === "tv") view = "tv";
-  else if (h === "reveal-e" || h === "reveal-s") { view = "play"; revPrev = h.slice(7); pid = null; rvFor = ""; rvStage = ""; pvObj = null; }
+  else if (h === "reveal-e" || h === "reveal-s") { view = "play"; revPrev = h.slice(7); pid = null; rvFor = ""; rvStage = ""; pvObj = null; welcomed = false; }
   else if (h === "win-e" || h === "win-s") { view = "tv"; winPrev = h.slice(4); }
   else if (h === "host") view = "host";
   else if (h === "play") { view = "play"; try { pid = localStorage.getItem("pid"); } catch(e) {} }
@@ -1045,17 +1049,27 @@ const psb = () => `<div class="psb"><div class="psbt">Scoreboard</div>${teamCard
 
 const dn = p => (p && (p.sn || p.name)) || "";
 let rvFor = "", rvStage = "";
-let pvObj = null, pickSel = null;
+let pvObj = null, pickSel = null, welcomed = false;
 const onboarding = p => !!p && (!p.sn || p.av == null || !p.rv);
 function renderReveal(me) {
   const ob = revPrev ? (pvObj && pvObj.id === me.id ? pvObj : (pvObj = {...me, sn: "", av: null, rv: false})) : me;
-  const stage = !ob.sn ? "name" : ob.av == null ? "pick" : "reveal";
+  const stage = !ob.sn ? (welcomed ? "name" : "welcome") : ob.av == null ? "pick" : "reveal";
   const k = ob.id + ":" + stage;
   if (rvFor === k) return;
   rvFor = k; formFor = null;
+  if (stage === "welcome") {
+    app.innerHTML = `<div class="phone">${WIFI}<div class="welc">
+      <div class="wk">HI ${esc(ob.name.toUpperCase())}!</div>
+      <h1>Welcome to Matt &amp; Chelsea's 2026 Christmas Party! 🎄</h1>
+      <div class="wvs"><span class="ws">⛄</span><b>Snowmen</b><i>vs</i><b>Elves</b><span class="ws">🧝</span></div>
+      <p>This Christmas, everyone at the party plays on a team. Answer questions on your phone, win points for your team, and watch the score on the TV.</p>
+      <p class="wsteps">First, let's get you set up:<br>1. Pick a screen name<br>2. Pick your character<br>3. Find out your team! ❄️</p>
+      <button class="confirm" data-act="welgo">Let's go!</button></div></div>`;
+    return;
+  }
   if (stage === "name") {
-    app.innerHTML = `<div class="phone">${WIFI}<div class="big"><b>Hi ${esc(ob.name)}! 🎄</b>Welcome to Snowmen vs Elves.</div>
-      <div class="big" style="padding-top:0"><b style="font-size:28px">Pick a screen name</b>This is what everyone sees on the TV. 10 characters or less.</div>
+    app.innerHTML = `<div class="phone">${WIFI}
+      <div class="big"><b style="font-size:30px">Pick a screen name</b>This is what everyone sees on the TV. 10 characters or less.</div>
       <input id="snin" class="snin" maxlength="10" autocomplete="off" autocapitalize="words" value="">
       <div class="sncount" id="sncnt">0 / 10</div>
       <button class="confirm" data-act="snsave">Next</button></div>`;
@@ -1074,7 +1088,7 @@ function renderReveal(me) {
   const box = document.getElementById("sgbox");
   const slot = playReveal(box, {team: ob.team, name: ob.sn || ob.name, onNext: async () => {
     try { box.sgCleanup && box.sgCleanup(); } catch(e) {}
-    if (revPrev) { pvObj = null; rvFor = ""; toast("Preview only. Nothing was saved."); render(); return; }
+    if (revPrev) { pvObj = null; welcomed = false; rvFor = ""; toast("Preview only. Nothing was saved."); render(); return; }
     if (await write("players/" + ob.id, {rv: true}, "upd")) { try { await db.doc("backup/" + ob.id).update({rv: true}); } catch(e) {} ob.rv = true; rvFor = ""; formFor = null; render(); }
   }});
   if (slot) {
@@ -1151,7 +1165,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 44: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 45: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>
@@ -1485,6 +1499,7 @@ document.addEventListener("click", async e => {
     if (await write("players/" + me.id, {sn: v}, "upd")) { try { await db.doc("backup/" + me.id).update({sn: v}); } catch(e) {} me.sn = v; rvFor = ""; formFor = null; toast("Nice to meet you, " + v + "!"); render(); }
     return;
   }
+  if (act === "welgo") { welcomed = true; rvFor = ""; render(); return; }
   if (act === "avpick") {
     pickSel = Number(b.dataset.i);
     document.querySelectorAll(".avb").forEach(x => x.classList.toggle("sel", x === b));

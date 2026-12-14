@@ -42,6 +42,10 @@ body.hostv{background:#111}
 #hostBack{position:fixed;top:calc(env(safe-area-inset-top) + 8px);left:10px;z-index:99999;background:rgba(0,0,0,.8);color:var(--gold);border:2px solid var(--gold);border-radius:999px;padding:8px 14px;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.5)}
 .confirm.lockin{background:#2e7d32!important;border-color:#7dff6a!important;color:#fff!important;animation:lkglow 1.6s ease-in-out infinite}@keyframes lkglow{0%,100%{box-shadow:0 0 0 2px #4cff6a,0 0 14px rgba(76,255,106,.6)}50%{box-shadow:0 0 0 3px #4cff6a,0 0 30px rgba(76,255,106,1),0 0 50px rgba(76,255,106,.45)}}@media (prefers-reduced-motion:reduce){.confirm.lockin{animation:none}}
 .pasrow{display:flex;align-items:center;gap:8px;margin:0 0 12px}.pasrow label{margin:0;white-space:nowrap}.pasrow select{flex:1;min-width:0}.pasrow .btn.sm{background:var(--gold);color:#000;border-color:var(--gold);font-weight:700;text-decoration:none;padding:10px 16px}
+.tvstat{font-size:19px;font-weight:700;padding:12px 14px;border-radius:12px;background:#222;margin:0 0 12px;line-height:1.35}.tvstat small{font-weight:500;font-size:15px;opacity:.85}.tvstat.ok{background:#1b3d1f;border:2px solid #4caf50}.tvstat.bad{background:#4a1515;border:2px solid #ef5350}
+.hsub{color:var(--gold);font-size:20px;margin:18px 0 4px}.fixrow{display:flex;align-items:center;gap:8px;margin:6px 0}.fixrow span{flex:1;font-weight:700;font-size:18px}.fixrow .btn.sm{min-width:64px;text-align:center}
+.tvsetup{margin:16px 0 8px;padding:10px 12px;border:1px dashed #555;border-radius:12px}.tvsetup summary{cursor:pointer;font-weight:700;color:var(--gold)}.tvsetup p{margin:8px 0}
+.btn.danger{border-color:#ef5350!important;color:#ef9a9a!important;margin-top:10px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--r);color:#fff;padding:10px 16px;border-radius:12px;border:2px solid var(--gold);display:none;z-index:9}
 </style>
 </head>
@@ -433,7 +437,10 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v75</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v12140955</div>
+<script>
+(function(){const BUILD="12140955";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}busy=0;}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+</script>
 <script>
 (function(){
   try {
@@ -1792,13 +1799,21 @@ function buildHost() {
       <select id="chal" aria-label="Which challenge" style="width:100%;margin-bottom:10px"><option>Ornament toss</option><option>Wrapping race</option><option>Ugly sweater</option><option>Live challenge</option></select>
       <div class="row2"><button class="btn s" data-act="live" data-t="s" id="lvS">+15 Snowmen</button><button class="btn e" data-act="live" data-t="e" id="lvE">+15 Elves</button></div>
       <div class="row2"><button class="btn ghost" data-act="undo" data-t="s">Undo Snowmen</button><button class="btn ghost" data-act="undo" data-t="e">Undo Elves</button></div>
-      <p class="info" id="hscore"></p></div>
-    <div class="card"><h2>TV and sound</h2><p class="info" id="hsnd"></p>
+      </div>
+    <div class="card"><h2>TV screen</h2>
+      <p class="tvstat" id="tvstat">Checking the TV...</p>
+      <div class="row2"><button class="btn" data-act="tvreload" style="background:#1565c0">Reload TV screen</button><button class="btn ghost" data-act="clear">Clear question from TV</button></div>
+      <p class="info" id="hsnd" style="margin-top:12px"></p>
       <div class="row2"><button class="btn" data-act="sound" id="hsndb">Chime off</button><button class="btn ghost" data-act="ping">Test chime</button></div>
-      <button class="btn ghost" data-act="clear">Clear question from TV</button>
-      <p class="info">On the TV computer, click anywhere on the scoreboard once after opening it. Browsers need one click before they'll play sound.</p>
-      <a class="btn" href="#tv" style="text-align:center;text-decoration:none">Open TV scoreboard</a>
-      <button class="btn ghost" data-act="reset" id="hreset">Reset game to 0</button></div>
+      <h3 class="hsub">Fix the score</h3><p class="info" id="hscore"></p>
+      <div class="fixrow"><span>⛄ Snowmen</span><button class="btn sm ghost" data-act="fix" data-t="s" data-v="-5">−5</button><button class="btn sm ghost" data-act="fix" data-t="s" data-v="5">+5</button></div>
+      <div class="fixrow"><span>🧝 Elves</span><button class="btn sm ghost" data-act="fix" data-t="e" data-v="-5">−5</button><button class="btn sm ghost" data-act="fix" data-t="e" data-v="5">+5</button></div>
+      <details class="tvsetup"><summary>Setting up the TV (do this once before guests arrive)</summary>
+        <p class="info">1. On the computer connected to the TV, open <b>mtmgem.github.io/party/#tv</b> and make it full screen.</p>
+        <p class="info">2. Click the TV screen once. Browsers won't play sound until someone clicks.</p>
+        <p class="info">3. Leave it open all party. It does the scoring and sends questions on schedule, so this page will warn you if it disconnects.</p>
+        <a class="btn ghost" href="#tv" style="text-align:center;text-decoration:none">Preview the TV screen here</a></details>
+      <button class="btn ghost danger" data-act="reset" id="hreset">Reset game to 0</button></div>
     <div class="card"><h2>Practice run</h2><p class="info">Pick who you're playing as. Everyone else answers for you automatically, so you're always the last one to answer and can watch the TV react.</p>
       <div class="pasrow"><label class="info" for="pas">Play as</label><select id="pas" aria-label="Play as"></select><a class="btn sm" id="pasgo" href="#">Play</a></div>
       <button class="btn" data-act="pstart" style="background:#2e7d32">1. Start a fresh practice game</button><p class="info" style="margin:-4px 0 10px">Scores reset to 0. As soon as a question goes up, everyone else answers it, and you answer last.</p>
@@ -1970,6 +1985,12 @@ async function write(path, data, how) {
   try { const d = db.doc(path); if (how === "del") await d.delete(); else if (how === "upd") await d.update(data); else await d.set(data); return true; }
   catch(e) { toast("Couldn't save. Check your connection."); return false; }
 }
+const BOOT = Date.now();
+async function tvCheck() { const el = document.getElementById("tvstat"); if (!el || !db) return;
+  try { const d = await db.doc("backup/_tv").get(), t = d.exists ? d.data() : null, age = t ? Date.now() - t.at : Infinity;
+    if (age < 45000) { el.className = "tvstat ok"; el.innerHTML = t.snd ? "✅ TV is connected and sound is on" : "✅ TV is connected<br><small>🔇 Sound is off until someone clicks the TV screen once</small>"; }
+    else { el.className = "tvstat bad"; el.innerHTML = "⚠️ The TV isn't connected<br><small>Check the TV computer, or tap Reload TV screen</small>"; }
+  } catch(e) { el.className = "tvstat"; el.textContent = "Couldn't check the TV"; } }
 const setState = o => { S = {...DEF, ...S, ...o}; return write("game/state", S); };
 
 function winner(adj) {
@@ -2237,6 +2258,12 @@ document.addEventListener("click", async e => {
       const live = act === "live" ? {t, v:lpts(), name:(document.getElementById("chal")||{}).value || "Live challenge", at:Date.now()} : (S.live || null);
       await setState(w ? {bonus:bo, live, phase:"win", win:w} : {bonus:bo, live});
       toast(act === "live" ? `+${lpts()} ${TEAM[t]}` : `Took back ${lpts()} from ${TEAM[t]}`);
+    } else if (act === "fix") {
+      const t = b.dataset.t, v = Number(b.dataset.v), bo = {s:0, e:0, ...(S.bonus||{})};
+      if (tot(t) + v < 0) { b.dataset.fail = "1"; toast(`${TEAM[t]} can't go below 0`); }
+      else { bo[t] = (bo[t]||0) + v; const w = v > 0 ? winner({s: t === "s" ? v : 0, e: t === "e" ? v : 0}) : ""; await setState(w ? {bonus:bo, phase:"win", win:w} : {bonus:bo}); toast(`${v > 0 ? "+" : "−"}${Math.abs(v)} ${TEAM[t]}. Now ${tot(t)}`); }
+    } else if (act === "tvreload") {
+      await setState({reloadAt: Date.now()}); toast("Reloading the TV screen"); setTimeout(tvCheck, 8000);
     } else if (act === "sound") {
       await setState({sound: S.sound === false});
     } else if (act === "ping") {
@@ -2277,11 +2304,15 @@ const unlock = () => { try { const ac = chime.ac || (chime.ac = new (window.Audi
     const at = S.live && S.live.at;
     if (loaded.s && at && at !== seenLive && view === "tv") boom(S.live);
     if (loaded.s && S.ping && S.ping !== seenPing) chime();
+    if (view === "tv" && S.reloadAt && S.reloadAt > BOOT && !window.__rl) { window.__rl = 1; setTimeout(() => location.reload(), 300); }
     seenLive = at; seenPing = S.ping; loaded.s = true; render();
   }, () => toast("Lost connection"));
   db.collection("players").onSnapshot(s => { P = s.docs.map(d => ({...d.data(), id: d.id})); rebuildQ(); loaded.p = true; render(); });
   db.collection("answers").onSnapshot(s => { A = s.docs.map(d => d.data()); loaded.a = true; render(); });
   db.collection("intake").onSnapshot(s => { I = s.docs.map(d => d.data()); loaded.i = true; render(); });
+  setInterval(() => { if (view === "tv") db.doc("backup/_tv").set({at: Date.now(), snd: !!(chime.ac && chime.ac.state === "running")}).catch(() => {}); }, 15000);
+  if (view === "tv") setTimeout(() => db.doc("backup/_tv").set({at: Date.now(), snd: !!(chime.ac && chime.ac.state === "running")}).catch(() => {}), 3000);
+  setInterval(() => { if (view === "host") tvCheck(); }, 10000); setTimeout(() => { if (view === "host") tvCheck(); }, 1500);
   db.collection("cq").onSnapshot(s => { CQ = s.docs.map(d => ({...d.data(), id: d.id})).sort((a,b) => (a.at||0) - (b.at||0)); rebuildQ(); render(); });
   route();
 })();

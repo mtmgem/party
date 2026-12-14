@@ -693,9 +693,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121413674</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121413679</div>
 <script>
-(function(){const BUILD="121413674";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121413679";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1911,7 +1911,7 @@ function tvBox(qi, k) {
   if (!closed) {
     const here = A.filter(a => a.q === qi);
     const c = t => here.filter(a => (P.find(p => p.id === a.pid)||{}).team === t).length, n = t => P.filter(p => p.team === t).length;
-    return `<div class="qbox"><div class="tag">★ ${label} · ${ptsTag()}</div><div class="q">${esc(item.q)}</div>
+    return `<div class="qbox"><div class="tag">★ ${label}</div><div class="q">${esc(item.q)}</div>
       ${many ? `<div class="whoask">Answer on your phone 📱</div>` : `<div class="ch">${item.c.map((x,i) => `<div style="${cs(i,item)}">${esc(x)}</div>`).join("")}</div>`}
       <div class="cnt"><span>⛄ ${c("s")} of ${n("s")} answered</span><span>🧝 ${c("e")} of ${n("e")} answered</span></div></div>`;
   }
@@ -1931,7 +1931,7 @@ function tvStage() {
   if (S.phase === "question") {
     const c = t => here.filter(a => (P.find(p => p.id === a.pid)||{}).team === t).length;
     const n = t => P.filter(p => p.team === t).length;
-    return `<div class="stage"><span class="tmr big"></span><div class="tag">★ ${num} · ${ptsTag()}</div><div class="q">${esc(item.q)}</div>
+    return `<div class="stage"><span class="tmr big"></span><div class="tag">★ ${num}</div><div class="q">${esc(item.q)}</div>
       <div class="ch${item.c.length > 4 ? " many" : ""}">${item.c.map((x,i) => `<div style="${cs(i,item)}">${esc(x)}</div>`).join("")}</div>
       <div class="cnt"><span>⛄ Snowmen: ${c("s")} of ${n("s")} answered</span><span>🧝 Elves: ${c("e")} of ${n("e")} answered</span></div></div>`;
   }
@@ -2112,7 +2112,7 @@ function renderPlay() {
     if (cur >= 0) {
       const it = Q[cur], two = cur === S.q2, label = two ? (isWhoQ(cur) ? "Who at this party?" : "Bonus trivia") : qLabel();
       const chosen = pick.q === cur ? pick.i : -1, tup = timeLeft() === 0;
-      body = `${two ? `<div class="st" style="margin:-4px 0 8px">✓ Trivia locked in. One more!</div>` : ""}<div class="qc"><div class="tag">★ ${label} · ${tpts(me.team)} points</div><div class="q">${esc(it.q)}</div></div><div class="tmr ph"></div>
+      body = `${two ? `<div class="st" style="margin:-4px 0 8px">✓ Trivia locked in. One more!</div>` : ""}<div class="qc"><div class="tag">★ ${label}</div><div class="q">${esc(it.q)}</div></div><div class="tmr ph"></div>
         <div class="${it.c.length > 4 ? "ngrid" : ""}">${it.c.map((x,i) => `<button class="ans ${chosen < 0 ? "" : (chosen===i?"sel":"dim")}" style="${cs(i,it)}" data-act="ans" data-i="${i}" ${tup ? "disabled" : ""}>${esc(x)}</button>`).join("")}</div>
         ${tup ? `<div class="st">⏰ Time's up! Watch the TV for the answer.</div>`
           : chosen < 0 ? `<div class="st">Tap your answer</div>`
@@ -2127,7 +2127,7 @@ function renderPlay() {
     const num = qLabel();
     const chosen = mine ? mine.c : (pick.q === S.q ? pick.i : -1);
     const tup = timeLeft() === 0;
-    body = `<div class="qc"><div class="tag">★ ${num} · ${tpts(me.team)} points</div><div class="q">${esc(item.q)}</div></div><div class="tmr ph"></div>
+    body = `<div class="qc"><div class="tag">★ ${num}</div><div class="q">${esc(item.q)}</div></div><div class="tmr ph"></div>
       <div class="${item.c.length > 4 ? "ngrid" : ""}">${item.c.map((x,i) => `<button class="ans ${chosen < 0 ? "" : (chosen===i?"sel":"dim")}" style="${cs(i,item)}" data-act="ans" data-i="${i}" ${mine || tup ? "disabled" : ""}>${esc(x)}</button>`).join("")}</div>
       ${mine ? `<div class="st">🔒 Locked in! Waiting for all players to answer...</div>${psb()}`
         : tup ? `<div class="st">⏰ Time's up! Watch the TV for the answer.</div>`

@@ -1668,7 +1668,7 @@ function renderReveal(me) {
     slot.innerHTML = `<g class="avN">${fit(AV.draw(ob.av))}</g><g class="avT">${fit(AV.draw(ob.av, ob.team))}</g><circle class="avFlash" cx="55" cy="62" r="80" fill="#fff"/><g class="avS">${stars}</g><g class="avSnow">${swirl}</g>`;
     const st = box.querySelector(".sg-status"), stage = box.querySelector(".sg-stage"), globe = box.querySelector(".sg-globe");
     const R0 = (matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 7) * 1000;
-    const T1 = R0 + 2500, T2 = T1 + 1700;
+    const T1 = R0 + 2000, T2 = T1 + 1700;
     setTimeout(() => { if (!stage) return; stage.classList.add("m-shake"); if (st) st.textContent = "TRANSFORMING..."; if (globe) { globe.classList.add("sg-shake"); globe.style.setProperty("--shake", "10deg"); } }, T1);
     setTimeout(() => { if (!stage) return; stage.classList.remove("m-shake"); stage.classList.add("m-morph"); if (globe) { globe.classList.remove("sg-shake"); globe.classList.add(isS ? "glowS" : "glowE"); }
       if (st) st.textContent = isS ? "YOU'RE A SNOWMAN! ⛄" : "YOU'RE AN ELF! 🧝";

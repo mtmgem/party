@@ -429,7 +429,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v65</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v66</div>
 <script>
 (function(){
   try {
@@ -585,7 +585,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-6%)}}
 @keyframes dance{0%{transform:rotate(-14deg) translateY(0)}100%{transform:rotate(14deg) translateY(-12%)}}
 @keyframes shk{from{transform:translateX(-4%) rotate(-4deg)}to{transform:translateX(4%) rotate(4deg)}}
-#actors .bubble{position:absolute;transform:translate(-50%,-100%);background:#fff;color:#1b1b1b;font:800 clamp(14px,2.1vh,34px) Fredoka,system-ui,sans-serif;padding:.5em .8em;border-radius:16px;border:3px solid #1b1b1b;white-space:nowrap;animation:bpop .25s cubic-bezier(.2,1.6,.4,1);z-index:5}
+#actors .bubble{position:absolute;transform:translate(-50%,-100%);background:#fff;color:#1b1b1b;font:800 clamp(17px,2.6vh,42px) Fredoka,system-ui,sans-serif;padding:.5em .8em;border-radius:16px;border:3px solid #1b1b1b;white-space:nowrap;animation:bpop .25s cubic-bezier(.2,1.6,.4,1);z-index:5}
 #actors .bubble:after{content:"";position:absolute;left:50%;bottom:-11px;margin-left:-8px;border:8px solid transparent;border-top-color:#1b1b1b;border-bottom:0}
 #actors .bubble.mad{background:#ffebee;color:#b71c1c;border-color:#b71c1c}
 #actors .bubble.plain{background:none;border:0;font-size:clamp(24px,4vh,60px)}#actors .bubble.plain:after{display:none}
@@ -1147,12 +1147,14 @@ class Actor {
   async hop(n = 2) { for (let i = 0; i < n; i++) await this.el.animate([{transform: `translate(${this.x}px,${this.y}px) scaleX(${this.flip})`}, {transform: `translate(${this.x}px,${this.y - 34}px) scaleX(${this.flip})`}, {transform: `translate(${this.x}px,${this.y}px) scaleX(${this.flip})`}], {duration: 420, easing: "ease-in-out"}).finished.catch(() => {}); }
   async wiggle(ms) { this.pose("dance"); await asleep(ms); this.pose("dance", false); }
   say(t, ms = 2200, kind = "") {
+    ms = Math.max(ms, 2600 + String(t).length * 95);
     const now = Date.now();
-    if (now < ACT.talk.until && ACT.talk.g !== this.g) return asleep(Math.min(ms, 900));
-    ACT.talk = {until: now + ms + 300, g: this.g};
-    const b = document.createElement("div"); b.className = "bubble " + kind; b.textContent = t;
-    b.style.left = (this.x + this.w / 2) + "px"; b.style.top = (this.y - 8) + "px"; actLayer().appendChild(b);
-    setTimeout(() => b.remove(), ms); return asleep(Math.min(ms, 900));
+    if (now < ACT.talk.until && ACT.talk.g !== this.g) return asleep(900);
+    ACT.talk = {until: now + ms + 400, g: this.g};
+    const b = document.createElement("div"); b.className = "bubble " + kind; b.textContent = t; actLayer().appendChild(b);
+    const end = now + ms, self = this;
+    (function follow() { if (!b.isConnected) return; const r = self.el.getBoundingClientRect(); b.style.left = (r.left + r.width / 2) + "px"; b.style.top = (r.top - 8) + "px"; if (Date.now() < end) requestAnimationFrame(follow); else b.remove(); })();
+    return asleep(Math.min(ms, 1500));
   }
   face(dir) { this.flip = dir; this.place(); }
   cx() { return this.x + this.w / 2; } cy() { return this.y + this.h / 2; }
@@ -1294,7 +1296,7 @@ const APAIR = {
 
 async function runAction() {
   if (view !== "tv" || document.hidden || document.getElementById("wino")) return;
-  const r0 = Math.random(), cap = r0 < 0.5 ? 1 : r0 < 0.82 ? 2 : r0 < 0.96 ? 3 : 4;
+  const cap = Math.random() < 0.55 ? 1 : 2;
   if (ACT.busy.size >= cap) return;
   const free = P.filter(p => !ACT.busy.has(p.id) && spotOf(p.id));
   if (!free.length) return;
@@ -1303,10 +1305,10 @@ async function runAction() {
   try {
     if (room >= 2 && free.length >= 2 && Math.random() < 0.3) {
       const kinds = Object.keys(APAIR), kind = apick(kinds);
-      const cross = ["argue", "snowball", "dancebattle", "tug", "gift", "plane", "spy"].includes(kind);
+      const cross = ["argue", "snowball", "dancebattle", "tug", "gift", "plane", "spy", "scoreboast"].includes(kind);
       let a, b;
       if (cross) { const s = free.filter(p => p.team === "s"), e = free.filter(p => p.team === "e"); if (!s.length || !e.length) return; a = apick(s); b = apick(e); }
-      else if (["highfive", "cheers", "piggy", "cocoa"].includes(kind)) { const t = apick(["s", "e"]), m = free.filter(p => p.team === t); if (m.length < 2) return; a = apick(m); b = apick(m.filter(p => p !== a)); }
+      else if (["highfive", "cheers", "piggy", "cocoa", "carol"].includes(kind)) { const t = apick(["s", "e"]), m = free.filter(p => p.team === t); if (m.length < 2) return; a = apick(m); b = apick(m.filter(p => p !== a)); }
       else { a = apick(free); b = apick(free.filter(p => p !== a)); }
       const A = new Actor(a), B = new Actor(b); A.g = B.g = g;
       await APAIR[kind](A, B); await Promise.all([A.home(), B.home()]);
@@ -1355,6 +1357,31 @@ Object.assign(APAIR, {
   async piggy(a, b) { await b.to(a.x, a.y - a.h * .55, 1500, "hop"); const y = innerHeight - a.h * 1.3; a.say("Hop on!", 1600); await Promise.all([a.to(a.x, y, 900, "hop"), b.to(a.x, y - a.h * .55, 900, "hop")]); const tx = a.x + (a.p.team === "s" ? 220 : -220); await Promise.all([a.to(tx, y, 3000, "run"), b.to(tx, y - a.h * .55, 3000, "ride")]); b.say("Faster! 🏇", 1600); await asleep(1200); },
   async cocoa(a, b) { const mx = (a.x + b.x) / 2; await Promise.all([a.to(mx - a.w * .6, a.y - 50, 1800, "hop"), b.to(mx + a.w * .6, b.y - 50, 1800, "hop")]); a.face(1); b.face(-1); afx("☕", a.cx() + 25, a.y + 25, "", 4500); afx("☕", b.cx() - 25, b.y + 25, "", 4500); await a.say("Cocoa break! ☕", 1800); await asleep(1600); },
 });
+
+Object.assign(ASOLO, {
+  async think(a) { await a.to(a.x, a.y - 40, 500, "hop"); afx("💭", a.cx() + 30, a.y - 20, "float", 3000); await a.say(apick(["Hmm... what's the answer?", "I knew this one!", "Is it C? It's always C."]), 3000); await asleep(1500); },
+  async magnify(a) { const q = document.querySelector(".tv .qbox, .tv .stage"); if (!q) return; const r = aR(q); await a.to(Math.min(r.right - a.w - 20, Math.max(r.left + 20, a.x)), r.top - a.h * .85, 3500, "hop"); afx("🔍", a.cx() + 30, a.y + 20, "", 4000); await a.say("Let me read that question again...", 3000); await asleep(1500); },
+  async bell(a) { await a.hop(1); for (let i = 0; i < 4; i++) { afx("🔔", a.cx() + 30, a.y + 10, "pop", 600); await asleep(500); } await a.say("Ding ding ding! 🔔", 2500); },
+  async lights(a) { await a.to(a.x, 30, 3000, "climb"); await a.say("Who wants more lights? 💡", 2600); document.querySelector(".lights") && document.querySelector(".lights").animate([{filter: "brightness(1)"}, {filter: "brightness(2.2)"}, {filter: "brightness(1)"}], {duration: 600, iterations: 4}); await asleep(2800); },
+  async ornament(a) { const t = document.querySelector(".tv .hd h1, .tv h1"); if (!t) return; const r = aR(t); const x = r.left + arnd(.15, .85) * r.width; await a.to(x - a.w / 2, r.top - a.h * .6, 4000, "climb"); const o = afx(apick(["🔴", "🟡", "🔵", "⭐"]), x, r.top + 6, "pop", 6000); await a.say("Perfect spot for an ornament!", 2600); await asleep(1500); },
+  async tongue(a) { await a.to(a.x, a.y - 40, 500, "hop"); for (let i = 0; i < 6; i++) { afx("❄️", a.cx() + arnd(-30, 30), a.y - 60, "fall", 2000); await asleep(400); } await a.say("Catching snowflakes! 👅", 2800); },
+  async drum(a) { afx("🥁", a.cx() + 30, a.y + 30, "", 5000); for (let i = 0; i < 6; i++) { afx(apick(["🎵", "💥"]), a.cx() + 30, a.y, "float", 1500); await asleep(450); } await a.say("Ba-dum-tss! 🥁", 2400); },
+  async confetti(a) { await a.to(a.x, a.y - 60, 500, "hop"); for (let i = 0; i < 14; i++) afx(apick(["🎉", "🎊", "✨"]), a.cx() + arnd(-120, 120), a.y - arnd(0, 80), "float", 2200); await a.say("Party time! 🎉", 2600); },
+  async watch(a) { afx("⌚", a.cx() + 30, a.y + 20, "", 3500); await a.say(apick(["Hurry up and answer!", "Tick tock, people!", "How much time is left?"]), 2800); await a.hop(1); },
+  async cookie(a) { afx("🍪", a.cx() + 30, a.y + 30, "", 4000); for (let i = 0; i < 4; i++) { afx("·", a.cx() + 30 + arnd(-10, 10), a.y + 40, "fall", 1500); await asleep(500); } await a.say("Mmm, Christmas cookies! 🍪", 2800); },
+  async gingerbread(a) { const y = innerHeight - a.h * 1.3; await a.to(a.x, y, 900, "hop"); const g = document.createElement("div"); g.className = "afx mount"; g.textContent = "🍪"; g.style.fontSize = (a.h * .6) + "px"; actLayer().appendChild(g); const dir = a.x < innerWidth / 2 ? 1 : -1, tx = a.x + dir * 500;
+    g.animate([{transform: `translate(${a.x + dir * 120}px,${y + a.h * .3}px)`}, {transform: `translate(${tx + dir * 120}px,${y + a.h * .3}px)`}], {duration: 3500, fill: "forwards"}); await a.say("Come back here, gingerbread man!", 3000); await a.to(tx, y, 3500, "run"); g.remove(); afx("😋", a.cx(), a.y - 10, "pop", 1500); await a.say("Got him! Yum.", 2400); },
+  async stocking(a) { const b = teamBox(a.p.team); if (!b) return; await a.to(b.left + b.width * arnd(.2, .8), b.top - a.h * .85, 3500, "hop"); afx("🧦", a.cx() + 20, a.y + a.h, "pop", 6000); await a.say("Stocking's up! Santa, I've been good!", 3200); },
+  async snowballroll(a) { const y = innerHeight - a.h * 1.2; await a.to(a.x, y, 900, "hop"); const sb = document.createElement("div"); sb.className = "afx mount"; sb.textContent = "⚪"; actLayer().appendChild(sb); const dir = a.x < innerWidth / 2 ? 1 : -1;
+    sb.animate([{transform: `translate(${a.x + dir * 70}px,${y + a.h * .5}px) scale(.4)`}, {transform: `translate(${a.x + dir * 400}px,${y}px) scale(2.2)`}], {duration: 4000, fill: "forwards"}); a.say("Rolling a giant snowball!", 2800); await a.to(a.x + dir * 330, y, 4000); await asleep(600); sb.remove(); afx("💥", a.cx() + dir * 70, y + 20, "pop", 900); await a.say("Too big! It broke!", 2400); },
+});
+Object.assign(APAIR, {
+  async carol(a, b) { const mx = (a.x + b.x) / 2; await Promise.all([a.to(mx - a.w * .6, a.y - 50, 1800, "hop"), b.to(mx + a.w * .6, b.y - 50, 1800, "hop")]); for (let i = 0; i < 6; i++) { afx(apick(["🎵", "🎶"]), mx + arnd(-40, 80), a.y - 10, "float", 2000); await asleep(400); } await a.say("🎶 Deck the halls with boughs of holly! 🎶", 3600); await Promise.all([a.wiggle(2500), b.wiggle(2500)]); },
+  async scoreboast(a, b) { const sb = document.querySelector(`.tv .team.${b.p.team} .sc b`); await Promise.all([a.to(a.x, a.y - 50, 600, "hop"), b.to(b.x, b.y - 50, 600, "hop")]); await b.say("Have you seen our score? 😏", 3000); await asleep(1800); await a.say("Game's not over yet!", 2800); await asleep(1500); },
+  async hideseek(a, b) { const bx = teamBox(b.p.team); if (!bx) return; await b.to(b.p.team === "s" ? bx.left - b.w * .5 : bx.right - b.w * .5, bx.bottom - b.h, 2500, "run"); b.pose("hidepeek"); await a.say("Ready or not, here I come!", 2800); await a.to(b.x + (b.p.team === "s" ? b.w : -a.w), b.y, 3500); b.pose("hidepeek", false); await a.say("Found you!", 2400); await Promise.all([a.hop(1), b.hop(1)]); },
+  async catchball(a, b) { await a.say("Think fast!", 2200); for (let i = 0; i < 3; i++) { await afly(a.p.team === "s" ? "⚪" : "🎾", a.cx(), a.y, b.cx(), b.y, 900, 140, 26); await afly(a.p.team === "s" ? "⚪" : "🎾", b.cx(), b.y, a.cx(), a.y, 900, 140, 26); } },
+});
+Object.assign(ASOLO, {});
 window.__act = {get ACT() { return ACT; }, Actor, ASOLO, AROLEACT, APAIR, get P() { return P; }};
 function startActors() {
   if (ACT.timer) return;
@@ -1583,7 +1610,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 65: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 66: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>

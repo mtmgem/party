@@ -48,7 +48,7 @@ body.hostv{background:#111}
 <div class="lights" id="lights" aria-hidden="true"></div>
 <main id="app" class="wrap"><p style="text-align:center;margin-top:3rem">Loading the North Pole...</p></main>
 <div class="toast" id="toast" role="status"></div>
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v28</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v29</div>
 <div id="boom" role="status" aria-live="polite"></div>
 
 <style>
@@ -607,7 +607,7 @@ function renderPlay() {
     const v = S.won || qpts();
     const result = k => { const qi = k === 1 ? S.q : S.q2, it = Q[qi], closed = S.phase === "reveal" || (k === 1 ? S.c1 : S.c2), mine = A.find(a => a.q === qi && a.pid === me.id), ok = ((k === 1 ? S.res : S.res2) || []).includes(me.id);
       return `<div class="qc"><div class="q" style="font-size:19px">${esc(it.q)}</div>` + (closed
-        ? `<div style="margin-top:6px">Answer: <b>${esc(it.c[it.a])}</b></div><div style="margin-top:4px;font-weight:600;font-size:22px;color:${ok ? "#2e7d32" : "#a32d2d"}">${ok ? `Correct! 🎉 +${v} for the ${TEAM[me.team]}` : (mine ? "Not this time" : "You missed this one")}</div>`
+        ? `<div style="margin-top:6px">Answer: <b>${esc(it.c[it.a])}</b></div><div style="margin-top:4px;font-weight:600;font-size:22px;color:${ok ? "#2e7d32" : "#a32d2d"}">${ok ? `Correct! 🎉 +${v} for the ${TEAM[me.team]}` : (mine ? "Wrong" : "You missed this one")}</div>`
         : `<div style="margin-top:6px;font-weight:600">${mine ? "🔒 Locked in" : "⏰ No answer"}</div>`) + `</div>`; };
     const cur = S.phase === "question" ? curTarget() : -1;
     if (cur >= 0) {
@@ -638,13 +638,13 @@ function renderPlay() {
     const mine = A.find(a => a.q === S.q && a.pid === me.id);
     const ok = (S.res||[]).includes(me.id);
     body = `<div class="qc"><div class="q">${esc(item.q)}</div><div style="margin-top:8px">Answer: <b>${esc(item.c[item.a])}</b></div></div>
-      <div class="big"><b style="${ok ? "font-size:48px;color:#7dff6a" : ""}">${ok ? "Correct! 🎉" : (mine ? "Not this time" : "You missed this one")}</b>${ok ? `+${S.won||qpts()} points for the ${TEAM[me.team]}` : ""}</div>${psb()}`;
+      <div class="big"><b style="${ok ? "font-size:48px;color:#7dff6a" : ""}">${ok ? "Correct! 🎉" : (mine ? "Wrong" : "You missed this one")}</b>${ok ? `+${S.won||qpts()} points for the ${TEAM[me.team]}` : ""}</div>${psb()}`;
   } else body = `<div class="big"><b>You're in!</b>Hang tight. When it's quiz time, the question will show up right here.</div>`;
-  app.innerHTML = `<div class="phone"><div class="me">${charFor(me,76)}<div><div class="n">${esc(me.name)}</div><span class="chip" style="${chip}">Team ${TEAM[me.team]}</span></div></div><div class="mini"><span class="s">⛄ Snowmen <b>${tot("s")}</b></span><span class="e">🧝 Elves <b>${tot("e")}</b></span></div>${body}</div>`;
+  app.innerHTML = `<div class="phone"><div class="wifi" style="text-align:center;font-size:clamp(12px,3.6vw,15px);white-space:nowrap;padding:6px 8px;margin-bottom:8px;border:1px solid #C9A45C;border-radius:10px;color:#ead9b0">📶 Wifi: <b>Benny</b> · Password: <b>2065502247</b></div><div class="me">${charFor(me,76)}<div><div class="n">${esc(me.name)}</div><span class="chip" style="${chip}">Team ${TEAM[me.team]}</span></div></div><div class="mini"><span class="s">⛄ Snowmen <b>${tot("s")}</b></span><span class="e">🧝 Elves <b>${tot("e")}</b></span></div>${body}</div>`;
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 28: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 29: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>
@@ -751,8 +751,8 @@ function renderForm() {
   formFor = key;
   const mine = (I.find(x => x.pid === me.id) || {}).a || {};
   const head = `<div class="me">${charFor(me,76)}<div><div class="n">${esc(me.name)}</div><span class="chip" style="${me.team === "s" ? "background:#185fa5;color:#e6f1fb" : "background:#3b6d11;color:#eaf3de"}">Team ${TEAM[me.team]}</span></div></div>`;
-  if (formDone) { app.innerHTML = `<div class="phone">${head}<div class="big"><b>Thanks! 🎄</b>Your answers might show up in the party quiz. Don't tell anyone what you wrote!</div><button class="btn ghost" data-act="fedit">Change my answers</button></div>`; return; }
-  app.innerHTML = `<div class="phone">${head}<div class="qc"><div class="q" style="font-size:22px">Answer what you like. Skip any you don't. Short answers work best.</div></div>
+  if (formDone) { app.innerHTML = `<div class="phone"><div class="wifi" style="text-align:center;font-size:clamp(12px,3.6vw,15px);white-space:nowrap;padding:6px 8px;margin-bottom:8px;border:1px solid #C9A45C;border-radius:10px;color:#ead9b0">📶 Wifi: <b>Benny</b> · Password: <b>2065502247</b></div>${head}<div class="big"><b>Thanks! 🎄</b>Your answers might show up in the party quiz. Don't tell anyone what you wrote!</div><button class="btn ghost" data-act="fedit">Change my answers</button></div>`; return; }
+  app.innerHTML = `<div class="phone"><div class="wifi" style="text-align:center;font-size:clamp(12px,3.6vw,15px);white-space:nowrap;padding:6px 8px;margin-bottom:8px;border:1px solid #C9A45C;border-radius:10px;color:#ead9b0">📶 Wifi: <b>Benny</b> · Password: <b>2065502247</b></div>${head}<div class="qc"><div class="q" style="font-size:22px">Answer what you like. Skip any you don't. Short answers work best.</div></div>
     <div class="fq">${FQ.map(f => `<label for="f-${f.k}">${esc(f.l)}</label><input id="f-${f.k}" maxlength="80" autocomplete="off" placeholder="${esc(f.ph)}" value="${esc(mine[f.k] || "")}">`).join("")}</div>
     <button class="confirm" data-act="fsave">Save my answers</button></div>`;
 }

@@ -49,7 +49,7 @@ body.hostv{background:#111}
 <div class="lights" id="lights" aria-hidden="true"></div>
 <main id="app" class="wrap"><p style="text-align:center;margin-top:3rem">Loading the North Pole...</p></main>
 <div class="toast" id="toast" role="status"></div>
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v38</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v39</div>
 <div id="boom" role="status" aria-live="polite"></div>
 
 <style>
@@ -111,7 +111,28 @@ body.hostv{background:#111}
 @keyframes wpulse{0%{transform:scale(1)}100%{transform:scale(1.07)}}
 @keyframes wfall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(110vh) rotate(720deg)}}
 @keyframes wpop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
-.globe-wrap{text-align:center;padding:6px 0 4px}
+.gstage{position:relative;display:inline-block}
+.grays{position:absolute;left:50%;top:38%;width:170%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.2);opacity:0;border-radius:50%;pointer-events:none;
+ background:repeating-conic-gradient(var(--rc) 0 9deg,transparent 9deg 22.5deg);-webkit-mask:radial-gradient(circle,#000 25%,transparent 70%);mask:radial-gradient(circle,#000 25%,transparent 70%);transition:opacity .5s,transform .8s cubic-bezier(.2,1.4,.4,1)}
+.grays.s{--rc:rgba(127,192,255,.55)}.grays.e{--rc:rgba(155,227,106,.55)}
+.globe-wrap.settle .grays{opacity:1;transform:translate(-50%,-50%) scale(1);animation:gspin 8s linear infinite}
+.gburst{position:absolute;left:50%;top:38%;width:0;height:0;pointer-events:none}
+.gburst i{position:absolute;width:10px;height:14px;border-radius:2px;opacity:0;transform:translate(-50%,-50%)}
+.globe-wrap.settle .gburst i{animation:gboom 1.2s cubic-bezier(.1,.8,.3,1) forwards}
+.globe{position:relative}
+.globe-wrap.hard:not(.settle) .gshk{animation:gshake2 .11s linear infinite alternate}
+.globe-wrap.settle .globe{animation:gflash .9s ease-out}
+.gcount{height:64px;line-height:64px;font:700 28px Fredoka,sans-serif;white-space:nowrap;color:var(--gold);text-shadow:0 0 18px rgba(255,215,120,.7)}
+.gcount.pop{animation:gpop .7s ease-out;font-size:58px}
+.globe-wrap.done .gcount{display:none}
+.globe-wrap.done .gteam{animation:gzoom .7s cubic-bezier(.2,1.6,.4,1),wpulse .6s ease-in-out .7s infinite alternate}
+@keyframes gshake2{0%{transform:rotate(-17deg) translate(-12px,-4px)}100%{transform:rotate(17deg) translate(12px,3px)}}
+@keyframes gspin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes gboom{0%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(400deg)}}
+@keyframes gflash{0%{filter:brightness(3) drop-shadow(0 0 40px #fff)}100%{filter:none}}
+@keyframes gpop{0%{transform:scale(2.4);opacity:0}40%{opacity:1}100%{transform:scale(1)}}
+@keyframes gzoom{0%{transform:scale(.2);opacity:0}100%{transform:scale(1);opacity:1}}
+.globe-wrap{text-align:center;padding:6px 0 4px;overflow:clip;margin:0 -16px;padding-left:16px;padding-right:16px}
 .globe-wrap .gtitle{font-family:"Mountains of Christmas",serif;font-weight:700;color:var(--gold);font-size:34px;line-height:1.1;margin-bottom:6px;transition:opacity .5s}
 .globe{width:min(78vw,300px);height:auto;overflow:visible}
 .globe .gshk{transform-origin:100px 220px;transform-box:view-box}
@@ -126,7 +147,7 @@ body.hostv{background:#111}
 .globe-wrap .greveal{max-height:0;overflow:hidden;opacity:0;transition:opacity .6s,max-height .6s}
 .globe-wrap.done .greveal{max-height:400px;opacity:1}
 .globe-wrap .gtitle{max-height:90px;overflow:hidden}.globe-wrap.done .gtitle{opacity:0;max-height:0;margin:0;transition:opacity .4s,max-height .6s}
-.globe-wrap.shake .gtap{display:none}
+.globe-wrap.shake .gtap{display:none}.globe-wrap:not(.shake) .gcount{display:none}
 .gteam{font-size:30px;font-weight:700;margin-top:6px;animation:wpulse .6s ease-in-out infinite alternate}
 .gteam.s{color:#7fc0ff}.gteam.e{color:#9be36a}
 .gsub{font-size:28px;margin:2px 0 6px}
@@ -661,6 +682,7 @@ function renderReveal(me) {
     return `<circle class="fk" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${2 + (i % 3)}" style="--dx:${((i*29)%40)-20}px;--dy:${((i*17)%40)-20}px;--py:${(162 - y - (i % 5) * 2).toFixed(0)}px;animation-delay:-${(i % 7) * 0.13}s"/>`; }).join("");
   app.innerHTML = `<div class="phone">${WIFI}<div class="globe-wrap" id="gw">
     <div class="gtitle">Which team are you on?</div>
+    <div class="gstage"><div class="grays ${me.team}"></div><div class="gburst">${Array.from({length:36},(_,i)=>{const a=i*10*Math.PI/180,d=120+(i%4)*40;return `<i style="--x:${(Math.cos(a)*d).toFixed(0)}px;--y:${(Math.sin(a)*d).toFixed(0)}px;background:${(blue?["#7fc0ff","#ffffff","#e3c27a","#2f86d6"]:["#9be36a","#ffffff","#e3c27a","#e24b4a"])[i%4]}"></i>`}).join("")}</div>
     <svg class="globe" viewBox="0 0 200 240" aria-hidden="true">
       <defs><clipPath id="gclip"><circle cx="100" cy="92" r="80"/></clipPath>
         <radialGradient id="gbg" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="${blue ? "#3f8fe0" : "#5fae2e"}"/><stop offset="1" stop-color="${blue ? "#0b2a55" : "#123d06"}"/></radialGradient></defs>
@@ -678,12 +700,18 @@ function renderReveal(me) {
         <path d="M52 50 Q70 26 100 20" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="6" stroke-linecap="round"/>
       </g>
     </svg>
+    </div><div class="gcount" id="gcount"></div>
     <div class="greveal"><div class="gteam ${me.team}">You're on Team ${TEAM[me.team]}!</div><div class="gsub">${blue ? "⛄❄️⛄" : "🧝🎄🧝"}</div>
       <button class="confirm" data-act="snnext">Next</button></div>
     <button class="btn ghost gtap" data-act="shake">Tap to shake ❄️</button>
   </div></div>`;
   const gw = document.getElementById("gw");
-  const go = () => { if (gw.classList.contains("shake")) return; gw.classList.add("shake"); setTimeout(() => gw.classList.add("settle"), 2600); setTimeout(() => gw.classList.add("done"), 3900); };
+  const gc = document.getElementById("gcount");
+  const go = () => { if (gw.classList.contains("shake")) return; gw.classList.add("shake"); gc.textContent = "Shaking...";
+    setTimeout(() => { gw.classList.add("hard"); gc.textContent = "Getting closer..."; }, 1500);
+    [["3",3000],["2",3700],["1",4400]].forEach(([t,ms]) => setTimeout(() => { gc.textContent = t; gc.classList.remove("pop"); void gc.offsetWidth; gc.classList.add("pop"); }, ms));
+    setTimeout(() => { gc.textContent = ""; gw.classList.add("settle"); try { navigator.vibrate && navigator.vibrate([80,40,160]); } catch(e) {} }, 5100);
+    setTimeout(() => gw.classList.add("done"), 6100); };
   gw.querySelector(".gtap").onclick = go;
   setTimeout(go, 1200);
 }
@@ -745,7 +773,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 38: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 39: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>

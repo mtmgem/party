@@ -18,6 +18,7 @@ h1,.title{font-family:"Mountains of Christmas",Fredoka,serif;font-weight:700;col
 .lights{position:relative;z-index:2}
 .lights i{position:relative;width:22px;height:34px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;margin-top:9px;background:var(--c);box-shadow:0 0 12px 4px var(--c),0 0 32px 12px var(--c);animation:tw 1.8s infinite alternate}
 .lights i::before{content:"";position:absolute;top:-9px;left:5px;width:12px;height:10px;border-radius:2px;background:#333}
+@media (max-width:600px){.lights{height:44px;background:linear-gradient(#2a2a2a,#2a2a2a) 0 7px/100% 2px no-repeat}.lights i:nth-child(even){display:none}.lights i{width:16px;height:24px;box-shadow:0 0 5px 1px var(--c),0 0 12px 3px var(--c)}.lights i::before{left:3px;width:10px;top:-8px}}
 @keyframes tw{0%{filter:brightness(1.35);opacity:1}100%{filter:brightness(.8);opacity:.7}}
 #scene{display:none}#scene svg{width:100%;height:100%;display:block}
 #stars{position:fixed;inset:0;pointer-events:none;z-index:0}
@@ -48,7 +49,7 @@ body.hostv{background:#111}
 <div class="lights" id="lights" aria-hidden="true"></div>
 <main id="app" class="wrap"><p style="text-align:center;margin-top:3rem">Loading the North Pole...</p></main>
 <div class="toast" id="toast" role="status"></div>
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v32</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v33</div>
 <div id="boom" role="status" aria-live="polite"></div>
 
 <style>
@@ -665,7 +666,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 32: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 33: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>

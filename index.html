@@ -49,7 +49,7 @@ body.hostv{background:#111}
 <div class="lights" id="lights" aria-hidden="true"></div>
 <main id="app" class="wrap"><p style="text-align:center;margin-top:3rem">Loading the North Pole...</p></main>
 <div class="toast" id="toast" role="status"></div>
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v36</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v37</div>
 <div id="boom" role="status" aria-live="polite"></div>
 
 <style>
@@ -111,6 +111,29 @@ body.hostv{background:#111}
 @keyframes wpulse{0%{transform:scale(1)}100%{transform:scale(1.07)}}
 @keyframes wfall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(110vh) rotate(720deg)}}
 @keyframes wpop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.globe-wrap{text-align:center;padding:6px 0 4px}
+.globe-wrap .gtitle{font-family:"Mountains of Christmas",serif;font-weight:700;color:var(--gold);font-size:34px;line-height:1.1;margin-bottom:6px;transition:opacity .5s}
+.globe{width:min(78vw,300px);height:auto;overflow:visible}
+.globe .gshk{transform-origin:100px 220px;transform-box:view-box}
+.globe-wrap.shake:not(.settle) .gshk{animation:gshake .26s ease-in-out infinite alternate}
+.globe .fk{transform-box:fill-box;transition:transform 1.3s cubic-bezier(.3,.7,.4,1),opacity 1.3s}
+.globe-wrap.shake:not(.settle) .fk{animation:gswirl .5s ease-in-out infinite alternate}
+.globe-wrap.settle .fk{transform:translateY(var(--py))}
+.globe .fog{opacity:1;transition:opacity 1.4s}
+.globe-wrap.settle .fog{opacity:0}
+.globe .gin{transform-box:fill-box;transform-origin:center;transform:scale(.7);transition:transform 1s cubic-bezier(.2,1.6,.4,1) .6s}
+.globe-wrap.settle .gin{transform:scale(1)}
+.globe-wrap .greveal{max-height:0;overflow:hidden;opacity:0;transition:opacity .6s,max-height .6s}
+.globe-wrap.done .greveal{max-height:400px;opacity:1}
+.globe-wrap .gtitle{max-height:90px;overflow:hidden}.globe-wrap.done .gtitle{opacity:0;max-height:0;margin:0;transition:opacity .4s,max-height .6s}
+.globe-wrap.shake .gtap{display:none}
+.gteam{font-size:30px;font-weight:700;margin-top:6px;animation:wpulse .6s ease-in-out infinite alternate}
+.gteam.s{color:#7fc0ff}.gteam.e{color:#9be36a}
+.gsub{font-size:28px;margin:2px 0 6px}
+.snin{width:100%;box-sizing:border-box;font:600 26px Fredoka,sans-serif;padding:12px 14px;border-radius:14px;border:3px solid var(--gold);background:#1b1b1b;color:#fff;text-align:center;margin-top:8px}
+.sncount{text-align:right;color:#aaa;font-size:15px;margin:4px 2px 8px}
+@keyframes gshake{0%{transform:rotate(-11deg) translateX(-8px)}100%{transform:rotate(11deg) translateX(8px)}}
+@keyframes gswirl{0%{transform:translate(0,0)}100%{transform:translate(var(--dx),var(--dy))}}
 .win{text-align:center;padding:30px 10px}
 .win h2{font-family:"Mountains of Christmas",serif;font-size:clamp(48px,8vw,96px);color:var(--gold);margin:0}
 #boom{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(10,22,48,.9);z-index:8;text-align:center;padding:20px}
@@ -572,7 +595,7 @@ function tvBox(qi, k) {
   const right = list.map(id => P.find(p => p.id === id)).filter(Boolean), v = S.won || qpts();
   return `<div class="qbox"><div class="tag">★ ${label} · Answer</div><div class="q">${esc(item.q)}</div>
     ${many ? `<div class="whoans">It's <b>${esc(item.c[item.a])}</b>! 🎉</div>` : `<div class="ch">${item.c.map((x,i) => `<div class="${i===item.a?"yes":"no"}" style="${cs(i,item)}">${esc(x)}</div>`).join("")}</div>`}
-    <div class="cnt"><span>⛄ +${right.filter(p=>p.team==="s").length*v}</span><span>🧝 +${right.filter(p=>p.team==="e").length*v}</span><span class="got">Got it: ${right.map(p => esc(p.name)).join(", ") || "nobody"}</span></div></div>`;
+    <div class="cnt"><span>⛄ +${right.filter(p=>p.team==="s").length*v}</span><span>🧝 +${right.filter(p=>p.team==="e").length*v}</span><span class="got">Got it: ${right.map(p => esc(dn(p))).join(", ") || "nobody"}</span></div></div>`;
 }
 function tvStage() {
   if (S.phase !== "win" && S.phase !== "idle" && Q[S.q] && q2ok())
@@ -592,7 +615,7 @@ function tvStage() {
   const right = (S.res||[]).map(id => P.find(p => p.id === id)).filter(Boolean);
   return `<div class="stage"><div class="tag">★ ${num} · Answer</div><div class="q">${esc(item.q)}</div>
     <div class="ch${item.c.length > 4 ? " many" : ""}">${item.c.map((x,i) => `<div class="${i===item.a?"yes":"no"}" style="${cs(i,item)}">${esc(x)}</div>`).join("")}</div>
-    <div class="cnt rv"><span>⛄ +${right.filter(p=>p.team==="s").length*(S.won||qpts())} Snowmen</span><span>🧝 +${right.filter(p=>p.team==="e").length*(S.won||qpts())} Elves</span><span class="got">Got it: ${right.map(p => esc(p.name)).join(", ") || "nobody"}</span></div><div class="nxt"></div></div>`;
+    <div class="cnt rv"><span>⛄ +${right.filter(p=>p.team==="s").length*(S.won||qpts())} Snowmen</span><span>🧝 +${right.filter(p=>p.team==="e").length*(S.won||qpts())} Elves</span><span class="got">Got it: ${right.map(p => esc(dn(p))).join(", ") || "nobody"}</span></div><div class="nxt"></div></div>`;
 }
 
 function fitTV() {
@@ -614,8 +637,60 @@ function renderTV() {
 }
 
 const psb = () => `<div class="psb"><div class="psbt">Scoreboard</div>${teamCard("s")}${teamCard("e")}</div>`;
+
+const dn = p => (p && (p.sn || p.name)) || "";
+let rvFor = "", rvStage = "";
+function renderReveal(me) {
+  const k = me.id + ":" + rvStage;
+  if (rvFor === k) return;
+  rvFor = k; formFor = null;
+  const blue = me.team === "s";
+  if (rvStage === "name") {
+    app.innerHTML = `<div class="phone">${WIFI}<div class="me">${charFor(me,76)}<div><div class="n">${esc(dn(me))}</div><span class="chip" style="${blue ? "background:#185fa5;color:#e6f1fb" : "background:#3b6d11;color:#eaf3de"}">Team ${TEAM[me.team]}</span></div></div>
+      <div class="big"><b>Pick a screen name</b>This is what everyone sees on the TV. 10 characters or less.</div>
+      <input id="snin" class="snin" maxlength="10" autocomplete="off" autocapitalize="words" placeholder="${esc(me.name.slice(0,10))}" value="">
+      <div class="sncount" id="sncnt">0 / 10</div>
+      <button class="confirm" data-act="snsave">Save my name</button></div>`;
+    const inp = document.getElementById("snin"), c = document.getElementById("sncnt");
+    inp.oninput = () => { c.textContent = inp.value.length + " / 10"; };
+    return;
+  }
+  const look = lookOf(me), inner = me.team === "s" ? snowChar(look, me.face) : elfChar(look, me.face, me.hr, me.hat, me.sk, me.beard, me.hair);
+  const fl = Array.from({length: 46}, (_, i) => { const a = (i * 137.5) % 360, r = 12 + (i * 23) % 62, x = 100 + r * Math.cos(a * Math.PI / 180), y = 92 + r * Math.sin(a * Math.PI / 180);
+    return `<circle class="fk" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${2 + (i % 3)}" style="--dx:${((i*29)%40)-20}px;--dy:${((i*17)%40)-20}px;--py:${(162 - y - (i % 5) * 2).toFixed(0)}px;animation-delay:-${(i % 7) * 0.13}s"/>`; }).join("");
+  app.innerHTML = `<div class="phone">${WIFI}<div class="globe-wrap" id="gw">
+    <div class="gtitle">Which team are you on?</div>
+    <svg class="globe" viewBox="0 0 200 240" aria-hidden="true">
+      <defs><clipPath id="gclip"><circle cx="100" cy="92" r="80"/></clipPath>
+        <radialGradient id="gbg" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="${blue ? "#3f8fe0" : "#5fae2e"}"/><stop offset="1" stop-color="${blue ? "#0b2a55" : "#123d06"}"/></radialGradient></defs>
+      <g class="gshk">
+        <path d="M40 160 L160 160 L176 222 Q100 236 24 222 Z" fill="#6b2a12" stroke="#C9A45C" stroke-width="4"/>
+        <rect x="62" y="186" width="76" height="22" rx="5" fill="#C9A45C"/><text x="100" y="202" text-anchor="middle" font-size="13" font-weight="700" fill="#3a1a08" font-family="Fredoka,sans-serif">${esc(me.name.slice(0,12))}</text>
+        <g clip-path="url(#gclip)">
+          <circle cx="100" cy="92" r="80" fill="url(#gbg)"/>
+          <ellipse cx="100" cy="168" rx="80" ry="22" fill="#fff"/>
+          <svg class="gin" x="45" y="36" width="110" height="114" viewBox="0 0 100 104">${inner}</svg>
+          <circle class="fog" cx="100" cy="92" r="80" fill="#f4f8ff"/>
+          <g fill="#fff" stroke="#cfdcef" stroke-width=".6">${fl}</g>
+        </g>
+        <circle cx="100" cy="92" r="80" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="4"/>
+        <path d="M52 50 Q70 26 100 20" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="6" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <div class="greveal"><div class="gteam ${me.team}">You're on Team ${TEAM[me.team]}!</div><div class="gsub">${blue ? "⛄❄️⛄" : "🧝🎄🧝"}</div>
+      <button class="confirm" data-act="snnext">Next</button></div>
+    <button class="btn ghost gtap" data-act="shake">Tap to shake ❄️</button>
+  </div></div>`;
+  const gw = document.getElementById("gw");
+  const go = () => { if (gw.classList.contains("shake")) return; gw.classList.add("shake"); setTimeout(() => gw.classList.add("settle"), 2600); setTimeout(() => gw.classList.add("done"), 3900); };
+  gw.querySelector(".gtap").onclick = go;
+  setTimeout(go, 1200);
+}
+
 function renderPlay() {
   const me = P.find(p => p.id === pid);
+  if (me && !me.sn) { renderReveal(me); return; }
+  rvFor = "";
   if (!me) {
     if (!loaded.p) { app.innerHTML = `<div class="phone">${WIFI}<div class="big"><b>Connecting...</b></div></div>`; return; }
     const grp = t => P.filter(p => p.team === t).sort((a,b) => a.name.localeCompare(b.name)).map(p => `<button class="who ${t}" data-act="me" data-id="${esc(p.id)}">${charFor(p,44)}<span>${esc(p.name)}</span></button>`).join("");
@@ -664,11 +739,11 @@ function renderPlay() {
     body = `<div class="qc"><div class="q">${esc(item.q)}</div><div style="margin-top:8px">Answer: <b>${esc(item.c[item.a])}</b></div></div>
       <div class="big"><b style="${ok ? "font-size:48px;color:#7dff6a" : ""}">${ok ? "Correct! 🎉" : (mine ? "Wrong" : "You missed this one")}</b>${ok ? `+${S.won||qpts()} points for the ${TEAM[me.team]}` : ""}</div>${psb()}`;
   } else body = `<div class="big"><b>You're in!</b>Hang tight. When it's quiz time, the question will show up right here.</div>`;
-  app.innerHTML = `<div class="phone">${WIFI}<div class="me">${charFor(me,76)}<div><div class="n">${esc(me.name)}</div><span class="chip" style="${chip}">Team ${TEAM[me.team]}</span></div></div><div class="mini"><span class="s">⛄ Snowmen <b>${tot("s")}</b></span><span class="e">🧝 Elves <b>${tot("e")}</b></span></div>${body}</div>`;
+  app.innerHTML = `<div class="phone">${WIFI}<div class="me">${charFor(me,76)}<div><div class="n">${esc(dn(me))}</div><span class="chip" style="${chip}">Team ${TEAM[me.team]}</span></div></div><div class="mini"><span class="s">⛄ Snowmen <b>${tot("s")}</b></span><span class="e">🧝 Elves <b>${tot("e")}</b></span></div>${body}</div>`;
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 36: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 37: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>
@@ -754,15 +829,18 @@ function renderHost() {
   document.getElementById("hscore").textContent = `Score: Snowmen ${tot("s")}, Elves ${tot("e")}`;
   renderIntake();
   document.getElementById("hplist").innerHTML = P.slice().sort((a,b)=>a.team.localeCompare(b.team)||a.name.localeCompare(b.name)).map(p => `<div class="prow">
-    <span class="dot" style="background:${p.team==="s"?"#378add":"#97c459"}"></span><span class="nm">${esc(p.name)} · ${p.pts||0}</span>
+    <span class="dot" style="background:${p.team==="s"?"#378add":"#97c459"}"></span><span class="nm">${esc(p.name)}${p.sn ? ` (${esc(p.sn)})` : ""} · ${p.pts||0}</span>
     <button class="btn sm ghost" data-act="copylink" data-id="${esc(p.id)}">Copy link</button>
     <button class="btn sm ghost" data-act="copyflink" data-id="${esc(p.id)}">Form link</button>
+    ${p.sn ? `<button class="btn sm ghost" data-act="snclear" data-id="${esc(p.id)}" title="Make them pick a new screen name">Redo name</button>` : ""}
     <a href="${esc(linkFor(p.id))}" target="_blank" rel="noopener">Open</a>
     <button class="btn sm ghost" data-act="del" data-id="${esc(p.id)}" aria-label="Remove ${esc(p.name)}">✕</button></div>`).join("") || `<p class="info">No guests yet.</p>`;
 }
 
 function renderForm() {
   const me = P.find(p => p.id === pid);
+  if (me && !me.sn) { renderReveal(me); return; }
+  if (rvFor) { rvFor = ""; formFor = null; }
   if (!me) {
     formFor = null;
     if (!loaded.p) { app.innerHTML = `<div class="phone">${WIFI}<div class="big"><b>Connecting...</b></div></div>`; return; }
@@ -773,7 +851,7 @@ function renderForm() {
   if (formFor === key) return;
   formFor = key;
   const mine = (I.find(x => x.pid === me.id) || {}).a || {};
-  const head = `<div class="me">${charFor(me,76)}<div><div class="n">${esc(me.name)}</div><span class="chip" style="${me.team === "s" ? "background:#185fa5;color:#e6f1fb" : "background:#3b6d11;color:#eaf3de"}">Team ${TEAM[me.team]}</span></div></div>`;
+  const head = `<div class="me">${charFor(me,76)}<div><div class="n">${esc(dn(me))}</div><span class="chip" style="${me.team === "s" ? "background:#185fa5;color:#e6f1fb" : "background:#3b6d11;color:#eaf3de"}">Team ${TEAM[me.team]}</span></div></div>`;
   if (formDone) { app.innerHTML = `<div class="phone">${WIFI}${head}<div class="big"><b>Thanks! 🎄</b>Your answers might show up in the party quiz. Don't tell anyone what you wrote!</div><button class="btn ghost" data-act="fedit">Change my answers</button></div>`; return; }
   app.innerHTML = `<div class="phone">${WIFI}${head}<div class="qc"><div class="q" style="font-size:22px">Answer what you like. Skip any you don't. Short answers work best.</div></div>
     <div class="fq">${FQ.map(f => `<label for="f-${f.k}">${esc(f.l)}</label><input id="f-${f.k}" maxlength="80" autocomplete="off" placeholder="${esc(f.ph)}" value="${esc(mine[f.k] || "")}">`).join("")}</div>
@@ -838,7 +916,7 @@ function winOverlay() {
   const cols = ["#e3c27a","#e24b4a","#ffffff","#43a047","#2f86d6","#f2b632"];
   const conf = Array.from({length: 90}, (_, i) => `<i style="left:${(i*37)%100}%;background:${cols[i%6]};animation-duration:${2.2+((i*13)%20)/10}s;animation-delay:-${(i*7)%30/10}s;width:${8+(i%3)*4}px;height:${12+(i%4)*4}px"></i>`).join("");
   el.innerHTML = `<div class="conf">${conf}</div><div class="wbox"><div class="wt">🎉 ${TEAM[W]} win! 🎉</div>
-    <div class="crew">${crew.map((p,i) => `<div class="fb" style="animation-delay:${(i%4)*0.12}s"><div class="jmp" style="animation-delay:${(i%4)*0.12}s">${fullBody(p)}</div><div class="fn">${esc(p.name)}</div></div>`).join("")}</div>
+    <div class="crew">${crew.map((p,i) => `<div class="fb" style="animation-delay:${(i%4)*0.12}s"><div class="jmp" style="animation-delay:${(i%4)*0.12}s">${fullBody(p)}</div><div class="fn">${esc(dn(p))}</div></div>`).join("")}</div>
     <div class="ws">First to ${GOAL}! 🏆</div>${view === "play" ? `<button class="btn ghost" data-act="wshut" style="margin-top:12px">Close</button>` : ""}</div>`;
   const b = el.querySelector("[data-act=wshut]"); if (b) b.onclick = () => { winShut = key; winOverlay(); };
 }
@@ -986,6 +1064,20 @@ document.addEventListener("click", async e => {
     b.disabled = true; b.textContent = "Locking in...";
     if (!(await write(`answers/${pick.q}-${pid}`, {pid, q:pick.q, c:pick.i}))) render();
     return;
+  }
+  if (act === "snnext") { rvStage = "name"; render(); return; }
+  if (act === "shake") return;
+  if (act === "snsave") {
+    const me = P.find(p => p.id === pid); if (!me) return;
+    const v = (document.getElementById("snin").value || "").trim().replace(/\s+/g, " ").slice(0, 10);
+    if (!v) { toast("Type a screen name"); return; }
+    if (P.some(p => p.id !== me.id && dn(p).toLowerCase() === v.toLowerCase())) { toast("Someone already has that name. Try another!"); return; }
+    if (await write("players/" + me.id, {sn: v}, "upd")) { try { await db.doc("backup/" + me.id).update({sn: v}); } catch(e) {} me.sn = v; rvStage = ""; rvFor = ""; formFor = null; toast("Nice to meet you, " + v + "!"); render(); }
+    return;
+  }
+  if (act === "snclear") {
+    const id = b.dataset.id; await write("players/" + id, {sn: ""}, "upd"); try { await db.doc("backup/" + id).update({sn: ""}); } catch(e) {}
+    toast("They'll pick a new screen name next time they open their link"); return;
   }
   if (act === "fedit") { formDone = false; formFor = null; render(); return; }
   if (act === "copytext" || act === "copylink" || act === "copyform" || act === "copyflink") {

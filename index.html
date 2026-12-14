@@ -422,9 +422,10 @@ function elfHat(e, st) {
 }
 function elfChar(k, f, hr, hat, sk, beard, hair) {
   const e = {...EL[k % EL.length], ...(hr ? {hr} : {}), ...(hat ? {hat} : {}), ...(sk ? {sk} : {}), ...(beard ? {beard} : {}), ...(hair ? {hair} : {})}, st = `stroke="${CO}" stroke-width="2.5" stroke-linejoin="round"`;
-  let out = `<path d="M26 62 L7 46 L29 55 Z" fill="${e.sk}" ${st}/><path d="M74 62 L93 46 L71 55 Z" fill="${e.sk}" ${st}/>`;
+  let out = `<path d="M28 66 Q12 58 1 37 Q18 46 31 53 Z" fill="${e.sk}" ${st}/><path d="M26 60 Q15 54 8 44 Q19 50 28 55 Z" fill="#f09595"/><path d="M72 66 Q88 58 99 37 Q82 46 69 53 Z" fill="${e.sk}" ${st}/><path d="M74 60 Q85 54 92 44 Q81 50 72 55 Z" fill="#f09595"/>`;
   if (e.hair === "tails") out += `<circle cx="22" cy="74" r="7" fill="${e.hr}" ${st}/><circle cx="78" cy="74" r="7" fill="${e.hr}" ${st}/>`;
   out += `<circle cx="50" cy="63" r="27" fill="${e.sk}" stroke="${CO}" stroke-width="3"/>`;
+  out += `<path d="M15 85 Q50 97 85 85 L88 91 L80 103.5 L71 95 L62 103.5 L54 96 L46 96 L38 103.5 L29 95 L20 103.5 L12 91 Z" fill="#e24b4a" ${st}/>`;
   if (e.beard) out += `<path d="M24 60 Q23 93 50 96 Q77 93 76 60 Q73 71 64 72 Q50 66 36 72 Q27 71 24 60 Z" fill="${e.beard}" ${st}/>`;
   if (e.hair === "bangs") out += `<path d="M26 57 Q33 46 41 54 Q47 45 55 53 Q63 45 74 57 L74 50 L26 50 Z" fill="${e.hr}" ${st}/>`;
   out += face(Number.isInteger(f) ? f : k + 3);
@@ -642,7 +643,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 20: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 21: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>

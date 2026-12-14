@@ -48,6 +48,7 @@ body.hostv{background:#111}
 <div class="lights" id="lights" aria-hidden="true"></div>
 <main id="app" class="wrap"><p style="text-align:center;margin-top:3rem">Loading the North Pole...</p></main>
 <div class="toast" id="toast" role="status"></div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v27</div>
 <div id="boom" role="status" aria-live="polite"></div>
 
 <style>
@@ -643,7 +644,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 26: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 27: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>
@@ -951,8 +952,9 @@ document.addEventListener("click", async e => {
         if (!CQ.some(c => c.sample)) { CQ = CQ.concat([{id:"sample1", q:"Who has been to Iceland?", who:true, ans:"Steve", at:Date.now(), src:"sample:1", sample:true}, {id:"sample2", q:"Whose favorite Christmas movie is Elf?", who:true, ans:"Lulu", at:Date.now()+1, src:"sample:2", sample:true}]); rebuildQ(); }
       }
       for (const p of P) if (p.pts) await write("players/" + p.id, {pts:0}, "upd");
-      for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del");
-      A = [];
+      try { const all = await db.collection("answers").get(); for (const d of all.docs) await d.ref.delete(); } catch(err) { for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del"); }
+      try { const ps = await db.collection("players").get(); for (const d of ps.docs) if (d.data().pts) await d.ref.update({pts: 0}); } catch(err) {}
+      A = []; pick = {q:-1, i:-1};
       const keep = {}; for (const k of ["showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1"]) if (S[k] !== undefined) keep[k] = S[k];
       S = {...DEF, ...keep, sq: [], practice: true}; await write("game/state", S);
       await sendNext(); toast("Practice started: 20 minutes. Everyone else answers when Chelsea does.");

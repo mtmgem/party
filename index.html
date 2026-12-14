@@ -41,6 +41,7 @@ body.hostv{background:#111}
 .btn.fbwork{opacity:.75}.btn.fbok{background:#2e7d32!important;color:#fff!important;border-color:#7dff6a!important;animation:fbpop .35s}.btn.fbno{background:#8a2a2a!important;color:#fff!important;border-color:#ff9a9a!important;animation:fbpop .35s}@keyframes fbpop{0%{transform:scale(.94)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
 #hostBack{position:fixed;top:calc(env(safe-area-inset-top) + 8px);left:10px;z-index:99999;background:rgba(0,0,0,.8);color:var(--gold);border:2px solid var(--gold);border-radius:999px;padding:8px 14px;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.5)}
 .confirm.lockin{background:#2e7d32!important;border-color:#7dff6a!important;color:#fff!important;animation:lkglow 1.6s ease-in-out infinite}@keyframes lkglow{0%,100%{box-shadow:0 0 0 2px #4cff6a,0 0 14px rgba(76,255,106,.6)}50%{box-shadow:0 0 0 3px #4cff6a,0 0 30px rgba(76,255,106,1),0 0 50px rgba(76,255,106,.45)}}@media (prefers-reduced-motion:reduce){.confirm.lockin{animation:none}}
+.pasrow{display:flex;align-items:center;gap:8px;margin:0 0 12px}.pasrow label{margin:0;white-space:nowrap}.pasrow select{flex:1;min-width:0}.pasrow .btn.sm{background:var(--gold);color:#000;border-color:var(--gold);font-weight:700;text-decoration:none;padding:10px 16px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--r);color:#fff;padding:10px 16px;border-radius:12px;border:2px solid var(--gold);display:none;z-index:9}
 </style>
 </head>
@@ -1798,8 +1799,9 @@ function buildHost() {
       <p class="info">On the TV computer, click anywhere on the scoreboard once after opening it. Browsers need one click before they'll play sound.</p>
       <a class="btn" href="#tv" style="text-align:center;text-decoration:none">Open TV scoreboard</a>
       <button class="btn ghost" data-act="reset" id="hreset">Reset game to 0</button></div>
-    <div class="card"><h2>Practice run</h2><p class="info">Play as Chelsea on your phone. These buttons answer for everyone else so you can watch the TV react.</p>
-      <button class="btn" data-act="pstart" style="background:#2e7d32">1. Start a fresh practice game</button><p class="info" style="margin:-4px 0 10px">Scores reset to 0. When Chelsea answers a question, everyone else answers it too.</p>
+    <div class="card"><h2>Practice run</h2><p class="info">Pick who you're playing as. Everyone else answers for you automatically, so you're always the last one to answer and can watch the TV react.</p>
+      <div class="pasrow"><label class="info" for="pas">Play as</label><select id="pas" aria-label="Play as"></select><a class="btn sm" id="pasgo" href="#">Play</a></div>
+      <button class="btn" data-act="pstart" style="background:#2e7d32">1. Start a fresh practice game</button><p class="info" style="margin:-4px 0 10px">Scores reset to 0. As soon as a question goes up, everyone else answers it, and you answer last.</p>
       <button class="btn ghost" data-act="psim" data-k="1">2. Everyone else answers the trivia question</button>
       <button class="btn ghost" data-act="psim" data-k="2">3. Everyone else answers the "Who" question</button>
       <button class="btn ghost" data-act="pclear">Done practicing: clear it all</button></div>
@@ -1822,6 +1824,7 @@ function buildHost() {
       <div class="row2"><button class="btn" data-act="sched">Save schedule</button><button class="btn ghost" data-act="unsched">Clear schedule</button></div></div>
   </div>`;
   document.getElementById("addf").addEventListener("submit", addPlayer);
+  document.getElementById("pas").addEventListener("change", e => { setState({pAs: e.target.value}); const pg = document.getElementById("pasgo"); if (pg) pg.href = linkFor(e.target.value).replace("#", "?host=1#"); toast("Playing as " + e.target.selectedOptions[0].textContent); });
   document.getElementById("dur").addEventListener("change", e => setState({dur: Number(e.target.value)}));
   document.getElementById("qp").addEventListener("change", e => { const v = Math.max(1, Math.min(100, Math.round(Number(e.target.value)) || 1)); setState({pts: v}); toast(`Right answers now worth ${v} points`); });
   document.getElementById("lp").addEventListener("change", e => { const v = Math.max(1, Math.min(200, Math.round(Number(e.target.value)) || 1)); setState({livePts: v}); toast(`Live challenges now worth ${v} points`); });
@@ -1854,6 +1857,9 @@ function renderHost() {
   document.getElementById("hsndb").textContent = on ? "Turn chime off" : "Turn chime on";
   document.getElementById("hscore").textContent = `Score: Snowmen ${tot("s")}, Elves ${tot("e")}`;
   renderIntake();
+  const pas = document.getElementById("pas"), me = S.pAs || "chel01";
+  if (pas && document.activeElement !== pas) { pas.innerHTML = P.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(p => `<option value="${esc(p.id)}"${p.id === me ? " selected" : ""}>${esc(p.name)} (${p.team === "s" ? "Snowmen" : "Elves"})</option>`).join(""); }
+  const pg = document.getElementById("pasgo"); if (pg) pg.href = linkFor(me).replace("#", "?host=1#");
   document.getElementById("hplist").innerHTML = P.slice().sort((a,b)=>a.team.localeCompare(b.team)||a.name.localeCompare(b.name)).map(p => `<div class="prow">
     <div class="ptop"><span class="dot" style="background:${p.team==="s"?"#378add":"#97c459"}"></span><span class="nm">${esc(p.name)}${p.sn ? ` <small>(${esc(p.sn)})</small>` : ""}</span><span class="pp">${p.pts||0} pts</span></div>
     <div class="pbtns"><button class="btn sm pinv" data-act="copylink" data-id="${esc(p.id)}">Invite</button><button class="btn sm ghost" data-act="copyflink" data-id="${esc(p.id)}">Questionnaire</button></div>
@@ -2057,12 +2063,14 @@ setInterval(() => {
     el.textContent = waiting ? (S.nextAt > Date.now() ? `⏰ ${nl} in ${mmss(S.nextAt - Date.now())}` : `⏰ ${nl} coming up!`) : "";
   });
   if (waiting && Date.now() >= S.nextAt && view === "tv" && S.autoNext !== false && Q[upNext()] && !sentFor[S.nextAt]) { sentFor[S.nextAt] = true; sendNext(); }
-  if (S.practice && S.phase === "question" && view === "tv") for (const qi of [S.q, S.q2]) {
-    const key = "pa" + S.asked + "-" + qi, item = Q[qi];
-    if (!item || allIn_t[key] || !A.some(a => a.q === qi && a.pid === "chel01")) continue;
+  if (S.practice && S.phase === "question" && (view === "tv" || view === "host")) for (const qi of [S.q, S.q2]) {
+    const me = S.pAs || "chel01", key = "pa" + S.asked + "-" + qi, item = Q[qi];
+    if (!item || allIn_t[key]) continue;
     allIn_t[key] = true;
-    (async () => { for (const p of P) { if (p.id === "chel01" || A.some(a => a.q === qi && a.pid === p.id)) continue;
-      const c = Math.random() < 0.64 ? item.a : (item.a + 1 + Math.floor(Math.random() * (item.c.length - 1))) % item.c.length;
+    (async () => { for (const p of P) { if (p.id === me || A.some(a => a.q === qi && a.pid === p.id)) continue;
+      await asleep(150 + Math.random() * 350); if (S.phase !== "question" || A.some(a => a.q === qi && a.pid === p.id)) continue;
+      let h = 7; for (const ch of p.id + ":" + qi + ":" + S.asked) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+      const c = (h % 100) < 64 ? item.a : (item.a + 1 + (h >>> 8) % (item.c.length - 1)) % item.c.length;
       await write(`answers/${qi}-${p.id}`, {pid: p.id, q: qi, c}); } })();
   }
   if (S.phase === "question" && view === "tv" && S.auto !== false && P.length > 0) for (const k of [1, 2]) {
@@ -2162,17 +2170,17 @@ document.addEventListener("click", async e => {
       try { const all = await db.collection("answers").get(); for (const d of all.docs) await d.ref.delete(); } catch(err) { for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del"); }
       try { const ps = await db.collection("players").get(); for (const d of ps.docs) if (d.data().pts) await d.ref.update({pts: 0}); } catch(err) {}
       A = []; pick = {q:-1, i:-1};
-      const keep = {}; for (const k of ["showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1"]) if (S[k] !== undefined) keep[k] = S[k];
+      const keep = {}; for (const k of ["showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs"]) if (S[k] !== undefined) keep[k] = S[k];
       const pool = [...Array(BASEQ.length).keys()].filter(i => i !== 0 && i !== 5), startQ = pool[Math.floor(Math.random() * pool.length)];
       S = {...DEF, ...keep, sq: [], practice: true, nextQ: startQ}; await write("game/state", S);
-      await sendNext(); toast("Practice started: 20 minutes. Everyone else answers when Chelsea does.");
+      await sendNext(); toast(`Practice started. Play as ${(P.find(p => p.id === (S.pAs || "chel01")) || {}).name || "your guest"}.`);
     } else if (act === "psim") {
       const k = Number(b.dataset.k), qi = k === 1 ? S.q : S.q2;
       if (S.phase !== "question" || !Q[qi]) { b.dataset.fail = "1"; toast(k === 2 ? "No Who question in this round" : "Start a practice game first"); }
       else {
         const item = Q[qi]; let n = 0;
         for (const p of P) {
-          if (p.id === "chel01" || A.some(a => a.q === qi && a.pid === p.id)) continue;
+          if (p.id === (S.pAs || "chel01") || A.some(a => a.q === qi && a.pid === p.id)) continue;
           const c = Math.random() < 0.6 ? item.a : (item.a + 1 + Math.floor(Math.random() * (item.c.length - 1))) % item.c.length;
           await write(`answers/${qi}-${p.id}`, {pid: p.id, q: qi, c}); n++;
         }
@@ -2183,7 +2191,7 @@ document.addEventListener("click", async e => {
       for (const c of CQ.filter(c => c.sample)) await write("cq/" + c.id, null, "del");
       for (const p of P) if (p.pts) await write("players/" + p.id, {pts:0}, "upd");
       for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del");
-      const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1"]) if (S[k] !== undefined) keep[k] = S[k];
+      const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs"]) if (S[k] !== undefined) keep[k] = S[k];
       S = {...DEF, ...keep}; await write("game/state", S);
       b.dataset.sure = ""; b.textContent = "Done practicing: clear it all"; toast("Practice cleared. Scores are back to 0.");
     } else if (act === "next") {
@@ -2242,7 +2250,7 @@ document.addEventListener("click", async e => {
       if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Tap again to reset everything to 0"; busy = false; return; }
       for (const p of P) if (p.pts) await write("players/" + p.id, {pts:0}, "upd");
       for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del");
-      const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1"]) if (S[k] !== undefined) keep[k] = S[k];
+      const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs"]) if (S[k] !== undefined) keep[k] = S[k];
       const s0 = (keep.sq || [])[0]; if (s0 && s0 > Date.now()) keep.nextAt = s0;
       await write("game/state", {...DEF, ...keep});
       toast("Game reset. Your settings and schedule were kept.");

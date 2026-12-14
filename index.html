@@ -429,7 +429,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v74</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v75</div>
 <script>
 (function(){
   try {
@@ -1464,54 +1464,62 @@ function zone(a, kind) {
   if (kind === "edge") { const x = Math.random() < .5 ? own.left - a.w * .5 : own.right - a.w * .5; return [x, arnd(own.top, own.bottom - a.h)]; }
   return [arnd(Math.max(10, own.left - 60), Math.min(W - a.w - 10, own.right - a.w + 60)), arnd(Math.max(10, own.top - a.h * .5), H - a.h * 1.3)];
 }
-const TAUNTS = ["Got you!", "Missed me!", "Ha! Right in the hat!", "Is that all you've got?", "Ow! Cold!", "Take that!", "No fair!", "Nice shot!", "You throw like a reindeer!", "Incoming!"];
-async function brawl(S1, S2, opt) {
-  const all = S1.concat(S2), end = Date.now() + (opt.ms || 16000);
-  await Promise.all(all.map(async a => {
-    const foes = a.p.team === "s" ? S2 : S1; if (!foes.length) return;
-    let k = 0;
-    while (Date.now() < end) {
-      const [x, y] = zone(a, typeof opt.zone === "function" ? opt.zone(a, k) : opt.zone);
-      await a.to(x, y, arnd(...(opt.move || [700, 1400])), opt.mode || "run");
-      const n = Math.random() < .4 ? 2 : 1;
-      for (let i = 0; i < n && Date.now() < end; i++) { await throwAt(a, apick(foes), {arc: opt.arc ? arnd(...opt.arc) : arnd(60, 180), hit: opt.hit ?? .6}); await asleep(arnd(150, 450)); }
-      if (Math.random() < .08) a.say(apick(TAUNTS), 2600);
-      await asleep(arnd(...(opt.pause || [200, 900]))); k++;
-    }
-  }));
-}
-const FIGHTS = {
-  async scramble(S1, S2) { await brawl(S1, S2, {zone: "own", ms: 17000}); },
-  async freeforall(S1, S2) { await brawl(S1, S2, {zone: "any", ms: 17000, move: [900, 1600]}); },
-  async highground(S1, S2) { await brawl(S1, S2, {zone: (a, k) => (k % 2 ? "own" : "high"), ms: 18000, mode: "hop", arc: [20, 120]}); },
-  async hiding(S1, S2) { await brawl(S1, S2, {zone: (a, k) => (k % 3 === 2 ? "own" : "edge"), ms: 17000, hit: .45, pause: [500, 1400]}); },
-  async frenzy(S1, S2) { await brawl(S1, S2, {zone: "own", ms: 13000, move: [400, 800], pause: [50, 250], hit: .7}); },
-  async storm(S1, S2) { const all = S1.concat(S2); const sky = (async () => { for (let i = 0; i < 40; i++) { const t = apick(all); afly("⚪", arnd(0, innerWidth), -40, t.cx() + arnd(-40, 40), t.cy(), 1200, 0, 26, false).then(() => { if (Math.random() < .4) hitOn(t); }); await asleep(300); } })(); await Promise.all([sky, brawl(S1, S2, {zone: "any", ms: 15000})]); },
-  async giant(S1, S2) { const roller = apick(S1.concat(S2)), foes = roller.p.team === "s" ? S2 : S1;
-    const side = brawl(S1.filter(a => a !== roller), S2.filter(a => a !== roller), {zone: "own", ms: 16000});
-    const big = (async () => { await asleep(arnd(2500, 5000)); const y = innerHeight - roller.h * 1.3; await roller.to(roller.x, y, 900, "hop"); const g = document.createElement("div"); g.className = "afx mount"; g.innerHTML = SBALL; g.style.fontSize = "40px"; actLayer().appendChild(g);
-      const dir = roller.x < innerWidth / 2 ? 1 : -1, tx = dir > 0 ? innerWidth - 200 : 120;
-      g.animate([{transform: `translate(${roller.x + dir * 90}px,${y + roller.h * .4}px) scale(1)`}, {transform: `translate(${tx}px,${y - 40}px) scale(4)`}], {duration: 5000, fill: "forwards"});
-      roller.say("Biggest snowball ever!", 3000); await roller.to(tx - dir * 150, y, 5000); await asleep(300); g.remove(); afx("💥", tx + 60, y, "big", 1500); for (let i = 0; i < 25; i++) afly("❄️", tx + 60, y, arnd(0, innerWidth), arnd(0, innerHeight), 1300, 200, 22); foes.forEach(a => setTimeout(() => hitOn(a), arnd(300, 1000))); })();
-    await Promise.all([side, big]); },
-  async sneaky(S1, S2) { const att = Math.random() < .5 ? S1 : S2, def = att === S1 ? S2 : S1;
-    att.forEach(a => a.pose("tiptoe")); await Promise.all(att.map(async a => { const t = apick(def); await a.to(t.cx() + (att === S1 ? -arnd(80, 160) : arnd(40, 120)), t.y + arnd(-30, 30), arnd(3000, 4500), "walk"); a.pose("tiptoe", false); await throwAt(a, t, {arc: 30, hit: 1}); }));
-    await brawl(S1, S2, {zone: "own", ms: 13000}); },
+const TAUNTS = ["You throw like a reindeer!", "Missed me!", "Ha! Missed again!", "Got you!", "Right in the hat!", "Is that all you've got?", "Ow! That's cold!", "Take that!", "No fair!", "Nice shot... NOT!", "My grandma throws harder!", "Brrr! Down my shirt!", "You'll never catch me!", "Bullseye!", "Who taught you to throw?!", "That one had ice in it!", "Duck!", "Incoming!", "I'm made of snow, that doesn't hurt!", "You call that a snowball?", "Revenge!", "Hey, watch the face!", "Too slow!", "That's for last round!"];
+const S_TAUNTS = ["Snowmen never melt under pressure!", "Carrot nose power!", "Snow is OUR thing!"], E_TAUNTS = ["Elves are faster!", "Pointy ears, perfect aim!", "Santa trained us for this!"];
+const OPENERS = ["Hey! Think fast!", "Heads up!", "Oops... my hand slipped!", "Catch!", "Psst... over here!"];
+const ANSWERS = ["HEY! Who threw that?!", "Oh, it's ON now!", "You did NOT just do that!", "Ohhh, you're gonna get it!", "That's it, you asked for it!"];
+const JOINS = ["I'm in!", "Snowball fight!!", "Save some for me!", "Wait for me!", "Get 'em!", "Cover me!", "Nobody hits my teammate!"];
+function spotTarget(p) { const sp = spotOf(p.id); if (!sp) return null; const r = aR(sp);
+  return {p, x: r.left, y: r.top, w: r.width, h: r.height, cx: () => r.left + r.width / 2, cy: () => r.top + r.height / 2, pose(c, on = true) { if (c === "shake" && on) sp.animate([{transform: "translateX(-6px) rotate(-6deg)"}, {transform: "translateX(6px) rotate(6deg)"}, {transform: "none"}], {duration: 400}); }}; }
+const STYLES = {
+  scramble: {zone: "own"}, freeforall: {zone: "any", move: [900, 1600]}, highground: {zone: (a, k) => (k % 2 ? "own" : "high"), mode: "hop", arc: [20, 120]},
+  hiding: {zone: (a, k) => (k % 3 === 2 ? "own" : "edge"), hit: .45}, frenzy: {zone: "own", move: [400, 800], fast: true}, storm: {zone: "any", special: "storm"}, giant: {zone: "own", special: "giant"},
 };
 async function snowballFight(force) {
   ACT.fight = true;
   for (let i = 0; i < 60 && ACT.busy.size; i++) await asleep(500);
-  const free = P.filter(p => !ACT.busy.has(p.id) && spotOf(p.id));
-  if (free.length < 2 || view !== "tv") { ACT.fight = false; return; }
-  const mk = async p => { await asleep(arnd(0, 2200)); const A = new Actor(p); A.pose("armed"); return A; };
-  const S1 = await Promise.all(free.filter(p => p.team === "s").map(mk)), S2 = await Promise.all(free.filter(p => p.team === "e").map(mk));
-  S1.concat(S2).forEach(a => a.g = ++ACT.gid);
-  const names = Object.keys(FIGHTS).filter(n => n !== ACT.lastFight); const kind = force || apick(names); ACT.lastFight = kind;
-  try { await FIGHTS[kind](S1, S2); await fightEnd(S1, S2); } catch (e) { console.warn("fight", e); }
-  await Promise.all(S1.concat(S2).map((a, i) => asleep(i * 150).then(() => a.home())));
+  let pool = P.filter(p => !ACT.busy.has(p.id) && spotOf(p.id));
+  if (pool.length < 2 || view !== "tv" || !pool.some(p => p.team === "s") || !pool.some(p => p.team === "e")) { ACT.fight = false; ACT.nextFight = Date.now() + 60000; return; }
+  const names = Object.keys(STYLES).filter(n => n !== ACT.lastFight), kind = force || apick(names); ACT.lastFight = kind; const st = STYLES[kind];
+  const fighters = [], loops = []; let end = Infinity, full = false;
+  const mkA = p => { pool = pool.filter(x => x !== p); const A = new Actor(p); A.g = ++ACT.gid; A.pose("armed"); fighters.push(A); return A; };
+  const foeFor = a => { const f = fighters.filter(b => b.p.team !== a.p.team); if (f.length && (full || Math.random() < .75)) return apick(f); const w = pool.filter(p => p.team !== a.p.team); return w.length ? spotTarget(apick(w)) : (f.length ? apick(f) : null); };
+  const loop = async a => { let k = 0;
+    while (Date.now() < end) {
+      const [x, y] = zone(a, typeof st.zone === "function" ? st.zone(a, k) : st.zone);
+      await a.to(x, y, arnd(...(st.move || [700, 1400])), st.mode || "run"); if (Date.now() >= end) break;
+      const t = foeFor(a); if (t) await throwAt(a, t, {arc: st.arc ? arnd(...st.arc) : arnd(60, 180), hit: st.hit ?? .6});
+      if (Math.random() < .22) a.say(apick(Math.random() < .2 ? (a.p.team === "s" ? S_TAUNTS : E_TAUNTS) : TAUNTS), 2800);
+      const n = fighters.length, slow = full ? (st.fast ? [80, 300] : [250, 900]) : [Math.max(300, 2600 - n * 220), Math.max(800, 4000 - n * 300)];
+      await asleep(arnd(...slow)); k++;
+    } };
+  try {
+    // 1) one sneaky first throw
+    const p1 = apick(pool), A = mkA(p1); await A.to(A.x, A.y - 30, 500, "hop");
+    const v = apick(pool.filter(p => p.team !== p1.team)); const vt = spotTarget(v);
+    await A.say(apick(OPENERS), 2600); await throwAt(A, vt, {hit: 1, arc: 90}); await asleep(900);
+    // 2) the victim jumps out and answers
+    const B = mkA(v); await B.to(B.x, B.y - 40, 500, "hop"); await B.say(apick(ANSWERS), 3000); await throwAt(B, A, {hit: .8}); await asleep(700);
+    if (Math.random() < .7) await A.say(apick(["Missed me!", "Ha! Too slow!", "Ooh, I'm so scared!"]), 2600);
+    loops.push(loop(A), loop(B));
+    // 3) slowly everyone else joins
+    const order = pool.slice().sort(() => Math.random() - .5); let gap = 3200;
+    for (const p of order) { await asleep(gap); gap = Math.max(350, gap * .72); if (!pool.includes(p)) continue; const J = mkA(p); if (Math.random() < .35) J.say(apick(JOINS), 2400); loops.push(loop(J)); }
+    full = true;
+    // 4) full-out fight
+    const S1 = fighters.filter(a => a.p.team === "s"), S2 = fighters.filter(a => a.p.team === "e");
+    if (st.special === "storm") { (async () => { for (let i = 0; i < 35; i++) { const t = apick(fighters); afly("⚪", arnd(0, innerWidth), -40, t.cx() + arnd(-40, 40), t.cy(), 1200, 0, 26, false).then(() => { if (Math.random() < .4) hitOn(t); }); await asleep(300); } })(); }
+    if (st.special === "giant") { (async () => { await asleep(2500); const roller = apick(fighters), foes = fighters.filter(b => b.p.team !== roller.p.team); const y = innerHeight - roller.h * 1.3, dir = roller.x < innerWidth / 2 ? 1 : -1, tx = dir > 0 ? innerWidth - 200 : 120;
+      const g = document.createElement("div"); g.className = "afx mount"; g.innerHTML = SBALL; g.style.fontSize = "40px"; actLayer().appendChild(g); g.animate([{transform: `translate(${roller.x + dir * 90}px,${y + roller.h * .4}px) scale(1)`}, {transform: `translate(${tx}px,${y - 40}px) scale(4)`}], {duration: 5000, fill: "forwards"});
+      roller.say("Biggest snowball EVER!", 3000); await asleep(5000); g.remove(); afx("💥", tx + 60, y, "big", 1500); for (let i = 0; i < 25; i++) afly("❄️", tx + 60, y, arnd(0, innerWidth), arnd(0, innerHeight), 1300, 200, 22); foes.forEach(a => setTimeout(() => hitOn(a), arnd(300, 1000))); })(); }
+    await asleep(st.fast ? 9000 : 13000);
+    end = Date.now(); await Promise.all(loops);
+    await fightEnd(S1, S2);
+  } catch (e) { console.warn("fight", e); end = Date.now(); }
+  await Promise.all(fighters.map((a, i) => asleep(i * 150).then(() => a.home())));
   ACT.nextFight = Date.now() + arnd(3, 5) * 60000; ACT.fight = false;
 }
-window.__act = {get ACT() { return ACT; }, snowballFight, FIGHTS, Actor, ASOLO, AROLEACT, APAIR, get P() { return P; }};
+window.__act = {get ACT() { return ACT; }, snowballFight, FIGHTS: STYLES, Actor, ASOLO, AROLEACT, APAIR, get P() { return P; }};
 function startActors() {
   if (ACT.timer) return;
   const loop = () => { ACT.timer = setTimeout(() => { runAction(); loop(); }, arnd(2000, 3200)); };
@@ -1739,7 +1747,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 74: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 75: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>

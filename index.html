@@ -372,7 +372,7 @@ const SM = [
   {hat:"wide", c:"#d9a066", sc:"#f2b632", nose:"stub"}, {hat:"beanie", c:"#43a047", sc:"#e24b4a", nose:"droop"}, {hat:"crown", sc:"#2f86d6", nose:"long"}, {hat:"cap", c:"#f08a24", sc:"#16a39a", nose:"front"}
 ];
 const EL = [
-  {hat:"classic", hc:"#3b8c11", bc:"#e24b4a", sk:"#f5c4b3"}, {hat:"jester", hc:"#e24b4a", c2:"#3b8c11", bc:"#f2b632", sk:"#e8b48f", hair:"bangs", hr:"#6b3e1f"},
+  {hat:"classic", hc:"#3b8c11", bc:"#e24b4a", sk:"#f5c4b3"}, {hat:"cowboy", hc:"#a0632b", bc:"#f2b632", sk:"#e8b48f", hair:"bangs", hr:"#6b3e1f"},
   {hat:"classic", hc:"#e24b4a", bc:"#fff", sk:"#c68a5e", stripe:1, glasses:1}, {hat:"cone", hc:"#3b8c11", bc:"#f2b632", sk:"#f5c4b3", hair:"bangs", hr:"#e8c35a"},
   {hat:"antlers", hc:"#14420f", bc:"#e24b4a", sk:"#f5c4b3", freck:1}, {hat:"beret", hc:"#e24b4a", bc:"#fff", sk:"#c68a5e", glasses:1, freck:1},
   {hat:"beanie", hc:"#3b8c11", bc:"#fff", sk:"#e8b48f", stripe:1, hair:"bangs", hr:"#e8c35a"}, {hat:"jester", hc:"#8e44ad", c2:"#f2b632", bc:"#3b8c11", sk:"#8d5a3b", glasses:1}
@@ -411,6 +411,7 @@ function elfHat(e, st) {
   if (e.hat === "cowboy") return `<path d="M31 46 Q29 20 40 18 Q50 25 60 18 Q71 20 69 46 Z" fill="#8b5a2b" ${st}/><path d="M31 38 Q50 42 69 38 L69.5 44 Q50 48 30.5 44 Z" fill="#4a2c17" ${st}/><path d="M5 37 Q9 55 50 55 Q91 55 95 37 Q85 48 50 46 Q15 48 5 37 Z" fill="#8b5a2b" ${st}/>`;
   if (e.hat === "fire") return `<path d="M27 47 Q26 17 50 15 Q74 17 73 47 Z" fill="#d32f2f" ${st}/><path d="M50 15 V46 M38 18 Q36 32 37 46 M62 18 Q64 32 63 46" fill="none" stroke="${CO}" stroke-width="1.6"/><path d="M12 50 Q50 37 88 50 Q93 55 86 56 Q50 46 14 56 Q7 55 12 50 Z" fill="#d32f2f" ${st}/><path d="M40 22 Q50 17 60 22 L58 39 Q50 43 42 39 Z" fill="#f2b632" ${st}/><path d="M45 16 Q50 9 55 16 Q50 14 45 16 Z" fill="#f2b632" stroke="${CO}" stroke-width="1.6" stroke-linejoin="round"/><text x="50" y="34" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="10" fill="${CO}">1</text>`;
   if (e.hat === "jester") return `<path d="M24 47 Q20 26 6 18 Q30 16 50 40 Z" fill="${e.hc}" ${st}/><path d="M76 47 Q80 26 94 18 Q70 16 50 40 Z" fill="${e.c2}" ${st}/><path d="M22 48 Q50 28 78 48 Z" fill="${e.hc}" ${st}/>${band}${bell(6,18)}${bell(94,18)}`;
+  if (e.hat === "cowboy") return `<path d="M30 44 Q27 21 39 18 Q45 23 50 20 Q55 23 61 18 Q73 21 70 44 Z" fill="${e.hc}" ${st}/><path d="M30 38 Q50 43 70 38 L70.5 44 Q50 49 29.5 44 Z" fill="#5a3214"/><path d="M5 43 Q14 54 50 54 Q86 54 95 43 Q90 39 82 45 Q50 51 18 45 Q10 39 5 43 Z" fill="${e.hc}" ${st}/>`;
   if (e.hat === "cone") return `<path d="M25 48 L50 9 L75 48 Z" fill="${e.hc}" ${st}/><path d="M33 33 L67 33 L64 27 L36 27 Z M41 22 L59 22 L57 17 L43 17 Z" fill="${e.bc}" opacity=".9"/>${band}<path d="M50 1 l2.6 5.4 6 .6-4.4 4 1.2 5.8-5.4-3-5.4 3 1.2-5.8-4.4-4 6-.6z" fill="#f2b632" ${st}/>`;
   if (e.hat === "antlers") return `<g stroke="#6b3e1f" stroke-width="5" stroke-linecap="round" fill="none"><path d="M34 40 L26 16 M28 22 L16 16 M30 28 L40 14"/><path d="M66 40 L74 16 M72 22 L84 16 M70 28 L60 14"/></g><path d="M23 54 Q50 24 77 54" stroke="${CO}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M23 54 Q50 24 77 54" stroke="${e.bc}" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="50" cy="38" r="4" fill="#f2b632" ${st}/>`;
   if (e.hat === "beret") return `<ellipse cx="46" cy="42" rx="32" ry="13" fill="${e.hc}" ${st} transform="rotate(-8 46 42)"/><circle cx="44" cy="29" r="3" fill="${e.hc}" ${st}/><path d="M66 38 q8 -10 16 -4 q-6 2 -6 8 q-6 -6 -10 -4z M66 38 q-2 -12 6 -14 q0 6 4 8 q-6 2 -10 6z" fill="#2e7d32" ${st}/><circle cx="68" cy="40" r="3" fill="#e24b4a"/><circle cx="73" cy="42" r="3" fill="#e24b4a"/>`;
@@ -639,7 +640,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 11: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 12: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>

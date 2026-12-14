@@ -296,8 +296,8 @@ function rebuildQ() {
 const cs = (i, item) => item.c.length > 4 ? "background:#1f3b63;color:#fff" : `background:${COL[i]};color:${TXT[i]}`;
 const MAIN = 5, GOAL = 100;
 const qpts = () => Number(S.pts) || 3, lpts = () => Number(S.livePts) || 15;
-const COL = ["#43a047","#f2b632","#7cc4f0","#f4f4f4"];
-const TXT = ["#fff","#412402","#0c2f4f","#141414"];
+const COL = ["#1e4d3b","#5b2245","#b08d3c","#f4ecdc"];
+const TXT = ["#fff","#fff","#241703","#241703"];
 const ICO = ["bell","moon","home","world"];
 const TEAM = {s:"Snowmen", e:"Elves"};
 const SNOW = '<svg width="SZ" height="SZ" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#185FA5"/><circle cx="50" cy="66" r="22" fill="#fff"/><circle cx="50" cy="38" r="16" fill="#fff"/><rect x="36" y="14" width="28" height="12" rx="2" fill="#2C2C2C"/><rect x="31" y="25" width="38" height="5" rx="2" fill="#2C2C2C"/><circle cx="44" cy="35" r="2.5" fill="#2C2C2C"/><circle cx="56" cy="35" r="2.5" fill="#2C2C2C"/><path d="M50 40 L62 43 L50 45 Z" fill="#D85A30"/><rect x="34" y="50" width="32" height="5" rx="2" fill="#E24B4A"/></svg>';
@@ -641,7 +641,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 13: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 15: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>

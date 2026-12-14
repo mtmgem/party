@@ -429,7 +429,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v63</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v64</div>
 <script>
 (function(){
   try {
@@ -1165,11 +1165,11 @@ function fortSvg(t) {
   return `<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">${FORT_P[t].slice(0, k).map((g, i) => i === FORT.fresh[t] ? `<g class="newp">${g}</g>` : g).join("")}</svg>`;
 }
 function fortPaint(t) { const el = document.querySelector(`.tv .team.${t} .fort`); if (el) el.innerHTML = fortSvg(t); }
-async function fortTick() {
-  if (view !== "tv") return;
-  for (const t of ["s", "e"]) {
+function fortTick() { if (view !== "tv") return; fortTeam("s"); fortTeam("e"); }
+async function fortTeam(t) {
+  {
     const tg = fortTarget(t);
-    if (FORT.shown[t] < 0 || tg < FORT.shown[t]) { FORT.shown[t] = tg; FORT.fresh[t] = -1; fortPaint(t); continue; }
+    if (FORT.shown[t] < 0 || tg < FORT.shown[t]) { FORT.shown[t] = tg; FORT.fresh[t] = -1; fortPaint(t); return; }
     if (tg > FORT.shown[t] && !FORT.carrying[t]) {
       if (tg - FORT.shown[t] > 3) { FORT.shown[t] = tg - 1; fortPaint(t); }
       FORT.carrying[t] = true;
@@ -1629,7 +1629,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 63: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 64: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>

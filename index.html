@@ -458,9 +458,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121410291</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121410333</div>
 <script>
-(function(){const BUILD="121410291";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121410333";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1777,7 +1777,7 @@ function renderPlay() {
           : `<button class="confirm lockin" data-act="confirm">Lock in: ${esc(it.c[chosen])}</button><div class="st" style="font-size:14px">Tap a different one to change it</div>`}`;
     } else {
       const open = S.phase === "question" && (!S.c1 || !S.c2);
-      body = `${open ? `<div class="st" style="margin-bottom:10px">🔒 Locked in! Waiting for all players to answer...</div>` : ""}${result(1)}${result(2)}${psb()}`;
+      body = `${open ? `<div class="st" style="margin-bottom:10px">🔒 Locked in! Waiting for all players to answer...</div>` : ""}${result(1)}${result(2)}${S.phase === "reveal" && S.practice && me.id === (S.pAs || "chel01") ? `<button class="confirm lockin" data-act="pnext">Next question ➜</button>` : ""}${psb()}`;
     }
   }
   else if (S.phase === "question" && item) {
@@ -1795,7 +1795,7 @@ function renderPlay() {
     const mine = A.find(a => a.q === S.q && a.pid === me.id);
     const ok = (S.res||[]).includes(me.id);
     body = `<div class="qc"><div class="q">${esc(item.q)}</div><div style="margin-top:8px">${mine ? `Your answer: <b>${esc(item.c[mine.c] ?? "")}</b><br>` : ""}Correct answer: <b>${esc(item.c[item.a])}</b></div></div>
-      <div class="big"><b style="${ok ? "font-size:48px;color:#7dff6a" : ""}">${ok ? "Correct! 🎉" : (mine ? "Wrong" : "You missed this one")}</b>${ok ? `+${S.won||qpts()} points for the ${TEAM[me.team]}` : ""}</div>${psb()}`;
+      <div class="big"><b style="${ok ? "font-size:48px;color:#7dff6a" : ""}">${ok ? "Correct! 🎉" : (mine ? "Wrong" : "You missed this one")}</b>${ok ? `+${S.won||qpts()} points for the ${TEAM[me.team]}` : ""}</div>${S.phase === "reveal" && S.practice && me.id === (S.pAs || "chel01") ? `<button class="confirm lockin" data-act="pnext">Next question ➜</button>` : ""}${psb()}`;
   } else body = `<div class="big"><b>You're in!</b>Hang tight. When it's quiz time, the question will show up right here.</div>`;
   app.innerHTML = `<div class="phone">${WIFI}<div class="me">${charFor(me,76)}<div><div class="n">${esc(dn(me))}</div><span class="chip" style="${chip}">Team ${TEAM[me.team]}</span></div></div><div class="mini"><span class="s">⛄ Snowmen <b>${tot("s")}</b></span><span class="e">🧝 Elves <b>${tot("e")}</b></span></div>${body}</div>`;
 }
@@ -2193,6 +2193,12 @@ document.addEventListener("click", async e => {
     const tq = curTarget(); if (tq < 0) return;
     pick = {q:tq, i:Number(b.dataset.i)}; render();
     try { if (navigator.wakeLock && !window.__wl) window.__wl = await navigator.wakeLock.request("screen"); } catch(err) {}
+    return;
+  }
+  if (act === "pnext") {
+    if (busy) return; busy = true; b.disabled = true;
+    try { if (S.phase !== "reveal") return; if (upNext() < 0 || upNext() >= Q.length) { toast("No more questions"); return; } await sendNext(); }
+    finally { busy = false; }
     return;
   }
   if (act === "me") {

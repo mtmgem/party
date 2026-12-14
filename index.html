@@ -693,9 +693,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121413679</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121413684</div>
 <script>
-(function(){const BUILD="121413679";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121413684";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1453,9 +1453,9 @@ class Actor {
     const now = Date.now();
     if (now < ACT.talk.until && ACT.talk.g !== this.g) return asleep(900);
     ACT.talk = {until: now + ms + 400, g: this.g};
-    const b = document.createElement("div"); b.className = "bubble " + kind; b.textContent = t; actLayer().appendChild(b);
+    if (!this.el.isConnected) return asleep(300); const b = document.createElement("div"); b.className = "bubble " + kind; b.textContent = t; b.style.visibility = "hidden"; actLayer().appendChild(b); requestAnimationFrame(() => { b.style.visibility = ""; });
     const end = now + ms, self = this;
-    (function follow() { if (!b.isConnected) return; const r = self.el.getBoundingClientRect(), W = innerWidth, H = innerHeight, m = 10, bw = b.offsetWidth, bh = b.offsetHeight, cx = r.left + r.width / 2;
+    (function follow() { if (!b.isConnected) return; if (!self.el.isConnected) { b.remove(); return; } const r = self.el.getBoundingClientRect(); if (!r.width && !r.height) { b.remove(); return; } const rr = r, W = innerWidth, H = innerHeight, m = 10, bw = b.offsetWidth, bh = b.offsetHeight, cx = r.left + r.width / 2;
       const x = Math.max(m, Math.min(W - bw - m, cx - bw / 2)); let below = r.top - 14 - bh < m, y = below ? r.bottom + 14 : r.top - 14 - bh; y = Math.max(m, Math.min(H - bh - m, y));
       b.classList.toggle("below", below); b.style.left = x + "px"; b.style.top = y + "px"; b.style.setProperty("--tx", Math.max(14, Math.min(bw - 14, cx - x)) + "px");
       if (Date.now() < end) requestAnimationFrame(follow); else b.remove(); })();

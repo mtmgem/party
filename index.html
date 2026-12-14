@@ -296,7 +296,7 @@ const chain=`<path d="M42 102 Q60 124 78 102" fill="none" stroke="#f2b632" strok
 const headphones=`<path d="M30 62 Q30 26 60 26 Q90 26 90 62" fill="none" stroke="#222" stroke-width="5"/><rect x="24" y="56" width="11" height="18" rx="5" fill="#e53935" stroke="${OL}" stroke-width="2"/><rect x="85" y="56" width="11" height="18" rx="5" fill="#e53935" stroke="${OL}" stroke-width="2"/>`;
 
 const V=[
- ["Artist",{hair:"bob",hairc:"#2b1d14",skin:SK[1],eyes:"lashhappy",mouth:"lipsmile",earrings:1,shirtSvg:smock,hatSvg:beret("#c0392b"),front:palette}],
+ ["Artist",{hair:"long",hairc:"#6b3e1f",skin:SK[1],eyes:"lashhappy",mouth:"lipsmile",earrings:1,shirtSvg:smock,hatSvg:beret("#c0392b"),front:palette}],
  ["Cowboy",{hair:"short",hairc:"#6b3e1f",skin:SK[2],eyes:"dot",beard:"mustache",mouth:"smirk",shirtSvg:plaid("#b5482a")+bandana("#c62828"),hatSvg:cowboy("#8b5a2b","#3a2414")}],
  ["Cowgirl",{hair:"long",hairc:"#b5482a",skin:SK[0],eyes:"lashwink",mouth:"lipsmile",earrings:1,shirtSvg:plaid("#2f86d6")+bandana("#e91e8c"),hatSvg:cowboy("#f2e1c1","#e91e8c")}],
  ["Cool guy",{hair:"spiky",hairc:"#2b1d14",skin:SK[4],mouth:"smirk",shirtSvg:leather,face:shades,front:headphones}],
@@ -340,9 +340,9 @@ V.push(
  ["Grill master",{hair:"none",skin:SK[3],eyes:"happy",beard:"brown",mouth:"grin",shirtSvg:apron("#2f86d6"),front:spatula+burger}],
  ["Tennis",{hair:"ponytail",hairc:"#6b3e1f",skin:SK[2],eyes:"lashes",mouth:"grin",earrings:1,shirtSvg:tee("#fff"),hatSvg:headband("#e53935"),front:racket}],
  ["Fisherman",{hair:"none",skin:SK[1],eyes:"dot",beard:"santa",mouth:"smile",shirtSvg:vest("#7a8b4f"),hatSvg:bucket("#8d8d5a"),back:`<path d="M110 10 L92 134" stroke="#6b3e1f" stroke-width="3"/>`,front:`<path d="M2 116 Q16 102 34 112 L42 104 L42 124 L34 118 Q16 128 2 116 Z" fill="#7fb3d5" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="10" cy="114" r="2" fill="${OL}"/><path d="M18 110 Q22 116 18 122" stroke="${OL}" stroke-width="1.5" fill="none"/>`}],
- ["Gardener",{hair:"bangs",hairc:"#c9a45c",skin:SK[0],eyes:"lashhappy",mouth:"lipsmile",earrings:1,shirtSvg:torso("#f8bbd0")+`<path d="M48 99 Q60 108 72 99" fill="none" stroke="${OL}" stroke-width="2.5"/>`+[[34,116],[54,124],[76,114],[88,126]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#fff"/>`).join(""),hatSvg:sunhat("#f3e0b5"),front:can}],
+ ["Gardener",{hair:"long",hairc:"#6b3e1f",skin:SK[0],eyes:"lashhappy",mouth:"lipsmile",earrings:1,shirtSvg:torso("#f8bbd0")+`<path d="M48 99 Q60 108 72 99" fill="none" stroke="${OL}" stroke-width="2.5"/>`+[[34,116],[54,124],[76,114],[88,126]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#fff"/>`).join(""),hatSvg:sunhat("#f3e0b5"),front:can}],
  ["Hockey",{hair:"short",hairc:"#e8c35a",skin:SK[2],eyes:"dot",mouth:"grin",shirtSvg:hjersey("#c62828"),hatSvg:hockey("#c62828"),front:stick}],
- ["Wine lover",{hair:"bun",hairc:"#2b1d14",skin:SK[1],eyes:"lashwink",mouth:"lips",earrings:1,shirtSvg:dress("#6a1b9a")+pearls,front:wine}],
+ ["Wine lover",{hair:"long",hairc:"#6b3e1f",skin:SK[1],eyes:"lashwink",mouth:"lips",earrings:1,shirtSvg:dress("#6a1b9a")+pearls,front:wine}],
 );
 
 const toque=`<path d="M38 46 V30 Q26 28 30 16 Q36 6 46 12 Q52 2 62 8 Q72 2 78 12 Q90 8 92 20 Q94 30 82 30 V46 Z" fill="#fff" stroke="${OL}" stroke-width="2.8" stroke-linejoin="round"/><path d="M38 40 H82" stroke="${OL}" stroke-width="2"/>`;
@@ -369,9 +369,9 @@ V.push(
  ["Chef",{hair:"none",skin:SK[1],eyes:"happy",beard:"mustache",mouth:"grin",shirtSvg:chefcoat,hatSvg:toque,front:spoon}],
  ["Runner",{hair:"ponytail",hairc:"#e8c35a",skin:SK[0],eyes:"lashhappy",mouth:"grin",earrings:1,shirtSvg:runner,hatSvg:headband("#2f86d6"),front:medal}],
  ["Surfer",{hair:"long",hairc:"#e8c35a",skin:SK[3],eyes:"happy",mouth:"grin",shirtSvg:hawaii,back:surfboard,face:shades}],
- ["Bookworm",{hair:"bun",hairc:"#6b3e1f",skin:SK[0],glasses:"round",eyes:"lashes",mouth:"lipsmile",earrings:1,shirtSvg:cardigan,front:book}],
+ ["Bookworm",{hair:"long",hairc:"#6b3e1f",skin:SK[0],glasses:"round",eyes:"lashes",mouth:"lipsmile",earrings:1,shirtSvg:cardigan,front:book}],
  ["Hunter",{hair:"none",skin:SK[2],eyes:"dot",beard:"brown",mouth:"smile",shirtSvg:camo,hatSvg:orangecap}],
- ["Coffee lover",{hair:"bangs",hairc:"#2b1d14",skin:SK[1],eyes:"lashwink",mouth:"lipsmile",earrings:1,shirtSvg:tee("#ffb74d"),front:latte}],
+ ["Coffee lover",{hair:"long",hairc:"#6b3e1f",skin:SK[1],eyes:"lashwink",mouth:"lipsmile",earrings:1,shirtSvg:tee("#ffb74d"),front:latte}],
  ["Gamer",{hair:"short",hairc:"#b5482a",skin:SK[0],glasses:"nerd",eyes:"big",mouth:"grin",shirtSvg:gamertee,hatSvg:headset,front:controller}],
  ["Shopper",{hair:"long",hairc:"#6b3e1f",skin:SK[2],eyes:"lashhappy",mouth:"lips",earrings:1,bow:1,shirtSvg:dress("#26a69a"),face:shades,front:bags}],
  ["Pilot",{hair:"short",hairc:"#2b1d14",skin:SK[1],mouth:"smirk",shirtSvg:pilotuni,hatSvg:pilotcap,face:aviators}],
@@ -381,7 +381,7 @@ V.push(
 window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?{...o,snow:1}:team==="e"?{...o,elf:1}:{...o});}};
 })();
 </script>
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v42</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v43</div>
 <div id="boom" role="status" aria-live="polite"></div>
 
 <style>
@@ -1111,7 +1111,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 42: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 43: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>

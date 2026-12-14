@@ -637,6 +637,10 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 @keyframes ring{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
 .celeb .flake{position:absolute;top:-10px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;animation:cfall linear infinite}
 .celeb{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:hidden}
+.smoke{position:absolute;inset:0;pointer-events:none;z-index:5;overflow:hidden;transition:opacity 1.2s}.smoke.out{opacity:0}
+.smoke span{position:absolute;top:58%;border-radius:50%;background:radial-gradient(circle,rgba(235,235,245,.55) 0%,rgba(200,200,215,.28) 45%,rgba(200,200,215,0) 70%);filter:blur(6px);transform:translate(-50%,0) scale(.3);opacity:0;animation:smk 2.4s ease-out forwards}
+@keyframes smk{0%{opacity:0;transform:translate(-50%,0) scale(.3)}25%{opacity:.9}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),-170px) scale(1.6)}}
+@media (prefers-reduced-motion:reduce){.smoke{display:none}}
 .celeb .cfall{position:absolute;top:-50px;animation:cfall linear forwards}
 .celeb .cburst{position:absolute;left:50%;top:40%;opacity:0;transform:translate(-50%,-50%);animation:cburst 1.4s cubic-bezier(.1,.8,.3,1) forwards}
 @keyframes cfall{0%{transform:translateY(0) rotate(0);opacity:1}85%{opacity:1}100%{transform:translateY(720px) rotate(540deg);opacity:0}}
@@ -1668,8 +1672,9 @@ function renderReveal(me) {
     slot.innerHTML = `<g class="avN">${fit(AV.draw(ob.av))}</g><g class="avT">${fit(AV.draw(ob.av, ob.team))}</g><circle class="avFlash" cx="55" cy="62" r="80" fill="#fff"/><g class="avS">${stars}</g><g class="avSnow">${swirl}</g>`;
     const st = box.querySelector(".sg-status"), stage = box.querySelector(".sg-stage"), globe = box.querySelector(".sg-globe");
     const R0 = (matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 7) * 1000;
-    const T1 = R0 + 2000, T2 = T1 + 1700;
-    setTimeout(() => { if (!stage) return; stage.classList.add("m-shake"); if (st) st.textContent = "TRANSFORMING..."; if (globe) { globe.classList.add("sg-shake"); globe.style.setProperty("--shake", "10deg"); } }, T1);
+    const T1 = R0 + 2000, T2 = T1 + 2700;
+    setTimeout(() => { if (!stage) return; stage.classList.add("m-shake"); if (st) st.textContent = "TRANSFORMING..."; if (globe) { globe.classList.add("sg-shake"); globe.style.setProperty("--shake", "10deg"); }
+      const sm = document.createElement("div"); sm.className = "smoke"; let sh = ""; for (let i = 0; i < 16; i++) { const x = 22 + (i * 41) % 56, sz = 90 + (i * 29) % 90; sh += `<span style="left:${x}%;width:${sz}px;height:${sz}px;--dx:${((i % 5) - 2) * 18}px;animation-delay:${((i * 17) % 22) / 10}s"></span>`; } sm.innerHTML = sh; stage.appendChild(sm); setTimeout(() => sm.classList.add("out"), 2700); setTimeout(() => sm.remove(), 4200); }, T1);
     setTimeout(() => { if (!stage) return; stage.classList.remove("m-shake"); stage.classList.add("m-morph"); if (globe) { globe.classList.remove("sg-shake"); globe.classList.add(isS ? "glowS" : "glowE"); }
       if (st) st.textContent = isS ? "YOU'RE A SNOWMAN! ⛄" : "YOU'RE AN ELF! 🧝";
       try { navigator.vibrate && navigator.vibrate([60,40,60,40,200]); } catch(e) {}

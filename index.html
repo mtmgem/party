@@ -369,7 +369,7 @@ const FACES = [
 const face = k => FACES[((k % 8) + 8) % 8]();
 const SM = [
   {hat:"top", sc:"#e24b4a", nose:"carrot"}, {hat:"beanie", c:"#e24b4a", sc:"#43a047", nose:"button"}, {hat:"muffs", c:"#2f86d6", sc:"#8e44ad", nose:"berry"}, {hat:"santa", sc:"#43a047", nose:"up"},
-  {hat:"bowler", c:"#7a4a22", sc:"#f2b632", nose:"stub"}, {hat:"beanie", c:"#43a047", sc:"#e24b4a", nose:"droop"}, {hat:"crown", sc:"#2f86d6", nose:"long"}, {hat:"cap", c:"#f08a24", sc:"#16a39a", nose:"front"}
+  {hat:"wide", c:"#d9a066", sc:"#f2b632", nose:"stub"}, {hat:"beanie", c:"#43a047", sc:"#e24b4a", nose:"droop"}, {hat:"crown", sc:"#2f86d6", nose:"long"}, {hat:"cap", c:"#f08a24", sc:"#16a39a", nose:"front"}
 ];
 const EL = [
   {hat:"classic", hc:"#3b8c11", bc:"#e24b4a", sk:"#f5c4b3"}, {hat:"jester", hc:"#e24b4a", c2:"#3b8c11", bc:"#f2b632", sk:"#e8b48f", hair:"bangs", hr:"#6b3e1f"},
@@ -384,6 +384,7 @@ function snowHat(h) {
   if (h.hat === "muffs") return `<path d="M23 54 Q23 22 50 22 Q77 22 77 54" stroke="${CO}" stroke-width="7" fill="none"/><path d="M23 54 Q23 22 50 22 Q77 22 77 54" stroke="${h.c}" stroke-width="4" fill="none"/><circle cx="23" cy="58" r="9" fill="${h.c}" ${st}/><circle cx="77" cy="58" r="9" fill="${h.c}" ${st}/>`;
   if (h.hat === "santa") return `<path d="M24 45 Q34 8 70 16 L86 38 L68 31 L76 45 Z" fill="#e24b4a" ${st}/><rect x="21" y="40" width="58" height="10" rx="5" fill="#fff" ${st}/><circle cx="86" cy="39" r="6.5" fill="#fff" ${st}/>`;
   if (h.hat === "bowler") return `<path d="M32 40 Q32 15 50 15 Q68 15 68 40 Z" fill="${h.c}" ${st}/><ellipse cx="50" cy="40" rx="29" ry="5.5" fill="${h.c}" ${st}/><rect x="32" y="33" width="36" height="4" fill="${CO}"/>`;
+  if (h.hat === "wide") return `<ellipse cx="50" cy="40" rx="45" ry="8" fill="${h.c}" ${st}/><path d="M33 40 Q33 17 50 17 Q67 17 67 40 Z" fill="${h.c}" ${st}/><rect x="33.5" y="32" width="33" height="6" fill="#e24b4a"/><circle cx="66" cy="34" r="4.5" fill="#f48fb1" ${st}/>`;
   if (h.hat === "crown") return `<path d="M27 43 L29 18 L40 31 L50 13 L60 31 L71 18 L73 43 Z" fill="#f2b632" ${st}/><circle cx="50" cy="35" r="3.5" fill="#e24b4a"/><circle cx="38" cy="37" r="2.5" fill="#2f86d6"/><circle cx="62" cy="37" r="2.5" fill="#43a047"/>`;
   return `<path d="M25 45 Q25 18 50 18 Q75 18 75 45 Z" fill="${h.c}" ${st}/><path d="M50 40 Q74 37 90 44 Q74 50 50 47 Z" fill="${h.c}" ${st}/><circle cx="50" cy="18" r="3" fill="${CO}"/>`;
 }
@@ -638,7 +639,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 10: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 11: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>

@@ -667,6 +667,11 @@ function buildHost() {
       <p class="info">On the TV computer, click anywhere on the scoreboard once after opening it. Browsers need one click before they'll play sound.</p>
       <a class="btn" href="#tv" style="text-align:center;text-decoration:none">Open TV scoreboard</a>
       <button class="btn ghost" data-act="reset" id="hreset">Reset game to 0</button></div>
+    <div class="card"><h2>Practice run</h2><p class="info">Play as Chelsea on your phone. These buttons answer for everyone else so you can watch the TV react.</p>
+      <button class="btn" data-act="pstart" style="background:#2e7d32">1. Start a practice round</button>
+      <button class="btn ghost" data-act="psim" data-k="1">2. Everyone else answers the trivia question</button>
+      <button class="btn ghost" data-act="psim" data-k="2">3. Everyone else answers the "Who" question</button>
+      <button class="btn ghost" data-act="pclear">Done practicing: clear it all</button></div>
     <div class="card"><h2>Guest form answers</h2><p class="info">Guests answer 5 quick questions before the party. Tap Add to quiz to turn an answer into a "Who at this party...?" question.</p>
       <button class="btn ghost" data-act="copyform">Copy form link for the group chat</button>
       <p class="info" id="fstat"></p><div id="intk"></div></div>
@@ -911,6 +916,34 @@ document.addEventListener("click", async e => {
     } else if (act === "askq") {
       const n = Number(b.dataset.n);
       if (Q[n]) { await setState({nextQ: n}); toast("Up next: " + Q[n].q); }
+    } else if (act === "pstart") {
+      if (!CQ.some(c => c.sample)) {
+        await write("cq/sample1", {q: "Who has been to Iceland?", who: true, ans: "Steve", at: Date.now(), src: "sample:1", sample: true});
+        await write("cq/sample2", {q: "Whose favorite Christmas movie is Elf?", who: true, ans: "Lulu", at: Date.now() + 1, src: "sample:2", sample: true});
+        await new Promise(r => setTimeout(r, 1200));
+      }
+      if (S.phase === "win") toast("Game over. Tap Done practicing first.");
+      else { await sendNext(); toast("Practice round started. Open Chelsea's link on your phone."); }
+    } else if (act === "psim") {
+      const k = Number(b.dataset.k), qi = k === 1 ? S.q : S.q2;
+      if (S.phase !== "question" || !Q[qi]) toast(k === 2 ? "No Who question in this round" : "Start a practice round first");
+      else {
+        const item = Q[qi]; let n = 0;
+        for (const p of P) {
+          if (p.id === "chel01" || A.some(a => a.q === qi && a.pid === p.id)) continue;
+          const c = Math.random() < 0.6 ? item.a : (item.a + 1 + Math.floor(Math.random() * (item.c.length - 1))) % item.c.length;
+          await write(`answers/${qi}-${p.id}`, {pid: p.id, q: qi, c}); n++;
+        }
+        toast(`${n} guests answered`);
+      }
+    } else if (act === "pclear") {
+      if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Tap again: clears practice questions, answers and scores"; busy = false; return; }
+      for (const c of CQ.filter(c => c.sample)) await write("cq/" + c.id, null, "del");
+      for (const p of P) if (p.pts) await write("players/" + p.id, {pts:0}, "upd");
+      for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del");
+      const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20"]) if (S[k] !== undefined) keep[k] = S[k];
+      S = {...DEF, ...keep}; await write("game/state", S);
+      b.dataset.sure = ""; b.textContent = "Done practicing: clear it all"; toast("Practice cleared. Scores are back to 0.");
     } else if (act === "next") {
       const n = upNext();
       if (S.phase === "win") toast("Game over. Reset to play again.");
@@ -967,7 +1000,7 @@ document.addEventListener("click", async e => {
       if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Tap again to reset everything to 0"; busy = false; return; }
       for (const p of P) if (p.pts) await write("players/" + p.id, {pts:0}, "upd");
       for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del");
-      const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound"]) if (S[k] !== undefined) keep[k] = S[k];
+      const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20"]) if (S[k] !== undefined) keep[k] = S[k];
       const s0 = (keep.sq || [])[0]; if (s0 && s0 > Date.now()) keep.nextAt = s0;
       await write("game/state", {...DEF, ...keep});
       toast("Game reset. Your settings and schedule were kept.");

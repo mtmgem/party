@@ -135,7 +135,7 @@ body.hostv{background:#111}
  .pl{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4vh .6vw}.pl .av svg{width:11vh;height:11vh}.pl b{font-size:5.6vh}.pl div{font-size:5vh}
  .win h2{font-size:16vh}
 }
-.stage.duo{background:none!important;border:0!important;padding:0!important}.stage.duo .qbox{background:#fcebeb;color:#501313;border:3px solid var(--gold2);border-radius:18px;padding:1.4vh 1.6vw}.stage.duo .qbox+.qbox{margin-top:2vh}
+.stage.duo{background:none!important;border:0!important;padding:0!important}.stage.duo .qbox{background:#fcebeb;color:#501313;border:3px solid var(--gold2);border-radius:18px;padding:1.4vh 1.6vw}.stage.duo .qbox+.qbox{margin-top:2vh;background:#fff3cf;border-color:#c9a227;color:#3d2a05}.stage.duo .qbox+.qbox .tag{color:#8a5a00}.stage.duo .qbox+.qbox .whoask{color:#8a5a00}
 .stage.duo .q{font-size:clamp(20px,5.2vh,96px)!important;line-height:1.15!important;margin:.3vh 0 .6vh!important}
 .stage.duo .tag{font-size:clamp(16px,3vh,56px)!important}
 .stage.duo .ch{gap:.8vh .8vw!important;margin-top:.6vh!important}
@@ -638,7 +638,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 9: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 10: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>

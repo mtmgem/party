@@ -54,6 +54,8 @@ body.hostv{background:#111}
 @keyframes nqbg{0%{background:#fff}33.3%{background:#1db954}66.6%{background:#e3192b}}
 @keyframes nqtx{0%{color:#e3192b}33.3%{color:#fff}66.6%{color:#fff}}
 @keyframes nqpop{from{transform:scale(.94) rotate(-2deg)}to{transform:scale(1.06) rotate(2deg)}}
+.unr{font-weight:700;font-size:20px;margin:4px 0 8px}.unq{border-radius:12px;padding:10px 12px;margin:0 0 8px;font-size:18px;line-height:1.3;color:#fff}.unq i{display:block;font-style:normal;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px;opacity:.9}.unq.triv{background:#13301a;border:2px solid #43a047}.unq.triv i{color:#9be36a}.unq.who{background:#3a1015;border:2px solid #e53935}.unq.who i{color:#ff8a80}
+.upnav{display:flex;align-items:center;gap:10px}.upnav span{flex:1;text-align:center;font-size:15px;opacity:.8}.upnav .btn.sm{min-width:56px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--r);color:#fff;padding:10px 16px;border-radius:12px;border:2px solid var(--gold);display:none;z-index:9}
 </style>
 </head>
@@ -445,9 +447,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121410163</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121410185</div>
 <script>
-(function(){const BUILD="121410163";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121410185";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1790,13 +1792,13 @@ function renderPlay() {
 function buildHost() {
   app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 75: two questions per round</p>
   <div class="host">
-    <div class="card"><h2>Quiz rounds</h2><p class="info" style="margin-top:-4px">Each round puts up 2 questions at once: a trivia question and a "Who at this party?" question.</p><div class="rstat" id="hstat"></div>
+    <div class="card"><h2>Quiz rounds</h2><div class="rstat" id="hstat"></div>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next round now</button>
       <button class="btn" data-act="close">Close round and score both now</button>
-      <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px">Points per right answer<br><small>(same for both questions)</small>
+      <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><span style="flex:1">Points per right answer<small style="display:block;opacity:.75;font-size:14px">same for both questions</small></span>
         <span class="stp"><button type="button" class="btn sm ghost" data-act="pts" data-k="pts" data-v="-1" aria-label="Fewer points">−</button><input type="number" id="qp" min="1" max="100" inputmode="numeric" aria-label="Points per right answer"><button type="button" class="btn sm ghost" data-act="pts" data-k="pts" data-v="1" aria-label="More points">+</button></span></label>
       <button class="btn ghost" data-act="copytext">Copy the quiz link for the group chat</button>
-      <h3 class="hsub">Up next</h3><div class="upnext"><button class="btn sm ghost" data-act="prevq" aria-label="Previous question">◀</button><span id="upn" class="info" style="margin:0;flex:1"></span><button class="btn sm ghost" data-act="nextq" aria-label="Skip ahead a question">▶</button></div>
+      <h3 class="hsub">Up next</h3><div id="upn"></div><div class="upnav"><button class="btn sm ghost" data-act="prevq" aria-label="Previous trivia question">◀</button><span>Swap the trivia question</span><button class="btn sm ghost" data-act="nextq" aria-label="Next trivia question">▶</button></div>
     </div>
     <div class="card cdcard"><h2>Countdown</h2><div class="hclock"></div><p class="info" id="adjl" style="margin-top:8px"></p>
       <div class="adj">${[-300,-60,-30,30,60,300].map(v=>`<button class="btn sm ${v<0?"minus":"plus"}" data-act="adj" data-v="${v}">${v<0?"−":"+"}${Math.abs(v)>=60?Math.abs(v)/60+" min":Math.abs(v)+" sec"}</button>`).join("")}</div>
@@ -1869,7 +1871,7 @@ function renderHost() {
     : `<div class="rt">${rnd ? `Waiting for round ${rnd + 1}` : "Ready for round 1"}</div>`;
   document.getElementById("hnext").textContent = n >= BASEQ.length ? "No more rounds" : `Send round ${rnd + 1} now`;
   { const used = S.used || []; let g = -1; for (let i = BASEQ.length; i < Q.length; i++) if (i !== n && !used.includes(i)) { g = i; break; }
-    document.getElementById("upn").innerHTML = n >= BASEQ.length ? "No trivia questions left" : `<b>Round ${rnd + 1}</b><br>🎄 Trivia (#${n + 1} of ${BASEQ.length}): ${esc(Q[n].q)}<br>⭐ Who: ${g >= 0 ? esc(Q[g].q) : "none left"}<br><small>◀ ▶ change the trivia question</small>`; }
+    document.getElementById("upn").innerHTML = n >= BASEQ.length ? `<p class="info">No trivia questions left</p>` : `<div class="unr">Round ${rnd + 1}</div><div class="unq triv"><i>🎄 Trivia · #${n + 1} of ${BASEQ.length}</i>${esc(Q[n].q)}</div><div class="unq who"><i>⭐ Who at this party?</i>${g >= 0 ? esc(Q[g].q) : "None left"}</div>`; }
   const act = S.phase === "question" && S.endsAt ? "answer timer" : S.nextAt ? "next-question countdown" : "";
   document.getElementById("adjl").textContent = act === "answer timer" ? "Time left to answer this question. The buttons change it." : act ? "Time until the next question. The buttons change it." : "No timer is running right now.";
   const sqv = S.sq || []; for (let i = 0; i < 10; i++) { const el = document.getElementById("sq" + i); if (el && document.activeElement !== el && !el.dataset.dirty) el.value = sqv[i] ? pmv(sqv[i]) : ""; } document.querySelectorAll(".fgap").forEach(e => e.textContent = gapMin());

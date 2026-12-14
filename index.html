@@ -48,7 +48,7 @@ body.hostv{background:#111}
 <div class="lights" id="lights" aria-hidden="true"></div>
 <main id="app" class="wrap"><p style="text-align:center;margin-top:3rem">Loading the North Pole...</p></main>
 <div class="toast" id="toast" role="status"></div>
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v31</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v32</div>
 <div id="boom" role="status" aria-live="polite"></div>
 
 <style>
@@ -91,6 +91,25 @@ body.hostv{background:#111}
 .ch div{padding:12px 14px;border-radius:12px;color:#fff;font-weight:600;font-size:20px}
 .ch div.no{opacity:.35}.ch div.yes{outline:4px solid var(--gold)}
 .cnt{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-weight:600}
+
+.wino{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 40%,#3a0a12 0%,#120306 70%);animation:wpop .5s cubic-bezier(.2,1.6,.4,1)}
+.wino.s{background:radial-gradient(circle at 50% 40%,#1d4f86 0%,#06142a 72%)}.wino.e{background:radial-gradient(circle at 50% 40%,#2f6d10 0%,#071a04 72%)}
+.wino .wbox{position:relative;z-index:2;text-align:center;width:100%;padding:2vh 2vw}
+.wino .wt{font-family:"Mountains of Christmas",serif;font-weight:700;color:#e3c27a;font-size:clamp(46px,12vh,150px);line-height:1;text-shadow:0 0 30px rgba(255,215,120,.7),0 6px 0 #000;animation:wpulse .6s ease-in-out infinite alternate}
+.wino .ws{color:#fff;font-size:clamp(20px,4vh,46px);font-weight:600;margin-top:1vh}
+.wino .crew{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:0 1vw;margin-top:2vh}
+.wino .fb{width:min(12vw,24vh)}.wino:not(.ph) .crew{flex-wrap:nowrap}.wino .fbs{width:100%;height:auto;display:block;overflow:visible}
+.wino .jmp{animation:wjump .55s ease-in-out infinite alternate}
+.wino .fn{color:#fff;font-weight:700;font-size:clamp(14px,3vh,34px);text-shadow:0 2px 0 #000}
+.wino .arm.l{transform-origin:30px 120px;animation:wwave .3s ease-in-out infinite alternate}
+.wino .arm.r{transform-origin:70px 120px;animation:wwave .3s ease-in-out infinite alternate-reverse}
+.wino .conf i{position:absolute;top:-30px;border-radius:2px;animation:wfall linear infinite}
+.wino.ph{align-items:flex-start;overflow-y:auto}.wino.ph .conf{position:fixed;inset:0}.wino.ph .fb{width:28vw}.wino.ph .wt{font-size:10vw}.wino.ph .ws{font-size:5vw}.wino.ph .fn{font-size:4.5vw}
+@keyframes wjump{0%{transform:translateY(0) rotate(-5deg) scaleY(.94)}100%{transform:translateY(-5vh) rotate(5deg) scaleY(1.03)}}
+@keyframes wwave{0%{transform:rotate(-14deg)}100%{transform:rotate(14deg)}}
+@keyframes wpulse{0%{transform:scale(1)}100%{transform:scale(1.07)}}
+@keyframes wfall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(110vh) rotate(720deg)}}
+@keyframes wpop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
 .win{text-align:center;padding:30px 10px}
 .win h2{font-family:"Mountains of Christmas",serif;font-size:clamp(48px,8vw,96px);color:var(--gold);margin:0}
 #boom{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(10,22,48,.9);z-index:8;text-align:center;padding:20px}
@@ -646,7 +665,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 31: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 32: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>
@@ -779,12 +798,54 @@ function renderIntake() {
   box.innerHTML = rows.join("") || `<p class="info">No answers yet.</p>`;
 }
 
+
+function fullBody(p) {
+  const k = lookOf(p), head = p.team === "s" ? snowChar(k, p.face) : elfChar(k, p.face, p.hr, p.hat, p.sk, p.beard, p.hair);
+  let body;
+  if (p.team === "s") {
+    const sc = SM[k % 8].sc;
+    const arm = (x1,x2,cls) => `<g class="arm ${cls}"><path d="M${x1} 128 L${x2} 84" stroke="#6b4423" stroke-width="5" stroke-linecap="round"/><path d="M${(x1+x2)/2} 106 L${(x1+x2)/2 + (x2<x1?-12:12)} 100" stroke="#6b4423" stroke-width="4" stroke-linecap="round"/><circle cx="${x2}" cy="82" r="8" fill="${sc}" stroke="${CO}" stroke-width="2.5"/></g>`;
+    body = arm(30,-6,"l") + arm(70,106,"r") +
+      `<circle cx="50" cy="196" r="40" fill="#fff" stroke="${CO}" stroke-width="3"/><circle cx="50" cy="136" r="31" fill="#fff" stroke="${CO}" stroke-width="3"/>` +
+      `<circle cx="50" cy="124" r="3.5" fill="${CO}"/><circle cx="50" cy="138" r="3.5" fill="${CO}"/><circle cx="50" cy="152" r="3.5" fill="${CO}"/>` +
+      `<circle cx="50" cy="182" r="3.5" fill="${CO}"/><circle cx="50" cy="198" r="3.5" fill="${CO}"/>` ;
+  } else {
+    const e = EL[k % 8], sk = p.sk || e.sk, tu = "#2f7d12";
+    const arm = (x1,x2,cls) => `<g class="arm ${cls}"><path d="M${x1} 112 L${x2} 52" stroke="${CO}" stroke-width="14" stroke-linecap="round"/><path d="M${x1} 112 L${x2} 52" stroke="${tu}" stroke-width="9" stroke-linecap="round"/><circle cx="${x2}" cy="48" r="8" fill="${sk}" stroke="${CO}" stroke-width="2.5"/></g>`;
+    const leg = x => `<path d="M${x} 176 V214" stroke="#e24b4a" stroke-width="10"/><path d="M${x} 178 V214" stroke="#fff" stroke-width="10" stroke-dasharray="5 5"/>`;
+    body = arm(33,-12,"l") + arm(67,112,"r") + leg(40) + leg(60) +
+      `<path d="M44 212 Q30 214 22 206 Q20 214 28 220 L46 220 Z" fill="${e.hc}" stroke="${CO}" stroke-width="2.5"/><path d="M56 212 Q70 214 78 206 Q80 214 72 220 L54 220 Z" fill="${e.hc}" stroke="${CO}" stroke-width="2.5"/>` +
+      `<path d="M30 100 L70 100 L82 172 L74 180 L66 172 L58 180 L50 172 L42 180 L34 172 L26 180 L18 172 Z" fill="${tu}" stroke="${CO}" stroke-width="3" stroke-linejoin="round"/>` +
+      `<rect x="25" y="140" width="50" height="9" fill="#1b1b1b"/><rect x="44" y="138" width="12" height="13" rx="2" fill="none" stroke="#e3c27a" stroke-width="3"/>`;
+  }
+  return `<svg class="fbs" viewBox="-20 0 140 228" aria-hidden="true">${body}<g>${head}</g></svg>`;
+}
+let winKey = "", winShut = "";
+function winOverlay() {
+  const on = S.phase === "win" && S.win && (view === "tv" || view === "play");
+  const key = on ? S.win + ":" + P.filter(p => p.team === S.win).length : "";
+  let el = document.getElementById("wino");
+  if (!on || winShut === key) { if (el) el.remove(); winKey = ""; return; }
+  if (el && winKey === key) return;
+  winKey = key;
+  if (!el) { el = document.createElement("div"); el.id = "wino"; document.body.appendChild(el); }
+  el.className = "wino " + S.win + (view === "play" ? " ph" : "");
+  const crew = P.filter(p => p.team === S.win).sort((a,b) => a.name.localeCompare(b.name));
+  const cols = ["#e3c27a","#e24b4a","#ffffff","#43a047","#2f86d6","#f2b632"];
+  const conf = Array.from({length: 90}, (_, i) => `<i style="left:${(i*37)%100}%;background:${cols[i%6]};animation-duration:${2.2+((i*13)%20)/10}s;animation-delay:-${(i*7)%30/10}s;width:${8+(i%3)*4}px;height:${12+(i%4)*4}px"></i>`).join("");
+  el.innerHTML = `<div class="conf">${conf}</div><div class="wbox"><div class="wt">🎉 ${TEAM[S.win]} win! 🎉</div>
+    <div class="crew">${crew.map((p,i) => `<div class="fb" style="animation-delay:${(i%4)*0.12}s"><div class="jmp" style="animation-delay:${(i%4)*0.12}s">${fullBody(p)}</div><div class="fn">${esc(p.name)}</div></div>`).join("")}</div>
+    <div class="ws">First to ${GOAL}! Claim your prize at the tree 🎁</div>${view === "play" ? `<button class="btn ghost" data-act="wshut" style="margin-top:12px">Close</button>` : ""}</div>`;
+  const b = el.querySelector("[data-act=wshut]"); if (b) b.onclick = () => { winShut = key; winOverlay(); };
+}
+
 function render() {
   if (!db) return;
   if (view !== "tv") app.classList.remove("full");
   if (view === "tv") renderTV(); else if (view === "play") renderPlay(); else if (view === "host") renderHost(); else if (view === "form") renderForm();
   else app.innerHTML = `<div class="home"><h1 style="font-size:52px">Snowmen vs Elves</h1><p>Pick a screen</p>
     <a href="#tv">TV scoreboard</a><a href="#host">Host controls</a><a href="#play">Play (guest)</a><a href="#form">Guest form (before the party)</a></div>`;
+  winOverlay();
   const key = S.phase + S.q;
   if (key !== lastPhaseKey) { if (S.phase === "question" && lastPhaseKey) chime(); lastPhaseKey = key; }
 }

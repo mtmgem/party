@@ -818,7 +818,7 @@ input,select{font:inherit;font-size:16px;padding:10px;border-radius:10px;border:
   };
   const SEED = [
     {id:"aj0001",look:4,name:"AJ",tag:"Aj",team:"e"},{id:"ali001",face:3,look:3,name:"Ali",team:"s"},
-    {id:"andr01",look:3,name:"Andria",tag:"An",team:"e"},{id:"brit01",look:5,name:"Brittany",team:"e"},
+    {id:"andr01",look:3,name:"Andria",tag:"An",team:"e"},{id:"brit01",look:5,name:"Brittanie",team:"e"},
     {id:"chel01",look:5,name:"Chelsea",team:"s"},{id:"cono01",face:6,look:0,name:"Conor",tag:"Con",team:"s"},
     {id:"coop01",look:0,name:"Cooper",tag:"Coo",team:"e"},{id:"gary01",look:2,name:"Gary",team:"e"},
     {id:"jeff01",look:6,name:"Jeff",team:"e"},{id:"kayt01",look:4,name:"Kaytee",tag:"K",team:"s"},
@@ -840,12 +840,13 @@ input,select{font:inherit;font-size:16px;padding:10px;border-radius:10px;border:
         if (!st.exists) batch.set(fs.doc("game/state"), {phase:"idle", q:-1, bonus:{s:0,e:0}, res:[], win:"", live:null, sound:true, ping:0, dur:0, endsAt:0, auto:true, pts:5, livePts:15, won:0, gap:20, gap20:true, nextAt:0, autoNext:true, showAns:2, sq:[]});
         await batch.commit();
       } else {
+        try { for (const c of ["players","backup"]) { const r = fs.doc(c + "/brit01"), d = await r.get(); if (d.exists && d.data().name === "Brittany") await r.update({name: "Brittanie"}); } } catch(e) {}
         for (const p of SEED) { const bk = await fs.doc("backup/" + p.id).get(); if (!bk.exists) { const d = {...p, pts:0}; await fs.doc("backup/" + p.id).set(d); await fs.doc("players/" + p.id).set(d); } }
       }
       const st3 = await fs.doc("game/state").get();
       if (st3.exists && !st3.data().samplesV1) {
         const SQ = [["Who has been to Iceland?","Steve"],["Whose favorite Christmas movie is Elf?","Lulu"],["Who can juggle?","Conor"],["Whose best gift as a kid was a red bike?","Gary"],
-          ["Who once met a famous athlete?","Kaytee"],["Who has run a marathon?","AJ"],["Whose favorite Christmas movie is Home Alone?","Brittany"],["Who has been to Hawaii more than 5 times?","Nick"]];
+          ["Who once met a famous athlete?","Kaytee"],["Who has run a marathon?","AJ"],["Whose favorite Christmas movie is Home Alone?","Brittanie"],["Who has been to Hawaii more than 5 times?","Nick"]];
         const bt = fs.batch(), t0 = Date.now();
         SQ.forEach(([q, ans], i) => bt.set(fs.doc("cq/sample" + (i + 1)), {q, who:true, ans, at:t0 + i, src:"sample:" + (i + 1), sample:true}));
         bt.set(fs.doc("game/state"), {samplesV1:true}, {merge:true});
@@ -2147,10 +2148,10 @@ document.addEventListener("click", async e => {
       if (Q[n]) { await setState({nextQ: n}); toast("Up next: " + Q[n].q); }
     } else if (act === "pstart") {
       const SQ = [["Who has been to Iceland?","Steve"],["Whose favorite Christmas movie is Elf?","Lulu"],["Who can juggle?","Conor"],["Whose best gift as a kid was a red bike?","Gary"],
-        ["Who once met a famous athlete?","Kaytee"],["Who has run a marathon?","AJ"],["Whose favorite Christmas movie is Home Alone?","Brittany"],["Who has been to Hawaii more than 5 times?","Nick"],
+        ["Who once met a famous athlete?","Kaytee"],["Who has run a marathon?","AJ"],["Whose favorite Christmas movie is Home Alone?","Brittanie"],["Who has been to Hawaii more than 5 times?","Nick"],
         ["Who can play the piano?","Andria"],["Who has been skydiving?","Jeff"],["Who has never seen Star Wars?","Sandy"],["Who once lived in Alaska?","Cooper"],
         ["Whose dream vacation is Japan?","Ali"],["Who can do a cartwheel?","Chelsea"],["Who has been on TV?","Steve"],["Who collects snow globes?","Lulu"],
-        ["Who has a black belt?","Gary"],["Who has been to Disneyland more than 10 times?","Kaytee"],["Who has met a president?","AJ"],["Whose first concert was Britney Spears?","Brittany"]];
+        ["Who has a black belt?","Gary"],["Who has been to Disneyland more than 10 times?","Kaytee"],["Who has met a president?","AJ"],["Whose first concert was Britney Spears?","Brittanie"]];
       const t0 = Date.now(), have = new Set(CQ.map(c => c.id)), add = [];
       for (let i = 0; i < SQ.length; i++) { const id = "sample" + (i + 1); if (!have.has(id)) { const d = {q: SQ[i][0], who: true, ans: SQ[i][1], at: t0 + i, src: "sample:" + (i + 1), sample: true}; await write("cq/" + id, d); add.push({id, ...d}); } }
       for (let t = 0; t < 20 && add.length && !add.every(a => CQ.some(c => c.id === a.id)); t++) await new Promise(r => setTimeout(r, 250));

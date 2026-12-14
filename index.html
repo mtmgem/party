@@ -658,13 +658,44 @@ V.push(
 );
 }
 
+{
+const O = OL;
+const jersey3 = (c, n, t = "#fff", stripe) => torso(c) + (stripe ? [36, 60, 84].map(x => `<path d="M${x} 100 V134" stroke="${stripe}" stroke-width="7"/>`).join("") : "") + L("M48 99 Q60 108 72 99", 3, t) + `<text x="60" y="128" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="20" fill="${t}" stroke="${O}" stroke-width=".8">${n}</text>`;
+const ball = (x, y, r = 13) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${O}" stroke-width="2.5"/><path d="M${x} ${y-5} l5 3.6 l-2 6 h-6 l-2 -6 z" fill="${O}"/><path d="M${x} ${y-5} V${y-r} M${x+5} ${y-1.4} L${x+r-1} ${y-4} M${x+3} ${y+4.6} L${x+7} ${y+r-2} M${x-3} ${y+4.6} L${x-7} ${y+r-2} M${x-5} ${y-1.4} L${x-r+1} ${y-4}" stroke="${O}" stroke-width="1.6"/>`;
+const gkGloves = c => `<path d="M2 122 Q0 104 12 100 L14 92 Q18 88 20 94 L22 90 Q26 86 28 92 L30 96 Q36 98 34 112 Q32 128 18 130 Q4 132 2 122 Z" fill="${c}" stroke="${O}" stroke-width="2.5" stroke-linejoin="round"/><rect x="6" y="126" width="20" height="7" fill="#212121" stroke="${O}" stroke-width="1.8"/><path d="M118 122 Q120 104 108 100 L106 92 Q102 88 100 94 L98 90 Q94 86 92 92 L90 96 Q84 98 86 112 Q88 128 102 130 Q116 132 118 122 Z" fill="${c}" stroke="${O}" stroke-width="2.5" stroke-linejoin="round"/><rect x="94" y="126" width="20" height="7" fill="#212121" stroke="${O}" stroke-width="1.8"/>`;
+const gkShirt = c => torso(c) + `<path d="M22 112 L38 104 L42 134 M98 112 L82 104 L78 134" stroke="#212121" stroke-width="3" fill="none"/>` + L("M48 99 Q60 108 72 99", 3, "#212121") + `<text x="60" y="128" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="20" fill="#212121">1</text>`;
+const trophy = `<path d="M88 96 H110 V104 Q110 116 99 118 Q88 116 88 104 Z" fill="#f2b632" stroke="${O}" stroke-width="2.5"/><path d="M88 100 Q80 100 82 108 Q84 112 89 111 M110 100 Q118 100 116 108 Q114 112 109 111" fill="none" stroke="${O}" stroke-width="2"/><path d="M99 118 V124 M91 128 H107 V124 H91 Z" fill="#f2b632" stroke="${O}" stroke-width="2.5"/>` + `<path d="M95 104 l4 -4 l4 4" stroke="#fff" stroke-width="2" fill="none"/>`;
+const fanScarf = (a, b) => `<path d="M38 94 Q60 106 82 94 L84 102 Q60 116 36 102 Z" fill="${a}" stroke="${O}" stroke-width="2.2"/>` + [42, 52, 62, 72].map(x => `<path d="M${x} ${98 + (x > 60 ? 0 : 1)} V${106 + Math.abs(60 - x) / 5}" stroke="${b}" stroke-width="4"/>`).join("") + `<path d="M70 104 L76 134 L66 134 L62 106 Z" fill="${a}" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/><path d="M64 116 L74 116 M65 124 L75 124" stroke="${b}" stroke-width="4"/>`;
+const whistle = `<path d="M60 98 L56 112" stroke="#e53935" stroke-width="1.6"/><rect x="50" y="110" width="12" height="7" rx="3" fill="#bdbdbd" stroke="${O}" stroke-width="1.6"/>`;
+const clip = `<rect x="84" y="98" width="28" height="34" rx="3" fill="#8d6e63" stroke="${O}" stroke-width="2.5"/><rect x="88" y="104" width="20" height="24" fill="#2e7d32" stroke="#fff" stroke-width="1.5"/><path d="M98 104 V128 M88 116 H108" stroke="#fff" stroke-width="1.2"/><circle cx="98" cy="116" r="3" fill="none" stroke="#fff" stroke-width="1.2"/><path d="M92 108 l3 3 M95 108 l-3 3 M102 121 a2 2 0 1 0 0.1 0" stroke="#fdd835" stroke-width="1.6" fill="none"/><rect x="93" y="95" width="10" height="6" rx="1" fill="#9e9e9e" stroke="${O}" stroke-width="1.5"/>`;
+V.push(
+ ["Goalie",{hair:"short",hairc:"#2b1d14",skin:SK[1],eyes:"big",mouth:"grin",shirtSvg:gkShirt("#cddc39"),front:gkGloves("#ff7043")}],
+ ["Soccer star",{hair:"ponytail",hairc:BR,skin:SK[0],eyes:"lashhappy",mouth:"grin",earrings:1,shirtSvg:jersey3("#e53935","9","#fff","#fff"),hatSvg:headband("#212121"),front:ball(20,118)+trophy}],
+ ["Soccer kid",{hair:"spiky",hairc:"#e8c35a",skin:SK[2],eyes:"big",mouth:"open",shirtSvg:jersey3("#1e88e5","11","#fdd835"),hatSvg:ball(60,12,11),front:ball(100,122,11)}],
+ ["Soccer coach",{hair:"sidepart",hairc:"#9e9e9e",skin:SK[0],eyes:"dot",beard:"mustache",mouth:"smile",shirtSvg:torso("#263238")+L("M48 99 Q60 108 72 99",2.5,"#fff")+fanScarf("#2e7d32","#fff")+whistle,front:clip}],
+);
+}
+
+{
+const O = OL;
+const mxHelmet = (c, s) => `<path d="M26 64 Q22 18 60 16 Q98 18 94 64 L86 64 Q86 46 60 44 Q34 46 34 64 Z" fill="${c}" stroke="${O}" stroke-width="2.8" stroke-linejoin="round"/><path d="M40 22 Q60 14 80 22" stroke="${s}" stroke-width="5" fill="none"/><path d="M30 34 Q60 26 96 30 L112 38 Q104 44 92 42 Q60 36 30 42 Z" fill="${s}" stroke="${O}" stroke-width="2.5" stroke-linejoin="round"/><rect x="38" y="44" width="44" height="13" rx="6" fill="#4fc3f7" stroke="${O}" stroke-width="2.5"/><path d="M42 48 Q48 46 52 48" stroke="#fff" stroke-width="2" fill="none"/><path d="M34 50 H38 M82 50 H86" stroke="#212121" stroke-width="4"/>`;
+const mxJersey = (c, s, n) => torso(c) + `<path d="M18 134 Q20 112 34 104 L40 134 Z M102 134 Q100 112 86 104 L80 134 Z" fill="${s}" stroke="${O}" stroke-width="2"/>` + L("M48 99 Q60 108 72 99", 3, s) + `<text x="60" y="128" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="18" fill="#fff" stroke="${O}" stroke-width=".8">${n}</text>`;
+const dirtbike = (c) => `<g transform="translate(74 98)"><circle cx="8" cy="26" r="9" fill="none" stroke="#212121" stroke-width="4"/><circle cx="38" cy="26" r="9" fill="none" stroke="#212121" stroke-width="4"/><circle cx="8" cy="26" r="2.5" fill="#9e9e9e"/><circle cx="38" cy="26" r="2.5" fill="#9e9e9e"/><path d="M8 26 L18 12 H30 L38 26 M30 12 L34 2 M30 4 H38" stroke="#616161" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M14 12 Q20 4 32 8 L30 14 H16 Z" fill="${c}" stroke="${O}" stroke-width="2" stroke-linejoin="round"/><path d="M4 14 Q10 8 16 12 L14 16 Z" fill="${c}" stroke="${O}" stroke-width="1.8"/><path d="M18 18 h10" stroke="#9e9e9e" stroke-width="3"/></g>` + `<path d="M74 132 q-6 -2 -10 2 q-4 -6 -10 -2" fill="none" stroke="#8d6e63" stroke-width="3" stroke-linecap="round"/>`;
+const mud = [[30,112],[80,124],[44,128],[90,110]].map(([x,y]) => `<ellipse cx="${x}" cy="${y}" rx="4" ry="2.5" fill="#6d4c41" opacity=".8"/>`).join("");
+V.push(
+ ["Dirt biker",{hair:"none",skin:SK[1],eyes:"dot",mouth:"grin",shirtSvg:mxJersey("#ff6d00","#212121","22")+mud,hatSvg:mxHelmet("#ff6d00","#212121"),front:dirtbike("#ff6d00")}],
+ ["Dirt biker",{hair:"long",hairc:BR,skin:SK[0],eyes:"lashes",mouth:"grin",earrings:1,shirtSvg:mxJersey("#e91e8c","#7e57c2","7")+mud,hatSvg:mxHelmet("#e91e8c","#7e57c2"),front:dirtbike("#e91e8c")}],
+ ["Dirt bike kid",{hair:"none",skin:SK[2],eyes:"big",mouth:"grin",shirtSvg:mxJersey("#43a047","#fdd835","5")+mud,hatSvg:mxHelmet("#43a047","#fdd835"),front:dirtbike("#43a047")}],
+);
+}
+
 window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?{...o,snow:1}:team==="e"?{...o,elf:1}:{...o});}};
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121413580</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121413595</div>
 <script>
-(function(){const BUILD="121413580";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121413595";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1373,7 +1404,7 @@ function chime() {
 // Forts that build up piece by piece. viewBox 0 0 400 220. pieces drawn in order; progress p (0..1) shows first ceil(p*n)
 const FO = "#1b1b1b";
 /* ===== TV character antics ===== */
-const AROLE = ["artist","cowboy","cowboy","cool","cool","farmer","baseball","blonde","rich","football","golf","golf","rock","skier","grill","tennis","fisher","garden","hockey","wine","chef","runner","surfer","book","hunter","coffee","gamer","shopper","pilot","dog","baker","fire","photo","mechanic","singer","lumber","cheer","basketball","hiker","doctor","soccer","soccer","volley","swim","cycle","box","bowl","yoga","pickle","fan","coffee","coffee","coffee","shopper","fashion","fashion","fashion","travel","travel","beach","travel","chicken","farmer","farmer","bee","flower","flower","flower","garden","book","book","book","book","paraglide","paraglide","baseball","baseball","baseball","baseball","baseball","dino","unicorn","space","hero","hero","hero","beach","magic","hero","skate","cheer","slime","gamer","magic","singer","dino","dog","truck","treat","fan","build","mine","mine","build"];
+const AROLE = ["artist","cowboy","cowboy","cool","cool","farmer","baseball","blonde","rich","football","golf","golf","rock","skier","grill","tennis","fisher","garden","hockey","wine","chef","runner","surfer","book","hunter","coffee","gamer","shopper","pilot","dog","baker","fire","photo","mechanic","singer","lumber","cheer","basketball","hiker","doctor","soccer","soccer","volley","swim","cycle","box","bowl","yoga","pickle","fan","coffee","coffee","coffee","shopper","fashion","fashion","fashion","travel","travel","beach","travel","chicken","farmer","farmer","bee","flower","flower","flower","garden","book","book","book","book","paraglide","paraglide","baseball","baseball","baseball","baseball","baseball","dino","unicorn","space","hero","hero","hero","beach","magic","hero","skate","cheer","slime","gamer","magic","singer","dino","dog","truck","treat","fan","build","mine","mine","build","goalie","soccer","soccer","soccer","moto","moto","moto"];
 const ACT = { busy: new Map(), layer: null, timer: null, obs: null, talk: {until: 0, g: 0}, gid: 0 };
 const asleep = ms => new Promise(r => setTimeout(r, ms));
 const arnd = (a, b) => a + Math.random() * (b - a);
@@ -1549,6 +1580,8 @@ const AROLEACT = {
   async treat(a) { await a.say("Ice cream in winter?! 🍦", 2400); afx("🍦", a.cx() + 40, a.y + 20, "", 3000); await a.wiggle(1500); await a.say("Brain freeze!", 1800); },
   async build(a) { await a.say("Let's build something! 🧱", 2200); for (let i = 0; i < 4; i++) { afx("🧱", a.cx() + 40, a.y + a.h * .6 - i * 22, "", 5000); await asleep(500); } await a.say("Ta-da! A tower!", 2000); await a.hop(2); },
   async mine(a) { await a.say("Digging for treasure! ⛏️", 2200); for (let i = 0; i < 4; i++) { afx("💥", a.cx() + 40, a.y + a.h * .7, "pop", 500); await a.wiggle(400); } afx(apick(["💎", "🪙", "💎"]), a.cx() + 40, a.y + 10, "big", 2000); await a.say("I found a gem!", 2000); await a.hop(2); },
+  async goalie(a) { await a.say("Nothing gets past me! 🧤", 2200); const x0 = a.x; await afly("⚽", a.cx() + (x0 < innerWidth / 2 ? 300 : -300), a.y - 40, a.cx(), a.y + 20, 1000, 60, 30); afx("🧤", a.cx(), a.y + 10, "pop", 1200); await a.say("SAVE!", 1600); await a.hop(2); },
+  async moto(a) { await a.say("Brap brap brap! 🏍️", 2000); afx("💨", a.cx() - 40, a.y + a.h * .7, "pop", 1200); const x0 = a.x, y0 = a.y; await a.to(x0 + (x0 < innerWidth / 2 ? 220 : -220), y0, 1200, "run"); await a.to(a.x, Math.max(10, y0 - 120), 500, "hop"); afx("🤘", a.cx(), a.y, "pop", 1200); await a.to(a.x, y0, 500, "hop"); await a.say("Sick jump!", 1800); },
   async coffee(a) { await a.say("Need more coffee ☕", 2400); afx("☕", a.cx() + 30, a.y + 20, "", 4000); await asleep(1500); await a.hop(3); await a.say("Okay, I'm awake!", 2000); },
   async book(a) { a.pose("lay"); afx("📖", a.cx(), a.y + a.h * .5, "", 6000); await a.say("Just one more chapter...", 2600); await asleep(4000); a.pose("lay", false); },
   async doctor(a) { const nap = [...ACT.busy.values()].find(x => x !== a && x.el.classList.contains("lay")); await a.say("Is there a doctor in the house? Oh wait, me! 🩺", 3000); if (nap) { await a.to(nap.x + nap.w, nap.y, 2500); await a.say("Wake up! You'll miss a question!", 2600); } },

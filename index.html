@@ -429,7 +429,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v70</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v71</div>
 <script>
 (function(){
   try {
@@ -1434,7 +1434,7 @@ function hitOn(t) { afx("💥", t.cx(), t.cy(), "pop", 700); afx("❄️", t.cx(
 function throwAt(a, t, opt = {}) { const ball = opt.ball || "⚪"; return afly(ball, a.cx(), a.y + a.h * .3, t.cx() + arnd(-10, 10), t.cy(), opt.ms || arnd(800, 1200), opt.arc || arnd(80, 180), opt.size || 26).then(() => { if (Math.random() < (opt.hit ?? .7)) hitOn(t); else afx("❄️", t.cx() + arnd(-40, 40), t.cy() + 30, "pop", 600); }); }
 async function volley(S1, S2, rounds, opt = {}) { for (let r = 0; r < rounds; r++) { const all = []; for (const a of S1) if (S2.length && Math.random() < .8) all.push(asleep(arnd(0, 500)).then(() => throwAt(a, apick(S2), opt))); for (const a of S2) if (S1.length && Math.random() < .8) all.push(asleep(arnd(200, 800)).then(() => throwAt(a, apick(S1), opt))); await Promise.all(all); await asleep(arnd(200, 600)); } }
 function spread(n, x0, x1) { return Array.from({length: n}, (_, i) => n === 1 ? (x0 + x1) / 2 : x0 + (x1 - x0) * i / (n - 1)); }
-async function lineUp(T, xs, ys, mode = "hop", ms = 1600) { await Promise.all(T.map((a, i) => a.to(xs[i] - a.w / 2, ys[i], ms, mode))); }
+async function lineUp(T, xs, ys, mode = "hop", ms = 1600) { await Promise.all(T.map((a, i) => asleep(a.d0 || 0).then(() => a.to(xs[i] - a.w / 2, ys[i], ms, mode)))); T.forEach(a => a.d0 = 0); }
 async function fightEnd(S1, S2) {
   const end = apick(["s", "e", "tie", "truce", "buried", "s", "e"]);
   if (end === "s" || end === "e") { const W = end === "s" ? S1 : S2, L = end === "s" ? S2 : S1;
@@ -1486,10 +1486,10 @@ async function snowballFight(force) {
   for (let i = 0; i < 60 && ACT.busy.size; i++) await asleep(500);
   const free = P.filter(p => !ACT.busy.has(p.id) && spotOf(p.id));
   if (free.length < 2 || view !== "tv") { ACT.fight = false; return; }
-  const S1 = free.filter(p => p.team === "s").map(p => new Actor(p)), S2 = free.filter(p => p.team === "e").map(p => new Actor(p));
+  const mk = async p => { await asleep(arnd(0, 2200)); return new Actor(p); };
+  const S1 = await Promise.all(free.filter(p => p.team === "s").map(mk)), S2 = await Promise.all(free.filter(p => p.team === "e").map(mk));
   S1.concat(S2).forEach(a => a.g = ++ACT.gid);
   const names = Object.keys(FIGHTS).filter(n => n !== ACT.lastFight); const kind = force || apick(names); ACT.lastFight = kind;
-  await Promise.all(S1.concat(S2).map(a => a.hop(1)));
   try { await FIGHTS[kind](S1, S2); await fightEnd(S1, S2); } catch (e) { console.warn("fight", e); }
   await Promise.all(S1.concat(S2).map((a, i) => asleep(i * 150).then(() => a.home())));
   ACT.nextFight = Date.now() + arnd(3, 5) * 60000; ACT.fight = false;
@@ -1722,7 +1722,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 70: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 71: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>

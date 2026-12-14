@@ -429,7 +429,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v71</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v72</div>
 <script>
 (function(){
   try {
@@ -581,7 +581,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 #actors .fbanner{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%) scale(0);z-index:9;text-align:center;background:linear-gradient(#e8f4ff,#b9dcff);border:5px solid #fff;border-radius:24px;padding:2vh 3vw;box-shadow:0 0 40px #fff;animation:bslam2 .6s cubic-bezier(.2,1.6,.4,1) forwards,fbout .5s 3s forwards}
 #actors .fbanner b{display:block;font:900 clamp(36px,7vh,110px) Fredoka,system-ui,sans-serif;color:#0b3d78}#actors .fbanner span{display:block;font:800 clamp(20px,3.6vh,56px) Fredoka,system-ui,sans-serif;color:#c62828}
 @keyframes bslam2{to{transform:translate(-50%,-50%) scale(1)}}@keyframes fbout{to{transform:translate(-50%,-50%) scale(0);opacity:0}}
-#actors .sball{display:inline-block;width:1em;height:1em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff 0 60%,#eef3f8 100%);border:max(2px,.07em) solid #7d97ad;box-shadow:0 .08em .18em rgba(0,0,0,.45);vertical-align:middle}
+#actors .sball{display:inline-block;width:1em;height:1em;border-radius:50%;background:#fff;box-shadow:0 0 .08em .02em rgba(0,0,0,.35),0 .1em .25em rgba(0,0,0,.4),0 0 .4em rgba(255,255,255,.9);vertical-align:middle}
 #actors .rope{position:absolute;height:5px;background:repeating-linear-gradient(90deg,#c68642 0 8px,#8d5a3b 8px 16px);border-radius:3px;animation:shk .15s linear infinite alternate}
 @keyframes legA{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
 @keyframes climbL{from{transform:translateY(-25%) rotate(-15deg)}to{transform:translateY(5%) rotate(15deg)}}
@@ -1445,41 +1445,46 @@ async function fightEnd(S1, S2) {
   } else if (end === "truce") { const all = S1.concat(S2); if (S2[0]) S2[0].say("Truce! Hot cocoa for everyone! ☕", 3600); all.forEach(a => afx("☕", a.cx(), a.y - 10, "pop", 3000)); await Promise.all(all.map(a => a.wiggle(2500)));
   } else { for (let i = 0; i < 60; i++) afx("❄️", arnd(0, innerWidth), -30, "fall", 3000); await asleep(1200); const all = S1.concat(S2); all.forEach(a => a.pose("lay")); afx("⛄", innerWidth / 2, innerHeight * .45, "big", 2500); await asleep(1800); all.forEach(a => a.pose("lay", false)); if (all[0]) await all[0].say("Brrr! Who started an avalanche?!", 3400); await asleep(800); }
 }
+function zone(a, kind) {
+  const own = teamBox(a.p.team) || {left: 0, right: innerWidth, top: 0, bottom: innerHeight}, W = innerWidth, H = innerHeight;
+  if (kind === "any") return [arnd(20, W - a.w - 20), arnd(H * .2, H - a.h * 1.3)];
+  if (kind === "high") return [arnd(own.left - 40, own.right - a.w + 40), arnd(10, Math.max(20, own.top - a.h * .9))];
+  if (kind === "edge") { const x = Math.random() < .5 ? own.left - a.w * .5 : own.right - a.w * .5; return [x, arnd(own.top, own.bottom - a.h)]; }
+  return [arnd(Math.max(10, own.left - 60), Math.min(W - a.w - 10, own.right - a.w + 60)), arnd(Math.max(10, own.top - a.h * .5), H - a.h * 1.3)];
+}
+const TAUNTS = ["Got you!", "Missed me!", "Ha! Right in the hat!", "Is that all you've got?", "Ow! Cold!", "Take that!", "No fair!", "Nice shot!", "You throw like a reindeer!", "Incoming!"];
+async function brawl(S1, S2, opt) {
+  const all = S1.concat(S2), end = Date.now() + (opt.ms || 16000);
+  await Promise.all(all.map(async a => {
+    const foes = a.p.team === "s" ? S2 : S1; if (!foes.length) return;
+    let k = 0;
+    while (Date.now() < end) {
+      const [x, y] = zone(a, typeof opt.zone === "function" ? opt.zone(a, k) : opt.zone);
+      await a.to(x, y, arnd(...(opt.move || [700, 1400])), opt.mode || "run");
+      const n = Math.random() < .4 ? 2 : 1;
+      for (let i = 0; i < n && Date.now() < end; i++) { await throwAt(a, apick(foes), {arc: opt.arc ? arnd(...opt.arc) : arnd(60, 180), hit: opt.hit ?? .6}); await asleep(arnd(150, 450)); }
+      if (Math.random() < .08) a.say(apick(TAUNTS), 2600);
+      await asleep(arnd(...(opt.pause || [200, 900]))); k++;
+    }
+  }));
+}
 const FIGHTS = {
-  async trenches(S1, S2) { void ("❄️", "Battle lines!"); const bs = teamBox("s"), be = teamBox("e"); if (!bs || !be) return;
-    await Promise.all([lineUp(S1, spread(S1.length, bs.left + 60, bs.right - 60), S1.map(() => bs.top + bs.height * .45)), lineUp(S2, spread(S2.length, be.left + 60, be.right - 60), S2.map(() => be.top + be.height * .45))]);
-    S1.forEach(a => a.face(1)); S2.forEach(a => a.face(-1)); if (S1[0]) await S1[0].say("Ready... AIM... FIRE!", 3000); await volley(S1, S2, 4); },
-  async ambush(S1, S2) { void ("❄️", "Ambush from above!"); const att = Math.random() < .5 ? S1 : S2, def = att === S1 ? S2 : S1, bs = teamBox("s"), be = teamBox("e"); if (!bs || !be) return;
-    const ownD = def === S1 ? bs : be; await lineUp(att, spread(att.length, 80, innerWidth - 80), att.map(() => 20), "climb", 3000);
-    if (att[0]) await att[0].say("Gotcha from up here!", 2800); await volley(att, [], 0); for (let r = 0; r < 3; r++) await Promise.all(att.map(a => asleep(arnd(0, 400)).then(() => throwAt(a, apick(def), {arc: 20})))); if (def[0]) await def[0].say("Fight back!", 2600); await volley(def, att, 2); },
-  async freeforall(S1, S2) { void ("❄️", "Free-for-all!"); const all = S1.concat(S2);
-    for (let r = 0; r < 4; r++) { await Promise.all(all.map(a => a.to(arnd(40, innerWidth - a.w - 40), arnd(innerHeight * .25, innerHeight - a.h * 1.4), arnd(1200, 1800), "run"))); await Promise.all(all.map(a => asleep(arnd(0, 600)).then(() => throwAt(a, apick((a.p.team === "s" ? S2 : S1).length ? (a.p.team === "s" ? S2 : S1) : all))))); }
-    if (all[0]) await all[0].say("Every elf and snowman for themselves!", 3200); },
-  async forts(S1, S2) { void ("❄️", "Battle of the walls!"); const bs = teamBox("s"), be = teamBox("e"); if (!bs || !be) return; const y = innerHeight - 160;
-    const sx = spread(S1.length, bs.left + 40, bs.right - 120), ex = spread(S2.length, be.left + 120, be.right - 40);
-    await Promise.all([lineUp(S1, sx, S1.map(() => y - 40)), lineUp(S2, ex, S2.map(() => y - 40))]);
-    for (let i = 0; i < 5; i++) { afx("🧊", bs.right - 50, y + 10 - i * 26, "pop", 30000); afx("🪵", be.left + 50, y + 10 - i * 26, "pop", 30000); await asleep(250); }
-    if (S1[0]) await S1[0].say("Hide behind the ice wall!", 2800); if (S2[0]) await S2[0].say("Our log wall is stronger!", 2800); await volley(S1, S2, 4, {arc: 200, hit: .5}); document.querySelectorAll("#actors .afx").forEach(e => { if (e.textContent === "🧊" || e.textContent === "🪵") e.remove(); }); },
-  async giant(S1, S2) { void ("❄️", "Giant snowball showdown!"); const y = innerHeight - 200, mid = innerWidth / 2;
-    await Promise.all([lineUp(S1, spread(S1.length, 60, mid - 260), S1.map(() => y)), lineUp(S2, spread(S2.length, mid + 260, innerWidth - 60), S2.map(() => y))]);
-    if (S1[0]) await S1[0].say("Push! Push!", 2400);
-    const mk = (x) => { const g = document.createElement("div"); g.className = "afx mount"; g.innerHTML = SBALL; g.style.fontSize = "60px"; actLayer().appendChild(g); return g; };
-    const g1 = mk(), g2 = mk();
-    const a1 = g1.animate([{transform: `translate(${mid - 300}px,${y}px) scale(1)`}, {transform: `translate(${mid - 130}px,${y - 60}px) scale(3)`}], {duration: 4000, fill: "forwards"}), a2 = g2.animate([{transform: `translate(${mid + 240}px,${y}px) scale(1)`}, {transform: `translate(${mid + 70}px,${y - 60}px) scale(3)`}], {duration: 4000, fill: "forwards"});
-    await Promise.all([S1[0] ? S1[0].to(mid - 260, y, 4000) : 0, S2[0] ? S2[0].to(mid + 200, y, 4000) : 0, a1.finished, a2.finished]).catch(() => {});
-    g1.remove(); g2.remove(); afx("💥", mid, y - 20, "big", 1500); for (let i = 0; i < 40; i++) afly("❄️", mid, y, arnd(0, innerWidth), arnd(0, innerHeight), 1400, 200, 22); S1.concat(S2).forEach(a => setTimeout(() => hitOn(a), arnd(600, 1400))); await asleep(2200); },
-  async catapult(S1, S2) { void ("❄️", "Catapult wars!"); const bs = teamBox("s"), be = teamBox("e"); if (!bs || !be) return;
-    await Promise.all([lineUp(S1, spread(S1.length, bs.left + 60, bs.right - 60), S1.map(() => bs.top - 90), "climb", 2600), lineUp(S2, spread(S2.length, be.left + 60, be.right - 60), S2.map(() => be.top - 90), "climb", 2600)]);
-    if (S2[0]) await S2[0].say("Load the mega snowball!", 2800);
-    for (let r = 0; r < 4; r++) { const [A, B] = r % 2 ? [S2, S1] : [S1, S2]; if (!A.length || !B.length) break; const a = apick(A), t = apick(B); await afly("⚪", a.cx(), a.y, t.cx(), t.cy(), 1600, 420, 70); afx("💥", t.cx(), t.cy(), "big", 1000); B.forEach(x => { if (Math.abs(x.cx() - t.cx()) < 260) hitOn(x); }); await asleep(500); } },
-  async sneaky(S1, S2) { void ("❄️", "Sneak attack!"); const att = Math.random() < .5 ? S1 : S2, def = att === S1 ? S2 : S1; att.forEach(a => a.pose("tiptoe"));
-    await lineUp(att, def.map(d => d.cx() + (att === S1 ? -90 : 90)).concat(att.map(() => innerWidth / 2)).slice(0, att.length), def.map(d => d.y + 10).concat(att.map(() => innerHeight - 200)).slice(0, att.length), "walk", 4000);
-    att.forEach(a => a.pose("tiptoe", false)); if (att[0]) await att[0].say("Shhh... NOW!", 2400); await Promise.all(att.map(a => throwAt(a, apick(def), {arc: 30, hit: 1})));
-    if (def[0]) await def[0].say("Why you little...! GET THEM!", 3000); await volley(def, att, 3); },
-  async rain(S1, S2) { void ("❄️", "Snowball storm!"); const all = S1.concat(S2); if (all[0]) all[0].say("Incoming from the sky!", 2800);
-    await Promise.all(all.map(a => a.to(arnd(40, innerWidth - a.w - 40), innerHeight - a.h * 1.4, 1800, "run")));
-    for (let i = 0; i < 50; i++) { const t = apick(all); afly("⚪", arnd(0, innerWidth), -40, t.cx() + arnd(-40, 40), t.cy(), 1200, 0, 26, false).then(() => { if (Math.random() < .5) hitOn(t); }); if (i % 10 === 0) all.forEach(a => a.to(Math.min(innerWidth - a.w - 20, Math.max(20, a.x + arnd(-120, 120))), a.y, 700, "run")); await asleep(140); }
-    await asleep(1400); },
+  async scramble(S1, S2) { await brawl(S1, S2, {zone: "own", ms: 17000}); },
+  async freeforall(S1, S2) { await brawl(S1, S2, {zone: "any", ms: 17000, move: [900, 1600]}); },
+  async highground(S1, S2) { await brawl(S1, S2, {zone: (a, k) => (k % 2 ? "own" : "high"), ms: 18000, mode: "hop", arc: [20, 120]}); },
+  async hiding(S1, S2) { await brawl(S1, S2, {zone: (a, k) => (k % 3 === 2 ? "own" : "edge"), ms: 17000, hit: .45, pause: [500, 1400]}); },
+  async frenzy(S1, S2) { await brawl(S1, S2, {zone: "own", ms: 13000, move: [400, 800], pause: [50, 250], hit: .7}); },
+  async storm(S1, S2) { const all = S1.concat(S2); const sky = (async () => { for (let i = 0; i < 40; i++) { const t = apick(all); afly("⚪", arnd(0, innerWidth), -40, t.cx() + arnd(-40, 40), t.cy(), 1200, 0, 26, false).then(() => { if (Math.random() < .4) hitOn(t); }); await asleep(300); } })(); await Promise.all([sky, brawl(S1, S2, {zone: "any", ms: 15000})]); },
+  async giant(S1, S2) { const roller = apick(S1.concat(S2)), foes = roller.p.team === "s" ? S2 : S1;
+    const side = brawl(S1.filter(a => a !== roller), S2.filter(a => a !== roller), {zone: "own", ms: 16000});
+    const big = (async () => { await asleep(arnd(2500, 5000)); const y = innerHeight - roller.h * 1.3; await roller.to(roller.x, y, 900, "hop"); const g = document.createElement("div"); g.className = "afx mount"; g.innerHTML = SBALL; g.style.fontSize = "40px"; actLayer().appendChild(g);
+      const dir = roller.x < innerWidth / 2 ? 1 : -1, tx = dir > 0 ? innerWidth - 200 : 120;
+      g.animate([{transform: `translate(${roller.x + dir * 90}px,${y + roller.h * .4}px) scale(1)`}, {transform: `translate(${tx}px,${y - 40}px) scale(4)`}], {duration: 5000, fill: "forwards"});
+      roller.say("Biggest snowball ever!", 3000); await roller.to(tx - dir * 150, y, 5000); await asleep(300); g.remove(); afx("💥", tx + 60, y, "big", 1500); for (let i = 0; i < 25; i++) afly("❄️", tx + 60, y, arnd(0, innerWidth), arnd(0, innerHeight), 1300, 200, 22); foes.forEach(a => setTimeout(() => hitOn(a), arnd(300, 1000))); })();
+    await Promise.all([side, big]); },
+  async sneaky(S1, S2) { const att = Math.random() < .5 ? S1 : S2, def = att === S1 ? S2 : S1;
+    att.forEach(a => a.pose("tiptoe")); await Promise.all(att.map(async a => { const t = apick(def); await a.to(t.cx() + (att === S1 ? -arnd(80, 160) : arnd(40, 120)), t.y + arnd(-30, 30), arnd(3000, 4500), "walk"); a.pose("tiptoe", false); await throwAt(a, t, {arc: 30, hit: 1}); }));
+    await brawl(S1, S2, {zone: "own", ms: 13000}); },
 };
 async function snowballFight(force) {
   ACT.fight = true;
@@ -1722,7 +1727,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 71: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 72: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>

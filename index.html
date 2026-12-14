@@ -2092,7 +2092,7 @@ document.addEventListener("click", async e => {
     if (!v) { toast("Type a screen name"); return; }
     if (P.some(p => p.id !== me.id && dn(p).toLowerCase() === v.toLowerCase())) { toast("Someone already has that name. Try another!"); return; }
     if (revPrev) { me.sn = v; rvFor = ""; render(); return; }
-    if (await write("players/" + me.id, {sn: v}, "upd")) { try { await db.doc("backup/" + me.id).update({sn: v}); } catch(e) {} me.sn = v; rvFor = ""; formFor = null; toast("Nice to meet you, " + v + "!"); render(); }
+    if (await write("players/" + me.id, {sn: v}, "upd")) { try { await db.doc("backup/" + me.id).update({sn: v}); } catch(e) {} me.sn = v; rvFor = ""; formFor = null; render(); }
     return;
   }
   if (act === "welgo") { welcomed = true; rvFor = ""; render(); return; }

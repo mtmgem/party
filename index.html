@@ -421,7 +421,7 @@ V.push(
 window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?{...o,snow:1}:team==="e"?{...o,elf:1}:{...o});}};
 })();
 </script>
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v49</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v50</div>
 <script>
 (function(){
   try {
@@ -523,9 +523,17 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 .avb{background:radial-gradient(circle at 50% 40%,#3a3226,#1a1712);border:3px solid #5a4a30;border-radius:14px;padding:4px;cursor:pointer;touch-action:manipulation}
 .avb svg{width:100%;height:auto;display:block}.avb.sel{border-color:#C9A45C;box-shadow:0 0 0 3px #C9A45C,0 0 18px rgba(201,164,92,.8);transform:scale(1.04)}
 .avbar{position:sticky;bottom:8px;z-index:6}.avbar .confirm:disabled{opacity:.45}
-.sg-character .avT{opacity:0}.sg-revealed .sg-character .avN{animation:avout .5s 1.6s forwards}.sg-revealed .sg-character .avT{animation:avin .8s 1.6s forwards}
-@keyframes avout{to{opacity:0}}@keyframes avin{0%{opacity:0;transform:scale(.6)}60%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
-.sg-character .avT{transform-box:fill-box;transform-origin:center}
+.sg-character .avT{opacity:0}.sg-character .avN,.sg-character .avT{transform-box:fill-box;transform-origin:center}
+.sg-character .avFlash{opacity:0}.sg-character .avStar{opacity:0}
+.sg-revealed .sg-character .avN{animation:avwob .9s 2.1s ease-in-out,avout .3s 2.9s forwards}
+.sg-revealed .sg-character .avFlash{animation:avflash .9s 2.8s ease-out}
+.sg-revealed .sg-character .avStar{animation:avstar 1.1s ease-in forwards}
+.sg-revealed .sg-character .avT{animation:avin 1s 3s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes avwob{0%{transform:rotate(0) scale(1)}20%{transform:rotate(-12deg) scale(1.05)}40%{transform:rotate(12deg) scale(1.08)}60%{transform:rotate(-16deg) scale(1.1)}80%{transform:rotate(16deg) scale(1.12);filter:brightness(1.6)}100%{transform:rotate(0) scale(.9);filter:brightness(2.5)}}
+@keyframes avout{to{opacity:0;transform:scale(.3)}}
+@keyframes avflash{0%{opacity:0}25%{opacity:.95}100%{opacity:0}}
+@keyframes avstar{0%{opacity:0;transform:translate(0,0) scale(1.4)}30%{opacity:1}100%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(.3)}}
+@keyframes avin{0%{opacity:0;transform:scale(.2) rotate(-25deg)}60%{opacity:1;transform:scale(1.2) rotate(6deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
 .welc{text-align:center;padding:8px 4px 4px}.welc .wk{color:#C9A45C;letter-spacing:4px;font-size:12px;font-weight:800;margin-top:6px}
 .welc h1{font-family:"Mountains of Christmas",serif;color:var(--gold);font-size:36px;line-height:1.05;margin:8px 0 10px}
 .welc .wvs{display:flex;align-items:center;justify-content:center;gap:8px;font-size:22px;margin:4px 0 12px}.welc .wvs b:first-of-type{color:#7fc0ff}.welc .wvs b:last-of-type{color:#9be36a}.welc .wvs i{color:#C9A45C;font-style:normal;font-weight:800}.welc .ws{font-size:30px}
@@ -1108,7 +1116,13 @@ function renderReveal(me) {
   }});
   if (slot) {
     const fit = svg => svg.replace('<svg viewBox="0 0 120 134"', '<svg x="-20" y="-22" width="150" height="168" viewBox="0 0 120 134"');
-    slot.innerHTML = `<g class="avN">${fit(AV.draw(ob.av))}</g><g class="avT">${fit(AV.draw(ob.av, ob.team))}</g>`;
+    const sc = ob.team === "s" ? ["#ffffff","#7fc0ff","#C9A45C"] : ["#9be36a","#e24b4a","#C9A45C"];
+    const stars = Array.from({length: 14}, (_, i) => { const a = i * Math.PI * 2 / 14, x = 55 + 78 * Math.cos(a), y = 62 + 78 * Math.sin(a);
+      return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><path class="avStar" style="--sx:${(55 - x).toFixed(0)}px;--sy:${(62 - y).toFixed(0)}px;animation-delay:${(2.3 + (i % 4) * 0.05).toFixed(2)}s" d="M0 -9 L2.5 -2.5 L9 0 L2.5 2.5 L0 9 L-2.5 2.5 L-9 0 L-2.5 -2.5 Z" fill="${sc[i % 3]}"/></g>`; }).join("");
+    slot.innerHTML = `<g class="avN">${fit(AV.draw(ob.av))}</g><g class="avT">${fit(AV.draw(ob.av, ob.team))}</g><circle class="avFlash" cx="55" cy="62" r="70" fill="#fff"/><g class="avS">${stars}</g>`;
+    const st = box.querySelector(".sg-status"), tn = ob.team === "s" ? "SNOWMAN" : "ELF";
+    setTimeout(() => { if (st) st.textContent = "NOW WATCH..."; }, (matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 5.6) * 1000 + 1200);
+    setTimeout(() => { if (st) st.textContent = (tn === "SNOWMAN" ? "TURNING INTO A " : "TURNING INTO AN ") + tn + "!"; }, (matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 5.6) * 1000 + 2300);
   }
 }
 function playReveal(containerElement,{team='s',name='Guest',onNext=()=>{}}={}){
@@ -1180,7 +1194,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 49: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 50: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>

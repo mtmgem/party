@@ -422,7 +422,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v54</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v55</div>
 <script>
 (function(){
   try {
@@ -571,6 +571,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 @keyframes avin{0%{opacity:0;transform:scale(.2) rotate(-25deg)}60%{opacity:1;transform:scale(1.2) rotate(6deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
 .welc{text-align:center;padding:8px 4px 4px}.welc .wk{color:#C9A45C;letter-spacing:4px;font-size:12px;font-weight:800;margin-top:6px}
 .welc h1{font-family:"Mountains of Christmas",serif;color:var(--gold);font-size:36px;line-height:1.05;margin:8px 0 10px}
+.welc .wlg{gap:14px!important;margin:6px 0 10px!important}.welc .wl{line-height:0;display:block}.welc .wl svg{height:120px;width:auto;display:block}.welc .wlg i{font-size:26px}
 .welc .wvs{display:flex;align-items:center;justify-content:center;gap:8px;font-size:22px;margin:4px 0 12px}.welc .wvs b:first-of-type{color:#7fc0ff}.welc .wvs b:last-of-type{color:#9be36a}.welc .wvs i{color:#C9A45C;font-style:normal;font-weight:800}.welc .ws{font-size:30px}
 .welc p{font-size:18px;line-height:1.45;margin:0 0 12px;color:#eee}.welc .wsteps{text-align:left;background:#1b1b1b;border:2px solid #5a4a30;border-radius:14px;padding:12px 16px;color:#fff}
 .globe-wrap{text-align:center;padding:6px 0 4px;overflow:clip;margin:0 -16px;padding-left:16px;padding-right:16px}
@@ -1119,7 +1120,7 @@ function renderReveal(me) {
     app.innerHTML = `<div class="phone">${WIFI}<div class="welc">
       <div class="wk">HI ${esc(ob.name.toUpperCase())}!</div>
       <h1>Welcome to Matt &amp; Chelsea's 2026 Christmas Party! 🎄</h1>
-      <div class="wvs"><span class="ws">⛄</span><b>Snowmen</b><i>vs</i><b>Elves</b><span class="ws">🧝</span></div>
+      <div class="wvs wlg"><span class="wl">${LOGO("s")}</span><i>vs</i><span class="wl">${LOGO("e")}</span></div>
       <p>This Christmas, everyone at the party plays on a team. Answer questions on your phone, win points for your team, and winners receive prizes! 🎁</p>
       <p class="wsteps">First, let's get you set up:<br>1. Pick a screen name<br>2. Pick your character<br>3. Find out your team! ❄️</p>
       <button class="confirm" data-act="welgo">Let's go!</button></div></div>`;
@@ -1248,7 +1249,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 54: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 55: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>
@@ -1432,7 +1433,7 @@ function render() {
   if (view !== "tv") app.classList.remove("full");
   if (view === "tv") renderTV(); else if (view === "play") renderPlay(); else if (view === "host") renderHost(); else if (view === "form") renderForm();
   else if (view === "home") app.innerHTML = `<div class="phone">${WIFI}<div class="welc"><div class="wk">MATT &amp; CHELSEA'S</div><h1>2026 Christmas Party 🎄</h1>
-    <div class="wvs"><span class="ws">⛄</span><b>Snowmen</b><i>vs</i><b>Elves</b><span class="ws">🧝</span></div>
+    <div class="wvs wlg"><span class="wl">${LOGO("s")}</span><i>vs</i><span class="wl">${LOGO("e")}</span></div>
     <p>Please open the personal link Matt texted you. It has your name in it.</p></div></div>`;
   else app.innerHTML = `<div class="home"><h1 style="font-size:52px">Snowmen vs Elves</h1><p>Pick a screen</p>
     <a href="#tv">TV scoreboard</a><a href="#host">Host controls</a><a href="#play">Play (guest)</a><a href="#form">Guest form (before the party)</a></div>`;

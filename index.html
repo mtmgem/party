@@ -421,7 +421,7 @@ V.push(
 window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?{...o,snow:1}:team==="e"?{...o,elf:1}:{...o});}};
 })();
 </script>
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v46</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v47</div>
 <div id="boom" role="status" aria-live="polite"></div>
 
 <style>
@@ -941,7 +941,8 @@ function ini(p) {
 function route() {
   const h = location.hash.slice(1); winPrev = ""; revPrev = "";
   formFor = null;
-  if (h.startsWith("p-")) { pid = h.slice(2); try { localStorage.setItem("pid", pid); } catch(e) {} view = "play"; }
+  if (h.startsWith("start-")) { pid = h.slice(6); resetPid = pid; welcomed = false; rvFor = ""; try { history.replaceState(null, "", "#p-" + pid); localStorage.setItem("pid", pid); } catch(e) {} view = "play"; }
+  else if (h.startsWith("p-")) { pid = h.slice(2); try { localStorage.setItem("pid", pid); } catch(e) {} view = "play"; }
   else if (h.startsWith("f-")) { pid = h.slice(2); view = "form"; }
   else if (h === "form") { view = "form"; try { pid = localStorage.getItem("pid"); } catch(e) {} }
   else if (h === "tv") view = "tv";
@@ -1049,6 +1050,7 @@ const psb = () => `<div class="psb"><div class="psbt">Scoreboard</div>${teamCard
 
 const dn = p => (p && (p.sn || p.name)) || "";
 let rvFor = "", rvStage = "";
+let resetPid = "";
 let pvObj = null, pickSel = null, welcomed = false;
 const onboarding = p => !!p && (!p.sn || p.av == null || !p.rv);
 function renderReveal(me) {
@@ -1109,6 +1111,8 @@ function playReveal(containerElement,{team='s',name='Guest',onNext=()=>{}}={}){
 }
 
 function renderPlay() {
+  if (resetPid) { const rp = P.find(p => p.id === resetPid); if (!rp) { if (loaded.p) resetPid = ""; return; } const id = resetPid; resetPid = ""; rp.sn = ""; rp.av = null; rp.rv = false;
+    write("players/" + id, {sn: "", av: null, rv: false}, "upd"); try { db.doc("backup/" + id).update({sn: "", av: null, rv: false}).catch(() => {}); } catch(e) {} }
   if (revPrev) { const pv = P.filter(p => p.team === revPrev).sort((a,b) => a.name.localeCompare(b.name))[0]; if (pv) { renderReveal(pv); return; } }
   const me = P.find(p => p.id === pid);
   if (onboarding(me)) { renderReveal(me); return; }
@@ -1165,7 +1169,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 46: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 47: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>

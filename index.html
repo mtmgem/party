@@ -429,7 +429,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v61</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v62</div>
 <script>
 (function(){
   try {
@@ -559,6 +559,51 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 @keyframes cdpop{0%{transform:scale(3);opacity:0}25%{transform:scale(1);opacity:1}80%{transform:scale(.9);opacity:1}100%{transform:scale(.6);opacity:0}}
 @keyframes cdpulse{from{transform:scale(1)}to{transform:scale(1.05)}}
 .pl b.snm{font-size:clamp(12px,1.05vw,2.8vh)!important;white-space:nowrap;max-width:100%;overflow:hidden;margin:.3vh 0 .2vh}
+#actors{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+#actors .actor{position:absolute;left:0;top:0;will-change:transform;z-index:2}#actors .afx.mount{z-index:1}#actors .actor.riding .abody{animation:gallop .3s ease-in-out infinite alternate}@keyframes gallop{from{transform:translateY(0)}to{transform:translateY(-8%)}}
+#actors .actor .abody{line-height:0;position:relative;z-index:2;transform-origin:50% 100%}
+#actors .actor .abody svg{width:100%;height:auto;display:block}
+#actors .actor .alegs{position:absolute;left:30%;width:40%;top:94%;height:34%;overflow:visible;z-index:1}
+#actors .actor .lg{transform-box:fill-box;transform-origin:50% 0}
+#actors .actor.walk .lg.l{animation:legA .32s ease-in-out infinite alternate}#actors .actor.walk .lg.r{animation:legA .32s ease-in-out infinite alternate-reverse}
+#actors .actor.run .lg.l{animation-duration:.16s}#actors .actor.run .lg.r{animation-duration:.16s}
+#actors .actor.walk .abody{animation:bob .32s ease-in-out infinite alternate}
+#actors .actor.climb .lg.l{animation:climbL .4s ease-in-out infinite alternate}#actors .actor.climb .lg.r{animation:climbL .4s ease-in-out infinite alternate-reverse}
+#actors .actor.climb .abody{animation:climbB .4s ease-in-out infinite alternate}
+#actors .actor.dance .abody{animation:dance .45s ease-in-out infinite alternate}
+#actors .actor.shake .abody{animation:shk .12s linear infinite alternate}
+#actors .actor.lay .abody{transform:rotate(-80deg) translate(-20%,30%)}#actors .actor.lay .alegs{opacity:0}
+#actors .actor.riding .alegs{opacity:0}
+@keyframes legA{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+@keyframes climbL{from{transform:translateY(-25%) rotate(-15deg)}to{transform:translateY(5%) rotate(15deg)}}
+@keyframes climbB{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-6%)}}
+@keyframes dance{0%{transform:rotate(-14deg) translateY(0)}100%{transform:rotate(14deg) translateY(-12%)}}
+@keyframes shk{from{transform:translateX(-4%) rotate(-4deg)}to{transform:translateX(4%) rotate(4deg)}}
+#actors .bubble{position:absolute;transform:translate(-50%,-100%);background:#fff;color:#1b1b1b;font:800 clamp(14px,2.1vh,34px) Fredoka,system-ui,sans-serif;padding:.5em .8em;border-radius:16px;border:3px solid #1b1b1b;white-space:nowrap;animation:bpop .25s cubic-bezier(.2,1.6,.4,1);z-index:5}
+#actors .bubble:after{content:"";position:absolute;left:50%;bottom:-11px;margin-left:-8px;border:8px solid transparent;border-top-color:#1b1b1b;border-bottom:0}
+#actors .bubble.mad{background:#ffebee;color:#b71c1c;border-color:#b71c1c}
+#actors .bubble.plain{background:none;border:0;font-size:clamp(24px,4vh,60px)}#actors .bubble.plain:after{display:none}
+@keyframes bpop{from{transform:translate(-50%,-100%) scale(.3)}to{transform:translate(-50%,-100%) scale(1)}}
+#actors .afx{position:absolute;left:0;top:0;font-size:clamp(28px,4.5vh,70px);line-height:1;transform:translate(-50%,-50%)}
+#actors .afx.fly{left:0;top:0;transform:none}
+#actors .afx.mount{left:0;top:0;transform:none;line-height:1}
+#actors .afx.big{font-size:clamp(50px,9vh,140px)}
+#actors .afx.pop{animation:fxpop .6s cubic-bezier(.2,1.6,.4,1)}
+#actors .afx.float{animation:fxfloat 2.2s ease-out forwards}
+#actors .afx.fall{animation:fxfall 3.5s linear forwards}
+#actors .afx.zzz{animation:fxfloat 3s ease-out infinite}
+#actors .afx.grow{animation:fxpop .6s}
+#actors .afx.jumpfish{animation:fish 2s ease-out forwards}
+#actors .afx.fall1{transition:transform 1.2s ease-in;transform:translate(-50%,-50%) rotate(90deg)!important}
+#actors .afx.run1{animation:deer 3s linear forwards}
+#actors .flash{position:fixed;inset:0;background:#fff;animation:flash .5s ease-out forwards}
+@keyframes fxpop{from{transform:translate(-50%,-50%) scale(.2)}to{transform:translate(-50%,-50%) scale(1)}}
+@keyframes fxfloat{from{transform:translate(-50%,-50%);opacity:1}to{transform:translate(-50%,-260%);opacity:0}}
+@keyframes fxfall{from{transform:translate(-50%,0) rotate(0)}to{transform:translate(-50%,110vh) rotate(540deg)}}
+@keyframes fish{0%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,-250%) rotate(-30deg)}100%{transform:translate(-50%,-50%) rotate(20deg);opacity:0}}
+@keyframes deer{from{transform:translate(-50%,-50%) translateX(0)}to{transform:translate(-50%,-50%) translateX(60vw)}}
+@keyframes flash{from{opacity:.85}to{opacity:0}}
 .quake{animation:quake .7s}
 @keyframes quake{0%,100%{transform:none}15%{transform:translate(-8px,4px)}30%{transform:translate(7px,-5px)}45%{transform:translate(-6px,-3px)}60%{transform:translate(5px,4px)}80%{transform:translate(-3px,2px)}}
 .th-e .sg-rays{background:repeating-conic-gradient(from 0deg,#e24b4a 0 10deg,#fff 10deg 20deg,#2e7d32 20deg 30deg)!important;opacity:.55!important;animation:gspin2 6s linear infinite!important}
@@ -1052,6 +1097,221 @@ function chime() {
   } catch(e) {}
 }
 
+
+/* ===== TV character antics ===== */
+const AROLE = ["artist","cowboy","cowboy","cool","cool","farmer","baseball","blonde","rich","football","golf","golf","rock","skier","grill","tennis","fisher","garden","hockey","wine","chef","runner","surfer","book","hunter","coffee","gamer","shopper","pilot","dog","baker","fire","photo","mechanic","singer","lumber","cheer","basketball","hiker","doctor"];
+const ACT = { busy: new Map(), layer: null, timer: null, obs: null };
+const asleep = ms => new Promise(r => setTimeout(r, ms));
+const arnd = (a, b) => a + Math.random() * (b - a);
+const apick = a => a[Math.floor(Math.random() * a.length)];
+function actLayer() {
+  if (ACT.layer && document.body.contains(ACT.layer)) return ACT.layer;
+  const l = document.createElement("div"); l.id = "actors"; document.body.appendChild(l); ACT.layer = l; return l;
+}
+function spotOf(id) { const el = document.querySelector(`.tv .pl [data-pid="${id}"] .av`); return el || null; }
+function hideBusy() { document.querySelectorAll(".tv .pl [data-pid] .av").forEach(el => { const id = el.parentElement.dataset.pid; el.style.visibility = ACT.busy.has(id) ? "hidden" : ""; }); }
+const aR = el => el.getBoundingClientRect();
+function teamBox(t) { const el = document.querySelector(`.tv .team.${t}`); return el ? aR(el) : null; }
+
+class Actor {
+  constructor(p) {
+    this.p = p; this.id = p.id;
+    const sp = spotOf(p.id); const r = sp ? aR(sp) : {left: innerWidth / 2, top: innerHeight / 2, width: 80, height: 80};
+    this.w = r.width; this.h = r.height; this.x = r.left; this.y = r.top; this.flip = 1;
+    const shoe = p.team === "s" ? "#185fa5" : "#2e7d32";
+    const el = document.createElement("div"); el.className = "actor";
+    el.style.width = this.w + "px"; el.style.height = this.h + "px";
+    el.innerHTML = `<div class="abody">${charFor(p, Math.round(this.h))}</div>
+      <svg class="alegs" viewBox="0 0 40 30"><path class="lg l" d="M15 0 V22" stroke="#333" stroke-width="5" stroke-linecap="round"/><path class="lg r" d="M25 0 V22" stroke="#333" stroke-width="5" stroke-linecap="round"/>
+      <ellipse class="lg l" cx="13" cy="25" rx="7" ry="4" fill="${shoe}"/><ellipse class="lg r" cx="27" cy="25" rx="7" ry="4" fill="${shoe}"/></svg>`;
+    actLayer().appendChild(el); this.el = el; this.place();
+    ACT.busy.set(this.id, this); hideBusy();
+  }
+  place() { this.el.style.transform = `translate(${this.x}px,${this.y}px) scaleX(${this.flip})`; }
+  pose(c, on = true) { this.el.classList.toggle(c, on); }
+  async to(x, y, ms, mode = "walk") {
+    if (x !== this.x) this.flip = x < this.x ? -1 : 1;
+    const from = `translate(${this.x}px,${this.y}px) scaleX(${this.flip})`, too = `translate(${x}px,${y}px) scaleX(${this.flip})`;
+    this.pose("walk", mode === "walk" || mode === "run"); this.pose("run", mode === "run"); this.pose("climb", mode === "climb");
+    const kf = mode === "hop" ? [{transform: from}, {transform: `translate(${(this.x + x) / 2}px,${Math.min(this.y, y) - 70}px) scaleX(${this.flip})`}, {transform: too}] : [{transform: from}, {transform: too}];
+    await this.el.animate(kf, {duration: ms, easing: mode === "hop" ? "ease-in-out" : "linear", fill: "forwards"}).finished.catch(() => {});
+    this.x = x; this.y = y; this.place(); this.pose("walk", false); this.pose("run", false); this.pose("climb", false);
+  }
+  async hop(n = 2) { for (let i = 0; i < n; i++) await this.el.animate([{transform: `translate(${this.x}px,${this.y}px) scaleX(${this.flip})`}, {transform: `translate(${this.x}px,${this.y - 34}px) scaleX(${this.flip})`}, {transform: `translate(${this.x}px,${this.y}px) scaleX(${this.flip})`}], {duration: 420, easing: "ease-in-out"}).finished.catch(() => {}); }
+  async wiggle(ms) { this.pose("dance"); await asleep(ms); this.pose("dance", false); }
+  say(t, ms = 2200, kind = "") {
+    const b = document.createElement("div"); b.className = "bubble " + kind; b.textContent = t;
+    b.style.left = (this.x + this.w / 2) + "px"; b.style.top = (this.y - 8) + "px"; actLayer().appendChild(b);
+    setTimeout(() => b.remove(), ms); return asleep(Math.min(ms, 900));
+  }
+  face(dir) { this.flip = dir; this.place(); }
+  cx() { return this.x + this.w / 2; } cy() { return this.y + this.h / 2; }
+  async home() {
+    const sp = spotOf(this.id);
+    if (sp) { const r = aR(sp); await this.to(r.left, r.top - 60, Math.max(600, Math.hypot(r.left - this.x, r.top - 60 - this.y) * 3), "walk"); await this.to(r.left, r.top, 500, "climb"); }
+    this.el.animate([{opacity: 1}, {opacity: 0}], {duration: 250}).finished.then(() => this.el.remove()).catch(() => this.el.remove());
+    ACT.busy.delete(this.id); hideBusy();
+  }
+}
+function afx(txt, x, y, cls = "", ms = 1800) { const e = document.createElement("div"); e.className = "afx " + cls; e.textContent = txt; e.style.left = x + "px"; e.style.top = y + "px"; actLayer().appendChild(e); setTimeout(() => e.remove(), ms); return e; }
+async function afly(txt, x1, y1, x2, y2, ms, arc = 120, size = 40, spin = true) {
+  const e = document.createElement("div"); e.className = "afx fly"; e.textContent = txt; e.style.fontSize = size + "px"; actLayer().appendChild(e);
+  const mx = (x1 + x2) / 2, my = Math.min(y1, y2) - arc;
+  await e.animate([{transform: `translate(${x1}px,${y1}px) rotate(0)`}, {transform: `translate(${mx}px,${my}px) rotate(${spin ? 360 : 0}deg)`}, {transform: `translate(${x2}px,${y2}px) rotate(${spin ? 720 : 0}deg)`}], {duration: ms, easing: "linear"}).finished.catch(() => {});
+  e.remove();
+}
+async function rideAcross(a, mount, yy, line) {
+  const m = document.createElement("div"); m.className = "afx mount"; m.textContent = mount; actLayer().insertBefore(m, actLayer().firstChild);
+  const fs = a.h * 1.25, hw = fs * 1.15; m.style.fontSize = fs + "px";
+  a.pose("riding");
+  const start = a.x, W = innerWidth, dur = 7000, dir = start < W / 2 ? 1 : -1, endX = dir > 0 ? W - a.w - 40 : 40;
+  const mx = x => x + a.w / 2 - hw / 2, my = yy + a.h * 0.30;
+  await a.to(a.x, yy, 900, "hop"); if (line) a.say(line, 2500);
+  const go = (x0, x1, d) => m.animate([{transform: `translate(${mx(x0)}px,${my}px) scaleX(${-d})`}, {transform: `translate(${mx(x1)}px,${my - 8}px) scaleX(${-d})`}, {transform: `translate(${mx(x1)}px,${my}px) scaleX(${-d})`}].slice(0, 2), {duration: dur, easing: "linear", fill: "forwards"});
+  m.style.transform = `translate(${mx(a.x)}px,${my}px) scaleX(${-dir})`;
+  let an = go(a.x, endX, dir); await a.to(endX, yy, dur, "ride"); await an.finished.catch(() => {});
+  an = go(endX, start, -dir); await a.to(start, yy, dur, "ride"); await an.finished.catch(() => {});
+  m.remove(); a.pose("riding", false);
+}
+
+/* ---- solo actions ---- */
+const ASOLO = {
+  async jump(a) { await a.hop(3); await a.say(apick(["Woohoo!", "Let's go!", a.p.team === "s" ? "Go Snowmen!" : "Go Elves!"]), 2000); await a.hop(2); },
+  async dance(a) { a.say("🎶", 3000, "plain"); await a.wiggle(arnd(4000, 7000)); },
+  async climb(a) {
+    const b = teamBox(a.p.team); if (!b) return;
+    const side = a.p.team === "s" ? b.left - a.w * 0.4 : b.right - a.w * 0.6;
+    await a.to(a.x, b.bottom - a.h * 0.8, 900, "hop");
+    await a.to(side, b.bottom - a.h * 0.8, 1800);
+    await a.to(side, b.top - a.h * 0.85, 4500, "climb");
+    await a.say(apick(["Made it to the top!", "I can see everything!", "Hello up here!", "King of the scoreboard!"]), 2600);
+    await a.to((b.left + b.right) / 2 - a.w / 2, b.top - a.h * 0.85, 2500);
+    await a.hop(2); await asleep(arnd(1500, 4000));
+    await a.to(side, b.top - a.h * 0.85, 2200);
+    await a.to(side, b.bottom - a.h * 0.8, 3000, "climb");
+  },
+  async scoresit(a) {
+    const sc = document.querySelector(`.tv .team.${a.p.team} .sc b`); if (!sc) return; const r = aR(sc);
+    await a.to(r.left + r.width / 2 - a.w / 2, r.top - a.h * 0.9, 2200, "hop");
+    await a.say(apick(["Look at our score!", "Not bad, huh?", "Keep it coming!"]), 2600); await a.wiggle(2500); await asleep(arnd(1000, 3000));
+  },
+  async nap(a) { a.pose("lay"); const z = afx("💤", a.x + a.w * 0.8, a.y - 10, "zzz", 6000); await asleep(arnd(5000, 9000)); a.pose("lay", false); await a.say("I'm up! I'm up!", 2000); },
+  async wave(a) { await a.to(a.x, a.y - 40, 500, "hop"); await a.say(apick(["Hi everyone! 👋", "Answer fast!", "This is so fun!", "Merry Christmas!"]), 2800); await a.wiggle(2500); },
+};
+/* ---- role actions ---- */
+const AROLEACT = {
+  async cowboy(a) { await rideAcross(a, "🐎", innerHeight - a.h * 1.7, "Yeehaw! 🤠"); },
+  async garden(a) {
+    const x = a.x + (a.p.team === "s" ? 120 : -120); await a.to(x, a.y + 20, 1600);
+    a.say("Time to garden!", 2200); const g = afx("🌱", x + a.w + 6, a.y + a.h * 0.5, "grow", 9000);
+    await asleep(2500); g.textContent = "🌷"; await asleep(2500); g.textContent = "🌻"; a.say("Look at it grow!", 2200); await a.wiggle(2500);
+  },
+  async farmer(a) { await rideAcross(a, "🚜", innerHeight - a.h * 1.6, "Harvest time!"); },
+  async golf(a) {
+    const b = teamBox(a.p.team === "s" ? "e" : "s"); await a.hop(1); await a.say("Fore! ⛳", 2200);
+    await afly("⚪", a.cx(), a.y, b ? (b.left + b.right) / 2 : innerWidth / 2, b ? b.top + 20 : 100, 2200, 260, 26, false); afx("⛳", b ? (b.left + b.right) / 2 : innerWidth / 2, b ? b.top - 40 : 60, "pop", 2500);
+    await a.say(apick(["Hole in one!", "Right on the green!"]), 2400); await a.hop(2);
+  },
+  async baseball(a) { await a.say("Batter up! ⚾", 2000); await asleep(600); afx("💥", a.cx() + 30, a.y, "pop", 900); await afly("⚾", a.cx(), a.y, innerWidth * arnd(.2, .8), -60, 2400, 300, 30); await a.say("HOME RUN!", 2400); await a.hop(3); },
+  async basketball(a) { const b = teamBox(a.p.team === "s" ? "e" : "s"); afx("🗑️", b ? b.left + 30 : 100, b ? b.top - 50 : 80, "", 4500); await a.say("Watch this 🏀", 2000); await afly("🏀", a.cx(), a.y, b ? b.left + 40 : 100, b ? b.top - 30 : 80, 2000, 220, 34); afx("✨", b ? b.left + 40 : 100, b ? b.top - 60 : 60, "pop", 1200); await a.say("Swish!", 2200); await a.hop(2); },
+  async football(a) { const mates = P.filter(p => p.team === a.p.team && p.id !== a.id && !ACT.busy.has(p.id)); const t = mates.length ? spotOf(apick(mates).id) : null; await a.say("Go long! 🏈", 2000); if (t) { const r = aR(t); await afly("🏈", a.cx(), a.y, r.left + r.width / 2, r.top, 1800, 200, 32); afx("🙌", r.left + r.width / 2, r.top - 30, "pop", 1500); } await a.say("Touchdown!", 2200); await a.hop(2); },
+  async rock(a) { await a.to(a.x, a.y - 50, 600, "hop"); for (let i = 0; i < 6; i++) { afx(apick(["🎸", "🎵", "🎶", "🤘"]), a.cx() + arnd(-40, 40), a.y - 10, "float", 2200); await asleep(500); } a.say("Rock on! 🤘", 2400); await a.wiggle(3500); },
+  async singer(a) { await a.to(a.x, a.y - 50, 600, "hop"); for (let i = 0; i < 7; i++) { afx(apick(["🎤", "🎵", "🎶", "✨"]), a.cx() + arnd(-40, 40), a.y - 10, "float", 2200); await asleep(450); } a.say("Jingle bells, jingle bells! 🎶", 3000); await a.wiggle(3500); },
+  async skier(a) { const b = teamBox(a.p.team); if (!b) return; const side = a.p.team === "s" ? b.left - a.w * 0.3 : b.right - a.w * 0.7; await a.to(side, b.top - a.h * 0.85, 4500, "climb"); afx("⛷️", side, b.top - a.h, "", 600); await a.say("Wheee! ⛷️", 2000); await a.to(side + (a.p.team === "s" ? 220 : -220), innerHeight - a.h * 1.3, 2200, "ride"); afx("❄️", a.cx(), a.y + a.h, "pop", 1200); },
+  async surfer(a) { await rideAcross(a, "🌊", innerHeight - a.h * 1.5, "Cowabunga! 🏄"); },
+  async pilot(a) {
+    const p = document.createElement("div"); p.className = "afx mount"; p.textContent = "✈️"; p.style.fontSize = a.h + "px"; actLayer().appendChild(p);
+    a.say("Prepare for takeoff!", 2400); await asleep(1200); a.el.style.opacity = "0";
+    await p.animate([{transform: `translate(${a.x}px,${a.y}px)`}, {transform: `translate(${innerWidth * .2}px,40px) rotate(-20deg)`}, {transform: `translate(${innerWidth * .8}px,60px) rotate(10deg)`}, {transform: `translate(${a.x}px,${a.y}px)`}], {duration: 9000, easing: "ease-in-out"}).finished.catch(() => {});
+    p.remove(); a.el.style.opacity = "1"; await a.say("Smooth landing!", 2000);
+  },
+  async fire(a) { const ox = innerWidth * arnd(.3, .7), oy = innerHeight * .12; const f = afx("🔥", ox, oy, "big", 9000); await a.say("I've got this! 🚒", 2200); for (let i = 0; i < 10; i++) { afly("💧", a.cx(), a.y, ox + arnd(-20, 20), oy + 20, 900, 120, 26, false); await asleep(250); } f.textContent = "💨"; await a.say("Fire's out!", 2400); await a.hop(2); },
+  async grill(a) { const s = afx("🍔", a.cx() + 40, a.y + 10, "", 8000); afx("🔥", a.cx() + 40, a.y + 40, "", 5000); for (let i = 0; i < 5; i++) { afx("💨", a.cx() + 40 + arnd(-10, 10), a.y - 10, "float", 2000); await asleep(600); } await a.say("Burgers are ready!", 2400); await asleep(1500); },
+  async chef(a) { afx("🍳", a.cx() + 40, a.y + 20, "", 6000); for (let i = 0; i < 4; i++) { afx("✨", a.cx() + 40, a.y, "float", 1800); await asleep(700); } await a.say("Bon appétit! 👨‍🍳", 2400); await asleep(1200); },
+  async baker(a) { afx("🎂", a.cx() + 40, a.y + 20, "", 6000); await a.say("Who wants cake? 🧁", 2400); for (let i = 0; i < 4; i++) { afx("🧁", a.cx() + arnd(-40, 40), a.y, "float", 2000); await asleep(600); } },
+  async fisher(a) { const b = teamBox(a.p.team); if (!b) return; await a.to((b.left + b.right) / 2 - a.w / 2, b.top - a.h * 0.85, 2400, "hop"); a.say("Gone fishin' 🎣", 2600); await asleep(3500); afx("🐟", a.cx() + 30, a.y + a.h, "jumpfish", 2000); await a.say("Got one!", 2200); await a.hop(2); },
+  async photo(a) { await a.say("Everybody smile! 📸", 2200); for (let i = 0; i < 3; i++) { const f = document.createElement("div"); f.className = "flash"; actLayer().appendChild(f); setTimeout(() => f.remove(), 500); await asleep(900); } await a.say("Perfect!", 1800); },
+  async dog(a) { const d = document.createElement("div"); d.className = "afx mount"; d.textContent = "🐕"; d.style.fontSize = (a.h * .7) + "px"; actLayer().appendChild(d); const y = innerHeight - a.h * 1.2, x0 = a.x; await a.to(a.x, y, 900, "hop"); a.say("Walkies!", 2000); const tx = a.p.team === "s" ? innerWidth * .45 : innerWidth * .55; const da = d.animate([{transform: `translate(${a.x + 60}px,${y + a.h * .4}px)`}, {transform: `translate(${tx + 60}px,${y + a.h * .4}px)`}, {transform: `translate(${a.x + 60}px,${y + a.h * .4}px)`}], {duration: 9000}); await a.to(tx, y, 4500); afx("🦴", tx + 40, y, "pop", 1500); await a.to(x0, y, 4500); await da.finished.catch(() => {}); d.remove(); },
+  async rich(a) { await a.to(a.x, a.y - 60, 600, "hop"); a.say("Make it rain! 💸", 2600); for (let i = 0; i < 14; i++) { afx(apick(["💵", "💸", "🪙"]), arnd(0, innerWidth), -40, "fall", 3500); await asleep(200); } await asleep(2000); },
+  async runner(a) { const b = teamBox(a.p.team); if (!b) return; await a.say("Warm-up lap! 🏃", 2000); await a.to(b.left, b.bottom - a.h * .8, 1500, "run"); await a.to(b.left, b.top - a.h * .85, 1500, "run"); await a.to(b.right - a.w, b.top - a.h * .85, 1800, "run"); await a.to(b.right - a.w, b.bottom - a.h * .8, 1500, "run"); await a.say("Personal record!", 2000); },
+  async hiker(a) { const t = document.querySelector(".tv .hd h1, .tv h1"); if (!t) return; const r = aR(t); await a.to(r.left + r.width / 2 - a.w / 2, r.top - a.h * .9, 6000, "climb"); afx("🚩", r.left + r.width / 2 + a.w / 2, r.top - a.h, "", 5000); await a.say("Summit reached! 🏔️", 2600); await asleep(2500); },
+  async gamer(a) { a.pose("lay"); afx("🎮", a.cx(), a.y + a.h * .6, "", 6000); await a.say("One more level...", 2400); await asleep(4000); a.pose("lay", false); await a.say("New high score!", 2000); },
+  async shopper(a) { await a.say("Holiday sale! 🛍️", 2200); for (let i = 0; i < 5; i++) { afx(apick(["🛍️", "🎁", "👠", "💳"]), a.cx() + arnd(-60, 60), a.y, "float", 2200); await asleep(500); } await a.wiggle(2000); },
+  async wine(a) { await a.say("Cheers! 🍷", 2400); afx("🍷", a.cx() + 30, a.y + 20, "", 4000); await a.wiggle(3000); },
+  async coffee(a) { await a.say("Need more coffee ☕", 2400); afx("☕", a.cx() + 30, a.y + 20, "", 4000); await asleep(1500); await a.hop(3); await a.say("Okay, I'm awake!", 2000); },
+  async book(a) { a.pose("lay"); afx("📖", a.cx(), a.y + a.h * .5, "", 6000); await a.say("Just one more chapter...", 2600); await asleep(4000); a.pose("lay", false); },
+  async doctor(a) { const nap = [...ACT.busy.values()].find(x => x !== a && x.el.classList.contains("lay")); await a.say("Is there a doctor in the house? Oh wait, me! 🩺", 3000); if (nap) { await a.to(nap.x + nap.w, nap.y, 2500); await a.say("Wake up! You'll miss a question!", 2600); } },
+  async mechanic(a) { await a.say("Let me fix that scoreboard 🔧", 2600); const b = teamBox(a.p.team); if (b) await a.to(b.left + 20, b.top - a.h * .85, 3000, "hop"); for (let i = 0; i < 6; i++) { afx(apick(["🔧", "⚙️", "🔩"]), a.cx() + arnd(-30, 30), a.y, "float", 1800); await asleep(450); } await a.say("Good as new!", 2000); },
+  async lumber(a) { const t = afx("🌲", a.cx() + 70, a.y - 30, "big", 6000); await a.say("TIMBER! 🪓", 2400); await asleep(1800); t.classList.add("fall1"); await asleep(1500); await a.hop(2); },
+  async cheer(a) { await a.to(a.x, a.y - 60, 600, "hop"); a.say(a.p.team === "s" ? "Give me an S! ❄️" : "Give me an E! 🎄", 2600); await a.hop(3); await a.wiggle(3000); a.say(a.p.team === "s" ? "GO SNOWMEN!" : "GO ELVES!", 2600); await a.hop(2); },
+  async hockey(a) { const b = teamBox(a.p.team === "s" ? "e" : "s"); await a.say("Slap shot! 🏒", 2000); await afly("⚫", a.cx(), a.y + a.h * .7, b ? b.left + 30 : innerWidth / 2, b ? b.bottom - 30 : innerHeight / 2, 1100, 20, 22, false); afx("🚨", b ? b.left + 30 : innerWidth / 2, b ? b.bottom - 90 : 100, "pop", 2000); await a.say("GOAL!", 2200); await a.hop(2); },
+  async tennis(a) { const o = [...P].filter(p => p.team !== a.p.team && !ACT.busy.has(p.id)); const t = o.length ? spotOf(apick(o).id) : null; await a.say("Ace! 🎾", 2000); if (t) { const r = aR(t); await afly("🎾", a.cx(), a.y, r.left + r.width / 2, r.top, 1400, 160, 26); afx("😵", r.left + r.width / 2, r.top - 20, "pop", 1600); } },
+  async hunter(a) { a.say("Shhh... 🦌", 2600); await asleep(2500); afx("🦌", arnd(innerWidth * .3, innerWidth * .7), innerHeight - 120, "run1", 3000); await a.say("He got away!", 2200); },
+  async skate(a) { await rideAcross(a, "⛸️", innerHeight - a.h * 1.4, "Look at me skate!"); },
+  async artist(a) { const c = afx("🖼️", a.cx() + 60, a.y, "big", 8000); await a.say("A masterpiece in progress 🎨", 2600); for (let i = 0; i < 6; i++) { afx(apick(["🎨", "🖌️", "✨"]), a.cx() + 60 + arnd(-30, 30), a.y, "float", 1800); await asleep(500); } await a.say("Voilà!", 2000); },
+  async cool(a) { await a.say("😎 Too cool for school", 2400); await a.wiggle(4000); },
+  async blonde(a) { await a.say("Selfie time! 🤳", 2200); const f = document.createElement("div"); f.className = "flash"; actLayer().appendChild(f); setTimeout(() => f.remove(), 500); await a.wiggle(2500); },
+};
+/* ---- pair actions ---- */
+const APAIR = {
+  async highfive(a, b) {
+    const mx = (a.x + b.x) / 2; await Promise.all([a.to(mx - a.w * .55, a.y - 60, 1800, "hop"), b.to(mx + a.w * .55, b.y - 60, 1800, "hop")]);
+    a.face(1); b.face(-1); await Promise.all([a.hop(1), b.hop(1)]); afx("✋💥🤚", mx + a.w * .2, a.y - 20, "pop", 1400); a.say("Up top!", 1600); await asleep(1500); await Promise.all([a.wiggle(2000), b.wiggle(2000)]);
+  },
+  async argue(a, b) {
+    const s = a.p.team === "s" ? a : b, e = s === a ? b : a; const bs = teamBox("s"), be = teamBox("e"); if (!bs || !be) return;
+    const gap = (bs.right + be.left) / 2, y = Math.min(bs.top, be.top) + 40;
+    await Promise.all([s.to(gap - s.w - 6, y, 2400, "hop"), e.to(gap + 6, y, 2400, "hop")]); s.face(1); e.face(-1);
+    const sl = ["Snowmen rule!", "You're going DOWN!", "Melt? Never!", "We're winning!", "Nice try, pointy ears!", "#@$%!"], el = ["Elves forever!", "No way!", "You'll melt!", "Ha! Not a chance!", "Carrot nose!", "#@$%!"];
+    for (let i = 0; i < 4; i++) { s.say(apick(sl), 1500, "mad"); s.pose("shake"); await asleep(1300); s.pose("shake", false); e.say(apick(el), 1500, "mad"); e.pose("shake"); await asleep(1300); e.pose("shake", false); }
+    afx("💢", gap, y - 20, "pop", 1500); await asleep(800);
+  },
+  async snowball(a, b) {
+    const s = a.p.team === "s" ? a : b, e = s === a ? b : a; await s.say("Snowball fight! ❄️", 1800);
+    for (let i = 0; i < 3; i++) { await afly("⚪", s.cx(), s.y, e.cx(), e.cy(), 900, 120, 26); afx("💥", e.cx(), e.cy(), "pop", 700); e.pose("shake"); await asleep(300); e.pose("shake", false); await afly("🍬", e.cx(), e.y, s.cx(), s.cy(), 900, 120, 26); afx("💥", s.cx(), s.cy(), "pop", 700); }
+    e.say("No fair!", 1800); await asleep(1500);
+  },
+  async cheers(a, b) {
+    const mx = (a.x + b.x) / 2; await Promise.all([a.to(mx - a.w * .6, a.y - 50, 1800, "hop"), b.to(mx + a.w * .6, b.y - 50, 1800, "hop")]); a.face(1); b.face(-1);
+    afx("🥂", mx + a.w * .5, a.y - 10, "pop", 2000); a.say("Cheers!", 1800); await asleep(900); b.say("Merry Christmas!", 1800); await asleep(1800);
+  },
+  async chase(a, b) {
+    const y = innerHeight - a.h * 1.3; await Promise.all([a.to(a.x, y, 900, "hop"), b.to(b.x, y, 900, "hop")]); b.say("Catch me if you can!", 2000);
+    for (let i = 0; i < 2; i++) { const tx = arnd(40, innerWidth - 140); await Promise.all([b.to(tx, y, 2200, "run"), asleep(500).then(() => a.to(tx - 90, y, 2200, "run"))]); }
+    a.say("Tag! You're it!", 2000); await asleep(1500);
+  },
+};
+
+async function runAction() {
+  if (view !== "tv" || document.hidden || document.getElementById("wino")) return;
+  const free = P.filter(p => !ACT.busy.has(p.id) && spotOf(p.id));
+  if (free.length < 1 || ACT.busy.size >= 4) return;
+  const r = Math.random();
+  try {
+    if (r < 0.3 && free.length >= 2) {
+      const kind = apick(["highfive", "argue", "snowball", "cheers", "chase", "argue"]);
+      let a, b;
+      if (kind === "argue" || kind === "snowball") { const s = free.filter(p => p.team === "s"), e = free.filter(p => p.team === "e"); if (!s.length || !e.length) return; a = apick(s); b = apick(e); }
+      else if (kind === "highfive" || kind === "cheers") { const t = apick(["s", "e"]), m = free.filter(p => p.team === t); if (m.length < 2) return; a = m[0]; b = m[1 + Math.floor(Math.random() * (m.length - 1))]; }
+      else { a = apick(free); b = apick(free.filter(p => p !== a)); }
+      const A = new Actor(a), B = new Actor(b);
+      await APAIR[kind](A, B); await Promise.all([A.home(), B.home()]);
+    } else {
+      const p = apick(free), A = new Actor(p);
+      const role = p.av != null ? AROLE[p.av] : null;
+      const f = role && AROLEACT[role] && Math.random() < 0.65 ? AROLEACT[role] : ASOLO[apick(Object.keys(ASOLO))];
+      await f(A); await A.home();
+    }
+  } catch (e) { console.warn("act", e); [...ACT.busy.values()].forEach(x => { try { x.el.remove(); } catch(_) {} }); ACT.busy.clear(); hideBusy(); }
+}
+window.__act = {get ACT() { return ACT; }, Actor, AROLEACT, APAIR, get P() { return P; }};
+function startActors() {
+  if (ACT.timer) return;
+  const loop = () => { ACT.timer = setTimeout(() => { runAction(); loop(); }, arnd(2000, 3200)); };
+  loop();
+  ACT.obs = new MutationObserver(() => hideBusy()); ACT.obs.observe(document.getElementById("app"), {childList: true, subtree: true});
+}
+
 function teamCard(t) {
   const list = P.filter(p => p.team === t).sort((a,b) => (b.pts||0) - (a.pts||0));
   const v = tot(t), pct = Math.min(100, Math.round(v / GOAL * 100));
@@ -1059,7 +1319,7 @@ function teamCard(t) {
   return `<section class="team ${t}">
     <div class="th">${icon(t,56)}<div class="tlogo">${LOGO(t)}</div><div class="nm">${TEAM[t]}</div><div class="sc"><b>${v}</b><span> / ${GOAL}</span></div></div>
     <div class="bar"><div class="cc"><i style="width:${pct}%"></i></div><span class="flag">${GOAL}</span></div>
-    <div class="pl">${list.map(p => `<div><i class="av">${charFor(p,62)}</i><b class="${p.sn ? "snm" : ""}">${esc(p.sn || ini(p))}</b>${p.pts||0}</div>`).join("") || "<p>No players yet</p>"}</div>
+    <div class="pl">${list.map(p => `<div data-pid="${esc(p.id)}"><i class="av">${charFor(p,62)}</i><b class="${p.sn ? "snm" : ""}">${esc(p.sn || ini(p))}</b>${p.pts||0}</div>`).join("") || "<p>No players yet</p>"}</div>
   </section>`;
 }
 
@@ -1272,7 +1532,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 61: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 62: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>
@@ -1461,6 +1721,7 @@ function render() {
   else app.innerHTML = `<div class="home"><h1 style="font-size:52px">Snowmen vs Elves</h1><p>Pick a screen</p>
     <a href="#tv">TV scoreboard</a><a href="#host">Host controls</a><a href="#play">Play (guest)</a><a href="#form">Guest form (before the party)</a></div>`;
   winOverlay();
+  if (view === "tv") startActors();
   const key = S.phase + S.q;
   if (key !== lastPhaseKey) { if (S.phase === "question" && lastPhaseKey) chime(); lastPhaseKey = key; }
 }

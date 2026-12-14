@@ -49,7 +49,339 @@ body.hostv{background:#111}
 <div class="lights" id="lights" aria-hidden="true"></div>
 <main id="app" class="wrap"><p style="text-align:center;margin-top:3rem">Loading the North Pole...</p></main>
 <div class="toast" id="toast" role="status"></div>
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v40</div>
+<script>
+(function(){
+// Avatar builder: head-and-shoulders bust, viewBox 0 0 120 130
+const OL = "#1b1b1b";
+const L = (d, w = 3, c = OL) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+function base(o) {
+  if (o.team === "s") {
+    return `<circle cx="60" cy="122" r="34" fill="#fff" stroke="${OL}" stroke-width="3"/>` +
+      `<circle cx="60" cy="68" r="34" fill="#fff" stroke="${OL}" stroke-width="3"/>` +
+      `<path d="M36 88 Q60 106 86 86" fill="none" stroke="#cfe3f5" stroke-width="5" stroke-linecap="round"/>` +
+      `<circle cx="47" cy="76" r="5" fill="#ffb3b3" opacity=".7"/><circle cx="73" cy="76" r="5" fill="#ffb3b3" opacity=".7"/>`;
+  }
+  const sk = o.skin || "#f5c4b3";
+  return `<path d="M30 130 Q32 104 60 100 Q88 104 90 130 Z" fill="#2f7d12" stroke="${OL}" stroke-width="3"/>` +
+    `<path d="M33 66 L6 48 L30 80 Z" fill="${sk}" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/><path d="M28 64 L14 55 L29 74 Z" fill="#f08a8a" opacity=".6"/>` +
+    `<path d="M87 66 L114 48 L90 80 Z" fill="${sk}" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/><path d="M92 64 L106 55 L91 74 Z" fill="#f08a8a" opacity=".6"/>` +
+    `<circle cx="60" cy="68" r="29" fill="${sk}" stroke="${OL}" stroke-width="3"/>` +
+    `<circle cx="46" cy="77" r="5" fill="#f08a8a" opacity=".6"/><circle cx="74" cy="77" r="5" fill="#f08a8a" opacity=".6"/>`;
+}
+function collar(o) {
+  if (o.team !== "e") return "";
+  return `<path d="M30 96 Q60 108 90 96 L94 103 L84 115 L76 105 L68 117 L60 106 L52 117 L44 105 L36 115 L26 103 Z" fill="#e24b4a" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>`;
+}
+const EYES = {
+  dot: () => `<circle cx="49" cy="64" r="3.4" fill="${OL}"/><circle cx="71" cy="64" r="3.4" fill="${OL}"/>`,
+  happy: () => L("M44 66 Q49 59 54 66") + L("M66 66 Q71 59 76 66"),
+  wink: () => `<circle cx="49" cy="64" r="3.4" fill="${OL}"/>` + L("M66 64 Q71 68 76 64"),
+  big: () => [49, 71].map(x => `<circle cx="${x}" cy="63" r="6" fill="#fff" stroke="${OL}" stroke-width="2"/><circle cx="${x + 1}" cy="64" r="3.2" fill="${OL}"/><circle cx="${x + 2}" cy="62.5" r="1.1" fill="#fff"/>`).join(""),
+  sleepy: () => L("M44 64 H54") + L("M66 64 H76") + L("M45 61 Q49 59 53 61", 2) + L("M67 61 Q71 59 75 61", 2),
+  stars: () => [49, 71].map(x => `<path d="M${x} 58 L${x + 1.8} 62 L${x + 6} 62.4 L${x + 2.8} 65 L${x + 3.8} 69.4 L${x} 67 L${x - 3.8} 69.4 L${x - 2.8} 65 L${x - 6} 62.4 L${x - 1.8} 62 Z" fill="#f2b632" stroke="${OL}" stroke-width="1.5"/>`).join("")
+};
+const NOSES = {
+  carrot: () => `<path d="M59 70 L84 75 L59 78 Z" fill="#f08a24" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>` + L("M66 72 L67 76", 1.5),
+  long: () => `<path d="M59 70 L96 74 L59 78 Z" fill="#f08a24" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>`,
+  button: () => `<circle cx="60" cy="74" r="3.5" fill="${OL}"/>`,
+  red: () => `<circle cx="60" cy="73" r="5.5" fill="#e53935" stroke="${OL}" stroke-width="2"/><circle cx="58" cy="71" r="1.6" fill="#fff"/>`,
+  small: () => `<ellipse cx="60" cy="73" rx="4" ry="3" fill="#e8907a" stroke="${OL}" stroke-width="1.8"/>`,
+  pointy: () => `<path d="M58 69 Q66 74 58 78" fill="#e8907a" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>`
+};
+const MOUTHS = {
+  smile: () => L("M49 83 Q60 93 71 83", 3),
+  grin: () => `<path d="M47 82 Q60 97 73 82 Z" fill="#fff" stroke="${OL}" stroke-width="2.6" stroke-linejoin="round"/>` + L("M50 85 H70", 1.5),
+  open: () => `<ellipse cx="60" cy="86" rx="5" ry="6" fill="${OL}"/><ellipse cx="60" cy="89" rx="3" ry="2" fill="#f08080"/>`,
+  smirk: () => L("M50 86 Q60 89 70 82", 3),
+  tongue: () => L("M49 83 Q60 93 71 83", 3) + `<path d="M56 88 Q60 96 64 88 Z" fill="#f08080" stroke="${OL}" stroke-width="2"/>`,
+  candy: () => L("M49 84 Q57 89 63 85", 3) +
+    `<g><path d="M64 86 L84 96" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/><path d="M64 86 L84 96" stroke="#e53935" stroke-width="5.5" stroke-dasharray="3 3" stroke-linecap="butt"/>` +
+    `<path d="M84 96 Q92 98 91 90 Q90 84 84 86" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/><path d="M84 96 Q92 98 91 90 Q90 84 84 86" fill="none" stroke="#e53935" stroke-width="5.5" stroke-dasharray="3 3"/>` +
+    `<path d="M63 83.5 L85 94.5 Q94 97 92.5 89 Q91 82.5 83.5 84 M86 88.5 Q88 88.5 88 91 Q87 93 85 92 L65 88.5" fill="none" stroke="${OL}" stroke-width="1.2"/></g>`
+};
+const BEARDS = {
+  none: () => "",
+  santa: () => `<path d="M33 74 Q32 104 46 110 Q52 118 60 113 Q68 118 74 110 Q88 104 87 74 Q80 86 72 84 Q66 80 60 82 Q54 80 48 84 Q40 86 33 74 Z" fill="#fff" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>` +
+    `<path d="M48 82 Q54 77 60 80 Q66 77 72 82 Q66 85 60 83 Q54 85 48 82 Z" fill="#fff" stroke="${OL}" stroke-width="2"/>`,
+  brown: () => `<path d="M34 72 Q34 100 60 104 Q86 100 86 72 Q80 84 70 82 Q60 80 50 82 Q40 84 34 72 Z" fill="#6b3e1f" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>`,
+  mustache: () => `<path d="M60 79 Q52 75 46 79 Q40 83 37 78 Q40 87 49 84 Q56 82 60 81 Q64 82 71 84 Q80 87 83 78 Q80 83 74 79 Q68 75 60 79 Z" fill="#6b3e1f" stroke="${OL}" stroke-width="2"/>`
+};
+const GLASSES = {
+  none: () => "",
+  round: () => `<circle cx="49" cy="64" r="8" fill="rgba(200,230,255,.35)" stroke="${OL}" stroke-width="2.5"/><circle cx="71" cy="64" r="8" fill="rgba(200,230,255,.35)" stroke="${OL}" stroke-width="2.5"/>` + L("M57 63 Q60 60 63 63", 2.5) + L("M41 62 L33 60", 2.5) + L("M79 62 L87 60", 2.5),
+  sun: () => `<path d="M38 58 H58 L56 68 Q48 73 40 68 Z M62 58 H82 L80 68 Q72 73 64 68 Z" fill="${OL}"/>` + L("M38 58 H82", 3) + `<path d="M42 60 L46 60" stroke="#fff" stroke-width="2" opacity=".7"/><path d="M66 60 L70 60" stroke="#fff" stroke-width="2" opacity=".7"/>`,
+  star: () => [49, 71].map(x => `<path d="M${x} 52 L${x + 3.2} 59.5 L${x + 11} 60 L${x + 5} 65 L${x + 7} 73 L${x} 68.5 L${x - 7} 73 L${x - 5} 65 L${x - 11} 60 L${x - 3.2} 59.5 Z" fill="rgba(255,105,180,.35)" stroke="#e91e8c" stroke-width="2.5" stroke-linejoin="round"/>`).join("") + L("M57 63 H63", 2.5, "#e91e8c"),
+  nerd: () => `<rect x="39" y="57" width="19" height="14" rx="3" fill="rgba(200,230,255,.3)" stroke="${OL}" stroke-width="4"/><rect x="62" y="57" width="19" height="14" rx="3" fill="rgba(200,230,255,.3)" stroke="${OL}" stroke-width="4"/>` + L("M58 62 H62", 3)
+};
+const HATS = {
+  none: () => "",
+  santa: c => `<path d="M30 48 Q38 10 70 14 Q92 18 98 40 L90 42 Q84 28 72 30 Q86 40 88 48 Z" fill="${c || "#e24b4a"}" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>` +
+    `<circle cx="96" cy="44" r="7" fill="#fff" stroke="${OL}" stroke-width="2.5"/><rect x="25" y="42" width="70" height="12" rx="6" fill="#fff" stroke="${OL}" stroke-width="2.5"/>`,
+  beanie: c => `<path d="M27 50 Q26 16 60 15 Q94 16 93 50 Z" fill="${c || "#2f86d6"}" stroke="${OL}" stroke-width="3"/>` +
+    `<rect x="24" y="42" width="72" height="13" rx="5" fill="${c || "#2f86d6"}" stroke="${OL}" stroke-width="3"/>` + [32, 42, 52, 62, 72, 82].map(x => L(`M${x + 2} 45 V52`, 2, "rgba(0,0,0,.35)")).join("") +
+    `<circle cx="60" cy="13" r="8" fill="#fff" stroke="${OL}" stroke-width="2.5"/>`,
+  football: c => `<path d="M24 66 Q22 22 60 20 Q98 22 96 62 L88 66 L84 56 L36 56 L34 70 Z" fill="${c || "#7a1f2b"}" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>` +
+    `<path d="M56 21 H64 V56 H56 Z" fill="#fff" opacity=".9"/>` + `<circle cx="30" cy="66" r="5" fill="#bbb" stroke="${OL}" stroke-width="2"/><circle cx="90" cy="66" r="5" fill="#bbb" stroke="${OL}" stroke-width="2"/>`,
+  footballMask: () => L("M30 68 Q34 92 60 94 Q86 92 90 68", 3.5, "#9a9a9a") + L("M33 80 H87", 3.5, "#9a9a9a") + L("M60 78 V94", 3.5, "#9a9a9a"),
+  cap: c => `<path d="M27 50 Q26 18 60 17 Q94 18 93 50 Z" fill="${c || "#e24b4a"}" stroke="${OL}" stroke-width="3"/>` +
+    `<path d="M60 44 Q86 40 108 50 Q98 56 60 54 Z" fill="${c || "#e24b4a"}" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>` +
+    `<circle cx="60" cy="17" r="3.5" fill="${OL}"/><path d="M45 30 Q60 24 75 30 V40 H45 Z" fill="#fff" opacity=".9"/>`,
+  wreath: () => {
+    let s = "";
+    for (let i = 0; i < 18; i++) { const a = i * Math.PI * 2 / 18, x = 60 + 33 * Math.cos(a), y = 40 + 11 * Math.sin(a), r = (a * 180 / Math.PI + 90).toFixed(0);
+      s += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="9" ry="5" transform="rotate(${r} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${i % 2 ? "#2e7d32" : "#4caf50"}" stroke="${OL}" stroke-width="1.6"/>`; }
+    for (let i = 0; i < 9; i++) { const a = (i * 40 + 20) * Math.PI / 180; s += `<circle cx="${(60 + 33 * Math.cos(a)).toFixed(1)}" cy="${(40 + 11 * Math.sin(a)).toFixed(1)}" r="3.3" fill="#e53935" stroke="${OL}" stroke-width="1.2"/>`; }
+    return s + `<path d="M52 47 L44 58 L52 55 L56 60 L60 50 L64 60 L68 55 L76 58 L68 47 Q60 44 52 47 Z" fill="#e53935" stroke="${OL}" stroke-width="1.8" stroke-linejoin="round"/>`;
+  },
+  beret: c => `<ellipse cx="54" cy="36" rx="34" ry="13" transform="rotate(-10 54 36)" fill="${c || "#c0392b"}" stroke="${OL}" stroke-width="3"/>` + L("M56 23 L58 16", 3.5),
+  golf: c => `<path d="M30 50 Q30 22 60 21 Q90 22 90 50 Z" fill="${c || "#fff"}" stroke="${OL}" stroke-width="3"/>` +
+    `<path d="M30 48 Q60 44 90 48 Q96 54 104 54 Q98 60 60 56 Q34 56 30 48 Z" fill="${c || "#fff"}" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/><circle cx="60" cy="21" r="3" fill="${OL}"/>` +
+    `<circle cx="44" cy="36" r="5" fill="#fff" stroke="${OL}" stroke-width="1.5"/><circle cx="43" cy="35" r=".8" fill="#999"/><circle cx="45" cy="37" r=".8" fill="#999"/><circle cx="45" cy="34" r=".8" fill="#999"/>`,
+  top: c => `<rect x="38" y="6" width="44" height="40" rx="3" fill="${c || "#222"}" stroke="${OL}" stroke-width="3"/><rect x="38" y="34" width="44" height="8" fill="#e24b4a"/><rect x="26" y="42" width="68" height="9" rx="4" fill="${c || "#222"}" stroke="${OL}" stroke-width="3"/>`,
+  elf: c => `<path d="M30 48 Q36 6 80 6 L104 26 L84 28 Q92 38 90 48 Z" fill="${c || "#43a047"}" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/><circle cx="104" cy="26" r="6" fill="#f2b632" stroke="${OL}" stroke-width="2.5"/><rect x="26" y="41" width="68" height="11" rx="5" fill="#e24b4a" stroke="${OL}" stroke-width="2.5"/>`,
+  antlers: () => `<path d="M40 40 Q32 22 36 8 M36 22 L26 14 M37 14 L30 4 M80 40 Q88 22 84 8 M84 22 L94 14 M83 14 L90 4" fill="none" stroke="#8d5a3b" stroke-width="5" stroke-linecap="round"/>` + `<path d="M30 46 Q60 30 90 46" fill="none" stroke="#e24b4a" stroke-width="5" stroke-linecap="round"/>`,
+  crown: () => `<path d="M34 48 L32 18 L46 32 L60 12 L74 32 L88 18 L86 48 Z" fill="#f2b632" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/><circle cx="60" cy="38" r="4" fill="#e53935"/><circle cx="45" cy="40" r="3" fill="#2f86d6"/><circle cx="75" cy="40" r="3" fill="#43a047"/>`,
+  cowboy: c => `<path d="M38 44 Q36 14 50 16 Q60 22 70 16 Q84 14 82 44 Z" fill="${c || "#a0632b"}" stroke="${OL}" stroke-width="3"/><path d="M14 42 Q24 52 60 52 Q96 52 106 42 Q100 56 60 58 Q20 56 14 42 Z" fill="${c || "#a0632b"}" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/><path d="M38 38 Q60 44 82 38 V44 Q60 48 38 44 Z" fill="#3a2414"/>`
+};
+const ITEMS = {
+  none: () => "",
+  golf: () => `<path d="M104 128 L84 20" stroke="#9a9a9a" stroke-width="3.5" stroke-linecap="round"/><path d="M104 128 L84 20" stroke="${OL}" stroke-width="1" opacity=".4"/>` +
+    `<path d="M81 10 Q76 18 84 22 Q92 24 94 18 L88 14 Z" fill="#cfcfcf" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>` +
+    `<path d="M101 112 L106 132" stroke="#222" stroke-width="7" stroke-linecap="round"/>` + `<circle cx="18" cy="120" r="7" fill="#fff" stroke="${OL}" stroke-width="2"/><path d="M14 118 h1 M19 116 h1 M20 121 h1 M15 123 h1" stroke="#aaa" stroke-width="1.5"/>`,
+  paint: () => `<path d="M8 122 Q4 104 22 102 Q36 100 36 112 Q36 118 30 118 Q26 118 28 124 Q28 130 18 130 Q10 130 8 122 Z" fill="#d9a066" stroke="${OL}" stroke-width="2.5"/>` +
+    `<circle cx="16" cy="110" r="3.5" fill="#e53935"/><circle cx="25" cy="107" r="3.5" fill="#2f86d6"/><circle cx="31" cy="112" r="3" fill="#f2b632"/><circle cx="15" cy="121" r="3.5" fill="#43a047"/>` +
+    `<path d="M104 128 L94 90" stroke="#a0632b" stroke-width="5" stroke-linecap="round"/><path d="M93 90 L95 82" stroke="#bbb" stroke-width="6"/><path d="M92 82 Q95 70 99 81 Z" fill="#8e44ad" stroke="${OL}" stroke-width="1.5"/>`,
+  cane: () => `<path d="M100 130 V96 Q100 84 92 84 Q84 84 84 92" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M100 130 V96 Q100 84 92 84 Q84 84 84 92" fill="none" stroke="#e53935" stroke-width="7" stroke-dasharray="5 5"/>`,
+  mug: () => `<rect x="88" y="104" width="22" height="24" rx="4" fill="#fff" stroke="${OL}" stroke-width="2.5"/><path d="M88 110 Q80 112 80 117 Q80 122 88 122" fill="none" stroke="${OL}" stroke-width="2.5"/><path d="M93 98 Q90 94 94 90 M101 98 Q98 94 102 90" fill="none" stroke="#ccc" stroke-width="2" stroke-linecap="round"/><path d="M88 112 H110" stroke="#e24b4a" stroke-width="4"/>`,
+  football: () => `<ellipse cx="100" cy="112" rx="15" ry="9" transform="rotate(-30 100 112)" fill="#8b4513" stroke="${OL}" stroke-width="2.5"/>` + L("M94 116 L106 108", 1.8, "#fff") + L("M97 109 L99 113 M100 107 L102 111 M103 105 L105 109", 1.5, "#fff")
+};
+
+function avatar(o) {
+  const hat = HATS[o.hat || "none"](o.hc);
+  const behindItem = o.item === "golf" ? ITEMS.golf() : "";
+  return `<svg viewBox="0 0 120 134" xmlns="http://www.w3.org/2000/svg">${behindItem}${base(o)}${collar(o)}` +
+    `${EYES[o.eyes || "dot"]()}${BEARDS[o.beard || "none"]()}${NOSES[o.nose || (o.team === "s" ? "carrot" : "small")]()}${MOUTHS[o.mouth || "smile"]()}` +
+    `${o.hat === "football" ? HATS.footballMask() : ""}${GLASSES[o.glasses || "none"]()}${hat}${o.item && o.item !== "golf" ? ITEMS[o.item]() : ""}</svg>`;
+}
+
+// Team-neutral "people" avatars. viewBox 0 0 120 134. Head center (60,62) r28.
+const A = { ITEMS };
+const FACE_T = `translate(60 62) scale(.84) translate(-60 -68)`;   // old face coords -> new head
+const HAT_T = `translate(60 34) scale(.84) translate(-60 -34)`;    // old hat coords -> new head top
+
+const EYES2 = {
+  ...EYES,
+  lashes: () => EYES.dot() + L("M43 60 L40 57 M45 59 L44 55 M77 60 L80 57 M75 59 L76 55", 2),
+  lashhappy: () => EYES.happy() + L("M43 64 L39 62 M77 64 L81 62", 2),
+  lashwink: () => `<circle cx="49" cy="64" r="3.4" fill="${OL}"/>` + L("M66 64 Q71 68 76 64") + L("M43 60 L40 57 M45 59 L44 55", 2),
+};
+const MOUTHS2 = {
+  ...MOUTHS,
+  lips: () => `<path d="M50 83 Q55 80 60 82 Q65 80 70 83 Q60 93 50 83 Z" fill="#d6336c" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>`,
+  lipsmile: () => `<path d="M48 82 Q60 96 72 82 Q60 87 48 82 Z" fill="#d6336c" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>`,
+};
+const NOSE2 = { carrot: NOSES.carrot, small: NOSES.small, button: () => `<ellipse cx="60" cy="74" rx="3" ry="2.2" fill="#c97b63"/>`, red: NOSES.red, pointy: NOSES.pointy };
+
+// hair: back (behind head) + front (over head). c = color
+const HAIR = {
+  none: { b: () => "", f: () => "" },
+  short: { b: () => "", f: c => `<path d="M32 58 Q29 30 60 29 Q91 30 88 58 Q85 44 72 41 Q60 47 46 41 Q35 45 32 58 Z" fill="${c}" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>` },
+  sidepart: { b: () => "", f: c => `<path d="M32 60 Q29 28 63 29 Q92 31 88 60 Q87 46 80 42 Q64 50 42 40 Q35 47 32 60 Z" fill="${c}" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>` + L("M44 40 Q58 36 66 31", 1.5, "rgba(0,0,0,.35)") },
+  spiky: { b: () => "", f: c => `<path d="M32 56 L30 40 L38 42 L38 28 L47 36 L52 24 L59 34 L66 23 L71 34 L80 26 L81 39 L90 38 L88 56 Q80 44 60 44 Q40 44 32 56 Z" fill="${c}" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>` },
+  curlyM: { b: () => "", f: c => [[36, 46], [44, 37], [54, 33], [66, 33], [76, 37], [84, 46], [48, 42], [60, 40], [72, 42]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="8" fill="${c}" stroke="${OL}" stroke-width="2"/>`).join("") },
+  long: { b: c => `<path d="M30 58 Q28 28 60 28 Q92 28 90 58 L95 112 Q60 122 25 112 Z" fill="${c}" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>`,
+          f: c => `<path d="M31 64 Q29 29 60 29 Q91 29 89 64 Q87 46 79 42 Q66 52 46 44 Q36 48 31 64 Z" fill="${c}" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>` },
+  bangs: { b: c => `<path d="M30 58 Q28 28 60 28 Q92 28 90 58 L93 96 Q60 104 27 96 Z" fill="${c}" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>`,
+           f: c => `<path d="M31 62 Q29 29 60 29 Q91 29 89 62 Q86 48 80 46 L78 52 Q70 46 64 52 Q58 46 52 52 Q46 46 42 52 L40 46 Q33 48 31 62 Z" fill="${c}" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>` },
+  bob: { b: c => `<path d="M28 60 Q26 28 60 28 Q94 28 92 60 L94 86 Q84 92 78 84 L42 84 Q36 92 26 86 Z" fill="${c}" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>`,
+         f: c => `<path d="M31 64 Q29 29 60 29 Q91 29 89 64 Q86 46 66 40 Q50 46 34 50 Q32 56 31 64 Z" fill="${c}" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>` },
+  ponytail: { b: c => `<path d="M82 44 Q112 52 102 98 Q98 104 96 96 Q100 72 84 62 Z" fill="${c}" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>`,
+              f: c => `<path d="M32 60 Q29 29 60 29 Q91 29 88 60 Q84 44 60 42 Q38 44 32 60 Z" fill="${c}" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="85" cy="44" r="4" fill="#e24b4a" stroke="${OL}" stroke-width="1.5"/>` },
+  bun: { b: () => "", f: c => `<circle cx="60" cy="24" r="11" fill="${c}" stroke="${OL}" stroke-width="2.5"/><path d="M32 60 Q29 31 60 31 Q91 31 88 60 Q84 45 60 43 Q38 45 32 60 Z" fill="${c}" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>` },
+  pigtails: { b: c => `<path d="M33 58 Q14 62 16 92 Q22 98 26 88 Q26 72 36 66 Z M87 58 Q106 62 104 92 Q98 98 94 88 Q94 72 84 66 Z" fill="${c}" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>`,
+              f: c => `<path d="M31 62 Q29 29 60 29 Q91 29 89 62 Q84 44 62 40 L60 46 L58 40 Q36 44 31 62 Z" fill="${c}" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="31" cy="60" r="4" fill="#e91e8c" stroke="${OL}" stroke-width="1.5"/><circle cx="89" cy="60" r="4" fill="#e91e8c" stroke="${OL}" stroke-width="1.5"/>` },
+  curlyF: { b: c => [[30, 60], [28, 78], [32, 96], [90, 60], [92, 78], [88, 96], [40, 104], [80, 104]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="11" fill="${c}" stroke="${OL}" stroke-width="2"/>`).join(""),
+            f: c => [[34, 50], [42, 38], [54, 32], [66, 32], [78, 38], [86, 50], [48, 44], [72, 44], [60, 40]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="${c}" stroke="${OL}" stroke-width="2"/>`).join("") },
+};
+
+const SHIRT = {
+  tee: c => `<path d="M18 134 Q20 102 60 98 Q100 102 102 134 Z" fill="${c}" stroke="${OL}" stroke-width="3"/>` + L("M50 99 Q60 108 70 99", 2.5),
+  sweater: c => `<path d="M18 134 Q20 102 60 98 Q100 102 102 134 Z" fill="${c}" stroke="${OL}" stroke-width="3"/>` +
+    `<path d="M24 116 L30 110 L36 116 L42 110 L48 116 L54 110 L60 116 L66 110 L72 116 L78 110 L84 116 L90 110 L96 116" fill="none" stroke="#fff" stroke-width="3"/>` +
+    [36, 60, 84].map(x => `<path d="M${x} 122 v10 M${x - 5} 127 h10 M${x - 3.5} 123.5 l7 7 M${x + 3.5} 123.5 l-7 7" stroke="#fff" stroke-width="1.8"/>`).join("") +
+    `<path d="M48 99 Q60 106 72 99 L72 103 Q60 110 48 103 Z" fill="#fff" stroke="${OL}" stroke-width="2"/>`,
+  polo: c => `<path d="M18 134 Q20 102 60 98 Q100 102 102 134 Z" fill="${c}" stroke="${OL}" stroke-width="3"/>` +
+    `<path d="M48 98 L60 106 L52 114 L44 102 Z M72 98 L60 106 L68 114 L76 102 Z" fill="#fff" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>` +
+    `<circle cx="60" cy="112" r="1.8" fill="${OL}"/><circle cx="60" cy="120" r="1.8" fill="${OL}"/>`,
+  hoodie: c => `<path d="M18 134 Q20 102 60 98 Q100 102 102 134 Z" fill="${c}" stroke="${OL}" stroke-width="3"/>` +
+    `<path d="M36 104 Q60 120 84 104" fill="none" stroke="${OL}" stroke-width="2.5"/>` + L("M54 112 V126 M66 112 V126", 2, "#fff"),
+  vneck: c => `<path d="M18 134 Q20 102 60 98 Q100 102 102 134 Z" fill="${c}" stroke="${OL}" stroke-width="3"/>` +
+    `<path d="M48 99 L60 116 L72 99" fill="none" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>` +
+    `<path d="M50 100 Q60 112 70 100" fill="none" stroke="#f2b632" stroke-width="1.6"/><circle cx="60" cy="110" r="2.5" fill="#e24b4a"/>`,
+  argyle: c => `<path d="M18 134 Q20 102 60 98 Q100 102 102 134 Z" fill="#fff" stroke="${OL}" stroke-width="3"/>` +
+    `<path d="M34 104 Q60 100 86 104 L90 134 L30 134 Z" fill="${c}" stroke="${OL}" stroke-width="2.5"/>` +
+    [[45, 118], [60, 118], [75, 118]].map(([x, y]) => `<path d="M${x} ${y - 9} L${x + 7} ${y} L${x} ${y + 9} L${x - 7} ${y} Z" fill="rgba(255,255,255,.35)"/>`).join("") +
+    `<path d="M48 98 L60 108 L72 98" fill="none" stroke="${OL}" stroke-width="2.5"/>`,
+};
+
+// Golf, made obvious
+const GOLF = {
+  back: () => `<path d="M14 134 V30" stroke="#ddd" stroke-width="3"/><path d="M14 30 L36 37 L14 44 Z" fill="#e53935" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/><text x="19" y="41" font-size="8" font-weight="800" fill="#fff" font-family="sans-serif">18</text>` +
+    `<path d="M108 132 L88 22" stroke="#c0c0c0" stroke-width="4" stroke-linecap="round"/><path d="M84 12 Q78 22 88 26 Q99 28 101 19 L92 15 Z" fill="#2b2b2b" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/><path d="M86 17 Q90 21 97 20" stroke="#888" stroke-width="1.5" fill="none"/>`,
+  front: () => `<path d="M104 112 L110 134" stroke="#222" stroke-width="9" stroke-linecap="round"/>` +
+    `<path d="M24 134 L24 124" stroke="#f2b632" stroke-width="2.5"/><path d="M20 124 H28" stroke="#f2b632" stroke-width="2.5"/>` +
+    `<circle cx="24" cy="117" r="7.5" fill="#fff" stroke="${OL}" stroke-width="2"/><path d="M21 114 h1 M25 113 h1 M26 118 h1 M21 119 h1 M23 121 h1" stroke="#999" stroke-width="1.6"/>`,
+};
+const VISOR = c => `<path d="M28 46 Q60 38 92 46 L92 52 Q60 46 28 52 Z" fill="${c}" stroke="${OL}" stroke-width="2.5"/><path d="M40 50 Q60 46 80 50 Q96 56 104 62 Q86 64 60 58 Q34 58 28 52 Z" fill="${c}" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>`;
+const GOLFCAP = c => `<path d="M31 50 Q30 22 60 21 Q90 22 89 50 Z" fill="${c}" stroke="${OL}" stroke-width="2.5"/><path d="M58 46 Q84 42 106 52 Q96 58 58 54 Z" fill="${c}" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>` +
+  `<circle cx="60" cy="34" r="6" fill="#fff" stroke="${OL}" stroke-width="1.5"/><path d="M58 32 h1 M61 31 h1 M62 35 h1" stroke="#999" stroke-width="1.4"/>`;
+
+function avatar2(o) {
+  if (o.snow) { o = {...o, skin: "#ffffff", nose: o.nose === "red" ? "red" : "carrot", earrings: 0}; }
+  const skin = o.skin || "#f1c27d", hc = o.hairc || "#6b3e1f", hair = HAIR[o.hair || "none"];
+  const ears = o.snow ? "" : o.elf ? `<path d="M36 60 L4 40 L32 78 Z" fill="${o.skin || "#f1c27d"}" stroke="${OL}" stroke-width="2.8" stroke-linejoin="round"/><path d="M31 60 L14 49 L30 71 Z" fill="#f08a8a" opacity=".55"/><path d="M84 60 L116 40 L88 78 Z" fill="${o.skin || "#f1c27d"}" stroke="${OL}" stroke-width="2.8" stroke-linejoin="round"/><path d="M89 60 L106 49 L90 71 Z" fill="#f08a8a" opacity=".55"/>` : `<circle cx="32" cy="66" r="6" fill="${skin}" stroke="${OL}" stroke-width="2.5"/><circle cx="88" cy="66" r="6" fill="${skin}" stroke="${OL}" stroke-width="2.5"/>`;
+  const earrings = o.earrings ? `<circle cx="32" cy="75" r="3.2" fill="#f2b632" stroke="${OL}" stroke-width="1.2"/><circle cx="88" cy="75" r="3.2" fill="#f2b632" stroke="${OL}" stroke-width="1.2"/>` : "";
+  const face = `<rect x="52" y="84" width="16" height="16" fill="${skin}" stroke="${OL}" stroke-width="2.5"/><circle cx="60" cy="62" r="28" fill="${skin}" stroke="${o.snow ? "#9fc3e3" : OL}" stroke-width="3"/>` +
+    `<circle cx="46" cy="72" r="4.5" fill="#f08a8a" opacity=".5"/><circle cx="74" cy="72" r="4.5" fill="#f08a8a" opacity=".5"/>` +
+    (o.snow ? `<path d="M36 76 Q60 98 84 76" fill="none" stroke="#cfe3f5" stroke-width="4" stroke-linecap="round"/><circle cx="44" cy="50" r="2" fill="#e3effa"/><circle cx="78" cy="56" r="1.6" fill="#e3effa"/>` : "");
+  const golf = o.golf;
+  let hat = "";
+  if (o.hatSvg) hat = o.hatSvg;
+  else if (o.hat === "visor") hat = VISOR(o.hc || "#fff");
+  else if (o.hat === "golfcap") hat = GOLFCAP(o.hc || "#fff");
+  else if (o.hat && o.hat !== "none") hat = `<g transform="${HAT_T}">${HATS[o.hat](o.hc)}</g>`;
+  const mask = o.hat === "football" ? `<g transform="${HAT_T}">${HATS.footballMask()}</g>` : "";
+  const bow = o.bow ? `<path d="M72 34 L82 28 L82 40 Z M92 34 L82 28 L82 40 Z" fill="#e53935" stroke="${OL}" stroke-width="2" stroke-linejoin="round" transform="translate(-4 2)"/><circle cx="78" cy="36" r="3" fill="#c62828" stroke="${OL}" stroke-width="1.5"/>` : "";
+  const item = o.item && o.item !== "none" ? A.ITEMS[o.item]() : "";
+  return `<svg viewBox="0 0 120 134" xmlns="http://www.w3.org/2000/svg">${golf ? GOLF.back() : ""}${o.back || ""}${hair.b(hc)}${o.shirtSvg || SHIRT[o.shirt || "tee"](o.sc || "#2f86d6")}${o.elf ? `<path d="M38 99 Q60 108 82 99 L86 104 L78 111 L72 106 L66 113 L60 107 L54 113 L48 106 L42 111 L34 104 Z" fill="#e24b4a" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>` : ""}${ears}${earrings}${face}` +
+    `<g transform="${FACE_T}">${EYES2[o.eyes || "dot"]()}${BEARDS[o.beard || "none"]()}${NOSE2[o.nose || "button"]()}${MOUTHS2[o.mouth || "smile"]()}</g>${o.face || ""}` +
+    `${hair.f(hc)}${bow}<g transform="${FACE_T}">${GLASSES[o.glasses || "none"]()}</g>${mask}${hat}${golf ? GOLF.front() : ""}${item}${o.front || ""}</svg>`;
+}
+
+
+const SK=["#fbe0cf","#f6d2bb","#f9d5bd","#f3c9ae","#fbe0cf","#f6d2bb"];
+const torso=c=>`<path d="M18 134 Q20 102 60 98 Q100 102 102 134 Z" fill="${c}" stroke="${OL}" stroke-width="3"/>`;
+// shirts
+const smock=torso("#f3ead7")+[[34,118,"#e53935"],[50,126,"#2f86d6"],[78,114,"#f2b632"],[86,126,"#43a047"],[66,122,"#8e44ad"]].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="4" fill="${c}"/><circle cx="${x+5}" cy="${y-3}" r="1.8" fill="${c}"/>`).join("")+`<path d="M48 99 L60 108 L72 99" fill="none" stroke="${OL}" stroke-width="2.5"/>`;
+const plaid=c=>torso(c)+[30,42,54,66,78,90].map(x=>`<path d="M${x} 102 V134" stroke="rgba(0,0,0,.25)" stroke-width="4"/>`).join("")+[110,122].map(y=>`<path d="M20 ${y} H100" stroke="rgba(0,0,0,.25)" stroke-width="4"/>`).join("")+`<path d="M48 98 L60 108 L72 98 L66 112 L60 108 L54 112 Z" fill="${c}" stroke="${OL}" stroke-width="2"/>`;
+const bandana=c=>`<path d="M44 96 Q60 104 76 96 L68 112 L60 118 L52 112 Z" fill="${c}" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="56" cy="106" r="1.5" fill="#fff"/><circle cx="64" cy="106" r="1.5" fill="#fff"/><circle cx="60" cy="112" r="1.5" fill="#fff"/>`;
+const leather=torso("#222")+`<path d="M60 100 L50 134 M60 100 L70 134" stroke="#555" stroke-width="2"/><path d="M42 101 L56 118 L60 100 Z M78 101 L64 118 L60 100 Z" fill="#333" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/><path d="M54 104 L60 100 L66 104 L60 116 Z" fill="#fff"/><path d="M30 122 h10 M80 122 h10" stroke="#888" stroke-width="2"/>`;
+const overalls=torso("#e24b4a")+[30,44,58,72,86].map(x=>`<path d="M${x} 102 V134" stroke="rgba(0,0,0,.2)" stroke-width="5"/>`).join("")+`<path d="M38 134 V112 H82 V134 Z" fill="#3b6ea5" stroke="${OL}" stroke-width="2.5"/><path d="M40 112 L44 100 M80 112 L76 100" stroke="#3b6ea5" stroke-width="7"/><circle cx="44" cy="114" r="2.8" fill="#f2b632" stroke="${OL}"/><circle cx="76" cy="114" r="2.8" fill="#f2b632" stroke="${OL}"/><rect x="52" y="118" width="16" height="10" fill="none" stroke="#24476e" stroke-width="2"/>`;
+const tux=torso("#1b1b1b")+`<path d="M46 99 L60 134 L74 99 Q60 104 46 99 Z" fill="#fff" stroke="${OL}" stroke-width="2"/><path d="M50 104 L60 110 L50 116 Z M70 104 L60 110 L70 116 Z" fill="#c62828" stroke="${OL}" stroke-width="1.5"/><circle cx="60" cy="110" r="2.5" fill="#c62828"/><circle cx="60" cy="122" r="1.6" fill="${OL}"/><circle cx="60" cy="129" r="1.6" fill="${OL}"/><path d="M78 112 h8 v4 h-8 z" fill="#fff"/>`;
+const jersey=(c,n,t)=>torso(c)+`<path d="M48 99 Q60 108 72 99" fill="none" stroke="${t}" stroke-width="4"/><text x="60" y="130" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="20" fill="${t}" stroke="${OL}" stroke-width="1">${n}</text><path d="M22 116 Q24 108 30 104 M98 116 Q96 108 90 104" stroke="${t}" stroke-width="4" fill="none"/>`;
+const bball=c=>torso("#fff")+`<path d="M60 100 V134" stroke="${OL}" stroke-width="1.5"/>`+[28,40,80,92].map(x=>`<path d="M${x} 104 V134" stroke="${c}" stroke-width="1.5"/>`).join("")+`<text x="60" y="124" text-anchor="middle" font-family="Brush Script MT,cursive" font-style="italic" font-weight="700" font-size="15" fill="${c}">Stars</text><path d="M48 99 Q60 106 72 99" fill="none" stroke="${c}" stroke-width="3"/>`;
+const tee=c=>torso(c)+L("M50 99 Q60 108 70 99",2.5);
+// hats
+const cowboy=(c,band)=>`<path d="M38 42 Q36 10 50 12 Q60 18 70 12 Q84 10 82 42 Z" fill="${c}" stroke="${OL}" stroke-width="2.8"/><path d="M10 38 Q20 50 60 50 Q100 50 110 38 Q104 56 60 58 Q16 56 10 38 Z" fill="${c}" stroke="${OL}" stroke-width="2.8" stroke-linejoin="round"/><path d="M38 36 Q60 42 82 36 V43 Q60 48 38 43 Z" fill="${band}"/>`;
+const straw=`<path d="M40 40 Q40 18 60 18 Q80 18 80 40 Z" fill="#e9c46a" stroke="${OL}" stroke-width="2.8"/><path d="M6 42 Q60 30 114 42 Q110 54 60 52 Q10 54 6 42 Z" fill="#e9c46a" stroke="${OL}" stroke-width="2.8"/><path d="M40 36 Q60 40 80 36 V41 Q60 45 40 41 Z" fill="#c62828"/>`+[16,26,36,84,94,104].map(x=>`<path d="M${x} 42 l3 6" stroke="#b08a2e" stroke-width="1.5"/>`).join("")+`<path d="M8 44 l-4 4 M112 44 l4 4 M14 48 l-3 5" stroke="#b08a2e" stroke-width="1.5"/>`;
+const tophat=`<rect x="40" y="2" width="40" height="38" rx="3" fill="#1b1b1b" stroke="${OL}" stroke-width="2.8"/><rect x="40" y="28" width="40" height="7" fill="#c9a45c"/><rect x="26" y="38" width="68" height="9" rx="4" fill="#1b1b1b" stroke="${OL}" stroke-width="2.8"/>`;
+const beret=c=>`<ellipse cx="54" cy="38" rx="30" ry="11" transform="rotate(-12 54 38)" fill="${c}" stroke="${OL}" stroke-width="2.8"/><path d="M56 27 L58 20" stroke="${OL}" stroke-width="3.5" stroke-linecap="round"/>`;
+const bcap=c=>`<path d="M31 50 Q30 22 60 21 Q90 22 89 50 Z" fill="${c}" stroke="${OL}" stroke-width="2.8"/><path d="M58 46 Q84 42 106 52 Q96 58 58 54 Z" fill="${c}" stroke="${OL}" stroke-width="2.8" stroke-linejoin="round"/><circle cx="60" cy="21" r="3" fill="${OL}"/><text x="60" y="42" text-anchor="middle" font-family="Brush Script MT,cursive" font-style="italic" font-weight="700" font-size="16" fill="#fff">S</text>`;
+const helmet=c=>`<path d="M24 64 Q22 20 60 18 Q98 20 96 60 L88 64 L84 52 L36 52 L34 68 Z" fill="${c}" stroke="${OL}" stroke-width="2.8" stroke-linejoin="round"/><path d="M56 19 H64 V52 H56 Z" fill="#fff"/><circle cx="30" cy="64" r="5" fill="#bbb" stroke="${OL}" stroke-width="2"/><circle cx="90" cy="64" r="5" fill="#bbb" stroke="${OL}" stroke-width="2"/>`+L("M31 66 Q35 88 60 90 Q85 88 89 66",3.5,"#9a9a9a")+L("M34 78 H86",3.5,"#9a9a9a")+L("M60 76 V90",3.5,"#9a9a9a");
+// face extras
+const monocle=`<circle cx="70" cy="60" r="7.5" fill="rgba(200,230,255,.35)" stroke="#c9a45c" stroke-width="2.5"/><path d="M76 65 Q82 80 78 98" fill="none" stroke="#c9a45c" stroke-width="1.5"/>`;
+const shades=`<path d="M38 55 H58 L56 64 Q48 69 40 64 Z M62 55 H82 L80 64 Q72 69 64 64 Z" fill="${OL}"/>`+L("M36 55 H84",3)+`<path d="M42 57 L47 57 M66 57 L71 57" stroke="#fff" stroke-width="2" opacity=".7"/>`;
+const wheat=`<path d="M66 80 L92 70" stroke="#d4a017" stroke-width="2.5" stroke-linecap="round"/>`+[0,1,2,3].map(i=>`<ellipse cx="${84+i*3}" cy="${73-i*1.2}" rx="3" ry="1.6" transform="rotate(-20 ${84+i*3} ${73-i*1.2})" fill="#e9c46a" stroke="#b08a2e" stroke-width=".8"/>`).join("");
+// items
+const palette=`<path d="M6 124 Q2 104 22 102 Q38 100 38 112 Q38 118 31 118 Q27 118 29 125 Q29 132 18 132 Q8 132 6 124 Z" fill="#d9a066" stroke="${OL}" stroke-width="2.5"/><circle cx="15" cy="111" r="3.8" fill="#e53935"/><circle cx="25" cy="107" r="3.8" fill="#2f86d6"/><circle cx="32" cy="112" r="3.2" fill="#f2b632"/><circle cx="14" cy="122" r="3.8" fill="#43a047"/>`+
+ `<path d="M106 130 L94 86" stroke="#a0632b" stroke-width="5" stroke-linecap="round"/><path d="M93 86 L95 78" stroke="#bbb" stroke-width="6"/><path d="M92 78 Q95 64 99 77 Z" fill="#e53935" stroke="${OL}" stroke-width="1.5"/>`;
+const pitchfork=`<path d="M108 134 L100 40" stroke="#a0632b" stroke-width="4.5" stroke-linecap="round"/><path d="M90 42 Q100 50 110 40 M93 44 L90 22 M100 46 L99 20 M107 43 L109 22" fill="none" stroke="#9a9a9a" stroke-width="3" stroke-linecap="round"/>`;
+const bat=`<path d="M106 132 L86 40" stroke="#c68642" stroke-width="5" stroke-linecap="round"/><path d="M88 52 L80 16" stroke="#c68642" stroke-width="10" stroke-linecap="round"/><path d="M104 124 L108 134" stroke="#222" stroke-width="6"/>`;
+const mitt=`<path d="M6 128 Q2 108 12 104 Q16 96 22 104 Q26 96 30 104 Q36 100 36 110 Q38 124 28 132 Q14 136 6 128 Z" fill="#a0632b" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 118 Q20 124 28 118" fill="none" stroke="#5a3415" stroke-width="2"/><circle cx="21" cy="113" r="6" fill="#fff" stroke="${OL}" stroke-width="1.8"/><path d="M17 110 Q21 113 17 117 M25 110 Q21 113 25 117" fill="none" stroke="#e53935" stroke-width="1.2"/>`;
+const football=`<ellipse cx="100" cy="114" rx="16" ry="10" transform="rotate(-30 100 114)" fill="#8b4513" stroke="${OL}" stroke-width="2.5"/>`+L("M93 118 L107 110",1.8,"#fff")+L("M96 111 L98 115 M99 109 L101 113 M102 107 L104 111",1.5,"#fff");
+const moneybag=`<path d="M92 104 Q84 112 86 124 Q88 134 102 134 Q116 134 117 124 Q118 112 108 104 Z" fill="#c9a45c" stroke="${OL}" stroke-width="2.5"/><path d="M94 104 L106 104 L109 98 L91 98 Z" fill="#c9a45c" stroke="${OL}" stroke-width="2"/><text x="101" y="126" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="14" font-weight="900" fill="#2e5e1a">$</text>`+
+ `<path d="M8 124 l18 -6 l4 12 l-18 6 z" fill="#7cb342" stroke="${OL}" stroke-width="1.8"/><text x="19" y="129" text-anchor="middle" font-size="8" font-weight="900" fill="#1b5e20" transform="rotate(-18 19 128)">$</text>`;
+const chain=`<path d="M42 102 Q60 124 78 102" fill="none" stroke="#f2b632" stroke-width="3" stroke-dasharray="3 2"/><circle cx="60" cy="116" r="5" fill="#f2b632" stroke="${OL}" stroke-width="1.5"/>`;
+const headphones=`<path d="M30 62 Q30 26 60 26 Q90 26 90 62" fill="none" stroke="#222" stroke-width="5"/><rect x="24" y="56" width="11" height="18" rx="5" fill="#e53935" stroke="${OL}" stroke-width="2"/><rect x="85" y="56" width="11" height="18" rx="5" fill="#e53935" stroke="${OL}" stroke-width="2"/>`;
+
+const V=[
+ ["Artist",{hair:"bob",hairc:"#2b1d14",skin:SK[1],eyes:"lashhappy",mouth:"lipsmile",earrings:1,shirtSvg:smock,hatSvg:beret("#c0392b"),front:palette}],
+ ["Cowboy",{hair:"short",hairc:"#6b3e1f",skin:SK[2],eyes:"dot",beard:"mustache",mouth:"smirk",shirtSvg:plaid("#b5482a")+bandana("#c62828"),hatSvg:cowboy("#8b5a2b","#3a2414")}],
+ ["Cowgirl",{hair:"long",hairc:"#b5482a",skin:SK[0],eyes:"lashwink",mouth:"lipsmile",earrings:1,shirtSvg:plaid("#2f86d6")+bandana("#e91e8c"),hatSvg:cowboy("#f2e1c1","#e91e8c")}],
+ ["Cool guy",{hair:"spiky",hairc:"#2b1d14",skin:SK[4],mouth:"smirk",shirtSvg:leather,face:shades,front:headphones}],
+ ["Cool girl",{hair:"ponytail",hairc:"#e91e8c",skin:SK[2],mouth:"lips",earrings:1,shirtSvg:leather,face:shades}],
+ ["Farmer",{hair:"none",skin:SK[1],eyes:"happy",beard:"brown",mouth:"smile",shirtSvg:overalls,hatSvg:straw,face:wheat,front:pitchfork}],
+ ["Baseball",{hair:"ponytail",hairc:"#6b3e1f",skin:SK[3],eyes:"lashes",mouth:"grin",earrings:1,shirtSvg:bball("#1f3a93"),hatSvg:bcap("#1f3a93"),front:bat+mitt}],
+ ["Blonde long hair",{hair:"long",hairc:"#f0cf5a",skin:SK[0],eyes:"lashhappy",mouth:"lipsmile",earrings:1,bow:1,shirtSvg:tee("#e91e8c")}],
+ ["Rich person",{hair:"sidepart",hairc:"#c9c9c9",skin:SK[0],eyes:"dot",beard:"mustache",mouth:"smirk",shirtSvg:tux+chain,hatSvg:tophat,face:monocle,front:moneybag}],
+ ["Football",{hair:"none",skin:SK[5],eyes:"big",mouth:"grin",shirtSvg:jersey("#7a1f2b","12","#f2b632"),hatSvg:helmet("#7a1f2b"),front:football}],
+];
+
+const golfV=c=>`<path d="M28 46 Q60 38 92 46 L92 52 Q60 46 28 52 Z" fill="${c}" stroke="${OL}" stroke-width="2.5"/><path d="M40 50 Q60 46 80 50 Q96 56 104 62 Q86 64 60 58 Q34 58 28 52 Z" fill="${c}" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>`;
+const polo=c=>torso(c)+`<path d="M48 98 L60 106 L52 114 L44 102 Z M72 98 L60 106 L68 114 L76 102 Z" fill="#fff" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/><circle cx="60" cy="112" r="1.8" fill="${OL}"/><circle cx="60" cy="120" r="1.8" fill="${OL}"/>`;
+const guitar=`<g transform="translate(6 4) rotate(28 92 112)"><rect x="88" y="44" width="8" height="54" fill="#6b3e1f" stroke="${OL}" stroke-width="2"/><rect x="85" y="36" width="14" height="12" rx="2" fill="#222"/><path d="M80 96 Q72 104 80 114 Q74 126 88 132 Q92 128 96 132 Q110 126 104 114 Q112 104 104 96 Q98 100 92 98 Q86 100 80 96 Z" fill="#e53935" stroke="${OL}" stroke-width="2.5"/><rect x="86" y="108" width="12" height="4" fill="#222"/><circle cx="92" cy="118" r="3" fill="#fff"/></g>`;
+const rockhair={b:c=>`<path d="M28 58 Q26 26 60 26 Q94 26 92 58 L96 98 L84 92 L86 104 L72 96 L60 104 L48 96 L34 104 L36 92 L24 98 Z" fill="${c}" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>`};
+const goggles=`<path d="M30 40 Q60 30 90 40" fill="none" stroke="#222" stroke-width="4"/><rect x="38" y="30" width="44" height="16" rx="8" fill="#ff9800" stroke="${OL}" stroke-width="2.5"/><path d="M44 34 Q50 32 54 34" stroke="#fff" stroke-width="2" fill="none"/>`;
+const beanieS=c=>`<path d="M30 50 Q29 18 60 17 Q91 18 90 50 Z" fill="${c}" stroke="${OL}" stroke-width="2.8"/><rect x="27" y="42" width="66" height="11" rx="5" fill="#fff" stroke="${OL}" stroke-width="2.5"/><circle cx="60" cy="15" r="8" fill="#fff" stroke="${OL}" stroke-width="2.5"/>`;
+const puffy=c=>torso(c)+[110,120,130].map(y=>`<path d="M20 ${y} Q60 ${y-4} 100 ${y}" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="2"/>`).join("")+`<path d="M60 100 V134" stroke="${OL}" stroke-width="2"/><path d="M46 98 Q60 106 74 98 L74 104 Q60 110 46 104 Z" fill="${c}" stroke="${OL}" stroke-width="2"/>`;
+const skis=`<path d="M4 134 L24 10 Q26 4 30 8 L12 134 Z" fill="#2f86d6" stroke="${OL}" stroke-width="2"/><path d="M104 134 L96 30" stroke="#888" stroke-width="3"/><circle cx="96" cy="44" r="5" fill="none" stroke="#888" stroke-width="2"/><path d="M93 26 h6" stroke="#222" stroke-width="5"/>`;
+const apron=c=>torso(c)+`<path d="M38 134 V108 Q38 102 46 102 L74 102 Q82 102 82 108 V134 Z" fill="#fff" stroke="${OL}" stroke-width="2.5"/><path d="M46 102 L48 98 M74 102 L72 98" stroke="#fff" stroke-width="4"/><text x="60" y="118" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="8.5" font-weight="900" fill="#c62828">GRILL</text><text x="60" y="128" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="8.5" font-weight="900" fill="#c62828">BOSS</text>`;
+const spatula=`<path d="M106 132 L96 86" stroke="#222" stroke-width="5" stroke-linecap="round"/><path d="M90 86 L100 84 L98 66 L86 68 Z" fill="#bbb" stroke="${OL}" stroke-width="2"/><path d="M92 72 L95 80 M96 71 L97 79" stroke="#888" stroke-width="1.5"/>`;
+const burger=`<path d="M6 116 Q6 102 20 102 Q34 102 34 116 Z" fill="#e0a050" stroke="${OL}" stroke-width="2"/><rect x="5" y="116" width="30" height="5" fill="#43a047"/><rect x="5" y="121" width="30" height="6" rx="2" fill="#6b3e1f"/><rect x="5" y="127" width="30" height="3" fill="#f2b632"/><path d="M6 130 H34 Q34 134 20 134 Q6 134 6 130 Z" fill="#e0a050" stroke="${OL}" stroke-width="2"/><circle cx="16" cy="108" r="1" fill="#fff"/><circle cx="23" cy="106" r="1" fill="#fff"/>`;
+const bucket=c=>`<path d="M36 44 Q38 20 60 20 Q82 20 84 44 Z" fill="${c}" stroke="${OL}" stroke-width="2.8"/><path d="M22 52 Q24 42 36 42 H84 Q96 42 98 52 Q60 58 22 52 Z" fill="${c}" stroke="${OL}" stroke-width="2.8" stroke-linejoin="round"/><path d="M72 30 l6 6 M74 36 q4 2 4 6" stroke="#e53935" stroke-width="2" fill="none"/><circle cx="72" cy="29" r="2.5" fill="#f2b632"/>`;
+const vest=c=>torso("#5b7c99")+`<path d="M24 134 Q26 104 46 100 L56 134 Z M96 134 Q94 104 74 100 L64 134 Z" fill="${c}" stroke="${OL}" stroke-width="2.5"/><rect x="30" y="114" width="14" height="10" fill="none" stroke="${OL}" stroke-width="1.8"/><rect x="76" y="114" width="14" height="10" fill="none" stroke="${OL}" stroke-width="1.8"/>`;
+const fish=`<path d="M110 10 L92 134" stroke="#6b3e1f" stroke-width="3"/><path d="M110 10 Q118 40 112 70" fill="none" stroke="#ccc" stroke-width="1"/>`+`<path d="M2 116 Q16 102 34 112 L42 104 L42 124 L34 118 Q16 128 2 116 Z" fill="#7fb3d5" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="10" cy="114" r="2" fill="${OL}"/><path d="M18 110 Q22 116 18 122" stroke="${OL}" stroke-width="1.5" fill="none"/>`;
+const headband=c=>`<path d="M31 50 Q60 40 89 50 L89 57 Q60 48 31 57 Z" fill="${c}" stroke="${OL}" stroke-width="2.5"/>`;
+const racket=`<g transform="translate(8 22)"><path d="M106 132 L96 96" stroke="#222" stroke-width="5" stroke-linecap="round"/><ellipse cx="92" cy="76" rx="13" ry="18" transform="rotate(-15 92 76)" fill="rgba(255,255,255,.15)" stroke="#e53935" stroke-width="4"/>`+[0,1,2,3].map(i=>`<path d="M${82+i*6} 62 L${78+i*6} 92" stroke="#ddd" stroke-width="1"/>`).join("")+`</g><circle cx="18" cy="120" r="8" fill="#d4e157" stroke="${OL}" stroke-width="2"/><path d="M11 116 Q18 120 25 116 M11 124 Q18 120 25 124" fill="none" stroke="#fff" stroke-width="1.5"/>`;
+const sunhat=c=>`<path d="M40 42 Q40 18 60 18 Q80 18 80 42 Z" fill="${c}" stroke="${OL}" stroke-width="2.8"/><path d="M8 46 Q60 30 112 46 Q108 58 60 54 Q12 58 8 46 Z" fill="${c}" stroke="${OL}" stroke-width="2.8"/><path d="M40 38 Q60 42 80 38 V43 Q60 47 40 43 Z" fill="#43a047"/>`+[0,1,2,3,4].map(i=>{const a=i*72*Math.PI/180;return `<circle cx="${(84+6*Math.cos(a)).toFixed(1)}" cy="${(36+6*Math.sin(a)).toFixed(1)}" r="4.5" fill="#e91e8c" stroke="${OL}" stroke-width="1.2"/>`}).join("")+`<circle cx="84" cy="36" r="3" fill="#f2b632"/>`;
+const can=`<path d="M86 108 h24 v22 h-24 z" fill="#43a047" stroke="${OL}" stroke-width="2.5"/><path d="M86 114 L70 100 L72 96 L88 110" fill="#43a047" stroke="${OL}" stroke-width="2"/><path d="M110 112 Q120 116 110 126" fill="none" stroke="${OL}" stroke-width="2.5"/>`+`<path d="M18 134 V104" stroke="#43a047" stroke-width="3"/>`+[0,1,2,3,4,5,6,7].map(i=>{const a=i*45*Math.PI/180;return `<ellipse cx="${(18+8*Math.cos(a)).toFixed(1)}" cy="${(98+8*Math.sin(a)).toFixed(1)}" rx="5" ry="2.6" transform="rotate(${i*45} ${(18+8*Math.cos(a)).toFixed(1)} ${(98+8*Math.sin(a)).toFixed(1)})" fill="#f2b632" stroke="${OL}" stroke-width="1"/>`}).join("")+`<circle cx="18" cy="98" r="5" fill="#6b3e1f"/>`;
+const wine=`<path d="M92 84 Q90 102 100 104 Q110 102 108 84 Z" fill="#7b1e3a" stroke="${OL}" stroke-width="2"/><path d="M92 84 H108" stroke="${OL}" stroke-width="2"/><path d="M100 104 V124 M92 126 H108" stroke="${OL}" stroke-width="2.5"/><path d="M93 88 Q100 92 107 88" fill="none" stroke="#a83256" stroke-width="2"/>`;
+const pearls=`<path d="M44 100 Q60 114 76 100" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray=".1 5" stroke-linecap="round"/>`;
+const dress=c=>torso(c)+`<path d="M44 99 Q60 112 76 99" fill="none" stroke="${OL}" stroke-width="2.5"/>`;
+const hockey=c=>`<path d="M30 54 Q28 20 60 19 Q92 20 90 54 L84 54 Q82 40 60 38 Q38 40 36 54 Z" fill="${c}" stroke="${OL}" stroke-width="2.8"/><path d="M30 54 H38 V72 H30 Z M82 54 H90 V72 H82 Z" fill="${c}" stroke="${OL}" stroke-width="2.5"/>`;
+const hjersey=c=>torso(c)+`<path d="M20 126 H100" stroke="#fff" stroke-width="6"/><path d="M48 99 L60 108 L72 99" fill="none" stroke="#fff" stroke-width="4"/><text x="60" y="121" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="14" font-weight="900" fill="#fff">99</text>`;
+const stick=`<path d="M108 30 L102 120" stroke="#a0632b" stroke-width="6" stroke-linecap="round"/><path d="M103 116 L84 128 Q80 132 86 133 L104 126 Z" fill="#a0632b" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/><path d="M107 44 L106 58" stroke="#222" stroke-width="7"/><ellipse cx="22" cy="126" rx="12" ry="5" fill="#222"/><rect x="10" y="121" width="24" height="5" fill="#333"/>`;
+V.push(
+ ["Golfer",{golf:1,hair:"short",hairc:"#6b3e1f",skin:SK[2],eyes:"dot",mouth:"grin",glasses:"sun",shirtSvg:polo("#1f3a93"),hatSvg:`<g transform="translate(60 34) scale(.84) translate(-60 -34)"></g>`+`<path d="M31 50 Q30 22 60 21 Q90 22 89 50 Z" fill="#fff" stroke="${OL}" stroke-width="2.8"/><path d="M58 46 Q84 42 106 52 Q96 58 58 54 Z" fill="#fff" stroke="${OL}" stroke-width="2.8" stroke-linejoin="round"/><circle cx="60" cy="34" r="6" fill="#fff" stroke="${OL}" stroke-width="1.5"/><path d="M58 32 h1 M61 31 h1 M62 35 h1" stroke="#999" stroke-width="1.4"/>`}],
+ ["Golfer",{golf:1,hair:"ponytail",hairc:"#e8c35a",skin:SK[0],eyes:"lashes",mouth:"lipsmile",earrings:1,shirtSvg:polo("#e91e8c"),hatSvg:golfV("#fff")}],
+ ["Rock star",{hair:"none",skin:SK[1],eyes:"wink",mouth:"tongue",back:rockhair.b("#2b1d14"),shirtSvg:leather,front:guitar,face:`<path d="M72 50 L80 40" stroke="none"/>`}],
+ ["Skier",{hair:"long",hairc:"#b5482a",skin:SK[0],eyes:"lashhappy",mouth:"lipsmile",nose:"red",shirtSvg:puffy("#00acc1"),hatSvg:beanieS("#e53935")+goggles,back:skis}],
+ ["Grill master",{hair:"none",skin:SK[3],eyes:"happy",beard:"brown",mouth:"grin",shirtSvg:apron("#2f86d6"),front:spatula+burger}],
+ ["Tennis",{hair:"ponytail",hairc:"#6b3e1f",skin:SK[2],eyes:"lashes",mouth:"grin",earrings:1,shirtSvg:tee("#fff"),hatSvg:headband("#e53935"),front:racket}],
+ ["Fisherman",{hair:"none",skin:SK[1],eyes:"dot",beard:"santa",mouth:"smile",shirtSvg:vest("#7a8b4f"),hatSvg:bucket("#8d8d5a"),back:`<path d="M110 10 L92 134" stroke="#6b3e1f" stroke-width="3"/>`,front:`<path d="M2 116 Q16 102 34 112 L42 104 L42 124 L34 118 Q16 128 2 116 Z" fill="#7fb3d5" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="10" cy="114" r="2" fill="${OL}"/><path d="M18 110 Q22 116 18 122" stroke="${OL}" stroke-width="1.5" fill="none"/>`}],
+ ["Gardener",{hair:"bangs",hairc:"#c9a45c",skin:SK[0],eyes:"lashhappy",mouth:"lipsmile",earrings:1,shirtSvg:torso("#f8bbd0")+`<path d="M48 99 Q60 108 72 99" fill="none" stroke="${OL}" stroke-width="2.5"/>`+[[34,116],[54,124],[76,114],[88,126]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#fff"/>`).join(""),hatSvg:sunhat("#f3e0b5"),front:can}],
+ ["Hockey",{hair:"short",hairc:"#e8c35a",skin:SK[2],eyes:"dot",mouth:"grin",shirtSvg:hjersey("#c62828"),hatSvg:hockey("#c62828"),front:stick}],
+ ["Wine lover",{hair:"bun",hairc:"#2b1d14",skin:SK[1],eyes:"lashwink",mouth:"lips",earrings:1,shirtSvg:dress("#6a1b9a")+pearls,front:wine}],
+);
+
+const toque=`<path d="M38 46 V30 Q26 28 30 16 Q36 6 46 12 Q52 2 62 8 Q72 2 78 12 Q90 8 92 20 Q94 30 82 30 V46 Z" fill="#fff" stroke="${OL}" stroke-width="2.8" stroke-linejoin="round"/><path d="M38 40 H82" stroke="${OL}" stroke-width="2"/>`;
+const chefcoat=torso("#fff")+`<path d="M48 98 L60 106 L72 98" fill="none" stroke="${OL}" stroke-width="2.5"/>`+[[52,112],[52,122],[68,112],[68,122]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.2" fill="${OL}"/>`).join("")+`<path d="M46 99 Q50 104 46 108 M74 99 Q70 104 74 108" fill="#e53935"/><path d="M44 98 L52 104 L44 110 Z" fill="#e53935" stroke="${OL}" stroke-width="1.5"/>`;
+const spoon=`<path d="M106 132 L96 82" stroke="#a0632b" stroke-width="5" stroke-linecap="round"/><ellipse cx="94" cy="74" rx="7" ry="10" transform="rotate(-12 94 74)" fill="#c68642" stroke="${OL}" stroke-width="2"/>`;
+const hawaii=torso("#00acc1")+[[32,112,"#ffeb3b"],[52,124,"#ff7043"],[72,110,"#ffeb3b"],[88,126,"#ff7043"],[44,130,"#fff"]].map(([x,y,c])=>[0,1,2,3,4].map(i=>{const a=i*72*Math.PI/180;return `<circle cx="${(x+4*Math.cos(a)).toFixed(1)}" cy="${(y+4*Math.sin(a)).toFixed(1)}" r="3" fill="${c}"/>`}).join("")).join("")+`<path d="M48 98 L60 110 L72 98 L66 114 L60 110 L54 114 Z" fill="#00acc1" stroke="${OL}" stroke-width="2"/>`;
+const surfboard=`<path d="M112 134 Q120 60 102 16 Q90 50 96 134 Z" fill="#ff7043" stroke="${OL}" stroke-width="2.5"/><path d="M104 30 Q108 80 106 130" stroke="#fff" stroke-width="3" fill="none"/>`;
+const camo=torso("#6b7b3a")+[[30,112,"#3e4a1f"],[50,124,"#8a7a4a"],[72,110,"#3e4a1f"],[88,124,"#8a7a4a"],[60,116,"#4e5d2a"],[40,130,"#3e4a1f"]].map(([x,y,c])=>`<ellipse cx="${x}" cy="${y}" rx="8" ry="4.5" transform="rotate(25 ${x} ${y})" fill="${c}"/>`).join("")+L("M50 99 Q60 108 70 99",2.5);
+const orangecap=bcap("#ff6d00").replace(/<text[^>]*>S<\/text>/,"");
+const headset=`<path d="M30 60 Q30 24 60 24 Q90 24 90 60" fill="none" stroke="#222" stroke-width="5"/><rect x="24" y="54" width="12" height="20" rx="5" fill="#7e57c2" stroke="${OL}" stroke-width="2"/><rect x="84" y="54" width="12" height="20" rx="5" fill="#7e57c2" stroke="${OL}" stroke-width="2"/><path d="M30 72 Q34 86 48 86" fill="none" stroke="#222" stroke-width="2.5"/><circle cx="49" cy="86" r="3" fill="#222"/>`;
+const controller=`<path d="M80 112 Q78 102 88 102 H108 Q118 102 116 112 L114 126 Q112 132 106 128 L102 122 H94 L90 128 Q84 132 82 126 Z" fill="#37474f" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/><path d="M89 110 v8 M85 114 h8" stroke="#fff" stroke-width="2.2"/><circle cx="106" cy="110" r="2" fill="#e53935"/><circle cx="110" cy="114" r="2" fill="#43a047"/><circle cx="102" cy="114" r="2" fill="#2f86d6"/>`;
+const gamertee=torso("#212121")+L("M50 99 Q60 108 70 99",2.5,"#7e57c2")+`<path d="M50 112 h20 v12 h-20 z" fill="none" stroke="#7e57c2" stroke-width="2"/><path d="M56 116 l4 4 l4 -4" stroke="#7e57c2" stroke-width="2" fill="none"/>`;
+const pilotcap=`<path d="M28 44 Q30 22 60 20 Q90 22 92 44 Z" fill="#1a237e" stroke="${OL}" stroke-width="2.8"/><path d="M32 42 H88 Q90 52 60 52 Q30 52 32 42 Z" fill="#111" stroke="${OL}" stroke-width="2.5"/><path d="M52 30 L60 26 L68 30 L60 36 Z" fill="#f2b632" stroke="${OL}" stroke-width="1.5"/><path d="M44 31 H52 M68 31 H76" stroke="#f2b632" stroke-width="2.5"/>`;
+const aviators=`<path d="M38 56 H58 Q58 70 48 70 Q38 70 38 56 Z M62 56 H82 Q82 70 72 70 Q62 70 62 56 Z" fill="#455a64" stroke="#c9a45c" stroke-width="2"/><path d="M58 58 Q60 55 62 58" fill="none" stroke="#c9a45c" stroke-width="2"/><path d="M42 58 L46 62" stroke="#fff" stroke-width="2" opacity=".6"/>`;
+const pilotuni=torso("#fff")+`<path d="M48 98 L60 110 L72 98" fill="none" stroke="${OL}" stroke-width="2.5"/><path d="M57 104 L63 104 L62 130 L60 133 L58 130 Z" fill="#1a237e"/><path d="M24 108 h16 M80 108 h16" stroke="#f2b632" stroke-width="3"/><path d="M76 116 h14 l-7 -4 z" fill="#f2b632"/>`;
+const runner=torso("#e91e8c")+L("M50 99 Q60 108 70 99",2.5)+`<rect x="44" y="110" width="32" height="20" rx="2" fill="#fff" stroke="${OL}" stroke-width="2"/><text x="60" y="125" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="11" font-weight="900" fill="${OL}">26.2</text>`;
+const medal=`<path d="M86 98 L92 114 M100 98 L94 114" stroke="#2f86d6" stroke-width="4"/><circle cx="93" cy="120" r="8" fill="#f2b632" stroke="${OL}" stroke-width="2"/><text x="93" y="124" text-anchor="middle" font-size="9" font-weight="900" fill="#8a6a1a">1</text>`;
+const book=`<path d="M80 108 L98 104 L116 108 V132 L98 128 L80 132 Z" fill="#c62828" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/><path d="M98 104 V128" stroke="${OL}" stroke-width="2"/><path d="M84 114 L94 112 M84 120 L94 118 M102 112 L112 114 M102 118 L112 120" stroke="#ffcdd2" stroke-width="1.5"/>`;
+const cardigan=torso("#a1887f")+`<path d="M50 100 L60 134 L70 100 Q60 106 50 100 Z" fill="#fff8e1" stroke="${OL}" stroke-width="2"/><circle cx="54" cy="116" r="1.8" fill="${OL}"/><circle cx="56" cy="126" r="1.8" fill="${OL}"/>`;
+const latte=`<path d="M84 96 H112 L108 132 H88 Z" fill="#fff" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/><path d="M82 90 H114 V97 H82 Z" fill="#6d4c41" stroke="${OL}" stroke-width="2.5"/><path d="M86 108 H110 L108 122 H88 Z" fill="#8d6e63"/><path d="M93 86 Q90 80 94 76 M101 86 Q98 80 102 76" fill="none" stroke="#ccc" stroke-width="2" stroke-linecap="round"/><path d="M94 112 Q98 118 102 112 Q98 108 94 112" fill="#fff"/>`;
+const bags=`<path d="M78 108 H100 L102 134 H76 Z" fill="#e91e8c" stroke="${OL}" stroke-width="2.5"/><path d="M83 108 Q89 96 95 108" fill="none" stroke="${OL}" stroke-width="2.5"/><path d="M96 114 H116 L118 134 H94 Z" fill="#f2b632" stroke="${OL}" stroke-width="2.5"/><path d="M101 114 Q106 104 111 114" fill="none" stroke="${OL}" stroke-width="2.5"/><text x="89" y="125" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">♥</text>`;
+const puppy=`<ellipse cx="22" cy="122" rx="17" ry="12" fill="#c68642" stroke="${OL}" stroke-width="2.5"/><circle cx="22" cy="106" r="11" fill="#c68642" stroke="${OL}" stroke-width="2.5"/><path d="M12 100 Q4 104 8 116 Q14 112 14 104 Z M32 100 Q40 104 36 116 Q30 112 30 104 Z" fill="#6b3e1f" stroke="${OL}" stroke-width="2"/><circle cx="18" cy="105" r="1.8" fill="${OL}"/><circle cx="26" cy="105" r="1.8" fill="${OL}"/><ellipse cx="22" cy="110" rx="2.5" ry="2" fill="${OL}"/><path d="M22 112 Q22 116 25 116" fill="#f08080" stroke="${OL}" stroke-width="1"/>`;
+V.push(
+ ["Chef",{hair:"none",skin:SK[1],eyes:"happy",beard:"mustache",mouth:"grin",shirtSvg:chefcoat,hatSvg:toque,front:spoon}],
+ ["Runner",{hair:"ponytail",hairc:"#e8c35a",skin:SK[0],eyes:"lashhappy",mouth:"grin",earrings:1,shirtSvg:runner,hatSvg:headband("#2f86d6"),front:medal}],
+ ["Surfer",{hair:"long",hairc:"#e8c35a",skin:SK[3],eyes:"happy",mouth:"grin",shirtSvg:hawaii,back:surfboard,face:shades}],
+ ["Bookworm",{hair:"bun",hairc:"#6b3e1f",skin:SK[0],glasses:"round",eyes:"lashes",mouth:"lipsmile",earrings:1,shirtSvg:cardigan,front:book}],
+ ["Hunter",{hair:"none",skin:SK[2],eyes:"dot",beard:"brown",mouth:"smile",shirtSvg:camo,hatSvg:orangecap}],
+ ["Coffee lover",{hair:"bangs",hairc:"#2b1d14",skin:SK[1],eyes:"lashwink",mouth:"lipsmile",earrings:1,shirtSvg:tee("#ffb74d"),front:latte}],
+ ["Gamer",{hair:"short",hairc:"#b5482a",skin:SK[0],glasses:"nerd",eyes:"big",mouth:"grin",shirtSvg:gamertee,hatSvg:headset,front:controller}],
+ ["Shopper",{hair:"long",hairc:"#6b3e1f",skin:SK[2],eyes:"lashhappy",mouth:"lips",earrings:1,bow:1,shirtSvg:dress("#26a69a"),face:shades,front:bags}],
+ ["Pilot",{hair:"short",hairc:"#2b1d14",skin:SK[1],mouth:"smirk",shirtSvg:pilotuni,hatSvg:pilotcap,face:aviators}],
+ ["Dog lover",{hair:"curlyF",hairc:"#b5482a",skin:SK[0],eyes:"lashhappy",mouth:"grin",earrings:1,shirtSvg:SHIRT.sweater("#c62828"),front:puppy}],
+);
+
+window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?{...o,snow:1}:team==="e"?{...o,elf:1}:{...o});}};
+})();
+</script>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v41</div>
 <div id="boom" role="status" aria-live="polite"></div>
 
 <style>
@@ -135,6 +467,13 @@ body.hostv{background:#111}
 /* snow globe reveal (from ChatGPT) */
 .sg-stage{--team:#2f86d6;border-radius:18px;position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;width:100%;max-width:430px;margin:auto;min-height:620px;text-align:center;padding:30px 12px 20px;background:radial-gradient(ellipse at 50% 40%,#29251e 0%,#0e0e0e 65%)}.sg-kicker{color:#C9A45C;letter-spacing:4px;font-size:10px;font-weight:800}.sg-status{height:40px;margin:18px 0 0;font-size:19px;font-weight:800;letter-spacing:3px}.sg-globe{width:100%;max-width:370px;display:block;margin:auto;overflow:visible;transform-origin:50% 75%;will-change:transform}.sg-shake{animation:sg-shake .16s infinite alternate}.sg-character{opacity:0;transform-box:fill-box;transform-origin:center bottom}.sg-revealed .sg-character{opacity:1;animation:sg-pop .85s both}.sg-result{opacity:0;transform:scale(1.6);margin:0;font-size:34px;line-height:1.05;font-weight:950;text-shadow:0 0 25px var(--team);color:white}.sg-result span{display:block;color:var(--team);font-size:43px}.sg-revealed .sg-result{animation:sg-slam .65s .35s both}.sg-next,.sg-demo button{border:1px solid #C9A45C;border-radius:12px;background:#C9A45C;color:#17120a;font:800 16px system-ui;padding:14px 30px;cursor:pointer;touch-action:manipulation}.sg-next{margin-top:24px;visibility:hidden}.sg-revealed .sg-next{visibility:visible;animation:sg-fade .6s 1s both}.sg-particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}.sg-flash{position:absolute;inset:0;background:white;opacity:0;pointer-events:none;z-index:5}.sg-revealed .sg-flash{animation:sg-flash .7s both}.sg-rays{position:absolute;left:50%;top:42%;width:650px;height:650px;margin:-325px;opacity:0;background:repeating-conic-gradient(from 12deg,transparent 0deg 15deg,var(--team) 17deg,transparent 21deg 36deg);mask-image:radial-gradient(circle,#000,transparent 67%);-webkit-mask-image:radial-gradient(circle,#000,transparent 67%);pointer-events:none;z-index:-1}.sg-revealed .sg-rays{animation:sg-rays 4s both}.sg-demo{display:flex;justify-content:center;gap:10px;padding:12px;flex-wrap:wrap}.sg-demo button{font-size:13px;padding:10px 15px;background:transparent;color:#C9A45C}.sg-caption{color:#aaa;text-align:center;font-size:12px;margin:8px 0 20px}@keyframes sg-shake{from{transform:rotate(calc(-1 * var(--shake,2deg))) translateX(-2px)}to{transform:rotate(var(--shake,2deg)) translateX(2px)}}@keyframes sg-pop{0%{transform:scale(.2);opacity:0}55%{transform:scale(1.18);opacity:1}75%{transform:scale(.92)}100%{transform:scale(1)}}@keyframes sg-slam{0%{opacity:0;transform:scale(2.1)}65%{opacity:1;transform:scale(.92)}100%{opacity:1;transform:scale(1)}}@keyframes sg-fade{from{opacity:0}to{opacity:1}}@keyframes sg-flash{0%{opacity:1}100%{opacity:0}}@keyframes sg-rays{0%{opacity:0;transform:rotate(0) scale(.4)}15%{opacity:.65}100%{opacity:.18;transform:rotate(65deg) scale(1.2)}}@media(prefers-reduced-motion:reduce){.sg-shake{animation:none}.sg-revealed .sg-flash{animation:none}.sg-revealed .sg-rays,.sg-revealed .sg-character,.sg-revealed .sg-result,.sg-revealed .sg-next{animation-duration:.01s;animation-delay:0s}}
 .sgbox{margin:0 -10px}
+.avgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 90px}
+.avb{background:radial-gradient(circle at 50% 40%,#3a3226,#1a1712);border:3px solid #5a4a30;border-radius:14px;padding:4px;cursor:pointer;touch-action:manipulation}
+.avb svg{width:100%;height:auto;display:block}.avb.sel{border-color:#C9A45C;box-shadow:0 0 0 3px #C9A45C,0 0 18px rgba(201,164,92,.8);transform:scale(1.04)}
+.avbar{position:sticky;bottom:8px;z-index:6}.avbar .confirm:disabled{opacity:.45}
+.sg-character .avT{opacity:0}.sg-revealed .sg-character .avN{animation:avout .5s 1.6s forwards}.sg-revealed .sg-character .avT{animation:avin .8s 1.6s forwards}
+@keyframes avout{to{opacity:0}}@keyframes avin{0%{opacity:0;transform:scale(.6)}60%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
+.sg-character .avT{transform-box:fill-box;transform-origin:center}
 .globe-wrap{text-align:center;padding:6px 0 4px;overflow:clip;margin:0 -16px;padding-left:16px;padding-right:16px}
 .globe-wrap .gtitle{font-family:"Mountains of Christmas",serif;font-weight:700;color:var(--gold);font-size:34px;line-height:1.1;margin-bottom:6px;transition:opacity .5s}
 .globe{width:min(78vw,300px);height:auto;overflow:visible}
@@ -503,7 +842,8 @@ function elfChar(k, f, hr, hat, sk, beard, hair) {
   return out;
 }
 const lookOf = p => Number.isInteger(p.look) ? p.look : Math.max(0, P.filter(x => x.team === p.team).sort((a,b) => a.name.localeCompare(b.name)).findIndex(x => x.id === p.id));
-const charFor = (p, sz) => `<svg width="${sz}" height="${sz}" viewBox="0 0 100 104" aria-hidden="true">${p.team === "s" ? snowChar(lookOf(p), p.face) : elfChar(lookOf(p), p.face, p.hr, p.hat, p.sk, p.beard, p.hair)}</svg>`;
+const charFor = (p, sz) => (p && p.av != null && window.AV) ? AV.draw(p.av, p.team).replace('<svg viewBox="0 0 120 134"', `<svg width="${sz}" height="${sz}" viewBox="0 4 120 130"`) : charFor0(p, sz);
+const charFor0 = (p, sz) => `<svg width="${sz}" height="${sz}" viewBox="0 0 100 104" aria-hidden="true">${p.team === "s" ? snowChar(lookOf(p), p.face) : elfChar(lookOf(p), p.face, p.hr, p.hat, p.sk, p.beard, p.hair)}</svg>`;
 
 const DEF = {phase:"idle", q:-1, q2:-1, res2:[], c1:false, c2:false, bonus:{s:0,e:0}, res:[], win:"", live:null, sound:true, ping:0, dur:45, endsAt:0, auto:true, pts:3, livePts:15, won:0, gap:20, nextAt:0, autoNext:true};
 
@@ -561,7 +901,7 @@ function route() {
   else if (h.startsWith("f-")) { pid = h.slice(2); view = "form"; }
   else if (h === "form") { view = "form"; try { pid = localStorage.getItem("pid"); } catch(e) {} }
   else if (h === "tv") view = "tv";
-  else if (h === "reveal-e" || h === "reveal-s") { view = "play"; revPrev = h.slice(7); pid = null; rvFor = ""; rvStage = ""; }
+  else if (h === "reveal-e" || h === "reveal-s") { view = "play"; revPrev = h.slice(7); pid = null; rvFor = ""; rvStage = ""; pvObj = null; }
   else if (h === "win-e" || h === "win-s") { view = "tv"; winPrev = h.slice(4); }
   else if (h === "host") view = "host";
   else if (h === "play") { view = "play"; try { pid = localStorage.getItem("pid"); } catch(e) {} }
@@ -665,25 +1005,42 @@ const psb = () => `<div class="psb"><div class="psbt">Scoreboard</div>${teamCard
 
 const dn = p => (p && (p.sn || p.name)) || "";
 let rvFor = "", rvStage = "";
+let pvObj = null, pickSel = null;
+const onboarding = p => !!p && (!p.sn || p.av == null || !p.rv);
 function renderReveal(me) {
-  const k = me.id + ":" + rvStage;
+  const ob = revPrev ? (pvObj && pvObj.id === me.id ? pvObj : (pvObj = {...me, sn: "", av: null, rv: false})) : me;
+  const stage = !ob.sn ? "name" : ob.av == null ? "pick" : "reveal";
+  const k = ob.id + ":" + stage;
   if (rvFor === k) return;
   rvFor = k; formFor = null;
-  const blue = me.team === "s";
-  if (rvStage === "name") {
-    app.innerHTML = `<div class="phone">${WIFI}<div class="me">${charFor(me,76)}<div><div class="n">${esc(dn(me))}</div><span class="chip" style="${blue ? "background:#185fa5;color:#e6f1fb" : "background:#3b6d11;color:#eaf3de"}">Team ${TEAM[me.team]}</span></div></div>
-      <div class="big"><b>Pick a screen name</b>This is what everyone sees on the TV. 10 characters or less.</div>
-      <input id="snin" class="snin" maxlength="10" autocomplete="off" autocapitalize="words" placeholder="${esc(me.name.slice(0,10))}" value="">
+  if (stage === "name") {
+    app.innerHTML = `<div class="phone">${WIFI}<div class="big"><b>Hi ${esc(ob.name)}! 🎄</b>Welcome to Snowmen vs Elves.</div>
+      <div class="big" style="padding-top:0"><b style="font-size:28px">Pick a screen name</b>This is what everyone sees on the TV. 10 characters or less.</div>
+      <input id="snin" class="snin" maxlength="10" autocomplete="off" autocapitalize="words" placeholder="${esc(ob.name.slice(0,10))}" value="">
       <div class="sncount" id="sncnt">0 / 10</div>
-      <button class="confirm" data-act="snsave">Save my name</button></div>`;
+      <button class="confirm" data-act="snsave">Next</button></div>`;
     const inp = document.getElementById("snin"), c = document.getElementById("sncnt");
     inp.oninput = () => { c.textContent = inp.value.length + " / 10"; };
     return;
   }
+  if (stage === "pick") {
+    pickSel = null;
+    app.innerHTML = `<div class="phone">${WIFI}<div class="big" style="padding-bottom:4px"><b style="font-size:30px">Pick your character</b>Hi ${esc(ob.sn)}! Tap the one that's most you.</div>
+      <div class="avgrid">${Array.from({length: AV.n}, (_, i) => `<button class="avb" data-act="avpick" data-i="${i}" aria-label="Character ${i+1}">${AV.draw(i)}</button>`).join("")}</div>
+      <div class="avbar"><button class="confirm" data-act="avsave" id="avgo" disabled>This is me!</button></div></div>`;
+    return;
+  }
   app.innerHTML = `<div class="phone">${WIFI}<div class="sgbox" id="sgbox"></div></div>`;
   const box = document.getElementById("sgbox");
-  const slot = playReveal(box, {team: me.team, name: me.name, onNext: () => { try { box.sgCleanup && box.sgCleanup(); } catch(e) {} rvStage = "name"; render(); }});
-  if (slot) slot.innerHTML = fullBody(me).replace('<svg class="fbs" viewBox="-20 0 140 228"', '<svg x="-14" y="-68" width="138" height="236" viewBox="-20 0 140 240"');
+  const slot = playReveal(box, {team: ob.team, name: ob.sn || ob.name, onNext: async () => {
+    try { box.sgCleanup && box.sgCleanup(); } catch(e) {}
+    if (revPrev) { pvObj = null; rvFor = ""; toast("Preview only. Nothing was saved."); render(); return; }
+    if (await write("players/" + ob.id, {rv: true}, "upd")) { try { await db.doc("backup/" + ob.id).update({rv: true}); } catch(e) {} ob.rv = true; rvFor = ""; formFor = null; render(); }
+  }});
+  if (slot) {
+    const fit = svg => svg.replace('<svg viewBox="0 0 120 134"', '<svg x="-20" y="-22" width="150" height="168" viewBox="0 0 120 134"');
+    slot.innerHTML = `<g class="avN">${fit(AV.draw(ob.av))}</g><g class="avT">${fit(AV.draw(ob.av, ob.team))}</g>`;
+  }
 }
 function playReveal(containerElement,{team='s',name='Guest',onNext=()=>{}}={}){
  if(containerElement.sgCleanup)containerElement.sgCleanup();
@@ -700,7 +1057,7 @@ function playReveal(containerElement,{team='s',name='Guest',onNext=()=>{}}={}){
 function renderPlay() {
   if (revPrev) { const pv = P.filter(p => p.team === revPrev).sort((a,b) => a.name.localeCompare(b.name))[0]; if (pv) { renderReveal(pv); return; } }
   const me = P.find(p => p.id === pid);
-  if (me && !me.sn) { renderReveal(me); return; }
+  if (onboarding(me)) { renderReveal(me); return; }
   rvFor = "";
   if (!me) {
     if (!loaded.p) { app.innerHTML = `<div class="phone">${WIFI}<div class="big"><b>Connecting...</b></div></div>`; return; }
@@ -754,7 +1111,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 40: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 41: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>
@@ -843,14 +1200,14 @@ function renderHost() {
     <span class="dot" style="background:${p.team==="s"?"#378add":"#97c459"}"></span><span class="nm">${esc(p.name)}${p.sn ? ` (${esc(p.sn)})` : ""} · ${p.pts||0}</span>
     <button class="btn sm ghost" data-act="copylink" data-id="${esc(p.id)}">Copy link</button>
     <button class="btn sm ghost" data-act="copyflink" data-id="${esc(p.id)}">Form link</button>
-    ${p.sn ? `<button class="btn sm ghost" data-act="snclear" data-id="${esc(p.id)}" title="Make them pick a new screen name">Redo name</button>` : ""}
+    ${p.sn ? `<button class="btn sm ghost" data-act="snclear" data-id="${esc(p.id)}" title="Make them redo their name, character and reveal">Redo setup</button>` : ""}
     <a href="${esc(linkFor(p.id))}" target="_blank" rel="noopener">Open</a>
     <button class="btn sm ghost" data-act="del" data-id="${esc(p.id)}" aria-label="Remove ${esc(p.name)}">✕</button></div>`).join("") || `<p class="info">No guests yet.</p>`;
 }
 
 function renderForm() {
   const me = P.find(p => p.id === pid);
-  if (me && !me.sn) { renderReveal(me); return; }
+  if (onboarding(me)) { renderReveal(me); return; }
   if (rvFor) { rvFor = ""; formFor = null; }
   if (!me) {
     formFor = null;
@@ -892,6 +1249,7 @@ function renderIntake() {
 
 
 function fullBody(p) {
+  if (p && p.av != null && window.AV) return AV.draw(p.av, p.team).replace('<svg viewBox="0 0 120 134"', '<svg class="fbs" viewBox="0 0 120 134"');
   const k = lookOf(p), head = p.team === "s" ? snowChar(k, p.face) : elfChar(k, p.face, p.hr, p.hat, p.sk, p.beard, p.hair);
   let body;
   if (p.team === "s") {
@@ -1078,18 +1436,31 @@ document.addEventListener("click", async e => {
   }
   if (act === "snnext") { rvStage = "name"; render(); return; }
   if (act === "shake") return;
-  if (act === "snsave" && revPrev) { toast("Preview only. Nothing was saved."); rvStage = ""; rvFor = ""; render(); return; }
   if (act === "snsave") {
-    const me = P.find(p => p.id === pid); if (!me) return;
+    const me = revPrev ? pvObj : P.find(p => p.id === pid); if (!me) return;
     const v = (document.getElementById("snin").value || "").trim().replace(/\s+/g, " ").slice(0, 10);
     if (!v) { toast("Type a screen name"); return; }
     if (P.some(p => p.id !== me.id && dn(p).toLowerCase() === v.toLowerCase())) { toast("Someone already has that name. Try another!"); return; }
-    if (await write("players/" + me.id, {sn: v}, "upd")) { try { await db.doc("backup/" + me.id).update({sn: v}); } catch(e) {} me.sn = v; rvStage = ""; rvFor = ""; formFor = null; toast("Nice to meet you, " + v + "!"); render(); }
+    if (revPrev) { me.sn = v; rvFor = ""; render(); return; }
+    if (await write("players/" + me.id, {sn: v}, "upd")) { try { await db.doc("backup/" + me.id).update({sn: v}); } catch(e) {} me.sn = v; rvFor = ""; formFor = null; toast("Nice to meet you, " + v + "!"); render(); }
+    return;
+  }
+  if (act === "avpick") {
+    pickSel = Number(b.dataset.i);
+    document.querySelectorAll(".avb").forEach(x => x.classList.toggle("sel", x === b));
+    const go = document.getElementById("avgo"); if (go) go.disabled = false;
+    return;
+  }
+  if (act === "avsave") {
+    if (pickSel == null) { toast("Tap a character first"); return; }
+    const me = revPrev ? pvObj : P.find(p => p.id === pid); if (!me) return;
+    if (revPrev) { me.av = pickSel; rvFor = ""; render(); return; }
+    if (await write("players/" + me.id, {av: pickSel}, "upd")) { try { await db.doc("backup/" + me.id).update({av: pickSel}); } catch(e) {} me.av = pickSel; rvFor = ""; render(); }
     return;
   }
   if (act === "snclear") {
-    const id = b.dataset.id; await write("players/" + id, {sn: ""}, "upd"); try { await db.doc("backup/" + id).update({sn: ""}); } catch(e) {}
-    toast("They'll pick a new screen name next time they open their link"); return;
+    const id = b.dataset.id; await write("players/" + id, {sn: "", av: null, rv: false}, "upd"); try { await db.doc("backup/" + id).update({sn: "", av: null, rv: false}); } catch(e) {}
+    toast("They'll redo their name, character and reveal next time they open their link"); return;
   }
   if (act === "fedit") { formDone = false; formFor = null; render(); return; }
   if (act === "copytext" || act === "copylink" || act === "copyform" || act === "copyflink") {

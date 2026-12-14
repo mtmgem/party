@@ -77,9 +77,9 @@ body.hostv{background:#111}
 .stage{background:#fcebeb;color:#501313;border-radius:18px;padding:18px 20px;margin-bottom:18px;border:3px solid var(--gold2)}
 .stage{position:relative}
 .tv .tmr.big{display:none!important}.tv .stage .nxt:empty{display:none}
-.tv .stage .nxt{display:table;margin:1.4vh auto 0;padding:.15em .9em;border-radius:999px;background:#c62828;color:#fff;border:3px solid var(--gold);font-variant-numeric:tabular-nums}
+.tv .stage .nxt{display:table;margin:1.4vh auto 0;padding:.15em .9em;border-radius:999px;background:#2e7d32;color:#fff;border:3px solid var(--gold);font-variant-numeric:tabular-nums}
 .ppq{text-align:center;color:#fff;font-weight:500;font-size:clamp(20px,2.4vw,36px);margin-top:4px}.ppq b{color:var(--gold);font-weight:600}
-.hclock{text-align:center;font-weight:600;color:#fff;background:#c62828;border:3px solid var(--gold);border-radius:999px;display:table;margin:8px auto 0;padding:.1em .8em;font-size:clamp(24px,3vw,48px);font-variant-numeric:tabular-nums}.hclock:empty{display:none}.hclock.low{background:#fff;color:#c62828}
+.hclock{text-align:center;font-weight:600;color:#fff;background:#c62828;border:3px solid var(--gold);border-radius:999px;display:table;margin:8px auto 0;padding:.1em .8em;font-size:clamp(24px,3vw,48px);font-variant-numeric:tabular-nums}.hclock:empty{display:none}.tv .hclock.nx{background:#2e7d32}.hclock.low{background:#fff;color:#c62828}
 .stage .nxt{margin-top:12px;font-weight:600;color:#a32d2d;font-size:clamp(22px,2.6vw,40px)}
 .tmr.big{position:absolute;top:12px;right:14px;min-width:2.2em;padding:.1em .45em;border-radius:999px;background:#14420f;color:#fff;font-weight:600;font-size:clamp(28px,4vw,56px);text-align:center;line-height:1.2;border:3px solid var(--gold)}
 .tmr.big:empty{display:none}.tmr.big.low{background:#c62828}.tmr.up{background:#5e5e5e;font-size:clamp(20px,2.4vw,36px)}
@@ -642,7 +642,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 18: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 19: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>
@@ -669,7 +669,7 @@ function buildHost() {
       <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><input type="checkbox" id="auto" style="min-height:0;width:22px;height:22px"> Score automatically when time runs out or everyone has answered</label>
       <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px">Show the answer on the TV for
         <select id="showAns" aria-label="How long the answer stays on the TV">${[1,2,3,4,5].map(v=>`<option value="${v}">${v} minute${v>1?"s":""}</option>`).join("")}</select></label>
-      <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px">Next question every
+      <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px">Time to answer
         <select id="gap" aria-label="Minutes between questions">${[5,10,15,20,25,30].map(v=>`<option value="${v}">${v} minutes</option>`).join("")}</select></label>
       <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><input type="checkbox" id="autoNext" style="min-height:0;width:22px;height:22px"> Send the next question automatically when the countdown ends</label>
       <h2 style="margin-top:14px">Party schedule</h2><p class="info">Set a time for up to 15 questions. Each one stays open until the next one goes up.</p>
@@ -829,7 +829,7 @@ async function closeOne(k) {
   const both = k === 1 ? (!q2ok() || S.c2) : S.c1;
   const patch = k === 1 ? {c1:true, res:right, won:v} : {c2:true, res2:right, won:v};
   if (!w && !both) { await setState(patch); return; }
-  await setState({...patch, phase: w ? "win" : "reveal", win: w, nextAt: w ? 0 : ((S.sq || [])[S.asked || 0] ? Math.max(S.sq[S.asked || 0], Date.now() + 3000) : S.slotEnd ? Math.max(S.slotEnd, Date.now() + 15000) : Date.now() + gapMin() * 60000)});
+  await setState({...patch, phase: w ? "win" : "reveal", win: w, nextAt: w ? 0 : ((S.sq || [])[S.asked || 0] ? Math.max(S.sq[S.asked || 0], Date.now() + 3000) : Date.now() + showMs())});
 }
 const gapMin = () => Number(S.gap) || 20;
 const showMs = () => (Number(S.showAns) || 1) * 60000;
@@ -847,7 +847,7 @@ async function sendNext() {
   const first = !(S.asked > 0);
   const untilNext = true;
   const sql = S.sq || [], k = S.asked || 0, nextSlot = sql[k + 1] && sql[k + 1] > Date.now() + 60000 ? sql[k + 1] : 0;
-  const slot = nextSlot || Date.now() + gapMin() * 60000, ends = Math.max(Date.now() + 60000, slot - showMs());
+  const ends = nextSlot ? Math.max(Date.now() + 60000, nextSlot - showMs()) : Date.now() + gapMin() * 60000, slot = nextSlot || ends + showMs();
   await setState({phase:"question", q:n, q2:g, res:[], res2:[], c1:false, c2:false, used: used.concat(g >= 0 ? [n, g] : [n]), endsAt: ends, nextAt: 0, nextQ: nn, asked: (S.asked || 0) + 1, wasFirst: first, slotEnd: slot});
 }
 const hhmm = ts => { const d = new Date(ts); return `${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`; };
@@ -875,6 +875,7 @@ setInterval(() => {
     el.textContent = q !== null ? (q > 0 ? `⏱ ${mmss(q*1000)} to answer` : "⏱ Time's up!") : waiting && (S.phase !== "reveal" || view !== "tv") ? (S.nextAt > Date.now() ? `⏰ ${nl} ${mmss(S.nextAt - Date.now())}` : `⏰ ${nl} now!`) : "";
     if (view === "host") el.textContent = el.textContent.replace(/^⏱ (.+) to answer$/, "Time left $1").replace("⏱ ", "").replace("⏰ ", "");
     el.classList.toggle("low", q !== null && q > 0 && q <= 10);
+    el.classList.toggle("nx", q === null && !!el.textContent);
   });
   document.querySelectorAll(".nxt").forEach(el => {
     if (!el.textContent && waiting && view === "tv") requestAnimationFrame(fitTV);

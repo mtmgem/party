@@ -429,7 +429,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v66</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v67</div>
 <script>
 (function(){
   try {
@@ -1305,10 +1305,10 @@ async function runAction() {
   try {
     if (room >= 2 && free.length >= 2 && Math.random() < 0.3) {
       const kinds = Object.keys(APAIR), kind = apick(kinds);
-      const cross = ["argue", "snowball", "dancebattle", "tug", "gift", "plane", "spy", "scoreboast"].includes(kind);
+      const cross = ["argue", "snowball", "dancebattle", "tug", "gift", "plane", "spy", "scoreboast", "ambush", "armwrestle", "rps", "thumbwar"].includes(kind);
       let a, b;
       if (cross) { const s = free.filter(p => p.team === "s"), e = free.filter(p => p.team === "e"); if (!s.length || !e.length) return; a = apick(s); b = apick(e); }
-      else if (["highfive", "cheers", "piggy", "cocoa", "carol"].includes(kind)) { const t = apick(["s", "e"]), m = free.filter(p => p.team === t); if (m.length < 2) return; a = apick(m); b = apick(m.filter(p => p !== a)); }
+      else if (["highfive", "cheers", "piggy", "cocoa", "carol", "hug", "waltz", "relay"].includes(kind)) { const t = apick(["s", "e"]), m = free.filter(p => p.team === t); if (m.length < 2) return; a = apick(m); b = apick(m.filter(p => p !== a)); }
       else { a = apick(free); b = apick(free.filter(p => p !== a)); }
       const A = new Actor(a), B = new Actor(b); A.g = B.g = g;
       await APAIR[kind](A, B); await Promise.all([A.home(), B.home()]);
@@ -1382,6 +1382,43 @@ Object.assign(APAIR, {
   async catchball(a, b) { await a.say("Think fast!", 2200); for (let i = 0; i < 3; i++) { await afly(a.p.team === "s" ? "⚪" : "🎾", a.cx(), a.y, b.cx(), b.y, 900, 140, 26); await afly(a.p.team === "s" ? "⚪" : "🎾", b.cx(), b.y, a.cx(), a.y, 900, 140, 26); } },
 });
 Object.assign(ASOLO, {});
+
+Object.assign(ASOLO, {
+  async pushups(a) { const y = innerHeight - a.h * 1.2; await a.to(a.x, y, 900, "hop"); a.pose("lay"); for (let i = 1; i <= 4; i++) { await a.el.animate([{transform: `translate(${a.x}px,${y}px)`}, {transform: `translate(${a.x}px,${y - 14}px)`}, {transform: `translate(${a.x}px,${y}px)`}], {duration: 600}).finished.catch(() => {}); afx(String(i), a.cx(), y - 20, "float", 900); } a.pose("lay", false); await a.say("Gotta stay in shape for the next question! 💪", 3200); },
+  async yoga(a) { await a.to(a.x, a.y - 40, 500, "hop"); afx("🧘", a.cx() + 40, a.y + 20, "", 4500); a.pose("stretch"); await a.say("Finding my inner peace... ommm", 3200); a.pose("stretch", false); },
+  async karate(a) { await a.to(a.x, a.y - 40, 500, "hop"); for (let i = 0; i < 3; i++) { await a.hop(1); afx("💥", a.cx() + 40, a.y + 20, "pop", 600); } await a.say("Hi-YAH! 🥋", 2600); },
+  async magic(a) { const h = afx("🎩", a.cx() + 45, a.y + 30, "", 6000); await a.say("Abracadabra! ✨", 2600); await asleep(1200); afx("🐇", a.cx() + 45, a.y, "pop", 3500); afx("✨", a.cx() + 45, a.y - 20, "float", 1500); await a.say("Ta-da!", 2200); },
+  async bubbles(a) { for (let i = 0; i < 8; i++) { afx("🫧", a.cx() + arnd(-20, 50), a.y, "float", 2400); await asleep(350); } await a.say("Pretty bubbles!", 2400); },
+  async kite(a) { const k = afx("🪁", a.cx() + 60, a.y - 40, "", 8000); k.animate([{transform: "translate(-50%,-50%)"}, {transform: "translate(80px,-200px) rotate(20deg)"}, {transform: "translate(20px,-260px) rotate(-15deg)"}, {transform: "translate(-50%,-50%)"}], {duration: 7000, easing: "ease-in-out"}); await a.say("Let's go fly a kite!", 2800); await asleep(4500); k.remove(); },
+  async newspaper(a) { a.pose("lay"); afx("📰", a.cx(), a.y + a.h * .4, "", 5000); await a.say(a.p.team === "s" ? "Headline: Snowmen take the lead!" : "Headline: Elves crush it again!", 3200); await asleep(1500); a.pose("lay", false); },
+  async phone(a) { afx("📱", a.cx() + 30, a.y + 20, "", 5000); await a.say("Hello? Santa? Yeah, I've been good...", 3400); await asleep(800); await a.say("Mostly good.", 2200); },
+  async rocket(a) { const r = document.createElement("div"); r.className = "afx mount"; r.textContent = "🚀"; r.style.fontSize = a.h + "px"; actLayer().appendChild(r); const x0 = a.x, y0 = a.y; a.say("3... 2... 1... BLAST OFF!", 2800); await asleep(1500); a.el.style.opacity = "0";
+    await r.animate([{transform: `translate(${x0}px,${y0}px) rotate(-45deg)`}, {transform: `translate(${x0 + 40}px,-200px) rotate(-45deg)`}, {transform: `translate(${x0}px,${y0}px) rotate(135deg)`}], {duration: 5000, easing: "ease-in-out"}).finished.catch(() => {}); r.remove(); a.el.style.opacity = "1"; afx("💫", a.cx(), a.y, "pop", 1500); await a.say("I've been to space!", 2400); },
+  async umbrella(a) { const x0 = a.x, y0 = a.y; await a.to(a.x, 10, 3000, "climb"); const u = afx("☂️", a.cx(), a.y - 20, "", 6000); await a.say("Wheee, floating down!", 2600); const fall = a.to(x0 + 60, y0, 4000, "ride"); u.animate([{transform: "translate(-50%,-50%)"}, {transform: `translate(calc(-50% + 60px),calc(-50% + ${y0 - 10}px))`}], {duration: 4000, fill: "forwards"}); await fall; u.remove(); },
+  async hiccup(a) { for (let i = 0; i < 4; i++) { await a.el.animate([{transform: `translate(${a.x}px,${a.y}px)`}, {transform: `translate(${a.x}px,${a.y - 20}px)`}, {transform: `translate(${a.x}px,${a.y}px)`}], {duration: 250}).finished.catch(() => {}); afx("hic!", a.cx() + 30, a.y - 10, "float", 1200); await asleep(700); } await a.say("Too much eggnog! *hic*", 2800); },
+  async sneeze(a) { await a.say("Ah... ah... AH...", 2400); await asleep(1400); a.pose("shake"); for (let i = 0; i < 8; i++) afx("❄️", a.cx() + 40 + i * 12, a.y + 20 + arnd(-20, 20), "float", 1600); await asleep(500); a.pose("shake", false); await a.say("ACHOO! 🤧 Excuse me!", 2800); },
+  async popcorn(a) { afx("🍿", a.cx() + 30, a.y + 30, "", 5000); await a.say("Best show in town! 🍿", 2800); await asleep(2000); },
+  async trumpet(a) { afx("🎺", a.cx() + 35, a.y + 20, "", 4500); for (let i = 0; i < 6; i++) { afx(apick(["🎵", "🎶"]), a.cx() + 55, a.y, "float", 1800); await asleep(400); } await a.say("Toot toot! 🎺", 2400); },
+  async bowling(a) { const y = innerHeight - a.h * 1.2; await a.to(a.x, y, 900, "hop"); const dir = a.x < innerWidth / 2 ? 1 : -1, px = a.x + dir * 600; afx("🎳", px, y + a.h * .4, "", 5000); a.say("Strike time! 🎳", 2400); await afly("🎱", a.cx(), y + a.h * .6, px, y + a.h * .4, 1800, 5, 30); afx("💥", px, y + a.h * .3, "pop", 1200); await a.say("STRIKE!", 2400); await a.hop(2); },
+  async soccer(a) { const o = teamBox(a.p.team === "s" ? "e" : "s"); await a.say("Goooal incoming! ⚽", 2400); await afly("⚽", a.cx(), a.y + a.h * .7, o ? (o.left + o.right) / 2 : innerWidth / 2, o ? o.top + 30 : 100, 1600, 180, 30); afx("🥅", o ? (o.left + o.right) / 2 : innerWidth / 2, o ? o.top + 20 : 100, "pop", 2000); await a.say("GOOOAL!", 2400); await a.hop(2); },
+  async crystal(a) { afx("🔮", a.cx() + 35, a.y + 25, "", 5000); await a.say(a.p.team === "s" ? "I see... a Snowmen victory! 🔮" : "I see... the Elves winning! 🔮", 3400); await asleep(1000); },
+  async tree(a) { const t = afx("🌲", a.cx() + 60, a.y, "big", 9000); await a.say("Time to decorate the tree!", 2800); for (let i = 0; i < 5; i++) { afx(apick(["🔴", "🟡", "🔵", "⭐", "✨"]), a.cx() + 60 + arnd(-25, 25), a.y + arnd(-25, 30), "pop", 6000 - i * 600); await asleep(600); } await a.say("Beautiful! 🎄", 2400); },
+  async tightrope(a) { const q = document.querySelector(".tv .qbox, .tv .stage"); if (!q) return; const r = aR(q); await a.to(r.left + 10, r.top - a.h * .85, 3000, "climb"); a.pose("tiptoe"); a.say("Don't look down...", 2800); await a.to(r.right - a.w - 10, r.top - a.h * .85, 6000); a.pose("tiptoe", false); await a.say("Made it! 🎪", 2400); },
+  async pogo(a) { const y = a.y, dir = a.p.team === "s" ? 1 : -1; await a.say("Boing! Boing!", 2400); for (let i = 0; i < 5; i++) await a.el.animate([{transform: `translate(${a.x + dir * i * 30}px,${y}px)`}, {transform: `translate(${a.x + dir * (i + .5) * 30}px,${y - 70}px)`}, {transform: `translate(${a.x + dir * (i + 1) * 30}px,${y}px)`}], {duration: 450}).finished.catch(() => {}); a.x += dir * 150; a.place(); },
+  async flex(a) { await a.to(a.x, a.y - 40, 500, "hop"); afx("💪", a.cx() - 30, a.y + 25, "pop", 3000); afx("💪", a.cx() + 30, a.y + 25, "pop", 3000); await a.say("Check out these guns! 💪", 3000); },
+  async jumprope(a) { await a.say("Jump rope time!", 2400); for (let i = 0; i < 6; i++) await a.el.animate([{transform: `translate(${a.x}px,${a.y}px)`}, {transform: `translate(${a.x}px,${a.y - 30}px)`}, {transform: `translate(${a.x}px,${a.y}px)`}], {duration: 380}).finished.catch(() => {}); await a.say("Whew! That's 6!", 2400); },
+  async trip(a) { const y = innerHeight - a.h * 1.3; await a.to(a.x, y, 900, "hop"); const dir = a.x < innerWidth / 2 ? 1 : -1; afx("🎁", a.cx() + dir * 120, y + a.h * .7, "", 5000); await a.to(a.x + dir * 110, y, 1500); a.pose("lay"); afx("💫", a.cx(), y, "pop", 1600); await asleep(1600); a.pose("lay", false); await a.say("Who left a present here?!", 3000); },
+});
+Object.assign(APAIR, {
+  async rps(a, b) { const mx = (a.x + b.x) / 2; await Promise.all([a.to(mx - a.w - 10, a.y - 50, 1800, "hop"), b.to(mx + 10, b.y - 50, 1800, "hop")]); a.face(1); b.face(-1); await a.say("Rock, paper, scissors... SHOOT!", 3200); const h = ["✊", "✋", "✌️"]; afx(apick(h), a.cx() + 30, a.y + 20, "pop", 2500); afx(apick(h), b.cx() - 30, b.y + 20, "pop", 2500); await asleep(1800); await b.say("Best two out of three!", 2600); },
+  async thumbwar(a, b) { const mx = (a.x + b.x) / 2; await Promise.all([a.to(mx - a.w, a.y - 50, 1800, "hop"), b.to(mx, b.y - 50, 1800, "hop")]); a.face(1); b.face(-1); afx("👍", mx, a.y + a.h * .5, "pop", 4000); await a.say("1, 2, 3, 4, I declare a thumb war!", 3600); a.pose("shake"); b.pose("shake"); await asleep(2500); a.pose("shake", false); b.pose("shake", false); await b.say("Pinned you!", 2400); },
+  async hug(a, b) { const mx = (a.x + b.x) / 2; await Promise.all([a.to(mx - a.w * .45, a.y - 50, 1800, "hop"), b.to(mx + a.w * .45 - b.w * 0 , b.y - 50, 1800, "hop")]); a.face(1); b.face(-1); afx("❤️", mx + a.w * .4, a.y - 10, "float", 2500); await a.say("Group hug! Go team!", 2800); await Promise.all([a.wiggle(1500), b.wiggle(1500)]); },
+  async waltz(a, b) { const mx = (a.x + b.x) / 2; await Promise.all([a.to(mx - a.w * .55, a.y - 60, 1800, "hop"), b.to(mx + a.w * .55, b.y - 60, 1800, "hop")]); a.face(1); b.face(-1); a.say("May I have this dance? 💃", 3000); for (let i = 0; i < 3; i++) { await Promise.all([a.to(a.x + 60, a.y - 20, 700), b.to(b.x + 60, b.y + 20, 700)]); await Promise.all([a.to(a.x - 60, a.y + 20, 700), b.to(b.x - 60, b.y - 20, 700)]); } },
+  async ambush(a, b) { const s = a.p.team === "s" ? a : b, e = s === a ? b : a; await s.to(e.x - s.w - 40, e.y + 10, 3500); s.pose("tiptoe"); await asleep(800); s.pose("tiptoe", false); await afly("⚪", s.cx(), s.y, e.cx(), e.cy(), 500, 30, 28); afx("💥", e.cx(), e.cy(), "pop", 900); e.pose("shake"); await e.say("HEY! Sneak attack!", 2800); e.pose("shake", false); await asleep(800); },
+  async relay(a, b) { await a.to(a.x, a.y - 50, 600, "hop"); afx("🎁", a.cx() + 25, a.y + 20, "", 1500); await a.say("Pass it on!", 2400); await afly("🎁", a.cx(), a.y, b.cx(), b.y, 1300, 120, 30); await b.say("Got it!", 2200); await b.hop(2); },
+  async armwrestle(a, b) { const bs = teamBox("s"), be = teamBox("e"); if (!bs || !be) return; const y = innerHeight - a.h * 1.3, mid = (bs.right + be.left) / 2; await Promise.all([a.to(mid - a.w - 10, y, 2200, "hop"), b.to(mid + 10, y, 2200, "hop")]); a.face(1); b.face(-1); afx("💪", mid, y + a.h * .5, "pop", 5000); await a.say("Arm wrestle! Loser buys cocoa!", 3200); a.pose("shake"); b.pose("shake"); await asleep(3000); a.pose("shake", false); b.pose("shake", false); const w = Math.random() < .5 ? a : b; await w.hop(2); await w.say("Champion!", 2200); },
+  async selfie(a, b) { const mx = (a.x + b.x) / 2; await Promise.all([a.to(mx - a.w * .55, a.y - 50, 1800, "hop"), b.to(mx + a.w * .55, b.y - 50, 1800, "hop")]); afx("🤳", mx + a.w * .5, a.y - 10, "pop", 3000); await a.say("Say cheese! 📸", 2600); const f = document.createElement("div"); f.className = "flash"; actLayer().appendChild(f); setTimeout(() => f.remove(), 500); await asleep(1200); },
+});
 window.__act = {get ACT() { return ACT; }, Actor, ASOLO, AROLEACT, APAIR, get P() { return P; }};
 function startActors() {
   if (ACT.timer) return;
@@ -1610,7 +1647,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 66: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 67: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>

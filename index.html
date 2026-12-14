@@ -49,7 +49,7 @@ body.hostv{background:#111}
 <div class="lights" id="lights" aria-hidden="true"></div>
 <main id="app" class="wrap"><p style="text-align:center;margin-top:3rem">Loading the North Pole...</p></main>
 <div class="toast" id="toast" role="status"></div>
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v37</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v38</div>
 <div id="boom" role="status" aria-live="polite"></div>
 
 <style>
@@ -484,7 +484,7 @@ const charFor = (p, sz) => `<svg width="${sz}" height="${sz}" viewBox="0 0 100 1
 const DEF = {phase:"idle", q:-1, q2:-1, res2:[], c1:false, c2:false, bonus:{s:0,e:0}, res:[], win:"", live:null, sound:true, ping:0, dur:45, endsAt:0, auto:true, pts:3, livePts:15, won:0, gap:20, nextAt:0, autoNext:true};
 
 let pick = {q:-1, i:-1};
-let winPrev = "";
+let winPrev = "", revPrev = "";
 let db = null, S = {...DEF}, P = [], A = [], view = "home", pid = null, loaded = {s:false,p:false,a:false,i:false}, audioReady = false, lastPhaseKey = "";
 const app = document.getElementById("app");
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -531,12 +531,13 @@ function ini(p) {
 }
 
 function route() {
-  const h = location.hash.slice(1); winPrev = "";
+  const h = location.hash.slice(1); winPrev = ""; revPrev = "";
   formFor = null;
   if (h.startsWith("p-")) { pid = h.slice(2); try { localStorage.setItem("pid", pid); } catch(e) {} view = "play"; }
   else if (h.startsWith("f-")) { pid = h.slice(2); view = "form"; }
   else if (h === "form") { view = "form"; try { pid = localStorage.getItem("pid"); } catch(e) {} }
   else if (h === "tv") view = "tv";
+  else if (h === "reveal-e" || h === "reveal-s") { view = "play"; revPrev = h.slice(7); pid = null; rvFor = ""; rvStage = ""; }
   else if (h === "win-e" || h === "win-s") { view = "tv"; winPrev = h.slice(4); }
   else if (h === "host") view = "host";
   else if (h === "play") { view = "play"; try { pid = localStorage.getItem("pid"); } catch(e) {} }
@@ -688,6 +689,7 @@ function renderReveal(me) {
 }
 
 function renderPlay() {
+  if (revPrev) { const pv = P.filter(p => p.team === revPrev).sort((a,b) => a.name.localeCompare(b.name))[0]; if (pv) { renderReveal(pv); return; } }
   const me = P.find(p => p.id === pid);
   if (me && !me.sn) { renderReveal(me); return; }
   rvFor = "";
@@ -743,7 +745,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 37: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 38: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>
@@ -1067,6 +1069,7 @@ document.addEventListener("click", async e => {
   }
   if (act === "snnext") { rvStage = "name"; render(); return; }
   if (act === "shake") return;
+  if (act === "snsave" && revPrev) { toast("Preview only. Nothing was saved."); rvStage = ""; rvFor = ""; render(); return; }
   if (act === "snsave") {
     const me = P.find(p => p.id === pid); if (!me) return;
     const v = (document.getElementById("snin").value || "").trim().replace(/\s+/g, " ").slice(0, 10);

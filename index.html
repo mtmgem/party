@@ -231,7 +231,7 @@ input,select{font:inherit;font-size:16px;padding:10px;border-radius:10px;border:
     if (!window.firebase) throw new Error("Firebase did not load");
     if (!firebase.apps.length) firebase.initializeApp(cfg);
     const fs = firebase.firestore();
-    try {
+    (async () => { try {
       const b = await fs.collection("backup").limit(1).get();
       if (b.empty) {
         const batch = fs.batch();
@@ -251,7 +251,7 @@ input,select{font:inherit;font-size:16px;padding:10px;border-radius:10px;border:
       }
       const st2 = await fs.doc("game/state").get();
       if (st2.exists && !st2.data().gap20) await fs.doc("game/state").set({gap:20, gap20:true}, {merge:true});
-    } catch(e) { console.warn("Seed skipped", e); }
+    } catch(e) { console.warn("Seed skipped", e); } })();
     return fs;
   })()) };
 })();
@@ -643,7 +643,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 25: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 26: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>
@@ -1045,7 +1045,7 @@ const unlock = () => { try { const ac = chime.ac || (chime.ac = new (window.Audi
 ["pointerdown","keydown","touchstart"].forEach(ev => addEventListener(ev, unlock, {passive:true}));
 
 (async () => {
-  const fail = setTimeout(() => { if (!db) app.innerHTML = `<p style="text-align:center;margin-top:3rem">Couldn't connect to the game. Check your internet connection, then reload.</p>`; }, 10000);
+  const fail = setTimeout(() => { if (!db) app.innerHTML = `<p style="text-align:center;margin-top:3rem">Still connecting... If this stays, check your internet connection and reload.</p>`; }, 15000);
   try { db = window.claude && await window.claude.use("db"); } catch(e) { db = null; }
   if (!db) return;
   clearTimeout(fail);

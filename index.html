@@ -458,9 +458,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121410366</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121410505</div>
 <script>
-(function(){const BUILD="121410366";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121410505";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -562,7 +562,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 .avgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 90px}
 .avb{background:radial-gradient(circle at 50% 40%,#3a3226,#1a1712);border:3px solid #5a4a30;border-radius:14px;padding:4px;cursor:pointer;touch-action:manipulation}
 .avb svg{width:100%;height:auto;display:block}.avb.sel{border-color:#4cff6a;box-shadow:0 0 0 3px #4cff6a,0 0 22px rgba(76,255,106,.85),0 0 40px rgba(76,255,106,.45);transform:scale(1.04);animation:avglow 1.6s ease-in-out infinite}@keyframes avglow{0%,100%{box-shadow:0 0 0 3px #4cff6a,0 0 16px rgba(76,255,106,.7),0 0 30px rgba(76,255,106,.3)}50%{box-shadow:0 0 0 3px #4cff6a,0 0 28px rgba(76,255,106,1),0 0 52px rgba(76,255,106,.55)}}@media (prefers-reduced-motion:reduce){.avb.sel{animation:none}}
-.pnxt{margin:14px 0 4px;padding:12px 14px;text-align:center;border:3px solid var(--gold);border-radius:16px;background:#2e7d32;color:#fff;font-size:20px;font-weight:600}.pnxt .pnc{font-size:40px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1;margin-top:4px}.avbar{position:sticky;bottom:8px;z-index:6}.avbar .confirm:disabled{opacity:.45}.avbar .confirm{background:#2e7d32;border-color:#7dff6a}
+.qx{margin-top:6px;font-size:16px;line-height:1.35;color:#5a3b2e;font-style:italic}.pnxt{margin:14px 0 4px;padding:12px 14px;text-align:center;border:3px solid var(--gold);border-radius:16px;background:#2e7d32;color:#fff;font-size:20px;font-weight:600}.pnxt .pnc{font-size:40px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1;margin-top:4px}.avbar{position:sticky;bottom:8px;z-index:6}.avbar .confirm:disabled{opacity:.45}.avbar .confirm{background:#2e7d32;border-color:#7dff6a}
 .sg-globe.glowE{animation:glowE 1.4s ease-in-out infinite alternate}.sg-globe.glowS{animation:glowS 1.4s ease-in-out infinite alternate}
 @keyframes glowE{0%{filter:drop-shadow(0 0 30px rgba(80,255,60,1)) drop-shadow(0 0 60px rgba(60,200,40,.9)) brightness(1.15)}100%{filter:drop-shadow(0 0 14px rgba(80,255,60,.8)) drop-shadow(0 0 34px rgba(60,200,40,.6)) brightness(1.05)}}
 @keyframes glowS{0%{filter:drop-shadow(0 0 30px rgba(255,255,255,1)) drop-shadow(0 0 60px rgba(200,230,255,.95)) brightness(1.2)}100%{filter:drop-shadow(0 0 14px rgba(255,255,255,.85)) drop-shadow(0 0 34px rgba(200,230,255,.6)) brightness(1.06)}}
@@ -892,26 +892,26 @@ input,select{font:inherit;font-size:16px;padding:10px;border-radius:10px;border:
 {
 const BASE = location.origin + location.pathname;
 const BASEQ = [
- {q:"The first song ever played in space was...", c:["Jingle Bells","Silent Night","Deck the Halls","Joy to the World"], a:0},
- {q:"In Japan, a hugely popular Christmas dinner is a bucket of...", c:["Sushi","KFC fried chicken","Pizza","Ramen"], a:1},
- {q:"Which country started the tradition of the Christmas tree?", c:["England","Switzerland","Germany","Norway"], a:2},
- {q:"Add up every gift in 'The Twelve Days of Christmas.' How many?", c:["78","144","12","364"], a:3},
- {q:"Rudolph the Red-Nosed Reindeer was created in 1939 for which store?", c:["Macy's","Sears","Montgomery Ward","Woolworth"], a:2},
- {q:"Which reindeer's name means 'thunder'?", c:["Blitzen","Donner","Comet","Vixen"], a:1},
- {q:"In Norway, people hide these on Christmas Eve so witches can't steal them:", c:["Shoes","Spoons","Brooms","Candles"], a:2},
- {q:"The poinsettia, a classic Christmas plant, is native to...", c:["Mexico","Italy","China","Brazil"], a:0},
- {q:"What's the family's last name in Home Alone?", c:["McAllister","McCallister","McCarthy","Mitchell"], a:1},
- {q:"What's the best-selling single of all time?", c:["Jingle Bell Rock","All I Want for Christmas Is You","White Christmas","Silent Night"], a:2},
- {q:"A candy cane's shape is said to represent a...", c:["Walking stick","Shepherd's crook","Letter J","Hook for stockings"], a:1},
- {q:"Which drink company's 1930s ads helped make Santa's red suit famous?", c:["Pepsi","Coca-Cola","Dr Pepper","A&W"], a:1},
- {q:"How many reindeer pull the sleigh in the 1823 poem 'A Visit from St. Nicholas'?", c:["Six","Eight","Nine","Twelve"], a:1},
- {q:"What's the name of the Grinch's dog?", c:["Max","Buddy","Rex","Scout"], a:0},
- {q:"In the movie Elf, what does Buddy pour on his spaghetti?", c:["Chocolate sauce","Maple syrup","Sprinkles","Marshmallows"], a:1},
- {q:"In the song, Frosty the Snowman has a nose made of a...", c:["Carrot","Button","Coal lump","Pinecone"], a:1},
- {q:"Which country gives London a giant Christmas tree for Trafalgar Square every year?", c:["Sweden","Canada","Norway","Germany"], a:2},
- {q:"How many points does a snowflake have?", c:["Four","Five","Six","Eight"], a:2},
- {q:"Dutch children leave carrots in their shoes for Sinterklaas's...", c:["Reindeer","Horse","Donkey","Elves"], a:1},
- {q:"The stop-motion TV special 'Rudolph the Red-Nosed Reindeer' first aired in...", c:["1954","1964","1974","1984"], a:1}
+ {q:"The first song ever played in space was...", c:["Jingle Bells","Silent Night","Deck the Halls","Joy to the World"], a:0, x:"Gemini 6 astronauts played it on a tiny harmonica and bells in December 1965, as a joke about spotting Santa."},
+ {q:"In Japan, a hugely popular Christmas dinner is a bucket of...", c:["Sushi","KFC fried chicken","Pizza","Ramen"], a:1, x:"A 1974 'Kentucky for Christmas' ad campaign started it. Families now order their buckets weeks ahead."},
+ {q:"Which country started the tradition of the Christmas tree?", c:["England","Switzerland","Germany","Norway"], a:2, x:"Germans began bringing decorated evergreen trees into their homes in the 1500s."},
+ {q:"Add up every gift in 'The Twelve Days of Christmas.' How many?", c:["78","144","12","364"], a:3, x:"Each gift repeats every day after it's first given: 12 partridges, 22 turtle doves, and so on. That's 364, one for almost every day of the year."},
+ {q:"Rudolph the Red-Nosed Reindeer was created in 1939 for which store?", c:["Macy's","Sears","Montgomery Ward","Woolworth"], a:2, x:"A Montgomery Ward copywriter, Robert L. May, wrote the story as a free booklet for shoppers."},
+ {q:"Which reindeer's name means 'thunder'?", c:["Blitzen","Donner","Comet","Vixen"], a:1, x:"Donner comes from the German word for thunder. Blitzen means lightning."},
+ {q:"In Norway, people hide these on Christmas Eve so witches can't steal them:", c:["Shoes","Spoons","Brooms","Candles"], a:2, x:"An old Norwegian legend says witches come out on Christmas Eve looking for brooms to ride."},
+ {q:"The poinsettia, a classic Christmas plant, is native to...", c:["Mexico","Italy","China","Brazil"], a:0, x:"In Mexico it's called the Christmas Eve flower. It's named after Joel Poinsett, who brought it to the U.S. in the 1820s."},
+ {q:"What's the family's last name in Home Alone?", c:["McAllister","McCallister","McCarthy","Mitchell"], a:1, x:"Kevin McCallister, with two L's. McAllister is the common misspelling."},
+ {q:"What's the best-selling single of all time?", c:["Jingle Bell Rock","All I Want for Christmas Is You","White Christmas","Silent Night"], a:2, x:"Bing Crosby's 'White Christmas' has sold an estimated 50 million copies."},
+ {q:"A candy cane's shape is said to represent a...", c:["Walking stick","Shepherd's crook","Letter J","Hook for stockings"], a:1, x:"Legend says it's shaped like the staff of the shepherds who visited baby Jesus."},
+ {q:"Which drink company's 1930s ads helped make Santa's red suit famous?", c:["Pepsi","Coca-Cola","Dr Pepper","A&W"], a:1, x:"Artist Haddon Sundblom painted a jolly Santa in a red suit for Coca-Cola ads starting in 1931."},
+ {q:"How many reindeer pull the sleigh in the 1823 poem 'A Visit from St. Nicholas'?", c:["Six","Eight","Nine","Twelve"], a:1, x:"Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donder and Blitzen. Rudolph wasn't added until 1939."},
+ {q:"What's the name of the Grinch's dog?", c:["Max","Buddy","Rex","Scout"], a:0, x:"Max is the dog the Grinch ties a single antler to."},
+ {q:"In the movie Elf, what does Buddy pour on his spaghetti?", c:["Chocolate sauce","Maple syrup","Sprinkles","Marshmallows"], a:1, x:"Buddy says elves stick to four main food groups: candy, candy canes, candy corn and syrup."},
+ {q:"In the song, Frosty the Snowman has a nose made of a...", c:["Carrot","Button","Coal lump","Pinecone"], a:1, x:"The song gives Frosty a button nose and eyes made of coal. The carrot nose comes from other snowmen."},
+ {q:"Which country gives London a giant Christmas tree for Trafalgar Square every year?", c:["Sweden","Canada","Norway","Germany"], a:2, x:"It's been a thank-you since 1947 for Britain's help to Norway during World War II."},
+ {q:"How many points does a snowflake have?", c:["Four","Five","Six","Eight"], a:2, x:"Water molecules freeze into a six-sided shape, so every snowflake has six points."},
+ {q:"Dutch children leave carrots in their shoes for Sinterklaas's...", c:["Reindeer","Horse","Donkey","Elves"], a:1, x:"Sinterklaas rides a white horse over the rooftops, so kids leave it carrots and hay."},
+ {q:"The stop-motion TV special 'Rudolph the Red-Nosed Reindeer' first aired in...", c:["1954","1964","1974","1984"], a:1, x:"It first aired on NBC in December 1964 and is the longest-running Christmas TV special."}
 ];
 let Q = BASEQ;
 const FQ = [
@@ -924,7 +924,7 @@ const FQ = [
 let I = [], CQ = [], formFor = null, formDone = false;
 function rebuildQ() {
   const names = P.map(p => p.name).sort((a,b) => a.localeCompare(b));
-  Q = BASEQ.concat(CQ.map(c => c.who ? {q: c.q, c: names, a: names.indexOf(c.ans)} : {q: c.q, c: c.c, a: c.a}));
+  Q = BASEQ.concat(CQ.map(c => c.who ? {q: c.q, c: names, a: names.indexOf(c.ans)} : {q: c.q, c: c.c, a: c.a, x: c.x}));
 }
 const cs = (i, item) => item.c.length > 4 ? "background:#1f3b63;color:#fff" : `background:${COL[i]};color:${TXT[i]}`;
 const MAIN = 99, GOAL = 250;
@@ -1764,7 +1764,7 @@ function renderPlay() {
     const v = S.won || qpts();
     const result = k => { const qi = k === 1 ? S.q : S.q2, it = Q[qi], closed = S.phase === "reveal" || (k === 1 ? S.c1 : S.c2), mine = A.find(a => a.q === qi && a.pid === me.id), ok = ((k === 1 ? S.res : S.res2) || []).includes(me.id);
       return `<div class="qc"><div class="q" style="font-size:19px">${esc(it.q)}</div>` + (closed
-        ? `<div style="margin-top:6px">${mine ? `Your answer: <b>${esc(it.c[mine.c] ?? "")}</b><br>` : ""}Correct answer: <b>${esc(it.c[it.a])}</b></div><div style="margin-top:4px;font-weight:600;font-size:22px;color:${ok ? "#2e7d32" : "#a32d2d"}">${ok ? `Correct! 🎉 +${v} for the ${TEAM[me.team]}` : (mine ? "Wrong" : "You missed this one")}</div>`
+        ? `<div style="margin-top:6px">${mine ? `Your answer: <b>${esc(it.c[mine.c] ?? "")}</b><br>` : ""}Correct answer: <b>${esc(it.c[it.a])}</b></div>${it.x ? `<div class="qx">${esc(it.x)}</div>` : ""}<div style="margin-top:4px;font-weight:600;font-size:22px;color:${ok ? "#2e7d32" : "#a32d2d"}">${ok ? `Correct! 🎉 +${v} for the ${TEAM[me.team]}` : (mine ? "Wrong" : "You missed this one")}</div>`
         : `<div style="margin-top:6px;font-weight:600">${mine ? "🔒 Locked in" : "⏰ No answer"}</div>`) + `</div>`; };
     const cur = S.phase === "question" ? curTarget() : -1;
     if (cur >= 0) {
@@ -1794,7 +1794,7 @@ function renderPlay() {
   } else if (S.phase === "reveal" && item) {
     const mine = A.find(a => a.q === S.q && a.pid === me.id);
     const ok = (S.res||[]).includes(me.id);
-    body = `<div class="qc"><div class="q">${esc(item.q)}</div><div style="margin-top:8px">${mine ? `Your answer: <b>${esc(item.c[mine.c] ?? "")}</b><br>` : ""}Correct answer: <b>${esc(item.c[item.a])}</b></div></div>
+    body = `<div class="qc"><div class="q">${esc(item.q)}</div><div style="margin-top:8px">${mine ? `Your answer: <b>${esc(item.c[mine.c] ?? "")}</b><br>` : ""}Correct answer: <b>${esc(item.c[item.a])}</b></div>${item.x ? `<div class="qx">${esc(item.x)}</div>` : ""}</div>
       <div class="big"><b style="${ok ? "font-size:48px;color:#7dff6a" : ""}">${ok ? "Correct! 🎉" : (mine ? "Wrong" : "You missed this one")}</b>${ok ? `+${S.won||qpts()} points for the ${TEAM[me.team]}` : ""}</div>${S.phase === "reveal" ? `<div class="pnxt"></div>` : ""}${S.phase === "reveal" && S.practice && me.id === (S.pAs || "chel01") ? `<button class="confirm lockin" data-act="pnext">Next question ➜</button>` : ""}${psb()}`;
   } else body = `<div class="big"><b>You're in!</b>Hang tight. When it's quiz time, the question will show up right here.</div>`;
   app.innerHTML = `<div class="phone">${WIFI}<div class="me">${charFor(me,76)}<div><div class="n">${esc(dn(me))}</div><span class="chip" style="${chip}">Team ${TEAM[me.team]}</span></div></div><div class="mini"><span class="s">⛄ Snowmen <b>${tot("s")}</b></span><span class="e">🧝 Elves <b>${tot("e")}</b></span></div>${body}</div>`;
@@ -2021,7 +2021,7 @@ function openAddQ() {
   const m = modal(`<div class="qmh"><b>Add a question</b><button class="btn sm ghost" data-x>✕</button></div>
     <div class="qtabs"><button class="on" data-k="t">🎄 Trivia</button><button data-k="w">⭐ Who at this party?</button></div>
     <label class="qlab">Question</label><textarea id="aq" rows="3" maxlength="140" placeholder="Type the question"></textarea>
-    <div id="aqT"><label class="qlab">Answers (tap the circle next to the right one)</label>${[0,1,2,3].map(i => `<div class="aqo"><input type="radio" name="aqc" value="${i}"${i === 0 ? " checked" : ""} aria-label="Answer ${i+1} is right"><input type="text" id="aqo${i}" maxlength="40" placeholder="Answer ${i+1}"></div>`).join("")}</div>
+    <div id="aqT"><label class="qlab">Answers (tap the circle next to the right one)</label>${[0,1,2,3].map(i => `<div class="aqo"><input type="radio" name="aqc" value="${i}"${i === 0 ? " checked" : ""} aria-label="Answer ${i+1} is right"><input type="text" id="aqo${i}" maxlength="40" placeholder="Answer ${i+1}"></div>`).join("")}<label class="qlab">Short explanation (optional, shows with the answer)</label><textarea id="aqx" rows="2" maxlength="200" placeholder="Why it's the right answer"></textarea></div>
     <div id="aqW" hidden><label class="qlab">Who's the answer?</label><select id="aqg">${names.map(n => `<option>${esc(n)}</option>`).join("")}</select></div>
     <label class="aqnx"><input type="checkbox" id="aqnext" checked> Ask it in the next round</label>
     <button class="btn" id="aqsave" style="background:#2e7d32">Save question</button>`);
@@ -2032,7 +2032,7 @@ function openAddQ() {
     const q = m.querySelector("#aq").value.trim(); if (!q) { toast("Type the question first"); return; }
     const id = "h" + Date.now().toString(36); let d;
     if (kind === "t") { const c = [0,1,2,3].map(i => m.querySelector("#aqo" + i).value.trim()); if (c.some(x => !x)) { toast("Fill in all 4 answers"); return; }
-      d = {q, c, a: Number(m.querySelector('input[name="aqc"]:checked').value), at: Date.now(), src: "host"}; }
+      d = {q, c, a: Number(m.querySelector('input[name="aqc"]:checked').value), at: Date.now(), src: "host"}; const x = m.querySelector("#aqx").value.trim(); if (x) d.x = x; }
     else d = {q, who: true, ans: m.querySelector("#aqg").value, at: Date.now(), src: "host"};
     if (!await write("cq/" + id, d)) return;
     if (m.querySelector("#aqnext").checked) { if (kind === "t") await setState({ordT: [id, ...ordered("t").map(qKey).filter(Boolean)], nextQ: null}); else await setState({ordW: [id, ...ordered("w").map(qKey).filter(Boolean)]}); }

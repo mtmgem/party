@@ -237,6 +237,15 @@ input,select{font:inherit;font-size:16px;padding:10px;border-radius:10px;border:
         if (!st.exists) batch.set(fs.doc("game/state"), {phase:"idle", q:-1, bonus:{s:0,e:0}, res:[], win:"", live:null, sound:true, ping:0, dur:0, endsAt:0, auto:true, pts:5, livePts:15, won:0, gap:20, gap20:true, nextAt:0, autoNext:true, showAns:2, sq:[]});
         await batch.commit();
       }
+      const st3 = await fs.doc("game/state").get();
+      if (st3.exists && !st3.data().samplesV1) {
+        const SQ = [["Who has been to Iceland?","Steve"],["Whose favorite Christmas movie is Elf?","Lulu"],["Who can juggle?","Conor"],["Whose best gift as a kid was a red bike?","Gary"],
+          ["Who once met a famous athlete?","Kaytee"],["Who has run a marathon?","AJ"],["Whose favorite Christmas movie is Home Alone?","Brittany"],["Who has been to Hawaii more than 5 times?","Nick"]];
+        const bt = fs.batch(), t0 = Date.now();
+        SQ.forEach(([q, ans], i) => bt.set(fs.doc("cq/sample" + (i + 1)), {q, who:true, ans, at:t0 + i, src:"sample:" + (i + 1), sample:true}));
+        bt.set(fs.doc("game/state"), {samplesV1:true}, {merge:true});
+        await bt.commit();
+      }
       const st2 = await fs.doc("game/state").get();
       if (st2.exists && !st2.data().gap20) await fs.doc("game/state").set({gap:20, gap20:true}, {merge:true});
     } catch(e) { console.warn("Seed skipped", e); }
@@ -627,7 +636,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 5: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 6: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>

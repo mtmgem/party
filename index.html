@@ -49,7 +49,7 @@ body.hostv{background:#111}
 <div class="lights" id="lights" aria-hidden="true"></div>
 <main id="app" class="wrap"><p style="text-align:center;margin-top:3rem">Loading the North Pole...</p></main>
 <div class="toast" id="toast" role="status"></div>
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v33</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v34</div>
 <div id="boom" role="status" aria-live="polite"></div>
 
 <style>
@@ -105,7 +105,7 @@ body.hostv{background:#111}
 .wino .arm.l{transform-origin:30px 120px;animation:wwave .3s ease-in-out infinite alternate}
 .wino .arm.r{transform-origin:70px 120px;animation:wwave .3s ease-in-out infinite alternate-reverse}
 .wino .conf i{position:absolute;top:-30px;border-radius:2px;animation:wfall linear infinite}
-.wino.ph{align-items:flex-start;overflow-y:auto}.wino.ph .conf{position:fixed;inset:0}.wino.ph .fb{width:28vw}.wino.ph .wt{font-size:10vw}.wino.ph .ws{font-size:5vw}.wino.ph .fn{font-size:4.5vw}
+.wino.ph{align-items:flex-start;overflow-y:auto}.wino.ph .conf{position:fixed;inset:0}.wino.ph .fb{width:28vw}.wino.ph .crew{gap:5vh 0;margin-top:4vh}.wino.ph .wbox{padding-bottom:6vh}.wino.ph .wt{font-size:10vw}.wino.ph .ws{font-size:5vw}.wino.ph .fn{font-size:4.5vw}
 @keyframes wjump{0%{transform:translateY(0) rotate(-5deg) scaleY(.94)}100%{transform:translateY(-5vh) rotate(5deg) scaleY(1.03)}}
 @keyframes wwave{0%{transform:rotate(-14deg)}100%{transform:rotate(14deg)}}
 @keyframes wpulse{0%{transform:scale(1)}100%{transform:scale(1.07)}}
@@ -575,7 +575,7 @@ function tvBox(qi, k) {
 function tvStage() {
   if (S.phase !== "win" && S.phase !== "idle" && Q[S.q] && q2ok())
     return `<div class="stage duo">${S.phase === "question" ? `<span class="tmr big"></span>` : ""}${tvBox(S.q, 1)}${tvBox(S.q2, 2)}<div class="nxt"></div></div>`;
-  if (S.phase === "win") return `<div class="win">${icon(S.win,120)}<h2>${TEAM[S.win] || ""} win!</h2><p class="sub" style="font-size:22px">First to ${GOAL}. Claim your prize at the tree!</p></div>`;
+  if (S.phase === "win") return `<div class="win">${icon(S.win,120)}<h2>${TEAM[S.win] || ""} win!</h2><p class="sub" style="font-size:22px">First to ${GOAL}!</p></div>`;
   const item = Q[S.q];
   if (!item || S.phase === "idle") return `<div class="stage"><div class="q">Get ready! The next question is coming soon.</div><div class="nxt"></div></div>`;
   const num = qLabel();
@@ -624,7 +624,7 @@ function renderPlay() {
   const chip = me.team === "s" ? "background:#185fa5;color:#e6f1fb" : "background:#3b6d11;color:#eaf3de";
   let body = "";
   const item = Q[S.q];
-  if (S.phase === "win") body = `<div class="big"><b>${TEAM[S.win]} win!</b>${S.win === me.team ? "That's your team. Go claim your prize!" : "Great game! Look at the TV."}</div>`;
+  if (S.phase === "win") body = `<div class="big"><b>${TEAM[S.win]} win!</b>${S.win === me.team ? "That's your team! 🎉" : "Great game! Look at the TV."}</div>`;
   else if ((S.phase === "question" || S.phase === "reveal") && item && q2ok()) {
     const v = S.won || qpts();
     const result = k => { const qi = k === 1 ? S.q : S.q2, it = Q[qi], closed = S.phase === "reveal" || (k === 1 ? S.c1 : S.c2), mine = A.find(a => a.q === qi && a.pid === me.id), ok = ((k === 1 ? S.res : S.res2) || []).includes(me.id);
@@ -666,7 +666,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 33: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 34: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>
@@ -836,7 +836,7 @@ function winOverlay() {
   const conf = Array.from({length: 90}, (_, i) => `<i style="left:${(i*37)%100}%;background:${cols[i%6]};animation-duration:${2.2+((i*13)%20)/10}s;animation-delay:-${(i*7)%30/10}s;width:${8+(i%3)*4}px;height:${12+(i%4)*4}px"></i>`).join("");
   el.innerHTML = `<div class="conf">${conf}</div><div class="wbox"><div class="wt">🎉 ${TEAM[S.win]} win! 🎉</div>
     <div class="crew">${crew.map((p,i) => `<div class="fb" style="animation-delay:${(i%4)*0.12}s"><div class="jmp" style="animation-delay:${(i%4)*0.12}s">${fullBody(p)}</div><div class="fn">${esc(p.name)}</div></div>`).join("")}</div>
-    <div class="ws">First to ${GOAL}! Claim your prize at the tree 🎁</div>${view === "play" ? `<button class="btn ghost" data-act="wshut" style="margin-top:12px">Close</button>` : ""}</div>`;
+    <div class="ws">First to ${GOAL}! 🏆</div>${view === "play" ? `<button class="btn ghost" data-act="wshut" style="margin-top:12px">Close</button>` : ""}</div>`;
   const b = el.querySelector("[data-act=wshut]"); if (b) b.onclick = () => { winShut = key; winOverlay(); };
 }
 

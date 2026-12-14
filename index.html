@@ -374,7 +374,7 @@ const SM = [
 const EL = [
   {hat:"classic", hc:"#3b8c11", bc:"#e24b4a", sk:"#f5c4b3"}, {hat:"cowboy", hc:"#a0632b", bc:"#f2b632", sk:"#e8b48f", hair:"bangs", hr:"#6b3e1f"},
   {hat:"classic", hc:"#e24b4a", bc:"#fff", sk:"#c68a5e", stripe:1, glasses:1}, {hat:"cone", hc:"#3b8c11", bc:"#f2b632", sk:"#f5c4b3", hair:"bangs", hr:"#e8c35a"},
-  {hat:"antlers", hc:"#14420f", bc:"#e24b4a", sk:"#f5c4b3", freck:1}, {hat:"beret", hc:"#e24b4a", bc:"#fff", sk:"#c68a5e", glasses:1, freck:1},
+  {hat:"fire", hc:"#d32f2f", bc:"#e24b4a", sk:"#f5c4b3", freck:1}, {hat:"beret", hc:"#e24b4a", bc:"#fff", sk:"#c68a5e", glasses:1, freck:1},
   {hat:"beanie", hc:"#3b8c11", bc:"#fff", sk:"#e8b48f", stripe:1, hair:"bangs", hr:"#e8c35a"}, {hat:"jester", hc:"#8e44ad", c2:"#f2b632", bc:"#3b8c11", sk:"#8d5a3b", glasses:1}
 ];
 function snowHat(h) {
@@ -408,6 +408,7 @@ function snowChar(k, f) {
 }
 function elfHat(e, st) {
   const band = `<rect x="20" y="44" width="60" height="10" rx="5" fill="${e.bc}" ${st}/>`, bell = (x, y) => `<circle cx="${x}" cy="${y}" r="5.5" fill="#f2b632" ${st}/>`;
+  if (e.hat === "fire") return `<path d="M24 46 Q23 17 50 15 Q77 17 76 46 Z" fill="${e.hc}" ${st}/><path d="M46.5 15.5 Q50 11 53.5 15.5 L54 45 L46 45 Z" fill="#a31515" ${st}/><path d="M7 49 Q30 41 50 42 Q78 42 95 52 Q96 57 88 56 Q60 49 36 50 Q14 52 7 49 Z" fill="${e.hc}" ${st}/><path d="M41 21 L59 21 L58 34 Q50 39 42 34 Z" fill="#f2b632" ${st}/><text x="50" y="32" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="10" fill="#a31515">1</text>`;
   if (e.hat === "cowboy") return `<path d="M31 46 Q29 20 40 18 Q50 25 60 18 Q71 20 69 46 Z" fill="#8b5a2b" ${st}/><path d="M31 38 Q50 42 69 38 L69.5 44 Q50 48 30.5 44 Z" fill="#4a2c17" ${st}/><path d="M5 37 Q9 55 50 55 Q91 55 95 37 Q85 48 50 46 Q15 48 5 37 Z" fill="#8b5a2b" ${st}/>`;
   if (e.hat === "fire") return `<path d="M27 47 Q26 17 50 15 Q74 17 73 47 Z" fill="#d32f2f" ${st}/><path d="M50 15 V46 M38 18 Q36 32 37 46 M62 18 Q64 32 63 46" fill="none" stroke="${CO}" stroke-width="1.6"/><path d="M12 50 Q50 37 88 50 Q93 55 86 56 Q50 46 14 56 Q7 55 12 50 Z" fill="#d32f2f" ${st}/><path d="M40 22 Q50 17 60 22 L58 39 Q50 43 42 39 Z" fill="#f2b632" ${st}/><path d="M45 16 Q50 9 55 16 Q50 14 45 16 Z" fill="#f2b632" stroke="${CO}" stroke-width="1.6" stroke-linejoin="round"/><text x="50" y="34" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="10" fill="${CO}">1</text>`;
   if (e.hat === "jester") return `<path d="M24 47 Q20 26 6 18 Q30 16 50 40 Z" fill="${e.hc}" ${st}/><path d="M76 47 Q80 26 94 18 Q70 16 50 40 Z" fill="${e.c2}" ${st}/><path d="M22 48 Q50 28 78 48 Z" fill="${e.hc}" ${st}/>${band}${bell(6,18)}${bell(94,18)}`;
@@ -640,7 +641,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 12: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 13: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>

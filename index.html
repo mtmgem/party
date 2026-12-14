@@ -421,7 +421,19 @@ V.push(
 window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?{...o,snow:1}:team==="e"?{...o,elf:1}:{...o});}};
 })();
 </script>
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v48</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v49</div>
+<script>
+(function(){
+  try {
+    const cur = Number(((document.getElementById("ver") || {}).textContent || "v0").slice(1));
+    fetch(location.pathname + "?ck=" + Date.now(), {cache: "no-store"}).then(r => r.text()).then(t => {
+      const m = t.match(/>v(\d+)</); if (!m) return;
+      const v = Number(m[1]); const key = "reloadedFor" + v;
+      if (v > cur && !sessionStorage.getItem(key)) { sessionStorage.setItem(key, "1"); location.replace(location.pathname + "?v=" + v + location.hash); }
+    }).catch(() => {});
+  } catch(e) {}
+})();
+</script>
 <div id="boom" role="status" aria-live="polite"></div>
 
 <style>
@@ -950,6 +962,7 @@ function route() {
   else if (h === "win-e" || h === "win-s") { view = "tv"; winPrev = h.slice(4); }
   else if (h === "host") view = "host";
   else if (h === "play") { view = "play"; try { pid = localStorage.getItem("pid"); } catch(e) {} }
+  else if (h === "menu") view = "menu";
   else view = "home";
   document.body.classList.toggle("hostv", view === "host");
   if (view === "host") buildHost();
@@ -1119,9 +1132,7 @@ function renderPlay() {
   rvFor = "";
   if (!me) {
     if (!loaded.p) { app.innerHTML = `<div class="phone">${WIFI}<div class="big"><b>Connecting...</b></div></div>`; return; }
-    const grp = t => P.filter(p => p.team === t).sort((a,b) => a.name.localeCompare(b.name)).map(p => `<button class="who ${t}" data-act="me" data-id="${esc(p.id)}">${charFor(p,44)}<span>${esc(p.name)}</span></button>`).join("");
-    app.innerHTML = `<div class="phone">${WIFI}<div class="big" style="padding-bottom:6px"><b>Who are you?</b>Tap your name</div>
-      <div class="wl">${icon("s",36)} Snowmen</div>${grp("s")}<div class="wl">${icon("e",36)} Elves</div>${grp("e")}</div>`;
+    app.innerHTML = `<div class="phone">${WIFI}<div class="big"><b>Snowmen vs Elves</b>Please open the personal link Matt texted you. It has your name in it.</div></div>`;
     return;
   }
   const chip = me.team === "s" ? "background:#185fa5;color:#e6f1fb" : "background:#3b6d11;color:#eaf3de";
@@ -1169,7 +1180,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 48: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 49: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>
@@ -1352,6 +1363,9 @@ function render() {
   if (!db) return;
   if (view !== "tv") app.classList.remove("full");
   if (view === "tv") renderTV(); else if (view === "play") renderPlay(); else if (view === "host") renderHost(); else if (view === "form") renderForm();
+  else if (view === "home") app.innerHTML = `<div class="phone">${WIFI}<div class="welc"><div class="wk">MATT &amp; CHELSEA'S</div><h1>2026 Christmas Party 🎄</h1>
+    <div class="wvs"><span class="ws">⛄</span><b>Snowmen</b><i>vs</i><b>Elves</b><span class="ws">🧝</span></div>
+    <p>Please open the personal link Matt texted you. It has your name in it.</p></div></div>`;
   else app.innerHTML = `<div class="home"><h1 style="font-size:52px">Snowmen vs Elves</h1><p>Pick a screen</p>
     <a href="#tv">TV scoreboard</a><a href="#host">Host controls</a><a href="#play">Play (guest)</a><a href="#form">Guest form (before the party)</a></div>`;
   winOverlay();

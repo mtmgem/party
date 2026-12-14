@@ -809,7 +809,8 @@ input,select{font:inherit;font-size:16px;padding:10px;border-radius:10px;border:
     {id:"coop01",look:0,name:"Cooper",tag:"Coo",team:"e"},{id:"gary01",look:2,name:"Gary",team:"e"},
     {id:"jeff01",look:6,name:"Jeff",team:"e"},{id:"kayt01",look:4,name:"Kaytee",tag:"K",team:"s"},
     {id:"lulu01",look:2,name:"Lulu",team:"s"},{id:"nick01",face:0,look:6,name:"Nick",team:"s"},
-    {id:"sand01",look:1,name:"Sandy",team:"s"},{id:"stev01",look:1,name:"Steve",team:"e"}
+    {id:"sand01",look:1,name:"Sandy",team:"s"},{id:"stev01",look:1,name:"Steve",team:"e"},
+    {id:"tomm01",look:7,name:"Tommy",team:"e"}
   ];
   let ready = null;
   window.claude = { use: () => ready || (ready = (async () => {
@@ -824,6 +825,8 @@ input,select{font:inherit;font-size:16px;padding:10px;border-radius:10px;border:
         const st = await fs.doc("game/state").get();
         if (!st.exists) batch.set(fs.doc("game/state"), {phase:"idle", q:-1, bonus:{s:0,e:0}, res:[], win:"", live:null, sound:true, ping:0, dur:0, endsAt:0, auto:true, pts:5, livePts:15, won:0, gap:20, gap20:true, nextAt:0, autoNext:true, showAns:2, sq:[]});
         await batch.commit();
+      } else {
+        for (const p of SEED) { const bk = await fs.doc("backup/" + p.id).get(); if (!bk.exists) { const d = {...p, pts:0}; await fs.doc("backup/" + p.id).set(d); await fs.doc("players/" + p.id).set(d); } }
       }
       const st3 = await fs.doc("game/state").get();
       if (st3.exists && !st3.data().samplesV1) {

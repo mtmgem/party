@@ -70,7 +70,7 @@ body.hostv{background:#111}
 @keyframes candy{to{background-position:28.28px 0}}
 .bar .hook{height:calc(var(--t) * 3.7);width:auto;margin-bottom:calc(var(--t) * -.35);margin-left:-2px;flex:none}
 .bar .flag{margin-left:8px;align-self:center}
-.flag{background:var(--gold2);color:#412402;font-weight:600;padding:3px 9px;border-radius:9px;font-size:15px}
+.flag{background:none;color:inherit;font-weight:600;padding:0 4px;font-size:15px}
 .pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:10px 6px}
 .pl .av{display:block;line-height:0}.pl b{font-size:20px;line-height:1.1}
 .pl div{display:flex;flex-direction:column;align-items:center;font-weight:600;font-size:15px}
@@ -643,7 +643,7 @@ function renderPlay() {
 }
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 22: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 23: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz</h2><p class="info" id="hstat"></p>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next question now</button>

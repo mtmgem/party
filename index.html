@@ -458,9 +458,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121410222</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121410241</div>
 <script>
-(function(){const BUILD="121410222";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121410241";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1837,10 +1837,7 @@ function buildHost() {
       <button class="btn ghost danger" data-act="reset" id="hreset">Reset game to 0</button></div>
     <div class="card"><h2>Practice run</h2><p class="info">Pick who you're playing as. Everyone else answers for you automatically, so you're always the last one to answer and can watch the TV react.</p>
       <div class="pasrow"><label class="info" for="pas">Play as</label><select id="pas" aria-label="Play as"></select><a class="btn sm" id="pasgo" href="#">Play</a></div>
-      <button class="btn" data-act="pstart" style="background:#2e7d32">1. Start a fresh practice game</button><p class="info" style="margin:-4px 0 10px">Scores reset to 0. As soon as a question goes up, everyone else answers it, and you answer last.</p>
-      <button class="btn ghost" data-act="psim" data-k="1">2. Everyone else answers the trivia question</button>
-      <button class="btn ghost" data-act="psim" data-k="2">3. Everyone else answers the "Who" question</button>
-      <button class="btn ghost" data-act="pclear">Done practicing: clear it all</button></div>
+      <button class="btn" data-act="pstart" style="background:#2e7d32">Start a fresh practice game</button><p class="info" style="margin:-4px 0 10px">Scores reset to 0. As soon as a question goes up, everyone else answers it, and you answer last. When you're done, tap <b>Reset game to 0</b> in the TV screen section to clear it all.</p></div>
     <div class="card"><h2>Guests</h2>
       <form id="addf"><input id="nm" placeholder="Guest name" aria-label="Guest name" autocomplete="off"><select id="tm" aria-label="Team"><option value="s">Snowmen</option><option value="e">Elves</option></select><button class="btn sm" type="submit">Add</button></form>
       <div class="plist" id="hplist"></div></div>
@@ -2373,10 +2370,11 @@ document.addEventListener("click", async e => {
       if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Tap again to reset everything to 0"; busy = false; return; }
       for (const p of P) if (p.pts) await write("players/" + p.id, {pts:0}, "upd");
       for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del");
-      const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs"]) if (S[k] !== undefined) keep[k] = S[k];
+      for (const c of CQ.filter(c => c.sample)) await write("cq/" + c.id, null, "del");
+      const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","ordT","ordW"]) if (S[k] !== undefined) keep[k] = S[k];
       const s0 = (keep.sq || [])[0]; if (s0 && s0 > Date.now()) keep.nextAt = s0;
       await write("game/state", {...DEF, ...keep});
-      toast("Game reset. Your settings and schedule were kept.");
+      toast("Game reset. Practice cleared, settings and schedule kept.");
     }
   } finally { busy = false;
     if (fb) { const bad = fb.dataset.fail === "1"; fb.classList.remove("fbwork"); fb.classList.add(bad ? "fbno" : "fbok"); fb.disabled = false; fb.textContent = (bad ? "⚠️ " : "✅ ") + (toast.last || "Done!");

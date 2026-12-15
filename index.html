@@ -740,9 +740,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515451</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515500</div>
 <script>
-(function(){const BUILD="121515451";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515500";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -2353,7 +2353,7 @@ function renderPlay() {
 let playHtml = "", playNode = null;
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 104: Testing mode</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 105: settings and schedule removed</p>
   <div class="host">
     <details class="card" id="arrc" open><summary><h2 style="display:inline">🚪 Guest arrivals</h2> <span id="arrn"></span></summary>
       <p class="info" style="margin:8px 0 10px">When someone walks in wearing their beads, tap <b>Arrived</b>. It opens a text with their link already written. Hit send, they tap it, and their character transforms. Add their number once (📞) and the text is addressed for you. Numbers are saved only on the device you typed them on.</p>
@@ -2410,7 +2410,7 @@ function buildHost() {
         ${TOPICS.map(t => `<label class="qlab" for="op-${t.k}">${esc(t.l)}</label><textarea id="op-${t.k}" rows="4" maxlength="400" placeholder="One per line"></textarea>`).join("")}
         <button class="btn" data-act="saveopts" style="background:#2e7d32;margin-top:10px">Save choices</button></details>
       <div id="intk"></div></div>
-    <div class="card"><h2>Settings and schedule</h2>
+    <div class="card" id="setcard" style="display:none"><h2>Settings and schedule</h2>
       
       <label class="info" style="display:none">Time to answer
         <select id="dur" aria-label="Time to answer"><option value="0">Until the next question</option><option value="20">20 seconds</option><option value="30">30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option><option value="90">90 seconds</option></select></label>

@@ -692,9 +692,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121419500</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121506300</div>
 <script>
-(function(){const BUILD="121419500";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121506300";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -759,6 +759,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 .wino .wbox{position:relative;z-index:2;text-align:center;width:100%;padding:2vh 2vw}
 .wino .wt{font-family:"Mountains of Christmas",serif;font-weight:700;color:#e3c27a;font-size:clamp(46px,12vh,150px);line-height:1;text-shadow:0 0 30px rgba(255,215,120,.7),0 6px 0 #000;animation:wpulse .6s ease-in-out infinite alternate}
 .wino .ws{color:#fff;font-size:clamp(20px,4vh,46px);font-weight:600;margin-top:1vh}
+.wback{margin-top:3vh;padding:1.4vh 2.4vw;font:600 clamp(18px,2.8vh,32px) Fredoka,sans-serif;color:#fff;background:rgba(0,0,0,.35);border:3px solid #e3c27a;border-radius:999px;cursor:pointer}.wback:hover,.wback:focus-visible{background:rgba(0,0,0,.6)}.wback.sure{background:#c62828}
 .wino .crew{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:0 1vw;margin-top:2vh}
 .wino .fb{width:min(12vw,24vh)}.wino:not(.ph) .crew{flex-wrap:nowrap}.wino .fbs{width:100%;height:auto;display:block;overflow:visible}
 .wino .jmp{animation:wjump .55s ease-in-out infinite alternate}
@@ -2250,7 +2251,7 @@ function renderPlay() {
 let playHtml = "", playNode = null;
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 76: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 77: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz rounds</h2><div class="rstat" id="hstat"></div>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next round now</button>
@@ -2447,12 +2448,22 @@ function fullBody(p) {
   }
   return `<svg class="fbs" viewBox="-20 0 140 228" aria-hidden="true">${body}<g>${head}</g></svg>`;
 }
+// Back to a fresh, not-started game. Guests, questions, settings and schedule are kept.
+async function resetGame() {
+  for (const p of P) if (p.pts) await write("players/" + p.id, {pts:0}, "upd");
+  for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del");
+  for (const c of CQ.filter(c => c.sample)) await write("cq/" + c.id, null, "del");
+  const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","ordT","ordW","kids","opts"]) if (S[k] !== undefined) keep[k] = S[k];
+  const s0 = (keep.sq || [])[0]; if (s0 && s0 > Date.now()) keep.nextAt = s0;
+  return write("game/state", {...DEF, ...keep});
+}
 let winKey = "", winShut = "";
 function winOverlay() {
   const W = winPrev || S.win;
   const on = (winPrev || (S.phase === "win" && S.win)) && (view === "tv" || view === "play");
   const key = on ? W + ":" + P.filter(p => p.team === W).length : "";
   let el = document.getElementById("wino");
+  if (!on) winShut = "";
   if (!on || winShut === key) { if (el) el.remove(); winKey = ""; return; }
   if (el && winKey === key) return;
   winKey = key;
@@ -2463,8 +2474,17 @@ function winOverlay() {
   const conf = Array.from({length: 90}, (_, i) => `<i style="left:${(i*37)%100}%;background:${cols[i%6]};animation-duration:${2.2+((i*13)%20)/10}s;animation-delay:-${(i*7)%30/10}s;width:${8+(i%3)*4}px;height:${12+(i%4)*4}px"></i>`).join("");
   el.innerHTML = `<div class="conf">${conf}</div><div class="wbox"><div class="wt">🎉 ${TEAM[W]} win! 🎉</div>
     <div class="crew">${crew.map((p,i) => `<div class="fb" style="animation-delay:${(i%4)*0.12}s"><div class="jmp" style="animation-delay:${(i%4)*0.12}s">${fullBody(p)}</div><div class="fn">${esc(dn(p))}</div></div>`).join("")}</div>
-    <div class="ws">First to ${GOAL}! 🏆</div>${view === "play" ? `<button class="btn ghost" data-act="wshut" style="margin-top:12px">Close</button>` : ""}</div>`;
+    <div class="ws">First to ${GOAL}! 🏆</div>${view === "play" ? `<button class="btn ghost" data-act="wshut" style="margin-top:12px">Close</button>` : `<button class="wback" type="button">Back to scoreboard</button>`}</div>`;
   const b = el.querySelector("[data-act=wshut]"); if (b) b.onclick = () => { winShut = key; winOverlay(); };
+  const k = el.querySelector(".wback"); if (!k) return;
+  let t = 0;
+  k.ondblclick = e => e.stopPropagation(); // two quick taps must not toggle full screen
+  k.onclick = async () => {
+    if (winPrev) { location.hash = "tv"; return; } // preview only: never touches the real game
+    if (!t) { k.classList.add("sure"); k.textContent = "Tap again to start a new game at 0"; t = setTimeout(() => { t = 0; k.classList.remove("sure"); k.textContent = "Back to scoreboard"; }, 5000); return; }
+    clearTimeout(t); k.disabled = true; k.textContent = "Setting up...";
+    if (!await resetGame()) { t = 0; k.disabled = false; k.classList.remove("sure"); k.textContent = "Didn't save. Tap to try again"; }
+  };
 }
 
 function render() {
@@ -2940,12 +2960,7 @@ document.addEventListener("click", async e => {
       await write("players/" + b.dataset.id, null, "del");
     } else if (act === "reset") {
       if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Tap again to reset everything to 0"; busy = false; return; }
-      for (const p of P) if (p.pts) await write("players/" + p.id, {pts:0}, "upd");
-      for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del");
-      for (const c of CQ.filter(c => c.sample)) await write("cq/" + c.id, null, "del");
-      const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","ordT","ordW","kids","opts"]) if (S[k] !== undefined) keep[k] = S[k];
-      const s0 = (keep.sq || [])[0]; if (s0 && s0 > Date.now()) keep.nextAt = s0;
-      await write("game/state", {...DEF, ...keep});
+      await resetGame();
       toast("Game reset. Practice cleared, settings and schedule kept.");
     }
   } finally { busy = false;

@@ -739,9 +739,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121513500</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121513550</div>
 <script>
-(function(){const BUILD="121513500";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121513550";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -2231,7 +2231,7 @@ function renderKids() {
   const k = ks.find(x => x.k === kidSel);
   if (kidDone) h = `<div class="phone kidsv"><div class="big"><b style="font-size:40px">All set, ${esc(kidDone)}! 🎉</b>Look for yourself on the TV! 📺</div></div>`;
   else if (k) h = `<div class="phone kidsv"><button class="btn ghost sm" data-act="kback">← Back</button><div class="big" style="padding-bottom:4px"><b style="font-size:34px">Hi ${esc(k.name)}!</b>Tap the one that's most you.</div>
-      <div class="avgrid">${(tkK => Array.from({length: AV.n}, (_, i) => i).filter(i => !tkK.has(i)))(takenAv("", kidSel)).map(i => `<button class="avb${kidPick === i ? " sel" : ""}" data-act="kpick" data-i="${i}" aria-label="Character ${i+1}">${AV.draw(i)}</button>`).join("")}</div>
+      <div class="avgrid">${(tkK => avOrder().filter(i => !tkK.has(i)))(takenAv("", kidSel)).map(i => `<button class="avb${kidPick === i ? " sel" : ""}" data-act="kpick" data-i="${i}" aria-label="Character ${i+1}">${AV.draw(i)}</button>`).join("")}</div>
       <div class="avbar"><button class="confirm" data-act="ksave" id="kgo"${kidPick == null ? " disabled" : ""}>This is me!</button></div></div>`;
   else h = `<div class="phone kidsv"><div class="big"><b style="font-size:38px">Pick your character! ⭐</b>Tap your name</div>
       <div class="kidlist">${ks.map(x => `<button class="kidb ${x.av != null ? x.team : ""}" data-act="ksel" data-k="${x.k}"${x.team ? "" : " disabled"}><i>${x.av != null ? charFor(x, 64) : "❔"}</i><span>${esc(x.name)}<small>${!x.team ? "Team not set" : x.av != null ? "Team " + TEAM[x.team] + " · ✓ done" : "Tap to start"}</small></span></button>`).join("")}</div>
@@ -2316,7 +2316,7 @@ function renderPlay() {
 let playHtml = "", playNode = null;
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 88: favorite characters first</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 89: favorites first for kids too</p>
   <div class="host">
     <div class="card"><h2>Quiz rounds</h2><div class="rstat" id="hstat"></div>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next round now</button>

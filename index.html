@@ -732,6 +732,7 @@ V.push(
  ["House painter",{hair:"bob",hairc:"#6b3e1f",skin:SK[1],eyes:"lashes",mouth:"grin",earrings:1,shirtSvg:bibs,hatSvg:scarfHat("#e53935"),front:roller("#ff7043")+bucket("#ff7043")}],
  ["Block world builder",{block:1,hair:"none",skin:SK[2],shirtSvg:blockBody("#ff7a1a","#d95d05","#fff3c4"),face:pxHair("#7b3fb5","#9c62d6"),front:pxTool("#4dd0e1")+cube(5,108,"#e53935","#ff8a80","#fff")}],
  ["Block world explorer",{block:1,hair:"none",skin:SK[0],lipc:"#d6336c",shirtSvg:blockBody("#e91e8c","#b3126a","#ffe082"),face:pxLong("#f2b632","#ffd76a"),front:pxTool("#f2b632")+cube(5,108,"#43a047","#8be08f","#fff")}],
+ ["Golfer",{golf:1,hair:"short",hairc:"#5a3a22",skin:SK[1],eyes:"happy",beard:"brown",mouth:"grin",shirtSvg:polo("#2e7d32"),hat:"golfcap",hc:"#e53935"}],
 );
 }
 
@@ -739,9 +740,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121513550</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121513600</div>
 <script>
-(function(){const BUILD="121513550";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121513600";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1536,7 +1537,7 @@ function chime() {
 // Forts that build up piece by piece. viewBox 0 0 400 220. pieces drawn in order; progress p (0..1) shows first ceil(p*n)
 const FO = "#1b1b1b";
 /* ===== TV character antics ===== */
-const AROLE = ["artist","cowboy","cowboy","cool","cool","farmer","baseball","blonde","rich","football","golf","golf","rock","skier","grill","tennis","fisher","garden","hockey","wine","chef","runner","surfer","book","hunter","coffee","gamer","shopper","pilot","dog","baker","fire","photo","mechanic","singer","lumber","cheer","basketball","hiker","doctor","soccer","soccer","volley","swim","cycle","box","bowl","yoga","pickle","fan","coffee","coffee","coffee","shopper","fashion","fashion","fashion","travel","travel","beach","travel","chicken","farmer","farmer","bee","flower","flower","flower","garden","book","book","book","book","paraglide","paraglide","baseball","baseball","baseball","baseball","baseball","dino","unicorn","space","hero","hero","hero","beach","magic","hero","skate","cheer","slime","gamer","magic","singer","dino","dog","truck","treat","fan","build","mine","mine","build","goalie","soccer","soccer","soccer","moto","moto","moto","soccer","soccer","cowboy","cowboy","lacrosse","lacrosse","tennis","tennis","artist","artist","build","build"];
+const AROLE = ["artist","cowboy","cowboy","cool","cool","farmer","baseball","blonde","rich","football","golf","golf","rock","skier","grill","tennis","fisher","garden","hockey","wine","chef","runner","surfer","book","hunter","coffee","gamer","shopper","pilot","dog","baker","fire","photo","mechanic","singer","lumber","cheer","basketball","hiker","doctor","soccer","soccer","volley","swim","cycle","box","bowl","yoga","pickle","fan","coffee","coffee","coffee","shopper","fashion","fashion","fashion","travel","travel","beach","travel","chicken","farmer","farmer","bee","flower","flower","flower","garden","book","book","book","book","paraglide","paraglide","baseball","baseball","baseball","baseball","baseball","dino","unicorn","space","hero","hero","hero","beach","magic","hero","skate","cheer","slime","gamer","magic","singer","dino","dog","truck","treat","fan","build","mine","mine","build","goalie","soccer","soccer","soccer","moto","moto","moto","soccer","soccer","cowboy","cowboy","lacrosse","lacrosse","tennis","tennis","artist","artist","build","build","golf"];
 const ACT = { busy: new Map(), layer: null, timer: null, obs: null, talk: {until: 0, g: 0}, gid: 0 };
 const asleep = ms => new Promise(r => setTimeout(r, ms));
 const arnd = (a, b) => a + Math.random() * (b - a);
@@ -2121,7 +2122,7 @@ let resetPid = "";
 let pvObj = null, pickSel = null, welcomed = false;
 /* Shown first when guests pick a character. Display order only: players save the character's number, so never reorder V itself.
    Fisherman, astronaut, superhero, pitcher, paraglider, veggie farmer, tourist, coffee lover, firefighter. Then the 12 added Dec 15 (soccer, cowboy, lacrosse, tennis, painter, block world) */
-const AV_FIRST = [16, 82, 84, 75, 73, 63, 58, 25, 31, 122, 119, 115, 113, 111, 112, 114, 116, 117, 118, 120, 121]; // 122 block world girl, 119 painter, 115 lacrosse man, 113 cowboy
+const AV_FIRST = [123, 10, 16, 82, 84, 75, 73, 63, 58, 25, 31, 122, 119, 115, 113, 111, 112, 114, 116, 117, 118, 120, 121]; // 123 and 10 golfer men, 122 block world girl, 119 painter, 115 lacrosse man, 113 cowboy
 const avOrder = () => [...AV_FIRST, ...Array.from({length: AV.n}, (_, i) => i).filter(i => !AV_FIRST.includes(i))];
 const takenAv = (meId, kidK) => { const t = new Set(); P.forEach(p => { if (p.id !== meId && Number.isInteger(p.av)) t.add(p.av); }); Object.entries(S.kids || {}).forEach(([k, v]) => { if (k !== kidK && Number.isInteger(v)) t.add(v); }); return t; };
 const onboarding = p => !!p && (!p.sn || p.av == null || !p.rv);
@@ -2316,7 +2317,7 @@ function renderPlay() {
 let playHtml = "", playNode = null;
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 89: favorites first for kids too</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 90: new golfer at the top</p>
   <div class="host">
     <div class="card"><h2>Quiz rounds</h2><div class="rstat" id="hstat"></div>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next round now</button>

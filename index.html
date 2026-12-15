@@ -692,9 +692,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121507200</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121511400</div>
 <script>
-(function(){const BUILD="121511150";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121511400";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1075,6 +1075,8 @@ input,select{font:inherit;font-size:16px;padding:10px;border-radius:10px;border:
 .stage.duo .optr{gap:1vh 1vw;margin:.4vh 0 .6vh}.stage.duo .optr span{font-size:clamp(15px,3.2vh,58px);padding:.2vh 1.3vw}
 .pwho{display:grid;gap:4px;margin-top:8px;font-size:16px;line-height:1.3}.pwho b{margin-right:8px}.pwho b::after{content:":"}.pwho .on{font-weight:600}
 .stage.duo .pwho{grid-template-columns:repeat(auto-fit,minmax(min(100%,15vw),1fr));gap:.8vh 1vw;font-size:clamp(14px,3.1vh,54px);line-height:1.2;margin:.6vh 0}.stage.duo .pwho div{border:2px solid rgba(201,164,92,.6);border-radius:10px;padding:.5vh .6vw;text-align:center}.stage.duo .pwho b{display:block;margin:0;color:#e3c27a}.stage.duo .pwho b::after{content:""}.stage.duo .pwho .on{background:#C9A45C;color:#111}.stage.duo .pwho .on b{color:#111}
+.lrs .lrb{font-size:clamp(17px,3.8vh,70px);font-weight:600;margin:1vh 0 .2vh}.lrs .lrb b{color:#2e7d32}.lrs .lrk{font-size:clamp(15px,3.2vh,58px);font-weight:600;color:#a32d2d;margin:.2vh 0 .4vh}.lrt{display:grid;grid-template-columns:1fr 1fr;gap:1vw;margin:1vh 0}.lrt>div{display:flex;align-items:center;justify-content:center;gap:1vw;border:3px solid rgba(80,19,19,.3);border-radius:14px;padding:1vh 1vw;font-size:clamp(15px,3.2vh,58px);font-weight:600}.lrt b{display:block;font-size:1.35em}.lrt svg{flex:none;width:auto!important;height:clamp(60px,13vh,240px)!important}.lrt .hit{background:#2e7d32;color:#fff;border-color:#7dff6a}
+.lrp{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.lrp button{font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid #fff;color:#fff;cursor:pointer}.lrp .s{background:#185fa5}.lrp .e{background:#3b6d11}.lrp .out{background:#222;opacity:.65;text-decoration:line-through}#lrbox .btn:disabled{opacity:.45}
 .mleft{min-height:30px}.mlock{position:sticky;bottom:8px;z-index:4;margin-top:12px}
 .fl{font-weight:600;margin:22px 0 8px;font-size:20px;line-height:1.3}.fh{font-size:16px;opacity:.85;margin:-2px 0 6px}.fopts{display:grid;gap:8px}.fopt{width:100%;text-align:left;font:inherit;font-size:19px;font-weight:600;padding:13px 16px;min-height:52px;border-radius:14px;border:3px solid rgba(201,164,92,.6);background:#1f3b63;color:#fff;cursor:pointer}.fopt.on{border-color:#4cff6a;background:#2e7d32}.fopt.on::before{content:"✓ "}
 .inote{font-size:15px;opacity:.9}.iq small{font-size:15px;opacity:.85}.iq input{width:100%}.four{display:flex;flex-wrap:wrap;gap:6px}.four span,.four button{font:inherit;font-size:16px;font-weight:600;padding:8px 12px;min-height:44px;border-radius:10px;border:2px solid var(--gold);display:inline-flex;align-items:center}.four span{background:#2e7d32;color:#fff}.four button{background:#1f3b63;color:#fff;cursor:pointer}#optsbox textarea{width:100%;font-size:17px}
@@ -1138,6 +1140,7 @@ input,select{font:inherit;font-size:16px;padding:10px;border-radius:10px;border:
 </script>
 <script>
 {
+const LRMIN = 2, LREXTRA = 10;
 const BASE = location.origin + location.pathname;
 const BASEQ = [
  {q:"The first song ever played in space was...", c:["Jingle Bells","Silent Night","Deck the Halls","Joy to the World"], a:0, x:"Gemini 6 astronauts played it on a tiny harmonica and bells in December 1965, as a joke about spotting Santa."},
@@ -1165,15 +1168,17 @@ let Q = BASEQ;
 const an = a => /^(an?|the|my)\s/i.test(a) ? a : (/^([aeiou]|8|11\b|18\b)/i.test(a) ? "an " : "a ") + a;
 /* Questions guests fill in before the party. "pick" ones have set choices, the others are typed. */
 const FQ = [
+ {k:"xmovie", pick:true, l:"You can only choose one Christmas movie. Which one?"},
+ {k:"look", pick:true, l:"Which celebrity do you look most like?"},
  {k:"car", l:"What was your first car?", ph:"1988 brown Ford Taurus", hint:"Year, color, make and model if you remember", t:a => `Whose first car was ${an(a)}?`},
- {k:"album", l:"First album you ever bought? (record, tape or CD)", ph:"Thriller on cassette", t:a => `Whose first album was ${a}?`},
- {k:"xmovie", pick:true, l:"If you could only watch one Christmas movie, which would it be?"},
- {k:"food", pick:true, l:"If you could only eat one food for the rest of your life, which would it be?"},
+ {k:"show", pick:true, l:"One stays, three go. Which show are you keeping?"},
+ {k:"album", l:"First album you bought? (record, tape or CD)", ph:"Thriller on cassette", t:a => `Whose first album was ${a}?`},
  {k:"time", pick:true, l:"If you had a time machine, where would you go?"},
- {k:"look", pick:true, l:"Which celebrity do you look most like?"}
+ {k:"food", pick:true, l:"If you could only eat one food for the rest of your life, which would it be?"}
 ];
 const TOPICS = [
- {k:"xmovie", l:"Christmas movie", top:"If you could only watch one Christmas movie...", d:["Christmas Vacation","Elf","It's a Wonderful Life","Home Alone"]},
+ {k:"xmovie", l:"Christmas movie", top:"You can only choose one Christmas movie...", d:["Christmas Vacation","Elf","It's a Wonderful Life","Home Alone"]},
+ {k:"show", l:"TV show", top:"One stays, three go. Which show are you keeping?", d:["Friends","Ted Lasso","The Office","Game of Thrones"]},
  {k:"food", l:"One food for life", top:"If you could only eat one food for the rest of your life...", d:["Pizza","Tacos","Burgers","Sushi","Pasta"]},
  {k:"time", l:"Time machine", top:"If you had a time machine, where would you go?", d:["Walk into a real saloon in the Wild West, 1880s","Dance at Gatsby's party, 1920s","Watch Babe Ruth at Yankee Stadium, 1927","See how the pyramids were built in Ancient Egypt, 2500 BC"]},
  {k:"lookm", a:"look", l:"Lookalike: men", top:"Which celebrity do you look most like?", d:[]},
@@ -1220,7 +1225,7 @@ let I = [], CQ = [], formFor = null, formDone = false;
 function rebuildQ() {
   Q = BASEQ.concat(CQ.map((c, j) => {
     if (c.multi) return multiQ(c, BASEQ.length + j);
-    if (!c.who) return {q: c.q, c: c.c, a: c.a, x: c.x};
+    if (!c.who) return {q: c.q, c: c.c, a: c.a, x: c.x, lr: !!c.lr};
     const ans = c.apid && P.some(p => p.id === c.apid) ? c.apid : (P.find(p => p.name === c.ans) || {}).id;
     const ok = Array.isArray(c.four) && c.four.length === 4 && c.four.includes(ans) && c.four.every(id => P.some(p => p.id === id));
     const ids = ok ? c.four : fourFor(ans, c.id || c.q);
@@ -1232,7 +1237,9 @@ const nHit = a => { const it = a && Q[a.q]; if (!it) return 0; return it.multi ?
 const hitOf = (qi, id) => { const n = nHit(A.find(a => a.q === qi && a.pid === id)); return Q[qi] && Q[qi].multi ? n : 1; };
 const ptsIn = (qi, right, t) => right.filter(p => p.team === t).reduce((n, p) => n + hitOf(qi, p.id), 0) * tpts(t);
 /* Made-up answer for practice guests */
-function botAns(it, h) {
+function botAns(it, h, p) {
+  /* Practice lightning round: the team behind always gets it right, and the leaders miss one about two times out of three */
+  if (S.lr && it.lr) { const t = lrLead(), m = S.lr.at % 3 ? lrPl(t).find(x => x.id !== (S.pAs || "chel01")) : null; return {c: m && p && m.id === p.id ? (it.a + 1) % it.c.length : it.a}; }
   if (!it.multi) return {c: (h % 100) < 64 ? it.a : (it.a + 1 + (h >>> 8) % (it.c.length - 1)) % it.c.length};
   return {cs: it.ids.slice().sort((a,b) => (hsh(h + a) % 1000 - (it.pids.includes(a) ? 300 : 0)) - (hsh(h + b) % 1000 - (it.pids.includes(b) ? 300 : 0))).slice(0, it.need)};
 }
@@ -2016,9 +2023,10 @@ function tvBox(qi, k) {
     <div class="cnt"><span>${MINI("s")} +${ptsIn(qi, right, "s")}</span><span>${MINI("e")} +${ptsIn(qi, right, "e")}</span><span class="got">Got it: ${right.slice().sort((a,b) => hitOf(qi, b.id) - hitOf(qi, a.id)).map(p => esc(dn(p)) + (item.multi && hitOf(qi, p.id) > 1 ? ` (${hitOf(qi, p.id)})` : "")).join(", ") || "nobody"}</span></div></div>`;
 }
 function tvStage() {
+  if (lrOn()) { if (S.lr.done) document.querySelectorAll(".nqflash").forEach(e => e.remove()); return lrTV(); }
   if (S.phase !== "win" && S.phase !== "idle" && Q[S.q] && q2ok())
     return `<div class="stage duo">${S.phase === "question" ? `<span class="tmr big"></span>` : ""}${tvBox(S.q, 1)}${tvBox(S.q2, 2)}<div class="nxt"></div></div>`;
-  if (S.phase === "win") return `<div class="win">${icon(S.win,120)}<h2>${TEAM[S.win] || ""} win!</h2><p class="sub" style="font-size:22px">First to ${GOAL}!</p></div>`;
+  if (S.phase === "win") return `<div class="win">${icon(S.win,120)}<h2>${TEAM[S.win] || ""} win!</h2><p class="sub" style="font-size:22px">${winLine()}</p></div>`;
   const item = Q[S.q];
   if (!item || S.phase === "idle") return `<div class="stage"><div class="q">Get ready! The next question is coming soon.</div><div class="nxt"></div></div>`;
   const num = qLabel();
@@ -2200,6 +2208,7 @@ function renderPlay() {
   let body = "";
   const item = Q[S.q];
   if (S.phase === "win") body = `<div class="big"><b>${TEAM[S.win]} win!</b>${S.win === me.team ? "That's your team! 🎉" : "Great game! Look at the TV."}</div>`;
+  else if (lrOn()) body = lrPhone(me);
   else if ((S.phase === "question" || S.phase === "reveal") && item && q2ok()) {
     const v = tpts(me.team);
     const result = k => { const qi = k === 1 ? S.q : S.q2, it = Q[qi], closed = S.phase === "reveal" || (k === 1 ? S.c1 : S.c2), mine = A.find(a => a.q === qi && a.pid === me.id), ok = ((k === 1 ? S.res : S.res2) || []).includes(me.id);
@@ -2255,7 +2264,7 @@ function renderPlay() {
 let playHtml = "", playNode = null;
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 80: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 82: lightning round added</p>
   <div class="host">
     <div class="card"><h2>Quiz rounds</h2><div class="rstat" id="hstat"></div>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next round now</button>
@@ -2265,6 +2274,7 @@ function buildHost() {
       <button class="btn ghost" data-act="copytext">Copy the quiz link for the group chat</button>
       <h3 class="hsub">Up next</h3><div id="upn"></div><div class="upnav"><button class="btn sm ghost" data-act="prevq" aria-label="Previous trivia question">◀</button><span></span><button class="btn sm ghost" data-act="nextq" aria-label="Next trivia question">▶</button></div><div class="row2" style="margin-top:10px"><button class="btn ghost" data-act="qadd">＋ Add a question</button><button class="btn ghost" data-act="qorder">☰ Reorder</button></div>
     </div>
+    <div class="card" id="lrcard"><h2>⚡ Lightning round</h2><div id="lrbox"></div></div>
     <div class="card cdcard"><h2>Countdown</h2><div class="hclock"></div><p class="info" id="adjl" style="margin-top:8px"></p>
       <div class="adj">${[-300,-60,-30,30,60,300].map(v=>`<button class="btn sm ${v<0?"minus":"plus"}" data-act="adj" data-v="${v}">${v<0?"−":"+"}${Math.abs(v)>=60?Math.abs(v)/60+" min":Math.abs(v)+" sec"}</button>`).join("")}</div>
       <div class="row2" style="margin-top:10px"><button class="btn ghost" data-act="cdstart" id="cdstart">Start countdown</button><button class="btn" data-act="cdpause" id="cdpause" style="background:#f9a825;color:#000">⏸ Pause</button></div></div>
@@ -2334,11 +2344,12 @@ function buildHost() {
 
 function renderHost() {
   const st = document.getElementById("hstat"); if (!st) return buildHost(), renderHost();
+  renderLR();
   const n = upNext();
   const rnd = S.asked || 0, nA = k => A.filter(x => x.q === k).length, NP = P.length;
   const line = (ic, lbl, k, done) => `<div class="rq"><span>${ic} ${lbl}</span><b>${done ? "✅ Scored" : `${nA(k)} of ${NP} answered${nA(k) >= NP && NP ? " ✓" : ""}`}</b></div>`;
   st.className = "rstat " + (S.phase === "question" ? "live" : S.phase === "reveal" ? "done" : "");
-  st.innerHTML = S.phase === "question" ? `<div class="rt">🟢 Round ${rnd} is live <span class="tmr"></span></div>${line("🎄", "Trivia", S.q, S.c1)}${q2ok() ? line("⭐", "Who", S.q2, S.c2) : ""}`
+  st.innerHTML = lrOn() ? `<div class="rt">⚡ Lightning round ${S.lr.done ? "is scored" : "is live"}</div><div class="rq"><span>See the Lightning round section</span></div>` : S.phase === "question" ? `<div class="rt">🟢 Round ${rnd} is live <span class="tmr"></span></div>${line("🎄", "Trivia", S.q, S.c1)}${q2ok() ? line("⭐", "Who", S.q2, S.c2) : ""}`
     : S.phase === "reveal" ? `<div class="rt">✅ Round ${rnd} is scored</div><div class="rq"><span>Answers are showing on the TV</span></div>`
     : S.phase === "win" ? `<div class="rt">🏆 ${TEAM[S.win]} won!</div><div class="rq"><span>Reset the game to play again</span></div>`
     : `<div class="rt">${rnd ? `Waiting for round ${rnd + 1}` : "Ready for round 1"}</div>`;
@@ -2457,7 +2468,7 @@ async function resetGame() {
   for (const p of P) if (p.pts) await write("players/" + p.id, {pts:0}, "upd");
   for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del");
   for (const c of CQ.filter(c => c.sample)) await write("cq/" + c.id, null, "del");
-  const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","ordT","ordW","kids","opts"]) if (S[k] !== undefined) keep[k] = S[k];
+  const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","ordT","ordW","kids","opts","lrMin"]) if (S[k] !== undefined) keep[k] = S[k];
   const s0 = (keep.sq || [])[0]; if (s0 && s0 > Date.now()) keep.nextAt = s0;
   return write("game/state", {...DEF, ...keep});
 }
@@ -2478,7 +2489,7 @@ function winOverlay() {
   const conf = Array.from({length: 90}, (_, i) => `<i style="left:${(i*37)%100}%;background:${cols[i%6]};animation-duration:${2.2+((i*13)%20)/10}s;animation-delay:-${(i*7)%30/10}s;width:${8+(i%3)*4}px;height:${12+(i%4)*4}px"></i>`).join("");
   el.innerHTML = `<div class="conf">${conf}</div><div class="wbox"><div class="wt">🎉 ${TEAM[W]} win! 🎉</div>
     <div class="crew">${crew.map((p,i) => `<div class="fb" style="animation-delay:${(i%4)*0.12}s"><div class="jmp" style="animation-delay:${(i%4)*0.12}s">${fullBody(p)}</div><div class="fn">${esc(dn(p))}</div></div>`).join("")}</div>
-    <div class="ws">First to ${GOAL}! 🏆</div>${view === "play" ? `<button class="btn ghost" data-act="wshut" style="margin-top:12px">Close</button>` : `<button class="wback" type="button">Back to scoreboard</button>`}</div>`;
+    <div class="ws">${winLine()}</div>${view === "play" ? `<button class="btn ghost" data-act="wshut" style="margin-top:12px">Close</button>` : `<button class="wback" type="button">Back to scoreboard</button>`}</div>`;
   const b = el.querySelector("[data-act=wshut]"); if (b) b.onclick = () => { winShut = key; winOverlay(); };
   const k = el.querySelector(".wback"); if (!k) return;
   let t = 0;
@@ -2550,8 +2561,8 @@ async function playSanta() {
     const src = ac.createBufferSource(); src.buffer = vBuf[f]; src.connect(ac.destination); src.start();
   } catch(err) { sayAloud("Time for the next questions!"); }
 }
-function flashNew() { xmasJingle(); setTimeout(playSanta, 9000); document.querySelectorAll(".nqflash").forEach(e => e.remove());
-  const f = document.createElement("div"); f.className = "nqflash"; f.innerHTML = `<div class="nqin"><b>GET READY!</b><span>New questions!</span></div>`;
+function flashNew() { xmasJingle(); setTimeout(S.lr ? () => sayAloud("Lightning round! This is the last question. Your whole team has to get it right!") : playSanta, 9000); document.querySelectorAll(".nqflash").forEach(e => e.remove());
+  const f = document.createElement("div"); f.className = "nqflash"; f.innerHTML = `<div class="nqin"><b>${S.lr ? "LIGHTNING" : "GET READY!"}</b><span>${S.lr ? "ROUND! ⚡" : "New questions!"}</span></div>`;
   document.body.appendChild(f); setTimeout(() => f.classList.add("out"), 9200); setTimeout(() => f.remove(), 10000); }
 function modal(html) { closeModal(); const m = document.createElement("div"); m.className = "qmodal"; m.innerHTML = `<div class="qmbox">${html}</div>`; document.body.appendChild(m); document.body.style.overflow = "hidden"; return m; }
 function closeModal() { document.querySelectorAll(".qmodal").forEach(e => e.remove()); document.body.style.overflow = ""; }
@@ -2627,11 +2638,12 @@ const WIFI = `<div class="wifi" style="text-align:center;font-size:clamp(12px,3.
 const incr = v => (window.firebase && firebase.firestore && firebase.firestore.FieldValue) ? firebase.firestore.FieldValue.increment(v) : null;
 function curTarget() {
   if (S.phase !== "question" || !pid) return -1;
+  if (S.lr && (S.lrOut || []).includes(pid)) return -1;
   if (!S.c1 && Q[S.q] && !A.some(a => a.q === S.q && a.pid === pid)) return S.q;
   if (q2ok() && !S.c2 && !A.some(a => a.q === S.q2 && a.pid === pid)) return S.q2;
   return -1;
 }
-async function closeRound() { await closeOne(1); if (q2ok()) await closeOne(2); }
+async function closeRound() { if (S.lr) { if (S.phase === "question") await lrClose(); return; } await closeOne(1); if (q2ok()) await closeOne(2); }
 async function closeOne(k) {
   const qi = k === 1 ? S.q : S.q2, key = `${S.asked}-${qi}-${k}`;
   if (S.phase !== "question" || !Q[qi] || (k === 1 ? S.c1 : S.c2) || closing[key]) return;
@@ -2647,25 +2659,127 @@ async function closeOne(k) {
   if (!w && !both) { await setState(patch); return; }
   await setState({...patch, paused: null, phase: w ? "win" : "reveal", win: w, nextAt: w ? 0 : ((S.sq || [])[S.asked || 0] ? Math.max(S.sq[S.asked || 0], Date.now() + 3000) : Date.now() + showMs())});
 }
+/* LIGHTNING ROUND: one last question that ends the game. All or nothing: a team gets the bonus only if every one of its
+   players is right. The bonus is always the current gap plus 10, so the team behind wins only if all of its players are right
+   and at least one player on the leading team misses. If both teams are perfect the gap stays, and the leader wins.
+   The question is the cq doc marked lr; it never shows up in the normal trivia or guest lists. */
+const lrQ = () => CQ.findIndex(c => c.lr), lrIdx = () => { const j = lrQ(); return j < 0 ? -1 : BASEQ.length + j; };
+const lrPl = t => P.filter(p => p.team === t && !(S.lrOut || []).includes(p.id));
+const lrLead = () => { const a = tot("s"), b = tot("e"); return a > b ? "s" : b > a ? "e" : ""; };
+const lrBonus = () => Math.abs(tot("s") - tot("e")) + LREXTRA;
+const lrRight = t => lrPl(t).filter(p => A.some(a => a.q === S.q && a.pid === p.id && nHit(a) > 0)).length;
+const lrOn = () => !!(S.lr && (S.phase === "question" || S.phase === "reveal") && Q[S.q]);
+const lrOther = t => t === "s" ? "e" : "s", ONE = {s:"Snowman", e:"Elf"};
+const lrStakes = () => { const l = lrLead(); if (!l) return "It's tied! Only a team that's 100% right gets the bonus."; const b = lrOther(l);
+  return `${TEAM[l]} lead by ${lrBonus() - LREXTRA}. ${TEAM[b]} can steal the win if every ${ONE[b]} is right and at least one ${ONE[l]} misses!`; };
+const winLine = () => S.lr && S.lr.win && !winPrev ? (S.lr.lead && S.lr.lead !== S.lr.win ? "Comeback in the lightning round! ⚡" : "Final score: " + tot(S.lr.win) + " to " + tot(lrOther(S.lr.win)) + " 🏆") : `First to ${GOAL}! 🏆`;
+async function lrStart() {
+  const qi = lrIdx();
+  if (qi < 0) { toast("Add the lightning question first"); return; }
+  if (S.phase === "question") { toast("A round is still open. Close it first."); return; }
+  if (S.phase === "win") { toast("Game over. Reset to play again."); return; }
+  if (!lrPl("s").length || !lrPl("e").length) { toast("Each team needs at least one player"); return; }
+  for (const a of A.filter(a => a.q === qi)) await write(`answers/${a.q}-${a.pid}`, null, "del");
+  const now = Date.now();
+  await setState({paused: null, phase: "question", q: qi, q2: -1, res: [], res2: [], c1: false, c2: false, nextAt: 0, endsAt: now + (Number(S.lrMin) || LRMIN) * 60000, lr: {at: now}});
+  toast("Lightning round is on the TV!");
+}
+async function lrClose() {
+  const key = "lr" + S.lr.at; if (closing[key] || S.lr.done) return; closing[key] = true;
+  const lead = lrLead(), bonus = lrBonus(), give = {s:0, e:0}, n = {};
+  for (const t of ["s","e"]) { const all = lrPl(t).length; n[t] = [lrRight(t), all]; if (all && n[t][0] === all) give[t] = bonus; }
+  const fs = tot("s") + give.s, fe = tot("e") + give.e, win = fs > fe ? "s" : fe > fs ? "e" : "", bo = {s:0, e:0, ...(S.bonus || {})};
+  const ok = await setState({paused: null, phase: "reveal", c1: true, endsAt: 0, nextAt: 0, res: P.filter(p => A.some(a => a.q === S.q && a.pid === p.id && nHit(a) > 0)).map(p => p.id),
+    bonus: {s: bo.s + give.s, e: bo.e + give.e}, lr: {...S.lr, done: true, lead, bonus, give, n, win, winAt: win ? Date.now() + 20000 : 0}});
+  if (!ok) closing[key] = false;
+}
+const lrWin = () => setState({phase: "win", win: S.lr.win, nextAt: 0, paused: null});
+async function lrUndo() {
+  const g = (S.lr && S.lr.give) || {s:0, e:0}, bo = {s:0, e:0, ...(S.bonus || {})};
+  await setState({bonus: {s: bo.s - g.s, e: bo.e - g.e}, lr: null, phase: "idle", win: "", q: -1, q2: -1, res: [], c1: false, endsAt: 0, nextAt: 0, paused: null});
+}
+function lrTV() {
+  const it = Q[S.q], L = S.lr, cnt = t => lrPl(t).filter(p => A.some(a => a.q === S.q && a.pid === p.id)).length;
+  if (!L.done) return `<div class="stage duo lrs"><span class="tmr big"></span><div class="qbox"><div class="tag">⚡ LIGHTNING ROUND · Last question!</div><div class="q">${esc(it.q)}</div>
+    <div class="ch">${it.c.map((x,i) => `<div style="${cs(i,it)}">${esc(x)}</div>`).join("")}</div>
+    <div class="lrb">All or nothing: your WHOLE team has to get it right for <b>+${lrBonus()}</b></div><div class="lrk">${esc(lrStakes())}</div>
+    <div class="cnt"><span>${MINI("s")} ${cnt("s")} of ${lrPl("s").length} answered</span><span>${MINI("e")} ${cnt("e")} of ${lrPl("e").length} answered</span></div></div></div>`;
+  return `<div class="stage duo lrs"><div class="qbox"><div class="tag">⚡ LIGHTNING ROUND · Answer</div><div class="q">${esc(it.q)}</div>
+    <div class="ch">${it.c.map((x,i) => `<div class="${i === it.a ? "yes" : "no"}" style="${cs(i,it)}">${esc(x)}</div>`).join("")}</div>
+    <div class="lrt">${["s","e"].map(t => `<div class="${L.give[t] ? "hit" : ""}">${MINI(t)}<span><b>${L.n[t][0]} of ${L.n[t][1]} right</b>${L.give[t] ? `Everyone got it! +${L.give[t]}` : "No bonus"}</span></div>`).join("")}</div>
+    <div class="lrk">${L.win ? "And the winner is... 🥁" : "Still tied! 😱"}</div></div></div>`;
+}
+function lrPhone(me) {
+  const it = Q[S.q], L = S.lr, mine = A.find(a => a.q === S.q && a.pid === me.id), out = (S.lrOut || []).includes(me.id);
+  const head = `<div class="qc"><div class="tag">⚡ Lightning round · Last question!</div><div class="q">${esc(it.q)}</div></div>`;
+  if (L.done) { const ok = mine && nHit(mine) > 0, g = L.give[me.team];
+    return `<div class="qc ${ok ? "rok" : "rno"}"><div class="tag">⚡ Lightning round</div><div class="q">${esc(it.q)}</div><div style="margin-top:8px">${mine ? `Your answer: <b>${esc(it.c[mine.c] ?? "")}</b><br>` : ""}Correct answer: <b>${esc(it.c[it.a])}</b></div>${it.x ? `<div class="qx">${esc(it.x)}</div>` : ""}</div>
+      <div class="big"><b>${g ? `+${g} for the ${TEAM[me.team]}! 🎉` : "No bonus"}</b>${g ? "Your whole team got it right!" : `${L.n[me.team][0]} of ${L.n[me.team][1]} ${TEAM[me.team]} got it right. It takes everyone.`}<br>Watch the TV! 📺</div>${psb()}`; }
+  if (out) return head + `<div class="st">You're sitting this one out. Cheer for the ${TEAM[me.team]}! 📺</div>`;
+  const chosen = mine ? mine.c : (pick.q === S.q ? pick.i : -1), tup = timeLeft() === 0;
+  return head + `<div class="tmr ph"></div><div class="st" style="margin:0 0 8px">All or nothing: every one of the ${TEAM[me.team]} has to get it right for <b>+${lrBonus()}</b>!</div>
+    ${it.c.map((x,i) => `<button class="ans ${chosen < 0 ? "" : (chosen === i ? "sel" : "dim")}" style="${cs(i,it)}" data-act="ans" data-i="${i}" ${mine || tup ? "disabled" : ""}>${esc(x)}</button>`).join("")}
+    ${mine ? `<div class="st">🔒 Locked in! Waiting for all players to answer...</div>` : tup ? `<div class="st">⏰ Time's up! Watch the TV for the answer.</div>` : chosen < 0 ? `<div class="st">Tap your answer</div>`
+      : `<button class="confirm lockin" data-act="confirm">Lock in: ${esc(it.c[chosen])}</button><div class="st" style="font-size:14px">Tap a different one to change it</div>`}`;
+}
+let lrSure = 0;
+function renderLR() {
+  const box = document.getElementById("lrbox"); if (!box) return;
+  const j = lrQ(), c = j < 0 ? null : CQ[j], l = lrLead(), b = l ? lrOther(l) : "", L = S.lr, out = S.lrOut || [], live = L && !L.done && S.phase === "question", done = L && L.done, sure = Date.now() - lrSure < 5000;
+  const qc = c ? `<div class="unq qt"><i>⚡ The question</i>${esc(c.q)}<small style="display:block;margin-top:4px">${c.c.map((x,i) => i === c.a ? `<b>✓ ${esc(x)}</b>` : esc(x)).join(" · ")}</small></div>` : "";
+  const roster = `<details class="tvsetup" id="lrros"${box.querySelector("#lrros[open]") ? " open" : ""}><summary>Someone left early?${out.length ? ` (${out.length} sitting out)` : ""}</summary><p class="info">Everyone here has to get it right. Tap anyone who can't play so they don't count against their team.</p><div class="lrp">${["s","e"].map(t => P.filter(p => p.team === t).sort((a,z) => a.name.localeCompare(z.name)).map(p => `<button type="button" class="${t}${out.includes(p.id) ? " out" : ""}" data-act="lrout" data-id="${esc(p.id)}" aria-pressed="${out.includes(p.id)}">${esc(p.name)}</button>`).join("")).join("")}</div></details>`;
+  let h;
+  if (done) h = `<div class="rstat done"><div class="rt">⚡ ${L.win ? `${TEAM[L.win]} win it!` : "Still tied!"}</div>${["s","e"].map(t => `<div class="rq"><span>${TEAM[t]}: ${L.n[t][0]} of ${L.n[t][1]} right</span><b>${L.give[t] ? "+" + L.give[t] : "no bonus"}</b></div>`).join("")}</div>
+      ${L.win ? (S.phase === "reveal" ? `<p class="info">The TV is showing the answer. The winner screen comes up by itself after 20 seconds.</p><button class="btn" data-act="lrwin" style="background:#2e7d32">Show the winner now 🏆</button>` : "") : `<p class="info">Undo this round, change the question, then start another one to break the tie.</p>`}
+      <button class="btn ghost" data-act="lrundo">Undo the lightning round</button>`;
+  else if (live) { const wait = [...lrPl("s"), ...lrPl("e")].filter(p => !A.some(a => a.q === S.q && a.pid === p.id)).map(p => p.name);
+    h = `<div class="rstat live"><div class="rt">⚡ Lightning round is live <span class="tmr"></span></div><div class="rq"><span>Bonus</span><b>+${lrBonus()}</b></div><div class="rq"><span>${wait.length ? "Waiting on: " + esc(wait.join(", ")) : "Everyone answered"}</span></div></div>${qc}
+      <button class="btn" data-act="close" style="background:#2e7d32">Score it now</button><button class="btn ghost" data-act="lrundo">Cancel (no points)</button>${roster}`; }
+  else h = `<p class="info">Use this as the last question when time is running out. It ends the game.</p>
+      <div class="rstat"><div class="rt">${l ? `${TEAM[l]} lead by ${lrBonus() - LREXTRA}` : "It's tied"}</div><div class="rq"><span>Bonus if the whole team is right</span><b>+${lrBonus()}</b></div>${l ? `<div class="rq"><span>${TEAM[b]} win only if every ${ONE[b]} is right and at least one ${ONE[l]} misses. Otherwise ${TEAM[l]} win.</span></div>` : `<div class="rq"><span>If only one team is all right, that team wins.</span></div>`}</div>
+      ${qc || `<p class="info"><b>No question yet.</b> Pick a pretty easy one.</p>`}<button class="btn ghost" data-act="lrq">${c ? "Change the question" : "＋ Add the lightning question"}</button>
+      <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px">Time to answer <select id="lrmin" aria-label="Lightning round time to answer">${[1,2,3,5].map(v => `<option value="${v}"${v === (Number(S.lrMin) || LRMIN) ? " selected" : ""}>${v} minute${v > 1 ? "s" : ""}</option>`).join("")}</select></label>${roster}
+      <button class="btn" data-act="lrstart" style="margin-top:10px;background:${sure ? "#c62828" : "#b26a00"}"${c ? "" : " disabled"}>${sure ? "Tap again: this is the LAST question" : "⚡ Start the lightning round"}</button>`;
+  if (box.dataset.h === h || box.contains(document.activeElement) && document.activeElement.tagName === "SELECT") return;
+  box.dataset.h = h; box.innerHTML = h;
+  const sel = document.getElementById("lrmin"); if (sel) sel.onchange = () => { const v = Number(sel.value); sel.blur(); setState({lrMin: v}); };
+}
+function openLRQ() {
+  const j = lrQ(), c = j < 0 ? null : CQ[j];
+  const m = modal(`<div class="qmh"><b>⚡ Lightning question</b><button class="btn sm ghost" data-x>✕</button></div>
+    <label class="qlab" for="lqq">Question</label><textarea id="lqq" rows="3" maxlength="140" placeholder="Pick a pretty easy one"></textarea>
+    <label class="qlab">Answers (tap the circle next to the right one)</label>${[0,1,2,3].map(i => `<div class="aqo"><input type="radio" name="lqc" value="${i}"${i === (c ? c.a : 0) ? " checked" : ""} aria-label="Answer ${i+1} is right"><input type="text" id="lqo${i}" maxlength="40" placeholder="Answer ${i+1}"></div>`).join("")}
+    <label class="qlab" for="lqx">Short explanation (optional, shows on phones with the answer)</label><textarea id="lqx" rows="2" maxlength="200"></textarea>
+    <button class="btn" id="lqsave" style="background:#2e7d32">Save lightning question</button>`);
+  if (c) { m.querySelector("#lqq").value = c.q; c.c.forEach((x,i) => m.querySelector("#lqo" + i).value = x); m.querySelector("#lqx").value = c.x || ""; }
+  m.querySelector("[data-x]").onclick = closeModal;
+  m.querySelector("#lqsave").onclick = async () => {
+    const q = m.querySelector("#lqq").value.trim(), o = [0,1,2,3].map(i => m.querySelector("#lqo" + i).value.trim());
+    if (!q) { toast("Type the question first"); return; } if (o.some(x => !x)) { toast("Fill in all 4 answers"); return; }
+    if (S.lr && !S.lr.done) { toast("The lightning round is already live"); return; }
+    /* Same "at" when edited, so every other question keeps its place */
+    if (await write("cq/" + (c ? c.id : "lightning"), {q, c: o, a: Number(m.querySelector('input[name="lqc"]:checked').value), x: m.querySelector("#lqx").value.trim(), lr: true, at: c ? c.at : Date.now(), src: "lightning"})) { closeModal(); toast("Lightning question saved"); }
+  };
+}
 const gapMin = () => Number(S.gap) || 20;
 const showMs = () => (Number(S.showAns) || 1) * 60000;
 const BL = () => BASEQ.length;
 const isWho = i => i >= BL() && !!(CQ[i - BL()] || {}).who;
 const qKey = i => i < BL() ? "b" + i : (CQ[i - BL()] || {}).id;
 const qIdx = k => { if (!k) return -1; if (/^b\d+$/.test(k)) { const i = +k.slice(1); return i < BL() ? i : -1; } const j = CQ.findIndex(c => c.id === k); return j < 0 ? -1 : BL() + j; };
-function ordered(kind) { const all = []; for (let i = 0; i < Q.length; i++) if (kind === "w" ? isWho(i) : !isWho(i)) all.push(i);
+function ordered(kind) { const all = []; for (let i = 0; i < Q.length; i++) if (!Q[i].lr && (kind === "w" ? isWho(i) : !isWho(i))) all.push(i);
   const ord = (kind === "w" ? S.ordW : S.ordT) || [], out = [];
   for (const k of ord) { const i = qIdx(k); if (i >= 0 && all.includes(i) && !out.includes(i)) out.push(i); }
   for (const i of all) if (!out.includes(i)) out.push(i); return out; }
 const nextW = () => { const used = S.used || []; const f = ordered("w").find(i => !used.includes(i) && !(Q[i].multi && !Q[i].need)); return f === undefined ? -1 : f; };
 const upNext = () => { const used = S.used || []; if (Number.isInteger(S.nextQ) && Q[S.nextQ] && !isWho(S.nextQ) && !used.includes(S.nextQ)) return S.nextQ;
   const f = ordered("t").find(i => !used.includes(i)); return f === undefined ? Q.length : f; };
-const qLabel = () => (S.asked || S.q + 1) <= MAIN ? `Question ${S.asked || S.q + 1}` : "Bonus question";
+const qLabel = () => S.lr ? "⚡ Lightning round" : (S.asked || S.q + 1) <= MAIN ? `Question ${S.asked || S.q + 1}` : "Bonus question";
 const sentFor = {};
 async function sendNext() {
   const used = S.used || [];
   let n = upNext();
-  if (S.phase === "win" || n < 0 || n >= Q.length) return;
+  if (S.phase === "win" || S.lr || n < 0 || n >= Q.length) return;
   const g = nextW(), nn = null;
   const first = !(S.asked > 0);
   const untilNext = true;
@@ -2692,7 +2806,7 @@ setInterval(() => {
   if (up !== wasUp) { wasUp = up; if (view === "play") render(); }
   if (up && view === "tv" && S.auto !== false) setTimeout(closeRound, 1500);
   const waiting = (S.phase === "reveal" || S.phase === "idle") && S.nextAt;
-  const nl = (() => { const u = S.used || []; for (let i = BASEQ.length; i < Q.length; i++) if (!u.includes(i)) return "Next 2 questions"; return "Next question"; })();
+  const nl = (() => { const u = S.used || []; for (let i = BASEQ.length; i < Q.length; i++) if (!u.includes(i) && !Q[i].lr) return "Next 2 questions"; return "Next question"; })();
   document.querySelectorAll(".hclock").forEach(el => {
     const q = timeLeft(), was = el.textContent;
     setTimeout(() => { if (view === "tv" && !was !== !el.textContent) fitTV(); }, 0);
@@ -2714,15 +2828,18 @@ setInterval(() => {
   if (waiting && Date.now() >= S.nextAt && view === "tv" && S.autoNext !== false && Q[upNext()] && !sentFor[S.nextAt]) { sentFor[S.nextAt] = true; sendNext(); }
   const pMe = view === "play" && pid === (S.pAs || "chel01");
   if (S.practice && S.phase === "question" && (view === "tv" || view === "host" || pMe)) for (const qi of [S.q, S.q2]) {
-    const me = S.pAs || "chel01", key = "pa" + S.asked + "-" + qi, item = Q[qi];
+    const me = S.pAs || "chel01", key = "pa" + (S.lr ? "lr" + S.lr.at : S.asked) + "-" + qi, item = Q[qi];
     if (!item || allIn_t[key]) continue;
     allIn_t[key] = true;
     (async () => { for (const p of P) { if (p.id === me || A.some(a => a.q === qi && a.pid === p.id)) continue;
       await asleep(40 + Math.random() * 60); if (S.phase !== "question" || A.some(a => a.q === qi && a.pid === p.id)) continue;
       let h = 7; for (const ch of p.id + ":" + qi + ":" + S.asked) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-      await write(`answers/${qi}-${p.id}`, {pid: p.id, q: qi, ...botAns(item, h)}); } })();
+      await write(`answers/${qi}-${p.id}`, {pid: p.id, q: qi, ...botAns(item, h, p)}); } })();
   }
-  if (S.phase === "question" && (S.practice ? pMe : view === "tv") && S.auto !== false && P.length > 0) for (const k of [1, 2]) {
+  if (S.lr && S.lr.done && S.lr.win && S.phase === "reveal" && view === "tv" && Date.now() >= S.lr.winAt && !sentFor["lr" + S.lr.at]) { sentFor["lr" + S.lr.at] = true; lrWin(); }
+  if (S.lr && !S.lr.done && S.phase === "question" && (view === "tv" || pMe) && S.auto !== false && Q[S.q] && !allIn_t["lr" + S.lr.at] && [...lrPl("s"), ...lrPl("e")].every(p => A.some(a => a.q === S.q && a.pid === p.id))) { const at = S.lr.at; allIn_t["lr" + at] = true;
+    setTimeout(() => { allIn_t["lr" + at] = false; if (S.lr && S.lr.at === at && [...lrPl("s"), ...lrPl("e")].every(p => A.some(a => a.q === S.q && a.pid === p.id))) lrClose(); }, 2000); }
+  if (S.phase === "question" && !S.lr && (S.practice ? pMe : view === "tv") && S.auto !== false && P.length > 0) for (const k of [1, 2]) {
     const qi = k === 1 ? S.q : S.q2, key = `${S.asked}-${qi}-${k}`;
     if (!Q[qi] || (k === 1 ? S.c1 : S.c2) || allIn_t[key]) continue;
     if (P.every(p => A.some(a => a.q === qi && a.pid === p.id))) { allIn_t[key] = true; setTimeout(() => closeOne(k), 2000); }
@@ -2871,7 +2988,7 @@ document.addEventListener("click", async e => {
       try { const all = await db.collection("answers").get(); for (const d of all.docs) await d.ref.delete(); } catch(err) { for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del"); }
       try { const ps = await db.collection("players").get(); for (const d of ps.docs) if (d.data().pts) await d.ref.update({pts: 0}); } catch(err) {}
       A = []; pick = {q:-1, i:-1, cs:[]};
-      const keep = {}; for (const k of ["showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts"]) if (S[k] !== undefined) keep[k] = S[k];
+      const keep = {}; for (const k of ["showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","lrMin"]) if (S[k] !== undefined) keep[k] = S[k];
       const pool = [...Array(BASEQ.length).keys()].filter(i => i !== 0 && i !== 5), startQ = pool[Math.floor(Math.random() * pool.length)];
       S = {...DEF, ...keep, sq: [], practice: true, nextQ: startQ, ordW: ["samplem1", "sample1", "samplem2"]}; await write("game/state", S);
       await sendNext(); toast(`Practice started. Play as ${(P.find(p => p.id === (S.pAs || "chel01")) || {}).name || "your guest"}.`);
@@ -2882,7 +2999,7 @@ document.addEventListener("click", async e => {
         const item = Q[qi]; let n = 0;
         for (const p of P) {
           if (p.id === (S.pAs || "chel01") || A.some(a => a.q === qi && a.pid === p.id)) continue;
-          await write(`answers/${qi}-${p.id}`, {pid: p.id, q: qi, ...botAns(item, Math.floor(Math.random() * 1e9))}); n++;
+          await write(`answers/${qi}-${p.id}`, {pid: p.id, q: qi, ...botAns(item, Math.floor(Math.random() * 1e9), p)}); n++;
         }
         toast(n ? `${n} guests answered` : "Everyone already answered");
       }
@@ -2891,11 +3008,21 @@ document.addEventListener("click", async e => {
       for (const c of CQ.filter(c => c.sample)) await write("cq/" + c.id, null, "del");
       for (const p of P) if (p.pts) await write("players/" + p.id, {pts:0}, "upd");
       for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del");
-      const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts"]) if (S[k] !== undefined) keep[k] = S[k];
+      const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","lrMin"]) if (S[k] !== undefined) keep[k] = S[k];
       S = {...DEF, ...keep}; await write("game/state", S);
       b.dataset.sure = ""; b.textContent = "Done practicing: clear it all"; toast("Practice cleared. Scores are back to 0.");
+    } else if (act === "lrq") { busy = false; openLRQ(); return;
+    } else if (act === "lrout") {
+      if (S.lr && S.lr.done) toast("This round is already scored");
+      else { const o = S.lrOut || [], id = b.dataset.id; await setState({lrOut: o.includes(id) ? o.filter(x => x !== id) : [...o, id]}); toast(o.includes(id) ? `${nmOf(id)} is back in` : `${nmOf(id)} is sitting out`); render(); }
+    } else if (act === "lrstart") {
+      if (Date.now() - lrSure > 5000) { lrSure = Date.now(); renderLR(); setTimeout(renderLR, 5100); }
+      else { lrSure = 0; await lrStart(); render(); }
+    } else if (act === "lrwin") { if (S.lr && S.lr.win && S.phase === "reveal") await lrWin();
+    } else if (act === "lrundo") { if (S.lr) { const d = S.lr.done; await lrUndo(); toast(d ? "Undone. The score is back to what it was." : "Canceled. No points given."); render(); }
     } else if (act === "next") {
       const n = upNext();
+      if (S.lr) { toast("The lightning round is the last question"); return; }
       if (S.phase === "win") toast("Game over. Reset to play again.");
       else if (n >= Q.length) toast("No more questions");
       else await sendNext();
@@ -2948,7 +3075,7 @@ document.addEventListener("click", async e => {
     } else if (act === "fix") {
       const t = b.dataset.t, v = Number(b.dataset.v), bo = {s:0, e:0, ...(S.bonus||{})};
       if (tot(t) + v < 0) { b.dataset.fail = "1"; toast(`${TEAM[t]} can't go below 0`); }
-      else { bo[t] = (bo[t]||0) + v; const w = v > 0 ? winner({s: t === "s" ? v : 0, e: t === "e" ? v : 0}) : ""; await setState(w ? {bonus:bo, phase:"win", win:w} : {bonus:bo}); toast(`${v > 0 ? "+" : "−"}${Math.abs(v)} ${TEAM[t]}. Now ${tot(t)}`); }
+      else { bo[t] = (bo[t]||0) + v; const w = v > 0 && !S.lr ? winner({s: t === "s" ? v : 0, e: t === "e" ? v : 0}) : ""; await setState(w ? {bonus:bo, phase:"win", win:w} : {bonus:bo}); toast(`${v > 0 ? "+" : "−"}${Math.abs(v)} ${TEAM[t]}. Now ${tot(t)}`); }
     } else if (act === "tvreload") {
       await setState({reloadAt: Date.now()}); toast("Reloading the TV screen"); setTimeout(tvCheck, 8000);
     } else if (act === "sound") {
@@ -2959,6 +3086,7 @@ document.addEventListener("click", async e => {
       if (S.phase !== "question" && S.phase !== "reveal" && S.phase !== "win") toast("No round is up right now");
       else if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Tap again to cancel (no points)"; b.classList.add("danger"); busy = false; clearTimeout(b.sureT); b.sureT = setTimeout(() => { b.dataset.sure = ""; b.textContent = "Cancel this round (no points)"; b.classList.remove("danger"); }, 5000); return; }
       else if ((b.dataset.sure = "", b.textContent = "Cancel this round (no points)", b.classList.remove("danger"), S.phase === "win")) toast("Game over. Reset to play again.");
+      else if (S.lr) { await lrUndo(); toast("Lightning round canceled. No points given."); }
       else { await setState({phase:"idle", paused:null}); toast("Round canceled. No points given."); }
     } else if (act === "del") {
       await write("players/" + b.dataset.id, null, "del");

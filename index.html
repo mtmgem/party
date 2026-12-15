@@ -692,9 +692,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121506300</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121507100</div>
 <script>
-(function(){const BUILD="121506300";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121507100";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1173,13 +1173,15 @@ const FQ = [
 const TOPICS = [
  {k:"xmovie", l:"Christmas movie", top:"If you could only watch one Christmas movie...", d:["Christmas Vacation","Elf","It's a Wonderful Life","Home Alone"]},
  {k:"food", l:"One food for life", top:"If you could only eat one food for the rest of your life...", d:["Pizza","Tacos","Burgers","Sushi","Pasta"]},
- {k:"time", l:"Time machine", top:"If you had a time machine, where would you go?", d:["The Wild West","The 1950s","The 1980s","Ancient Rome","100 years from now"]},
+ {k:"time", l:"Time machine", top:"If you had a time machine, where would you go?", d:["Walk into a saloon in the Wild West, 1880s","Dance at Gatsby's party, 1920s","Watch Babe Ruth at Yankee Stadium, 1927","Anywhere 500 years from now"]},
  {k:"lookm", a:"look", l:"Lookalike: men", top:"Which celebrity do you look most like?", d:[]},
  {k:"lookf", a:"look", l:"Lookalike: women", top:"Which celebrity do you look most like?", d:[]}
 ];
 const WOMEN = ["chel01","sand01","andr01","ali001","lulu01","kayt01","brit01"], MEN = ["aj0001","cono01","coop01","gary01","jeff01","nick01","stev01","tomm01"];
 const topic = k => TOPICS.find(t => t.k === k);
-const optsOf = k => { const o = (S.opts || {})[k]; return Array.isArray(o) ? o : topic(k).d; };
+/* A saved copy of the first time machine list counts as "not changed", so the new list shows */
+const OLDTIME = '["The Wild West","The 1950s","The 1980s","Ancient Rome","100 years from now"]';
+const optsOf = k => { const o = (S.opts || {})[k]; return Array.isArray(o) && !(k === "time" && JSON.stringify(o) === OLDTIME) ? o : topic(k).d; };
 /* Which choices this guest sees on the form */
 const formOpts = (f, p) => f.k !== "look" ? optsOf(f.k) : [...new Set([...(MEN.includes(p.id) ? [] : optsOf("lookf")), ...(WOMEN.includes(p.id) ? [] : optsOf("lookm"))])];
 const formCount = () => FQ.length - (optsOf("lookm").length > 1 || optsOf("lookf").length > 1 ? 0 : 1);
@@ -1207,7 +1209,7 @@ function multiQ(c, i) {
   const g = sn ? sn.g : groupsOf(c.k), opts = sn ? sn.opts : optsOf(c.k);
   const pids = (g[c.opt] || []).filter(id => P.some(p => p.id === id)), n = pids.length;
   const ids = P.filter(p => inTopic(c.k, p.id)).sort((a,b) => a.name.localeCompare(b.name)).map(p => p.id);
-  const look = t.a === "look", head = look ? `${n} ${n === 1 ? "person" : "people"} said they look like ${c.opt}.` : `${n} ${n === 1 ? "person" : "people"} picked ${c.opt}.`;
+  const look = t.a === "look", head = look ? `${n} ${n === 1 ? "person" : "people"} said they look like ${c.opt}.` : `${n} ${n === 1 ? "person" : "people"} picked ${c.k === "time" ? `“${c.opt}.”` : c.opt + "."}`;
   return {q: `${head} ${n === 1 ? "Who?" : `Which ${n}?`}`, multi: true, k: c.k, opt: c.opt, top: t.top, opts, g, pids, need: n, ids, c: ids.map(nmOf), a: -1};
 }
 /* The full "who picked what" list waits until no other question on the same topic is still to come */
@@ -2251,7 +2253,7 @@ function renderPlay() {
 let playHtml = "", playNode = null;
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 77: two questions per round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 78: two questions per round</p>
   <div class="host">
     <div class="card"><h2>Quiz rounds</h2><div class="rstat" id="hstat"></div>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next round now</button>
@@ -2844,7 +2846,7 @@ document.addEventListener("click", async e => {
       if (S.asked > 0) toast("Can't remove questions once the game has started"); else if (await write("cq/" + b.dataset.id, null, "del")) toast("Removed from the quiz");
     } else if (act === "saveopts") {
       const opts = {...(S.opts || {})}; let bad = "";
-      for (const t of TOPICS) { const l = [...new Set((document.getElementById("op-" + t.k).value || "").split("\n").map(x => x.trim().slice(0, 40)).filter(Boolean))].slice(0, 8); if (l.length === 1 || (!l.length && !t.a)) bad = t.l; opts[t.k] = l; }
+      for (const t of TOPICS) { const l = [...new Set((document.getElementById("op-" + t.k).value || "").split("\n").map(x => x.trim().slice(0, 60)).filter(Boolean))].slice(0, 8); if (l.length === 1 || (!l.length && !t.a)) bad = t.l; opts[t.k] = l; }
       if (bad) toast(`${bad} needs at least 2 choices`);
       else if (await setState({opts})) { TOPICS.forEach(t => delete document.getElementById("op-" + t.k).dataset.dirty); toast("Choices saved"); }
     } else if (act === "askq") {

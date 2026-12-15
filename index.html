@@ -266,6 +266,11 @@ const VISOR = c => `<path d="M28 46 Q60 38 92 46 L92 52 Q60 46 28 52 Z" fill="${
 const GOLFCAP = c => `<path d="M31 50 Q30 22 60 21 Q90 22 89 50 Z" fill="${c}" stroke="${OL}" stroke-width="2.5"/><path d="M58 46 Q84 42 106 52 Q96 58 58 54 Z" fill="${c}" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>` +
   `<circle cx="60" cy="34" r="6" fill="#fff" stroke="${OL}" stroke-width="1.5"/><path d="M58 32 h1 M61 31 h1 M62 35 h1" stroke="#999" stroke-width="1.4"/>`;
 
+/* Block people: square pixel face, our own design */
+const PX = (c, a) => a.map(([x,y,w,h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`).join("");
+const blockFace = o => PX("#fff", [[41,58,6,6],[73,58,6,6]]) + PX("#1b1b1b", [[47,58,6,6],[67,58,6,6]]) + (o.snow ? PX("#f28c28", [[57,64,6,6],[63,64,6,6],[69,67,6,3]]) : PX("#d98f70", [[57,66,6,4]])) +
+  PX("#f08a8a", [[37,68,6,6],[77,68,6,6]]) + PX(o.lipc || "#7a2e1f", [[48,74,5,5],[53,79,14,5],[67,74,5,5]]);
+
 function avatar2(o) {
   if (o.snow) { o = {...o, skin: "#ffffff", nose: o.nose === "red" ? "red" : "carrot", earrings: 0}; }
   const skin = o.skin || "#f1c27d", hc = o.hairc || "#6b3e1f", hair = HAIR[o.hair || "none"];
@@ -273,7 +278,7 @@ function avatar2(o) {
     `<path d="M84 56 Q104 50 118 34 Q112 58 88 80 Z" fill="${o.skin || "#f1c27d"}" stroke="${OL}" stroke-width="2.8" stroke-linejoin="round"/><path d="M89 59 Q102 54 111 43 Q106 60 90 73 Z" fill="#f08a8a" opacity=".6"/>` +
     `<circle cx="3" cy="35" r="3.2" fill="#f2b632" stroke="${OL}" stroke-width="1.2"/><circle cx="117" cy="35" r="3.2" fill="#f2b632" stroke="${OL}" stroke-width="1.2"/>` : `<circle cx="32" cy="66" r="6" fill="${skin}" stroke="${OL}" stroke-width="2.5"/><circle cx="88" cy="66" r="6" fill="${skin}" stroke="${OL}" stroke-width="2.5"/>`;
   const earrings = o.earrings ? `<circle cx="32" cy="75" r="3.2" fill="#f2b632" stroke="${OL}" stroke-width="1.2"/><circle cx="88" cy="75" r="3.2" fill="#f2b632" stroke="${OL}" stroke-width="1.2"/>` : "";
-  const face = `<rect x="52" y="84" width="16" height="16" fill="${skin}" stroke="${OL}" stroke-width="2.5"/><circle cx="60" cy="62" r="28" fill="${skin}" stroke="${o.snow ? "#9fc3e3" : OL}" stroke-width="3"/>` +
+  const face = `<rect x="52" y="84" width="16" height="16" fill="${skin}" stroke="${OL}" stroke-width="2.5"/>${o.block ? `<rect x="33" y="35" width="54" height="54" fill="${skin}" stroke="${o.snow ? "#9fc3e3" : OL}" stroke-width="3"/>` : `<circle cx="60" cy="62" r="28" fill="${skin}" stroke="${o.snow ? "#9fc3e3" : OL}" stroke-width="3"/>`}` +
     `<circle cx="46" cy="72" r="4.5" fill="#f08a8a" opacity=".5"/><circle cx="74" cy="72" r="4.5" fill="#f08a8a" opacity=".5"/>` +
     (o.snow ? `<path d="M36 76 Q60 98 84 76" fill="none" stroke="#cfe3f5" stroke-width="4" stroke-linecap="round"/><circle cx="44" cy="50" r="2" fill="#e3effa"/><circle cx="78" cy="56" r="1.6" fill="#e3effa"/>` : "");
   const golf = o.golf;
@@ -290,7 +295,7 @@ function avatar2(o) {
   const bow = o.bow ? `<path d="M72 34 L82 28 L82 40 Z M92 34 L82 28 L82 40 Z" fill="#e53935" stroke="${OL}" stroke-width="2" stroke-linejoin="round" transform="translate(-4 2)"/><circle cx="78" cy="36" r="3" fill="#c62828" stroke="${OL}" stroke-width="1.5"/>` : "";
   const item = o.item && o.item !== "none" ? A.ITEMS[o.item]() : "";
   return `<svg viewBox="0 0 120 134" xmlns="http://www.w3.org/2000/svg">${golf ? GOLF.back() : ""}${o.back || ""}${hair.b(hc)}${o.shirtSvg || SHIRT[o.shirt || "tee"](o.sc || "#2f86d6")}${o.elf ? `<path d="M30 100 Q60 112 90 100 L94 104 L84 116 L76 106 L68 118 L60 108 L52 118 L44 106 L36 116 L26 104 Z" fill="#e24b4a" stroke="${OL}" stroke-width="2.4" stroke-linejoin="round"/>` : ""}${ears}${earrings}${face}` +
-    `<g transform="${FACE_T}">${EYES2[o.eyes || "dot"]()}${BEARDS[o.beard || "none"]()}${NOSE2[o.nose || "button"]()}${MOUTHS2[o.mouth || "smile"]()}</g>${o.face || ""}` +
+    `<g transform="${FACE_T}">${o.block ? "" : EYES2[o.eyes || "dot"]()}${o.block ? "" : BEARDS[o.beard || "none"]()}${o.block ? "" : NOSE2[o.nose || "button"]()}${o.block ? "" : MOUTHS2[o.mouth || "smile"]()}</g>${o.block ? blockFace(o) : ""}${o.face || ""}` +
     `${hair.f(hc)}${elfFace}${bow}<g transform="${FACE_T}">${GLASSES[o.glasses || "none"]()}</g>${mask}${hat}${elfHat}${golf ? GOLF.front() : ""}${item}${o.front || ""}</svg>`;
 }
 
@@ -688,13 +693,55 @@ V.push(
 );
 }
 
+{
+/* Matt, Dec 15 2026: soccer, cowboy, lacrosse, tennis, painter and block world. Always add new ones at the END: guests' picks are saved by position. */
+const O = OL;
+const stripes = (a, b, n, t) => torso(a) + [33, 51, 69, 87].map(x => `<path d="M${x} 103 V133" stroke="${b}" stroke-width="8"/>`).join("") + `<path d="M48 99 Q60 108 72 99" fill="none" stroke="${t}" stroke-width="4"/><circle cx="60" cy="121" r="10" fill="${t}" stroke="${O}" stroke-width="1.8"/><text x="60" y="126" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="13" fill="#fff">${n}</text>`;
+const sball = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${O}" stroke-width="2.5"/><path d="M${x} ${y-r*.42} l${r*.4} ${r*.3} l${-r*.15} ${r*.47} h${-r*.5} l${-r*.15} ${-r*.47} z" fill="${O}"/>` + [[0,-1],[.95,-.31],[.59,.81],[-.59,.81],[-.95,-.31]].map(([a,b]) => `<path d="M${x+a*r*.42} ${y+b*r*.42} L${x+a*r*.95} ${y+b*r*.95}" stroke="${O}" stroke-width="1.6"/><circle cx="${x+a*r*.86}" cy="${y+b*r*.86}" r="${r*.17}" fill="${O}"/>`).join("");
+const lasso = `<path d="M106 134 Q112 112 102 96" fill="none" stroke="${O}" stroke-width="6.5" stroke-linecap="round"/><path d="M106 134 Q112 112 102 96" fill="none" stroke="#e0b56c" stroke-width="3.6" stroke-linecap="round"/><ellipse cx="100" cy="82" rx="17" ry="13" transform="rotate(-18 100 82)" fill="none" stroke="${O}" stroke-width="6.5"/><ellipse cx="100" cy="82" rx="17" ry="13" transform="rotate(-18 100 82)" fill="none" stroke="#e0b56c" stroke-width="3.6"/>`;
+const star = (x, y) => `<path d="M${x} ${y-8} l2.4 5 5.4 .7 -4 3.8 1 5.5 -4.8 -2.7 -4.8 2.7 1 -5.5 -4 -3.8 5.4 -.7 z" fill="#f2b632" stroke="${O}" stroke-width="1.6" stroke-linejoin="round"/>`;
+const vest = (sh, v) => torso(sh) + `<path d="M18 134 Q20 108 42 101 L52 134 Z M102 134 Q100 108 78 101 L68 134 Z" fill="${v}" stroke="${O}" stroke-width="2.5" stroke-linejoin="round"/>` + star(33, 121);
+const laxStick = c => `<path d="M100 134 L92 74" stroke="${O}" stroke-width="7.5" stroke-linecap="round"/><path d="M100 134 L92 74" stroke="${c}" stroke-width="4.5" stroke-linecap="round"/><path d="M89 76 Q72 60 78 40 Q80 28 92 28 Q106 28 107 42 Q108 60 95 76 Z" fill="rgba(255,255,255,.75)" stroke="${O}" stroke-width="6.5" stroke-linejoin="round"/><path d="M89 76 Q72 60 78 40 Q80 28 92 28 Q106 28 107 42 Q108 60 95 76 Z" fill="none" stroke="#fff" stroke-width="3"/><path d="M82 38 L101 62 M80 50 L96 70 M92 31 L104 48 M102 36 L82 60 M105 50 L89 70 M92 31 L80 46" stroke="#7d8790" stroke-width="1.4"/><circle cx="92" cy="50" r="7" fill="#ffb300" stroke="${O}" stroke-width="2"/>`;
+const laxHelmet = (c, t) => `<path d="M27 62 Q24 18 60 17 Q96 18 93 62 L86 64 L84 50 Q60 42 36 50 L34 64 Z" fill="${c}" stroke="${O}" stroke-width="2.8" stroke-linejoin="round"/><path d="M52 18 Q60 15 68 18 L67 45 Q60 44 53 45 Z" fill="${t}"/><path d="M32 44 Q60 33 88 44 L98 52 Q60 42 22 52 Z" fill="${t}" stroke="${O}" stroke-width="2.4" stroke-linejoin="round"/>` + ["M31 62 Q34 90 60 94 Q86 90 89 62", "M33 72 Q60 80 87 72", "M39 83 Q60 90 81 83", "M47 76 L49 91 M73 76 L71 91"].map(d => `<path d="${d}" fill="none" stroke="${O}" stroke-width="4.6" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#e8edf2" stroke-width="2.4" stroke-linecap="round"/>`).join("");
+const laxJersey = (c, t, n) => torso(c) + `<path d="M17 130 Q19 106 40 101 L38 122 Z M103 130 Q101 106 80 101 L82 122 Z" fill="${t}" stroke="${O}" stroke-width="2.4" stroke-linejoin="round"/>` + L("M50 99 Q60 108 70 99", 3, t) + `<text x="60" y="129" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="19" fill="#fff" stroke="${O}" stroke-width=".9">${n}</text>`;
+const laxGoggles = `<path d="M33 57 Q60 49 87 57 L86 70 Q73 75 62 67 H58 Q47 75 34 70 Z" fill="rgba(255,255,255,.2)" stroke="${O}" stroke-width="4.6" stroke-linejoin="round"/><path d="M33 57 Q60 49 87 57 L86 70 Q73 75 62 67 H58 Q47 75 34 70 Z" fill="none" stroke="#b9c2cb" stroke-width="2.2"/><path d="M35 63 Q60 56 85 63" fill="none" stroke="#b9c2cb" stroke-width="1.8"/>`;
+const tRacket = c => `<path d="M104 134 L98 104" stroke="${O}" stroke-width="8" stroke-linecap="round"/><path d="M104 134 L98 104" stroke="#f4f4f4" stroke-width="4.5" stroke-linecap="round"/><ellipse cx="94" cy="82" rx="15" ry="20" transform="rotate(-12 94 82)" fill="rgba(255,255,255,.8)" stroke="${O}" stroke-width="7"/><ellipse cx="94" cy="82" rx="15" ry="20" transform="rotate(-12 94 82)" fill="none" stroke="${c}" stroke-width="3.8"/><g transform="rotate(-12 94 82)" stroke="#8a949d" stroke-width="1.1"><path d="M86 67 V97 M91 64 V100 M97 64 V100 M102 67 V97 M81 74 H107 M80 82 H108 M81 90 H107"/></g>`;
+const tBall = `<circle cx="20" cy="119" r="10" fill="#d4e157" stroke="${O}" stroke-width="2.4"/><path d="M12 113 Q20 119 28 113 M12 125 Q20 119 28 125" fill="none" stroke="#fff" stroke-width="2"/>`;
+const tVisor = c => `<path d="M31 46 Q60 35 89 46 L90 53 Q60 43 30 53 Z" fill="${c}" stroke="${O}" stroke-width="2.5"/><path d="M36 47 Q60 38 84 47 Q96 54 98 59 Q60 46 22 59 Q24 54 36 47 Z" fill="${c}" stroke="${O}" stroke-width="2.5" stroke-linejoin="round"/>`;
+const easel = `<path d="M84 134 L92 92 M116 134 L108 92" stroke="#8d5524" stroke-width="4.5" stroke-linecap="round"/><rect x="80" y="84" width="38" height="36" fill="#fff" stroke="${O}" stroke-width="2.6"/><rect x="83" y="87" width="32" height="17" fill="#8fd3ff"/><rect x="83" y="104" width="32" height="13" fill="#e9f6ff"/><circle cx="109" cy="92" r="3.4" fill="#ffd54f"/><path d="M96 90 L88 108 H104 Z" fill="#2e7d32"/><rect x="94.500" y="108" width="3" height="4" fill="#6d4c41"/><rect x="78" y="119" width="42" height="5" rx="1.500" fill="#a0632b" stroke="${O}" stroke-width="1.8"/>`;
+const brush = `<path d="M10 132 L24 104" stroke="#c68642" stroke-width="5" stroke-linecap="round"/><path d="M23 106 L27 98" stroke="#bdbdbd" stroke-width="6"/><path d="M24 98 Q26 86 34 86 Q34 96 30 101 Z" fill="#e53935" stroke="${O}" stroke-width="1.6" stroke-linejoin="round"/>`;
+const roller = c => `<path d="M102 134 V104 H88 V90" fill="none" stroke="${O}" stroke-width="6.5" stroke-linejoin="round"/><path d="M102 134 V104 H88 V90" fill="none" stroke="#bdbdbd" stroke-width="3.4" stroke-linejoin="round"/><path d="M102 134 V116" stroke="${O}" stroke-width="10" stroke-linecap="round"/><path d="M102 134 V117" stroke="#e53935" stroke-width="6.5" stroke-linecap="round"/><rect x="72" y="72" width="42" height="19" rx="6" fill="${c}" stroke="${O}" stroke-width="2.8"/><path d="M78 91 v7 a3 3 0 0 0 6 0 v-7" fill="${c}" stroke="${O}" stroke-width="1.6"/><path d="M78 78 H106" stroke="rgba(255,255,255,.6)" stroke-width="3" stroke-linecap="round"/>`;
+const bucket = c => `<path d="M4 108 H36 L32 133 H8 Z" fill="#cfd8dc" stroke="${O}" stroke-width="2.6" stroke-linejoin="round"/><ellipse cx="20" cy="108" rx="16" ry="5" fill="${c}" stroke="${O}" stroke-width="2.4"/><path d="M8 111 v9 a3.500 3.500 0 0 0 7 0 v-6 a3 3 0 0 0 6 0 v-2" fill="${c}" stroke="${O}" stroke-width="1.5"/>`;
+const bibs = torso("#4fa3d9") + `<path d="M38 134 V111 H82 V134 Z" fill="#fff" stroke="${O}" stroke-width="2.5"/><path d="M41 112 L45 100 M79 112 L75 100" stroke="${O}" stroke-width="9"/><path d="M41 113 L45 100 M79 113 L75 100" stroke="#fff" stroke-width="5.5"/>` + [[48,119,"#ff7043"],[70,126,"#43a047"],[58,128,"#f2b632"],[72,116,"#e91e8c"]].map(([x,y,c]) => `<circle cx="${x}" cy="${y}" r="3" fill="${c}"/>`).join("");
+const scarfHat = c => `<path d="M31 52 Q30 25 60 24 Q90 25 89 52 Q60 38 31 52 Z" fill="${c}" stroke="${O}" stroke-width="2.6" stroke-linejoin="round"/>` + [[46,36],[60,31],[74,36]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="2.6" fill="#fff"/>`).join("") + `<path d="M84 34 L98 24 L96 36 L104 42 L88 42 Z" fill="${c}" stroke="${O}" stroke-width="2.2" stroke-linejoin="round"/>`;
+const blockBody = (c, d, e) => `<path d="M20 134 V102 H100 V134 Z" fill="${c}" stroke="${O}" stroke-width="3"/>` + PX(d, [[22,104,14,8],[84,104,14,8],[29,112,7,7],[84,112,7,7],[22,126,14,7],[84,126,14,7]]) + PX(e, [[52,112,16,5],[56,108,8,13]]);
+const cube = (x, y, c, d, r) => `<rect x="${x}" y="${y}" width="24" height="24" fill="${c}" stroke="${O}" stroke-width="2.4"/>` + PX(d, [[x+3,y+3,5,5],[x+16,y+15,5,5]]) + PX(r, [[x+9.500,y+1,5,22],[x+1,y+9.500,22,5]]);
+const pxTool = c => `<g transform="translate(38 45) scale(.66)">` + PX(O, [[91,83,8,52],[70,71,50,14],[66,79,12,13],[112,79,8,13]]) + PX("#a0632b", [[93,85,4,49]]) + PX(c, [[72,73,46,10],[68,81,8,9],[114,81,5,9]]) + PX("rgba(255,255,255,.55)", [[76,74,12,3]]) + `</g>`;
+const pxHair = (c, d) => PX(O, [[31,26,58,4],[30,28,4,30],[86,28,4,30]]) + PX(c, [[34,29,52,15],[34,44,7,12],[79,44,7,12],[48,44,12,5]]) + PX(d, [[40,32,8,5],[62,36,10,5],[76,30,6,6]]);
+const pxLong = (c, d) => pxHair(c, d) + PX(O, [[22,36,14,66],[84,36,14,66]]) + PX(c, [[25,39,9,60],[86,39,9,60]]) + PX(d, [[25,56,5,9],[89,74,5,9]]);
+V.push(
+ ["Soccer striker",{hair:"curlyM",hairc:"#2b1d14",skin:SK[3],eyes:"happy",mouth:"grin",shirtSvg:stripes("#fff","#212121","8","#e53935"),hatSvg:headband("#e53935"),front:sball(97,114,17)}],
+ ["Soccer midfielder",{hair:"bun",hairc:"#e8c35a",skin:SK[0],eyes:"lashes",mouth:"lipsmile",earrings:1,shirtSvg:stripes("#8e44ad","#f2b632","4","#4a1d5e"),hatSvg:headband("#f2b632"),front:sball(22,115,16)}],
+ ["Sheriff cowboy",{hair:"short",hairc:"#2b1d14",skin:SK[3],eyes:"dot",beard:"mustache",mouth:"smirk",shirtSvg:vest("#f3ead7","#5d4037")+bandana("#1565c0"),hatSvg:cowboy("#2d2a2a","#c62828"),front:lasso}],
+ ["Rodeo cowgirl",{hair:"pigtails",hairc:"#6b3e1f",skin:SK[0],eyes:"lashhappy",mouth:"lipsmile",earrings:1,shirtSvg:vest("#26a69a","#f7efe2")+bandana("#e53935"),hatSvg:cowboy("#ffffff","#26a69a"),front:lasso}],
+ ["Lacrosse player",{hair:"none",skin:SK[2],eyes:"dot",mouth:"grin",shirtSvg:laxJersey("#1565c0","#ff9800","22"),hatSvg:laxHelmet("#1565c0","#ff9800"),front:laxStick("#ff9800")}],
+ ["Lacrosse player",{hair:"ponytail",hairc:"#b5482a",skin:SK[0],eyes:"lashes",mouth:"grin",earrings:1,shirtSvg:laxJersey("#c2185b","#212121","11"),hatSvg:laxGoggles,front:laxStick("#4dd0e1")}],
+ ["Tennis pro",{hair:"short",hairc:"#e8c35a",skin:SK[2],eyes:"dot",mouth:"grin",shirtSvg:polo("#43a047"),hatSvg:headband("#fff"),front:tRacket("#1e88e5")+tBall}],
+ ["Tennis pro",{hair:"bun",hairc:"#2b1d14",skin:SK[3],eyes:"lashwink",mouth:"lipsmile",earrings:1,shirtSvg:tee("#ff7eb6"),hatSvg:tVisor("#fff"),front:tRacket("#8e44ad")+tBall}],
+ ["Painter",{hair:"short",hairc:"#9e9e9e",skin:SK[2],eyes:"happy",beard:"mustache",mouth:"smile",shirtSvg:smock,hatSvg:beret("#1e3a8a"),front:easel+brush}],
+ ["House painter",{hair:"bob",hairc:"#6b3e1f",skin:SK[1],eyes:"lashes",mouth:"grin",earrings:1,shirtSvg:bibs,hatSvg:scarfHat("#e53935"),front:roller("#ff7043")+bucket("#ff7043")}],
+ ["Block world builder",{block:1,hair:"none",skin:SK[2],shirtSvg:blockBody("#ff7a1a","#d95d05","#fff3c4"),face:pxHair("#7b3fb5","#9c62d6"),front:pxTool("#4dd0e1")+cube(5,108,"#e53935","#ff8a80","#fff")}],
+ ["Block world explorer",{block:1,hair:"none",skin:SK[0],lipc:"#d6336c",shirtSvg:blockBody("#e91e8c","#b3126a","#ffe082"),face:pxLong("#f2b632","#ffd76a"),front:pxTool("#f2b632")+cube(5,108,"#43a047","#8be08f","#fff")}],
+);
+}
+
 window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?{...o,snow:1}:team==="e"?{...o,elf:1}:{...o});}};
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121513250</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121513400</div>
 <script>
-(function(){const BUILD="121513250";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121513400";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1489,7 +1536,7 @@ function chime() {
 // Forts that build up piece by piece. viewBox 0 0 400 220. pieces drawn in order; progress p (0..1) shows first ceil(p*n)
 const FO = "#1b1b1b";
 /* ===== TV character antics ===== */
-const AROLE = ["artist","cowboy","cowboy","cool","cool","farmer","baseball","blonde","rich","football","golf","golf","rock","skier","grill","tennis","fisher","garden","hockey","wine","chef","runner","surfer","book","hunter","coffee","gamer","shopper","pilot","dog","baker","fire","photo","mechanic","singer","lumber","cheer","basketball","hiker","doctor","soccer","soccer","volley","swim","cycle","box","bowl","yoga","pickle","fan","coffee","coffee","coffee","shopper","fashion","fashion","fashion","travel","travel","beach","travel","chicken","farmer","farmer","bee","flower","flower","flower","garden","book","book","book","book","paraglide","paraglide","baseball","baseball","baseball","baseball","baseball","dino","unicorn","space","hero","hero","hero","beach","magic","hero","skate","cheer","slime","gamer","magic","singer","dino","dog","truck","treat","fan","build","mine","mine","build","goalie","soccer","soccer","soccer","moto","moto","moto"];
+const AROLE = ["artist","cowboy","cowboy","cool","cool","farmer","baseball","blonde","rich","football","golf","golf","rock","skier","grill","tennis","fisher","garden","hockey","wine","chef","runner","surfer","book","hunter","coffee","gamer","shopper","pilot","dog","baker","fire","photo","mechanic","singer","lumber","cheer","basketball","hiker","doctor","soccer","soccer","volley","swim","cycle","box","bowl","yoga","pickle","fan","coffee","coffee","coffee","shopper","fashion","fashion","fashion","travel","travel","beach","travel","chicken","farmer","farmer","bee","flower","flower","flower","garden","book","book","book","book","paraglide","paraglide","baseball","baseball","baseball","baseball","baseball","dino","unicorn","space","hero","hero","hero","beach","magic","hero","skate","cheer","slime","gamer","magic","singer","dino","dog","truck","treat","fan","build","mine","mine","build","goalie","soccer","soccer","soccer","moto","moto","moto","soccer","soccer","cowboy","cowboy","lacrosse","lacrosse","tennis","tennis","artist","artist","build","build"];
 const ACT = { busy: new Map(), layer: null, timer: null, obs: null, talk: {until: 0, g: 0}, gid: 0 };
 const asleep = ms => new Promise(r => setTimeout(r, ms));
 const arnd = (a, b) => a + Math.random() * (b - a);
@@ -1687,6 +1734,7 @@ const AROLEACT = {
   async lumber(a) { const t = afx("🌲", a.cx() + 70, a.y - 30, "big", 6000); await a.say("TIMBER! 🪓", 2400); await asleep(1800); t.classList.add("fall1"); await asleep(1500); await a.hop(2); },
   async cheer(a) { await a.to(a.x, a.y - 60, 600, "hop"); a.say(a.p.team === "s" ? "Give me an S! ❄️" : "Give me an E! 🎄", 2600); await a.hop(3); await a.wiggle(3000); a.say(a.p.team === "s" ? "GO SNOWMEN!" : "GO ELVES!", 2600); await a.hop(2); },
   async hockey(a) { const b = teamBox(a.p.team === "s" ? "e" : "s"); await a.say("Slap shot! 🏒", 2000); await afly("⚫", a.cx(), a.y + a.h * .7, b ? b.left + 30 : innerWidth / 2, b ? b.bottom - 30 : innerHeight / 2, 1100, 20, 22, false); afx("🚨", b ? b.left + 30 : innerWidth / 2, b ? b.bottom - 90 : 100, "pop", 2000); await a.say("GOAL!", 2200); await a.hop(2); },
+  async lacrosse(a) { await a.say("Cradle, cradle... shoot! 🥍", 2200); await a.wiggle(700); for (let i = 0; i < 3; i++) { await afly("🥎", a.cx() + 20, a.y + 10, a.cx() + arnd(-260, 260), Math.max(10, a.y - arnd(120, 260)), 900, 90, 28); await asleep(250); } a.say("Top corner! 🥅", 2000); await a.hop(3); },
   async tennis(a) { const o = [...P].filter(p => p.team !== a.p.team && !ACT.busy.has(p.id)); const t = o.length ? spotOf(apick(o).id) : null; await a.say("Ace! 🎾", 2000); if (t) { const r = aR(t); await afly("🎾", a.cx(), a.y, r.left + r.width / 2, r.top, 1400, 160, 26); afx("😵", r.left + r.width / 2, r.top - 20, "pop", 1600); } },
   async hunter(a) { a.say("Shhh... 🦌", 2600); await asleep(2500); afx("🦌", arnd(innerWidth * .3, innerWidth * .7), innerHeight - 120, "run1", 3000); await a.say("He got away!", 2200); },
   async skate(a) { await rideAcross(a, "⛸️", innerHeight - a.h * 1.4, "Look at me skate!"); },
@@ -2072,8 +2120,8 @@ let rvFor = "", rvStage = "";
 let resetPid = "";
 let pvObj = null, pickSel = null, welcomed = false;
 /* Shown first when guests pick a character. Display order only: players save the character's number, so never reorder V itself.
-   Fisherman, astronaut, superhero, pitcher, paraglider, veggie farmer, tourist, coffee lover, firefighter */
-const AV_FIRST = [16, 82, 84, 75, 73, 63, 58, 25, 31];
+   Fisherman, astronaut, superhero, pitcher, paraglider, veggie farmer, tourist, coffee lover, firefighter. Then the 12 added Dec 15 (soccer, cowboy, lacrosse, tennis, painter, block world) */
+const AV_FIRST = [16, 82, 84, 75, 73, 63, 58, 25, 31, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122];
 const avOrder = () => [...AV_FIRST, ...Array.from({length: AV.n}, (_, i) => i).filter(i => !AV_FIRST.includes(i))];
 const takenAv = (meId, kidK) => { const t = new Set(); P.forEach(p => { if (p.id !== meId && Number.isInteger(p.av)) t.add(p.av); }); Object.entries(S.kids || {}).forEach(([k, v]) => { if (k !== kidK && Number.isInteger(v)) t.add(v); }); return t; };
 const onboarding = p => !!p && (!p.sn || p.av == null || !p.rv);
@@ -2268,7 +2316,7 @@ function renderPlay() {
 let playHtml = "", playNode = null;
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 86: text everyone button</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 87: 12 new characters</p>
   <div class="host">
     <div class="card"><h2>Quiz rounds</h2><div class="rstat" id="hstat"></div>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next round now</button>

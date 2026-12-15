@@ -692,9 +692,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121511400</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121511501</div>
 <script>
-(function(){const BUILD="121511500";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121511501";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1565,11 +1565,11 @@ class Actor {
 }
 const SBALL = `<i class="sball"></i>`;
 const CANE = `<svg viewBox="0 0 24 40" style="width:.6em;height:1em;display:block;overflow:visible"><path d="M8 38 V12 A6 6 0 0 1 20 12 V15" fill="none" stroke="#7a0f0f" stroke-width="7" stroke-linecap="round"/><path d="M8 38 V12 A6 6 0 0 1 20 12 V15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M8 38 V12 A6 6 0 0 1 20 12 V15" fill="none" stroke="#e53935" stroke-width="5" stroke-linecap="butt" stroke-dasharray="3 3"/></svg>`;
-const TOSS = () => { const r = Math.random(); return r < .75 ? "⚪" : r < .9 ? "CANE" : "🎁"; };
+const TOSS = () => { const r = Math.random(); return r < .75 ? "⚪" : r < .9 ? "CANE" : "GIFT"; };
 function afx(txt, x, y, cls = "", ms = 1800) { const e = document.createElement("div"); e.className = "afx " + cls; if (txt === "⚪") e.innerHTML = SBALL; else e.textContent = txt; e.style.left = x + "px"; e.style.top = y + "px"; actLayer().appendChild(e); setTimeout(() => e.remove(), ms); return e; }
 async function afly(txt, x1, y1, x2, y2, ms, arc = 120, size = 40, spin = true) {
   ms = Math.round(ms * 1.4);
-  const e = document.createElement("div"); e.className = "afx fly"; if (txt === "⚪") { e.innerHTML = SBALL; size = Math.max(size, innerHeight * 0.036); } else if (txt === "CANE") { e.innerHTML = CANE; size = Math.max(size, innerHeight * 0.04); } else { e.textContent = txt; if (txt === "🍬" || txt === "🎁" || txt === "🍭") size = Math.max(size, innerHeight * 0.036); } e.style.fontSize = size + "px"; actLayer().appendChild(e);
+  const e = document.createElement("div"); e.className = "afx fly"; if (txt === "⚪") { e.innerHTML = SBALL; size = Math.max(size, innerHeight * 0.036); } else if (txt === "CANE") { e.innerHTML = CANE; size = Math.max(size, innerHeight * 0.095); e.style.margin = `${-size / 2}px 0 0 ${-size * .3}px`; } else if (txt === "GIFT") { e.textContent = "🎁"; size = Math.max(size, innerHeight * 0.085); e.style.margin = `${-size / 2}px 0 0 ${-size / 2}px`; } else { e.textContent = txt; if (txt === "🍬" || txt === "🎁" || txt === "🍭") size = Math.max(size, innerHeight * 0.036); } e.style.fontSize = size + "px"; actLayer().appendChild(e);
   const mx = (x1 + x2) / 2, my = Math.min(y1, y2) - arc;
   await e.animate([{transform: `translate(${x1}px,${y1}px) rotate(0)`}, {transform: `translate(${mx}px,${my}px) rotate(${spin ? 360 : 0}deg)`}, {transform: `translate(${x2}px,${y2}px) rotate(${spin ? 720 : 0}deg)`}], {duration: ms, easing: "linear"}).finished.catch(() => {});
   e.remove();
@@ -1860,7 +1860,7 @@ Object.assign(APAIR, {
 });
 
 /* ---- all-hands snowball fights ---- */
-ACT.nextFight = Date.now() + arnd(2.5, 4) * 60000; ACT.fight = false; ACT.lastFight = "";
+ACT.nextFight = Date.now() + arnd(5, 10) * 60000; ACT.fight = false; ACT.lastFight = "";
 function bigBanner(title, sub) { const b = document.createElement("div"); b.className = "fbanner"; b.innerHTML = `<b>${title}</b><span>${sub}</span>`; actLayer().appendChild(b); setTimeout(() => b.remove(), 3600); }
 function hitOn(t) { afx("💥", t.cx(), t.cy(), "pop", 700); afx("❄️", t.cx() + arnd(-20, 20), t.cy(), "float", 900); t.pose("shake"); setTimeout(() => t.pose("shake", false), 450); if (Math.random() < .25) afx("💫", t.cx(), t.y, "pop", 1200); }
 function throwAt(a, t, opt = {}) { const ball = opt.ball || TOSS(); a.face(t.cx() >= a.cx() ? 1 : -1); a.pose("throw", false); void a.el.offsetWidth; a.pose("throw"); setTimeout(() => a.pose("throw", false), 600);
@@ -1939,7 +1939,7 @@ async function snowballFight(force) {
     await fightEnd(S1, S2);
   } catch (e) { console.warn("fight", e); end = Date.now(); }
   await Promise.all(fighters.map((a, i) => asleep(i * 150).then(() => a.home())));
-  ACT.nextFight = Date.now() + arnd(3, 5) * 60000; ACT.fight = false;
+  ACT.nextFight = Date.now() + arnd(5, 10) * 60000; ACT.fight = false;
 }
 window.__act = {get ACT() { return ACT; }, snowballFight, FIGHTS: STYLES, Actor, ASOLO, AROLEACT, APAIR, get P() { return P; }};
 function startActors() {

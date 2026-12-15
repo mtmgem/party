@@ -693,9 +693,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121413729</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121413734</div>
 <script>
-(function(){const BUILD="121413729";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121413734";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -866,7 +866,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-6%)}}
 @keyframes dance{0%{transform:rotate(-14deg) translateY(0)}100%{transform:rotate(14deg) translateY(-12%)}}
 @keyframes shk{from{transform:translateX(-4%) rotate(-4deg)}to{transform:translateX(4%) rotate(4deg)}}
-#actors .bubble{position:absolute;transform:none;transform-origin:var(--tx,50%) 100%;max-width:min(46vw,900px);text-align:center;background:#fff;color:#1b1b1b;font:800 clamp(17px,2.6vh,42px) Fredoka,system-ui,sans-serif;padding:.5em .8em;border-radius:16px;border:3px solid #1b1b1b;white-space:normal;animation:bpop .25s cubic-bezier(.2,1.6,.4,1);z-index:5}
+#actors .bubble{position:absolute;transform:none;transform-origin:var(--tx,50%) 100%;max-width:min(46vw,900px);text-align:center;background:#fff;color:#1b1b1b;font:800 clamp(20px,3.3vh,54px) Fredoka,system-ui,sans-serif;padding:.55em .9em;border-radius:18px;border:4px solid #1b1b1b;white-space:normal;animation:bpop .25s cubic-bezier(.2,1.6,.4,1);z-index:5}
 #actors .bubble:after{content:"";position:absolute;left:var(--tx,50%);bottom:-11px;margin-left:-8px;border:8px solid transparent;border-top-color:#1b1b1b;border-bottom:0}
 #actors .bubble.mad{background:#ffebee;color:#b71c1c;border-color:#b71c1c}
 #actors .bubble.plain{background:none;border:0;font-size:clamp(24px,4vh,60px)}#actors .bubble.plain:after{display:none}#actors .bubble.below{transform-origin:var(--tx,50%) 0}#actors .bubble.below:after{bottom:auto;top:-11px;border-top-color:transparent;border-bottom:8px solid #1b1b1b;border-top:0}
@@ -1422,7 +1422,7 @@ function hideBusy() { document.querySelectorAll(".tv .pl [data-pid] .av").forEac
 const aR = el => el.getBoundingClientRect();
 function teamBox(t) { const el = document.querySelector(`.tv .team.${t}`); return el ? aR(el) : null; }
 
-const ACT_K = 1.6;
+const ACT_K = 1.9;
 class Actor {
   constructor(p) {
     this.p = p; this.id = p.id;

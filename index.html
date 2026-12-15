@@ -693,9 +693,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121413699</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121413709</div>
 <script>
-(function(){const BUILD="121413699";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121413709";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -721,6 +721,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 .teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
 .team{border-radius:18px;padding:16px;border:3px solid var(--r2)}
 .fairnote{position:fixed;left:50%;bottom:.5vh;transform:translateX(-50%);z-index:2;color:#cfd8dc;opacity:.85;font:600 clamp(12px,1.75vh,28px) Fredoka,system-ui,sans-serif;white-space:nowrap;pointer-events:none;text-shadow:0 1px 3px #000}
+.cnt .mini,.tv .cnt .mini{height:1.6em!important;width:1.03em!important;display:inline-block!important;vertical-align:-.4em;margin-right:.2em;flex:none}
 .tscene{display:none}.tv .team{position:relative;overflow:hidden}.tv .tscene{display:block;position:absolute;inset:0;opacity:.32;pointer-events:none;z-index:0}.tv .tscene svg{width:100%;height:100%;display:block}.tv .team.s .tscene{opacity:.5}.tv .team>*:not(.tscene){position:relative;z-index:1}
 .team.s{background:var(--sl);color:#0c447c}.team.e{background:var(--el);color:#27500a}
 .th{display:flex;align-items:center;gap:12px}
@@ -1220,6 +1221,7 @@ const LOGO = t => {
     <text x="110" y="309" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="${t==="s"?40:50}" fill="#fff" stroke="${O}" stroke-width="5" paint-order="stroke" letter-spacing="2">${TEAM[t].toUpperCase()}</text>
   </svg>`;
 };
+const MINI = t => LOGO(t).replace(/viewBox="-24 0 268 332"/, 'viewBox="20 0 180 280"').replace(/<path d="M-20 264[^>]*\/>/, "").replace(/<text[\s\S]*?<\/text>/, "").replace('class="logo"', 'class="mini"');
 const icon = (t,sz) => (t==="s"?SNOW:ELF).replace(/SZ/g, sz);
 
 const CO = "#1b1b1b";
@@ -1914,12 +1916,12 @@ function tvBox(qi, k) {
     const c = t => here.filter(a => (P.find(p => p.id === a.pid)||{}).team === t).length, n = t => P.filter(p => p.team === t).length;
     return `<div class="qbox"><div class="tag">★ ${label}</div><div class="q">${esc(item.q)}</div>
       ${many ? `<div class="whoask">Answer on your phone 📱</div>` : `<div class="ch">${item.c.map((x,i) => `<div style="${cs(i,item)}">${esc(x)}</div>`).join("")}</div>`}
-      <div class="cnt"><span>⛄ ${c("s")} of ${n("s")} answered</span><span>🧝 ${c("e")} of ${n("e")} answered</span></div></div>`;
+      <div class="cnt"><span>${MINI("s")} ${c("s")} of ${n("s")} answered</span><span>${MINI("e")} ${c("e")} of ${n("e")} answered</span></div></div>`;
   }
   const right = list.map(id => P.find(p => p.id === id)).filter(Boolean), v = S.won || qpts();
   return `<div class="qbox"><div class="tag">★ ${label} · Answer</div><div class="q">${esc(item.q)}</div>
     ${many ? `<div class="whoans">It's <b>${esc(item.c[item.a])}</b>! 🎉</div>` : `<div class="ch">${item.c.map((x,i) => `<div class="${i===item.a?"yes":"no"}" style="${cs(i,item)}">${esc(x)}</div>`).join("")}</div>`}
-    <div class="cnt"><span>⛄ +${right.filter(p=>p.team==="s").length*tpts("s")}</span><span>🧝 +${right.filter(p=>p.team==="e").length*tpts("e")}</span><span class="got">Got it: ${right.map(p => esc(dn(p))).join(", ") || "nobody"}</span></div></div>`;
+    <div class="cnt"><span>${MINI("s")} +${right.filter(p=>p.team==="s").length*tpts("s")}</span><span>${MINI("e")} +${right.filter(p=>p.team==="e").length*tpts("e")}</span><span class="got">Got it: ${right.map(p => esc(dn(p))).join(", ") || "nobody"}</span></div></div>`;
 }
 function tvStage() {
   if (S.phase !== "win" && S.phase !== "idle" && Q[S.q] && q2ok())
@@ -1934,12 +1936,12 @@ function tvStage() {
     const n = t => P.filter(p => p.team === t).length;
     return `<div class="stage"><span class="tmr big"></span><div class="tag">★ ${num}</div><div class="q">${esc(item.q)}</div>
       <div class="ch${item.c.length > 4 ? " many" : ""}">${item.c.map((x,i) => `<div style="${cs(i,item)}">${esc(x)}</div>`).join("")}</div>
-      <div class="cnt"><span>⛄ Snowmen: ${c("s")} of ${n("s")} answered</span><span>🧝 Elves: ${c("e")} of ${n("e")} answered</span></div></div>`;
+      <div class="cnt"><span>${MINI("s")} Snowmen: ${c("s")} of ${n("s")} answered</span><span>${MINI("e")} Elves: ${c("e")} of ${n("e")} answered</span></div></div>`;
   }
   const right = (S.res||[]).map(id => P.find(p => p.id === id)).filter(Boolean);
   return `<div class="stage"><div class="tag">★ ${num} · Answer</div><div class="q">${esc(item.q)}</div>
     <div class="ch${item.c.length > 4 ? " many" : ""}">${item.c.map((x,i) => `<div class="${i===item.a?"yes":"no"}" style="${cs(i,item)}">${esc(x)}</div>`).join("")}</div>
-    <div class="cnt rv"><span>⛄ +${right.filter(p=>p.team==="s").length*tpts("s")} Snowmen</span><span>🧝 +${right.filter(p=>p.team==="e").length*tpts("e")} Elves</span><span class="got">Got it: ${right.map(p => esc(dn(p))).join(", ") || "nobody"}</span></div><div class="nxt"></div></div>`;
+    <div class="cnt rv"><span>${MINI("s")} +${right.filter(p=>p.team==="s").length*tpts("s")} Snowmen</span><span>${MINI("e")} +${right.filter(p=>p.team==="e").length*tpts("e")} Elves</span><span class="got">Got it: ${right.map(p => esc(dn(p))).join(", ") || "nobody"}</span></div><div class="nxt"></div></div>`;
 }
 
 function fitTV() {

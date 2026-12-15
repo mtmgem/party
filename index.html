@@ -289,8 +289,7 @@ function avatar2(o) {
   const mask = o.hat === "football" ? `<g transform="${HAT_T}">${HATS.footballMask()}</g>` : "";
   const bow = o.bow ? `<path d="M72 34 L82 28 L82 40 Z M92 34 L82 28 L82 40 Z" fill="#e53935" stroke="${OL}" stroke-width="2" stroke-linejoin="round" transform="translate(-4 2)"/><circle cx="78" cy="36" r="3" fill="#c62828" stroke="${OL}" stroke-width="1.5"/>` : "";
   const item = o.item && o.item !== "none" ? A.ITEMS[o.item]() : "";
-  return `<svg viewBox="0 0 120 134" xmlns="http://www.w3.org/2000/svg">${golf ? GOLF.back() : ""}${o.back || ""}${hair.b(hc)}${o.shirtSvg || SHIRT[o.shirt || "tee"](o.sc || "#2f86d6")}${o.elf ? `<path d="M34 98 Q60 109 86 98 L90 104 L60 112 L30 104 Z" fill="#2e7d32" stroke="${OL}" stroke-width="2.2" stroke-linejoin="round"/>` +
-    [[34,104,"#e24b4a"],[45,107,"#2e7d32"],[56,109,"#e24b4a"],[64,109,"#2e7d32"],[75,107,"#e24b4a"],[86,104,"#2e7d32"]].map(([x,y,c]) => `<path d="M${x-6} ${y-3} L${x+6} ${y-3} L${x} ${y+9} Z" fill="${c}" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/><circle cx="${x}" cy="${y+10}" r="2.4" fill="#f2b632" stroke="${OL}" stroke-width="1"/>`).join("") : ""}${ears}${earrings}${face}` +
+  return `<svg viewBox="0 0 120 134" xmlns="http://www.w3.org/2000/svg">${golf ? GOLF.back() : ""}${o.back || ""}${hair.b(hc)}${o.shirtSvg || SHIRT[o.shirt || "tee"](o.sc || "#2f86d6")}${o.elf ? `<path d="M30 100 Q60 112 90 100 L94 104 L84 116 L76 106 L68 118 L60 108 L52 118 L44 106 L36 116 L26 104 Z" fill="#e24b4a" stroke="${OL}" stroke-width="2.4" stroke-linejoin="round"/>` : ""}${ears}${earrings}${face}` +
     `<g transform="${FACE_T}">${EYES2[o.eyes || "dot"]()}${BEARDS[o.beard || "none"]()}${NOSE2[o.nose || "button"]()}${MOUTHS2[o.mouth || "smile"]()}</g>${o.face || ""}` +
     `${hair.f(hc)}${elfFace}${bow}<g transform="${FACE_T}">${GLASSES[o.glasses || "none"]()}</g>${mask}${hat}${elfHat}${golf ? GOLF.front() : ""}${item}${o.front || ""}</svg>`;
 }
@@ -693,9 +692,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121413739</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121413754</div>
 <script>
-(function(){const BUILD="121413739";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121413754";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -828,7 +827,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 .cdown .cdn.pop{animation:cdpop .95s ease-out forwards}
 @keyframes cdpop{0%{transform:scale(3);opacity:0}25%{transform:scale(1);opacity:1}80%{transform:scale(.9);opacity:1}100%{transform:scale(.6);opacity:0}}
 @keyframes cdpulse{from{transform:scale(1)}to{transform:scale(1.05)}}
-.pl b.snm{font-size:clamp(12px,1.05vw,2.8vh)!important;white-space:nowrap;max-width:100%;overflow:hidden;margin:.3vh 0 .2vh}
+.pl b.snm{font-size:clamp(14px,1.22vw,3.7vh)!important;white-space:nowrap;max-width:118%;overflow:visible;letter-spacing:-.02em;margin:.3vh 0 .2vh}
 #actors{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
 #actors .actor{position:absolute;left:0;top:0;will-change:transform;z-index:2}#actors .actor .ain{position:absolute;inset:0;transform-origin:50% 100%}#actors .afx.mount{z-index:1}#actors .actor.riding .abody{animation:gallop .3s ease-in-out infinite alternate}@keyframes gallop{from{transform:translateY(0)}to{transform:translateY(-8%)}}
 #actors .actor .abody{line-height:0;position:relative;z-index:2;transform-origin:50% 100%}
@@ -842,7 +841,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 #actors .actor.climb .abody{animation:climbB .4s ease-in-out infinite alternate}
 #actors .actor.dance .abody{animation:dance .45s ease-in-out infinite alternate}
 #actors .actor.shake .abody{animation:shk .12s linear infinite alternate}
-#actors .actor.lay .abody{transform:rotate(-80deg) translate(-20%,30%)}#actors .actor.lay .alegs{opacity:0}
+#actors .actor.lay .abody{transform:rotate(-80deg) translate(-20%,22%)}#actors .actor.lay .alegs{opacity:0}
 #actors .actor.riding .alegs{opacity:0}
 #actors .actor .aarms{position:absolute;left:-22%;width:144%;top:58%;height:62%;overflow:visible;z-index:3;display:none}
 #actors .actor.armed .aarms{display:block}#actors .actor.lay .aarms{display:none}
@@ -1441,17 +1440,23 @@ class Actor {
     const ain = el.querySelector(".ain"); if (ain) ain.animate([{transform: `scale(${1 / ACT_K})`}, {transform: "scale(1)"}], {duration: 450, easing: "cubic-bezier(.2,1.4,.4,1)"});
     ACT.busy.set(this.id, this); hideBusy();
   }
-  place() { this.el.style.transform = `translate(${this.x}px,${this.y}px) scaleX(${this.flip})`; }
-  pose(c, on = true) { this.el.classList.toggle(c, on); }
+  cx_(x) { return Math.max(this.w * .24, Math.min(innerWidth - this.w * 1.24, x)); }
+  cy_(y) { return Math.max(4, Math.min(innerHeight - this.h * 1.3, y)); }
+  place() { this.x = this.cx_(this.x); this.y = this.cy_(this.y); this.el.style.transform = `translate(${this.x}px,${this.y}px) scaleX(${this.flip})`; }
+  pose(c, on = true) { this.el.classList.toggle(c, on); if (on && (c === "lay" || c === "hidepeek")) { clearInterval(this.kin); this.keepIn(); this.kin = setInterval(() => { if (!this.el.isConnected || !this.el.classList.contains(c)) clearInterval(this.kin); else this.keepIn(); }, 60); } }
+  keepIn() { const b = this.el.querySelector(".abody"); if (!b || !this.el.isConnected) return; const r = b.getBoundingClientRect(), m = 6;
+    const dx = Math.max(0, m - r.left) - Math.max(0, r.right - (innerWidth - m)), dy = Math.max(0, m - r.top) - Math.max(0, r.bottom - (innerHeight - m));
+    if (dx || dy) { this.el.getAnimations().forEach(an => { if (an.playState === "finished") an.cancel(); }); this.x += dx; this.y += dy; this.el.style.transform = `translate(${this.x}px,${this.y}px) scaleX(${this.flip})`; } }
   async to(x, y, ms, mode = "walk") {
+    x = this.cx_(x); y = this.cy_(y);
     if (x !== this.x) this.flip = x < this.x ? -1 : 1;
     const from = `translate(${this.x}px,${this.y}px) scaleX(${this.flip})`, too = `translate(${x}px,${y}px) scaleX(${this.flip})`;
     this.pose("walk", mode === "walk" || mode === "run"); this.pose("run", mode === "run"); this.pose("climb", mode === "climb");
-    const kf = mode === "hop" ? [{transform: from}, {transform: `translate(${(this.x + x) / 2}px,${Math.min(this.y, y) - 70}px) scaleX(${this.flip})`}, {transform: too}] : [{transform: from}, {transform: too}];
+    const kf = mode === "hop" ? [{transform: from}, {transform: `translate(${(this.x + x) / 2}px,${Math.max(4, Math.min(this.y, y) - 70)}px) scaleX(${this.flip})`}, {transform: too}] : [{transform: from}, {transform: too}];
     await this.el.animate(kf, {duration: ms, easing: mode === "hop" ? "ease-in-out" : "linear", fill: "forwards"}).finished.catch(() => {});
     this.x = x; this.y = y; this.place(); this.pose("walk", false); this.pose("run", false); this.pose("climb", false);
   }
-  async hop(n = 2) { for (let i = 0; i < n; i++) await this.el.animate([{transform: `translate(${this.x}px,${this.y}px) scaleX(${this.flip})`}, {transform: `translate(${this.x}px,${this.y - 34}px) scaleX(${this.flip})`}, {transform: `translate(${this.x}px,${this.y}px) scaleX(${this.flip})`}], {duration: 420, easing: "ease-in-out"}).finished.catch(() => {}); }
+  async hop(n = 2) { for (let i = 0; i < n; i++) await this.el.animate([{transform: `translate(${this.x}px,${this.y}px) scaleX(${this.flip})`}, {transform: `translate(${this.x}px,${Math.max(0, this.y - 34)}px) scaleX(${this.flip})`}, {transform: `translate(${this.x}px,${this.y}px) scaleX(${this.flip})`}], {duration: 420, easing: "ease-in-out"}).finished.catch(() => {}); }
   async wiggle(ms) { this.pose("dance"); await asleep(ms); this.pose("dance", false); }
   say(t, ms = 2200, kind = "") {
     ms = Math.max(ms, 2600 + String(t).length * 95);
@@ -1723,13 +1728,13 @@ Object.assign(ASOLO, {
 Object.assign(APAIR, {
   async carol(a, b) { const mx = (a.x + b.x) / 2; await Promise.all([a.to(mx - a.w * .6, a.y - 50, 1800, "hop"), b.to(mx + a.w * .6, b.y - 50, 1800, "hop")]); for (let i = 0; i < 6; i++) { afx(apick(["🎵", "🎶"]), mx + arnd(-40, 80), a.y - 10, "float", 2000); await asleep(400); } await a.say("🎶 Deck the halls with boughs of holly! 🎶", 3600); await Promise.all([a.wiggle(2500), b.wiggle(2500)]); },
   async scoreboast(a, b) { const sb = document.querySelector(`.tv .team.${b.p.team} .sc b`); await Promise.all([a.to(a.x, a.y - 50, 600, "hop"), b.to(b.x, b.y - 50, 600, "hop")]); await b.say("Have you seen our score? 😏", 3000); await asleep(1800); await a.say("Game's not over yet!", 2800); await asleep(1500); },
-  async hideseek(a, b) { const bx = teamBox(b.p.team); if (!bx) return; await b.to(b.p.team === "s" ? bx.left - b.w * .5 : bx.right - b.w * .5, bx.bottom - b.h, 2500, "run"); b.pose("hidepeek"); await a.say("Ready or not, here I come!", 2800); await a.to(b.x + (b.p.team === "s" ? b.w : -a.w), b.y, 3500); b.pose("hidepeek", false); await a.say("Found you!", 2400); await Promise.all([a.hop(1), b.hop(1)]); },
+  async hideseek(a, b) { const bx = teamBox(b.p.team); if (!bx) return; await b.to(b.p.team === "s" ? bx.left - b.w * .2 : bx.right - b.w * .8, bx.bottom - b.h, 2500, "run"); b.pose("hidepeek"); await a.say("Ready or not, here I come!", 2800); await a.to(b.x + (b.p.team === "s" ? b.w : -a.w), b.y, 3500); b.pose("hidepeek", false); await a.say("Found you!", 2400); await Promise.all([a.hop(1), b.hop(1)]); },
   async catchball(a, b) { await a.say("Think fast!", 2200); for (let i = 0; i < 3; i++) { await afly(a.p.team === "s" ? "⚪" : "🎾", a.cx(), a.y, b.cx(), b.y, 900, 140, 26); await afly(a.p.team === "s" ? "⚪" : "🎾", b.cx(), b.y, a.cx(), a.y, 900, 140, 26); } },
 });
 Object.assign(ASOLO, {});
 
 Object.assign(ASOLO, {
-  async pushups(a) { const y = innerHeight - a.h * 1.2; await a.to(a.x, y, 900, "hop"); a.pose("lay"); for (let i = 1; i <= 4; i++) { await a.el.animate([{transform: `translate(${a.x}px,${y}px)`}, {transform: `translate(${a.x}px,${y - 14}px)`}, {transform: `translate(${a.x}px,${y}px)`}], {duration: 600}).finished.catch(() => {}); afx(String(i), a.cx(), y - 20, "float", 900); } a.pose("lay", false); await a.say("Gotta stay in shape for the next question! 💪", 3200); },
+  async pushups(a) { await a.to(a.x, innerHeight - a.h * 1.2, 900, "hop"); a.pose("lay"); await asleep(60); const y = a.y; for (let i = 1; i <= 4; i++) { await a.el.animate([{transform: `translate(${a.x}px,${y}px)`}, {transform: `translate(${a.x}px,${y - 14}px)`}, {transform: `translate(${a.x}px,${y}px)`}], {duration: 600}).finished.catch(() => {}); afx(String(i), a.cx(), y - 20, "float", 900); } a.pose("lay", false); await a.say("Gotta stay in shape for the next question! 💪", 3200); },
   async yoga(a) { await a.to(a.x, a.y - 40, 500, "hop"); afx("🧘", a.cx() + 40, a.y + 20, "", 4500); a.pose("stretch"); await a.say("Finding my inner peace... ommm", 3200); a.pose("stretch", false); },
   async karate(a) { await a.to(a.x, a.y - 40, 500, "hop"); for (let i = 0; i < 3; i++) { await a.hop(1); afx("💥", a.cx() + 40, a.y + 20, "pop", 600); } await a.say("Hi-YAH! 🥋", 2600); },
   async magic(a) { const h = afx("🎩", a.cx() + 45, a.y + 30, "", 6000); await a.say("Abracadabra! ✨", 2600); await asleep(1200); afx("🐇", a.cx() + 45, a.y, "pop", 3500); afx("✨", a.cx() + 45, a.y - 20, "float", 1500); await a.say("Ta-da!", 2200); },

@@ -740,9 +740,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515351</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515352</div>
 <script>
-(function(){const BUILD="121515351";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515352";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -2082,7 +2082,7 @@ function tvBox(qi, k) {
   const right = list.map(id => P.find(p => p.id === id)).filter(Boolean), v = S.won || qpts();
   return `<div class="qbox"><div class="tag">★ ${label} · Answer</div>${item.multi ? `<div class="qtop">${esc(item.top)}</div>` : qh}
     ${item.multi ? `<div class="whoans">${esc(item.opt)}: <b>${esc(listNm(item.pids.map(nmOf)))}</b>! 🎉</div>${pickedList(item, qi)}` : many ? `<div class="whoans">It's <b>${esc(item.c[item.a])}</b>! 🎉</div>` : `<div class="ch">${item.c.map((x,i) => `<div class="${i===item.a?"yes":"no"}" style="${cs(i,item)}">${esc(x)}</div>`).join("")}</div>`}
-    <div class="cnt"><span>${MINI("s")} +${ptsIn(qi, right, "s")}</span><span>${MINI("e")} +${ptsIn(qi, right, "e")}</span><span class="got">Got it: ${right.slice().sort((a,b) => hitOf(qi, b.id) - hitOf(qi, a.id)).map(p => esc(dn(p)) + (item.multi && hitOf(qi, p.id) > 1 ? ` (${hitOf(qi, p.id)})` : "")).join(", ") || "nobody"}</span></div></div>`;
+    <div class="cnt"><span>${MINI("s")} +${ptsIn(qi, right, "s")}</span><span>${MINI("e")} +${ptsIn(qi, right, "e")}</span><span class="got">Correct: ${right.slice().sort((a,b) => hitOf(qi, b.id) - hitOf(qi, a.id)).map(p => esc(dn(p)) + (item.multi && hitOf(qi, p.id) > 1 ? ` (${hitOf(qi, p.id)})` : "")).join(", ") || "nobody"}</span></div></div>`;
 }
 function tvStage() {
   if (lrOn()) { if (S.lr.done) document.querySelectorAll(".nqflash").forEach(e => e.remove()); return lrTV(); }
@@ -2103,7 +2103,7 @@ function tvStage() {
   const right = (S.res||[]).map(id => P.find(p => p.id === id)).filter(Boolean);
   return `<div class="stage"><div class="tag">★ ${num} · Answer</div><div class="q">${esc(item.q)}</div>
     <div class="ch${item.c.length > 4 ? " many" : ""}">${item.c.map((x,i) => `<div class="${i===item.a?"yes":"no"}" style="${cs(i,item)}">${esc(x)}</div>`).join("")}</div>
-    <div class="cnt rv"><span>${MINI("s")} +${right.filter(p=>p.team==="s").length*tpts("s")} Snowmen</span><span>${MINI("e")} +${right.filter(p=>p.team==="e").length*tpts("e")} Elves</span><span class="got">Got it: ${right.map(p => esc(dn(p))).join(", ") || "nobody"}</span></div><div class="nxt"></div></div>`;
+    <div class="cnt rv"><span>${MINI("s")} +${right.filter(p=>p.team==="s").length*tpts("s")} Snowmen</span><span>${MINI("e")} +${right.filter(p=>p.team==="e").length*tpts("e")} Elves</span><span class="got">Correct: ${right.map(p => esc(dn(p))).join(", ") || "nobody"}</span></div><div class="nxt"></div></div>`;
 }
 
 function fitTV() {

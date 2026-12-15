@@ -740,9 +740,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515350</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515351</div>
 <script>
-(function(){const BUILD="121515350";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515351";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1459,7 +1459,7 @@ const partyDay = () => Date.now() >= new Date(2026, 11, 25).getTime();
 let xfLink = false;
 const unlocked = p => xfLink || (partyDay() && (!!p.arr || (!S.practice && ["question", "reveal", "win"].includes(S.phase))));
 const formedIn = p => I.some(x => x.pid === p.id);
-const xfText = p => `Welcome to the party, ${p.name}! ❄️ Your transformation awaits. Tap here: ${xfLinkFor(p.id)}`;
+const xfText = p => `Welcome to the party, ${p.name}! 🎄 Your transformation awaits. Tap here: ${xfLinkFor(p.id)}`;
 const phGet = () => { try { return JSON.parse(localStorage.getItem("svPh") || "{}") || {}; } catch(e) { return {}; } };
 const smsFor = p => `sms:${phGet()[p.id] || ""}${/Android/i.test(navigator.userAgent) ? "?" : "&"}body=${encodeURIComponent(xfText(p))}`;
 
@@ -2347,10 +2347,11 @@ function renderPlay() {
 let playHtml = "", playNode = null;
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 98: Left early handles the lightning round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 99: Move phone numbers between devices</p>
   <div class="host">
     <details class="card" id="arrc" open><summary><h2 style="display:inline">🚪 Guest arrivals</h2> <span id="arrn"></span></summary>
-      <p class="info" style="margin:8px 0 10px">When someone walks in wearing their beads, tap <b>Arrived</b>. It opens a text with their link already written. Hit send, they tap it, and their character transforms. Add their number once (📞) and the text is addressed for you. Numbers stay on this phone only.</p>
+      <p class="info" style="margin:8px 0 10px">When someone walks in wearing their beads, tap <b>Arrived</b>. It opens a text with their link already written. Hit send, they tap it, and their character transforms. Add their number once (📞) and the text is addressed for you. Numbers are saved only on the device you typed them on.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px"><button class="btn sm ghost" data-act="phcopy">📞 Copy all numbers</button><button class="btn sm ghost" data-act="phpaste">📋 Paste numbers</button></div>
       <div id="arrl"></div>
       ${partyDay() ? "" : `<button class="btn ghost danger" data-act="fresh" style="margin-top:14px">Start everyone fresh</button><p class="info" style="margin:4px 0 0">Clears every guest's name, character, team reveal and question answers, plus the kids' characters. Use it when you're done testing, before you send invites. It goes away on Dec 25.</p>`}</details>
     <div class="card"><h2>Quiz rounds</h2><div class="rstat" id="hstat"></div>
@@ -3001,7 +3002,22 @@ document.addEventListener("click", async e => {
     if (!partyDay()) toast("Test only: nothing is marked before Dec 25. Careful, this link does show their team!"); else if (!p.arr) write("players/" + id, {arr: true}, "upd"); return; }
   if (act === "left") { const p = P.find(x => x.id === b.dataset.id), on = b.dataset.v === "1"; if (!p) return; b.disabled = true;
     if (await write("players/" + p.id, {left: on}, "upd")) toast(on ? `${p.name} left early. Their points still count.` : `${p.name} is back in the game`); else b.disabled = false; return; }
-  if (act === "arrph") { const id = b.dataset.id, p = P.find(x => x.id === id), m = phGet(); if (!p) return; const v = prompt(`Cell number for ${p.name} (saved on this phone only)`, m[id] || ""); if (v === null) return;
+  if (act === "phcopy") { const m = phGet(), l = P.filter(p => m[p.id]).sort((a,z) => a.name.localeCompare(z.name)).map(p => `${p.name}: ${m[p.id]}`);
+    if (!l.length) { toast("No numbers saved on this device"); return; }
+    try { await navigator.clipboard.writeText(l.join("\n")); toast(`Copied ${l.length} numbers. Now open Paste numbers on your other device.`); }
+    catch(err) { const m2 = modal(`<div class="qmh"><b>Copy these numbers</b><button class="btn sm ghost" data-x>✕</button></div><textarea rows="12" readonly></textarea>`); m2.querySelector("textarea").value = l.join("\n"); m2.querySelector("[data-x]").onclick = closeModal; } return; }
+  if (act === "phpaste") { const m2 = modal(`<div class="qmh"><b>📋 Paste numbers</b><button class="btn sm ghost" data-x>✕</button></div>
+    <p class="info">On the device that has the numbers, tap <b>Copy all numbers</b>. Then paste them here, one guest per line.</p><textarea id="phin" rows="10" aria-label="Guest numbers" placeholder="Name: number"></textarea>
+    <button class="btn" id="phsave" style="background:#2e7d32">Save to this device</button>`);
+    m2.querySelector("[data-x]").onclick = closeModal;
+    m2.querySelector("#phsave").onclick = () => { const m = phGet(), bad = []; let n = 0;
+      for (const ln of m2.querySelector("#phin").value.split(/\r?\n/)) { if (!ln.trim()) continue;
+        const x = ln.match(/^\s*(.+?)\s*:\s*([+\d][\d\s().-]*)\s*$/), p = x && P.find(p => p.name.toLowerCase() === x[1].toLowerCase()), d = x ? x[2].replace(/[^\d+]/g, "") : "";
+        if (p && d.length >= 10) { m[p.id] = d; n++; } else bad.push(ln.trim()); }
+      if (!n) { toast("No numbers found. Paste the list you copied."); return; }
+      try { localStorage.setItem("svPh", JSON.stringify(m)); } catch(err) { toast("This device wouldn't save them"); return; }
+      closeModal(); render(); toast(`Saved ${n} numbers on this device` + (bad.length ? `. Skipped: ${bad.join(", ")}` : "")); }; return; }
+  if (act === "arrph") { const id = b.dataset.id, p = P.find(x => x.id === id), m = phGet(); if (!p) return; const v = prompt(`Cell number for ${p.name} (saved on this device only)`, m[id] || ""); if (v === null) return;
     const n = v.replace(/[^\d+]/g, ""); if (n) m[id] = n; else delete m[id]; try { localStorage.setItem("svPh", JSON.stringify(m)); } catch(err) {} render(); return; }
   if (act === "arrcopy") { const p = P.find(x => x.id === b.dataset.id); if (!p) return; try { await navigator.clipboard.writeText(xfText(p)); toast(`Copied ${p.name}'s arrival text`); } catch(err) { toast(xfText(p)); } return; }
   if (act === "xfnow") { xfLink = true; rvFor = ""; render(); return; }

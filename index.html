@@ -740,9 +740,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515300</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515350</div>
 <script>
-(function(){const BUILD="121515300";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515350";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -2347,7 +2347,7 @@ function renderPlay() {
 let playHtml = "", playNode = null;
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 97: TV screen section removed, Kids renamed</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 98: Left early handles the lightning round</p>
   <div class="host">
     <details class="card" id="arrc" open><summary><h2 style="display:inline">🚪 Guest arrivals</h2> <span id="arrn"></span></summary>
       <p class="info" style="margin:8px 0 10px">When someone walks in wearing their beads, tap <b>Arrived</b>. It opens a text with their link already written. Hit send, they tap it, and their character transforms. Add their number once (📞) and the text is addressed for you. Numbers stay on this phone only.</p>
@@ -2731,7 +2731,6 @@ const WIFI = `<div class="wifi" style="text-align:center;font-size:clamp(12px,3.
 const incr = v => (window.firebase && firebase.firestore && firebase.firestore.FieldValue) ? firebase.firestore.FieldValue.increment(v) : null;
 function curTarget() {
   if (S.phase !== "question" || !pid || P.some(p => p.id === pid && p.left)) return -1;
-  if (S.lr && (S.lrOut || []).includes(pid)) return -1;
   if (!S.c1 && Q[S.q] && !A.some(a => a.q === S.q && a.pid === pid)) return S.q;
   if (q2ok() && !S.c2 && !A.some(a => a.q === S.q2 && a.pid === pid)) return S.q2;
   return -1;
@@ -2757,7 +2756,7 @@ async function closeOne(k) {
    and at least one player on the leading team misses. If both teams are perfect the gap stays, and the leader wins.
    The question is the cq doc marked lr; it never shows up in the normal trivia or guest lists. */
 const lrQ = () => CQ.findIndex(c => c.lr), lrIdx = () => { const j = lrQ(); return j < 0 ? -1 : BASEQ.length + j; };
-const lrPl = t => P.filter(p => p.team === t && !p.left && !(S.lrOut || []).includes(p.id));
+const lrPl = t => P.filter(p => p.team === t && !p.left);
 const lrLead = () => { const a = tot("s"), b = tot("e"); return a > b ? "s" : b > a ? "e" : ""; };
 const lrBonus = () => Math.abs(tot("s") - tot("e")) + LREXTRA;
 const lrRight = t => lrPl(t).filter(p => A.some(a => a.q === S.q && a.pid === p.id && nHit(a) > 0)).length;
@@ -2803,7 +2802,7 @@ function lrTV() {
     <div class="lrk">${L.win ? "And the winner is... 🥁" : "Still tied! 😱"}</div></div></div>`;
 }
 function lrPhone(me) {
-  const it = Q[S.q], L = S.lr, mine = A.find(a => a.q === S.q && a.pid === me.id), out = (S.lrOut || []).includes(me.id);
+  const it = Q[S.q], L = S.lr, mine = A.find(a => a.q === S.q && a.pid === me.id), out = !!me.left;
   const head = `<div class="qc"><div class="tag">⚡ Lightning round · Last question!</div><div class="q">${esc(it.q)}</div></div>`;
   if (L.done) { const ok = mine && nHit(mine) > 0, g = L.give[me.team];
     return `<div class="qc ${ok ? "rok" : "rno"}"><div class="tag">⚡ Lightning round</div><div class="q">${esc(it.q)}</div><div style="margin-top:8px">${mine ? `Your answer: <b>${esc(it.c[mine.c] ?? "")}</b><br>` : ""}Correct answer: <b>${esc(it.c[it.a])}</b></div>${it.x ? `<div class="qx">${esc(it.x)}</div>` : ""}</div>
@@ -2818,20 +2817,19 @@ function lrPhone(me) {
 let lrSure = 0;
 function renderLR() {
   const box = document.getElementById("lrbox"); if (!box) return;
-  const j = lrQ(), c = j < 0 ? null : CQ[j], l = lrLead(), b = l ? lrOther(l) : "", L = S.lr, out = S.lrOut || [], live = L && !L.done && S.phase === "question", done = L && L.done, sure = Date.now() - lrSure < 5000;
+  const j = lrQ(), c = j < 0 ? null : CQ[j], l = lrLead(), b = l ? lrOther(l) : "", L = S.lr, live = L && !L.done && S.phase === "question", done = L && L.done, sure = Date.now() - lrSure < 5000;
   const qc = c ? `<div class="unq qt"><i>⚡ The question</i>${esc(c.q)}<small style="display:block;margin-top:4px">${c.c.map((x,i) => i === c.a ? `<b>✓ ${esc(x)}</b>` : esc(x)).join(" · ")}</small></div>` : "";
-  const roster = `<details class="tvsetup" id="lrros"${box.querySelector("#lrros[open]") ? " open" : ""}><summary>Someone left early?${out.length ? ` (${out.length} sitting out)` : ""}</summary><p class="info">Everyone here has to get it right. Tap anyone who can't play so they don't count against their team.</p><div class="lrp">${["s","e"].map(t => P.filter(p => p.team === t && !p.left).sort((a,z) => a.name.localeCompare(z.name)).map(p => `<button type="button" class="${t}${out.includes(p.id) ? " out" : ""}" data-act="lrout" data-id="${esc(p.id)}" aria-pressed="${out.includes(p.id)}">${esc(p.name)}</button>`).join("")).join("")}</div></details>`;
   let h;
   if (done) h = `<div class="rstat done"><div class="rt">⚡ ${L.win ? `${TEAM[L.win]} win it!` : "Still tied!"}</div>${["s","e"].map(t => `<div class="rq"><span>${TEAM[t]}: ${L.n[t][0]} of ${L.n[t][1]} right</span><b>${L.give[t] ? "+" + L.give[t] : "no bonus"}</b></div>`).join("")}</div>
       ${L.win ? (S.phase === "reveal" ? `<p class="info">The TV is showing the answer. The winner screen comes up by itself after 20 seconds.</p><button class="btn" data-act="lrwin" style="background:#2e7d32">Show the winner now 🏆</button>` : "") : `<p class="info">Undo this round, change the question, then start another one to break the tie.</p>`}
       <button class="btn ghost" data-act="lrundo">Undo the lightning round</button>`;
   else if (live) { const wait = [...lrPl("s"), ...lrPl("e")].filter(p => !A.some(a => a.q === S.q && a.pid === p.id)).map(p => p.name);
     h = `<div class="rstat live"><div class="rt">⚡ Lightning round is live <span class="tmr"></span></div><div class="rq"><span>Bonus</span><b>+${lrBonus()}</b></div><div class="rq"><span>${wait.length ? "Waiting on: " + esc(wait.join(", ")) : "Everyone answered"}</span></div></div>${qc}
-      <button class="btn" data-act="close" style="background:#2e7d32">Score it now</button><button class="btn ghost" data-act="lrundo">Cancel (no points)</button>${roster}`; }
+      <button class="btn" data-act="close" style="background:#2e7d32">Score it now</button><button class="btn ghost" data-act="lrundo">Cancel (no points)</button>`; }
   else h = `<p class="info">Use this as the last question when time is running out. It ends the game.</p>
       <div class="rstat"><div class="rt">${l ? `${TEAM[l]} lead by ${lrBonus() - LREXTRA}` : "It's tied"}</div><div class="rq"><span>Bonus if the whole team is right</span><b>+${lrBonus()}</b></div>${l ? `<div class="rq"><span>${TEAM[b]} win only if every ${ONE[b]} is right and at least one ${ONE[l]} misses. Otherwise ${TEAM[l]} win.</span></div>` : `<div class="rq"><span>If only one team is all right, that team wins.</span></div>`}</div>
       ${qc || `<p class="info"><b>No question yet.</b> Pick a pretty easy one.</p>`}<button class="btn ghost" data-act="lrq">${c ? "Change the question" : "＋ Add the lightning question"}</button>
-      <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px">Time to answer <select id="lrmin" aria-label="Lightning round time to answer">${[1,2,3,5].map(v => `<option value="${v}"${v === (Number(S.lrMin) || LRMIN) ? " selected" : ""}>${v} minute${v > 1 ? "s" : ""}</option>`).join("")}</select></label>${roster}
+      <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px">Time to answer <select id="lrmin" aria-label="Lightning round time to answer">${[1,2,3,5].map(v => `<option value="${v}"${v === (Number(S.lrMin) || LRMIN) ? " selected" : ""}>${v} minute${v > 1 ? "s" : ""}</option>`).join("")}</select></label>
       <button class="btn" data-act="lrstart" style="margin-top:10px;background:${sure ? "#c62828" : "#b26a00"}"${c ? "" : " disabled"}>${sure ? "Tap again: this is the LAST question" : "⚡ Start the lightning round"}</button>`;
   if (box.dataset.h === h || box.contains(document.activeElement) && document.activeElement.tagName === "SELECT") return;
   box.dataset.h = h; box.innerHTML = h;
@@ -3123,9 +3121,6 @@ document.addEventListener("click", async e => {
       b.disabled = false; b.textContent = "Start everyone fresh"; render();
       toast(ok ? "Done. Everyone is back to not signed up." : "Some didn't clear. Check your connection and tap it again.");
     } else if (act === "lrq") { busy = false; openLRQ(); return;
-    } else if (act === "lrout") {
-      if (S.lr && S.lr.done) toast("This round is already scored");
-      else { const o = S.lrOut || [], id = b.dataset.id; await setState({lrOut: o.includes(id) ? o.filter(x => x !== id) : [...o, id]}); toast(o.includes(id) ? `${nmOf(id)} is back in` : `${nmOf(id)} is sitting out`); render(); }
     } else if (act === "lrstart") {
       if (Date.now() - lrSure > 5000) { lrSure = Date.now(); renderLR(); setTimeout(renderLR, 5100); }
       else { lrSure = 0; await lrStart(); render(); }

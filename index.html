@@ -693,9 +693,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121413714</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121413719</div>
 <script>
-(function(){const BUILD="121413714";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121413719";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1894,14 +1894,16 @@ const TSCENE = (() => {
   </svg>`;
   return {s: snow, e: elf};
 })();
+const nRight = id => { const open = new Set(); if (S.phase === "question") { if (!S.c1 && Number.isInteger(S.q)) open.add(S.q); if (!S.c2 && Number.isInteger(S.q2)) open.add(S.q2); }
+  return A.filter(a => a.pid === id && !open.has(a.q) && Q[a.q] && a.c === Q[a.q].a).length; };
 function teamCard(t) {
-  const list = P.filter(p => p.team === t).sort((a,b) => (b.pts||0) - (a.pts||0));
+  const list = P.filter(p => p.team === t).sort((a,b) => nRight(b.id) - nRight(a.id) || (b.pts||0) - (a.pts||0));
   const v = tot(t), pct = Math.min(100, Math.round(v / GOAL * 100));
   const fill = t === "s" ? "#185fa5" : "#3b6d11", trk = t === "s" ? "#b5d4f4" : "#c0dd97";
   return `<section class="team ${t}"><div class="tscene" aria-hidden="true">${TSCENE[t]}</div>
     <div class="th">${icon(t,56)}<div class="tlogo">${LOGO(t)}</div><div class="nm">${TEAM[t]}</div><div class="sc"><b>${v}</b><span> / ${GOAL}</span></div></div>
     <div class="bar"><div class="cc"><i style="width:${pct}%"></i></div><span class="flag">${GOAL}</span></div>
-    <div class="pl">${list.map(p => `<div data-pid="${esc(p.id)}"><i class="av">${charFor(p,62)}</i><b class="${p.sn ? "snm" : ""}">${esc(p.sn || ini(p))}</b>${p.pts||0}</div>`).join("") || "<p>No players yet</p>"}${kidsTV().filter(k => k.team === t).map(k => `<div data-pid="${esc(k.id)}" class="kidc"><i class="av">${charFor(k,62)}</i><b class="snm">${esc(k.name)}</b>⭐</div>`).join("")}</div>
+    <div class="pl">${list.map(p => `<div data-pid="${esc(p.id)}"><i class="av">${charFor(p,62)}</i><b class="${p.sn ? "snm" : ""}">${esc(p.sn || ini(p))}</b>${nRight(p.id)}</div>`).join("") || "<p>No players yet</p>"}${kidsTV().filter(k => k.team === t).map(k => `<div data-pid="${esc(k.id)}" class="kidc"><i class="av">${charFor(k,62)}</i><b class="snm">${esc(k.name)}</b>⭐</div>`).join("")}</div>
   </section>`;
 }
 

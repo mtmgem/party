@@ -740,9 +740,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515352</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515400</div>
 <script>
-(function(){const BUILD="121515352";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515400";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1055,6 +1055,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 .stage.duo .whoask{font-weight:600;color:#a32d2d;font-size:clamp(16px,3.6vh,66px);margin:.4vh 0}
 .stage.duo .whoans{font-size:clamp(22px,6vh,110px);font-weight:600;margin:.4vh 0}.stage.duo .whoans b{color:#2e7d32}
 .stage.duo .done{font-weight:600;color:#2e7d32}
+/* Giant heading while the answers are on the TV */
+.tv h1.ansh{font-family:"Luckiest Guy","Arial Black",sans-serif;font-weight:400;font-size:clamp(56px,min(23vh,11.5vw),420px);line-height:.95;letter-spacing:.05em;margin:.06em 0 0;padding-left:.05em;white-space:nowrap;color:#ffd35c;text-shadow:0 .035em 0 #c62828,0 .07em 0 #7a1212,0 0 .35em rgba(255,180,60,.45)}
+@media (min-width:900px) and (min-aspect-ratio:2/1){.tv h1.ansh{font-size:min(28vh,8.7vw);margin:.08em 0 -.1em}}
 .sound{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:2;margin:0;background:transparent;color:#bcd3f5;border:1px solid #bcd3f5;padding:6px 14px;font-size:14px}
 </style>
 
@@ -2121,7 +2124,7 @@ const fairNote = () => { const a = tsize("s"), b = tsize("e"); if (!a || !b || a
 function renderTV() {
   app.classList.add("full");
   app.innerHTML = `<div class="tv">
-    <header class="hd">${LOGO("s")}<div><h1>Snowmen vs Elves</h1><p class="sub">★ Race to ${GOAL} ★</p><div class="hclock"></div></div>${LOGO("e")}</header>
+    <header class="hd">${LOGO("s")}<div>${S.phase === "reveal" ? `<h1 class="ansh">ANSWERS</h1>` : `<h1>Snowmen vs Elves</h1><p class="sub">★ Race to ${GOAL} ★</p>`}<div class="hclock"></div></div>${LOGO("e")}</header>
     ${tvStage()}
     <div class="teams">${teamCard("s")}${teamCard("e")}</div></div>${fairNote()}`;
   fitTV(); requestAnimationFrame(fitTV);
@@ -2347,7 +2350,7 @@ function renderPlay() {
 let playHtml = "", playNode = null;
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 99: Move phone numbers between devices</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 101: giant ANSWERS on the TV</p>
   <div class="host">
     <details class="card" id="arrc" open><summary><h2 style="display:inline">🚪 Guest arrivals</h2> <span id="arrn"></span></summary>
       <p class="info" style="margin:8px 0 10px">When someone walks in wearing their beads, tap <b>Arrived</b>. It opens a text with their link already written. Hit send, they tap it, and their character transforms. Add their number once (📞) and the text is addressed for you. Numbers are saved only on the device you typed them on.</p>

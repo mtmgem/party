@@ -740,9 +740,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515500</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515501</div>
 <script>
-(function(){const BUILD="121515500";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515501";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1133,6 +1133,7 @@ input,select{font:inherit;font-size:16px;padding:10px;border-radius:10px;border:
 .fl{font-weight:600;margin:22px 0 8px;font-size:20px;line-height:1.3}.fh{font-size:16px;opacity:.85;margin:-2px 0 6px}.fopts{display:grid;gap:8px}.fopt{width:100%;text-align:left;font:inherit;font-size:19px;font-weight:600;padding:13px 16px;min-height:52px;border-radius:14px;border:3px solid rgba(201,164,92,.6);background:#1f3b63;color:#fff;cursor:pointer}.fopt.on{border-color:#4cff6a;background:#2e7d32}.fopt.on::before{content:"✓ "}
 .inote{font-size:15px;opacity:.9}.iq small{font-size:15px;opacity:.85}.iq input{width:100%}.four{display:flex;flex-wrap:wrap;gap:6px}.four span,.four button{font:inherit;font-size:16px;font-weight:600;padding:8px 12px;min-height:44px;border-radius:10px;border:2px solid var(--gold);display:inline-flex;align-items:center}.four span{background:#2e7d32;color:#fff}.four button{background:#1f3b63;color:#fff;cursor:pointer}#optsbox textarea{width:100%;font-size:17px}
 .fq label{display:block;font-weight:600;margin:12px 0 6px;font-size:20px}.fq input{width:100%;font-size:18px}.fq + .confirm{margin-top:18px}.sched label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0}
+.mseg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#000;border:2px solid #3a3a3a;border-radius:16px;padding:6px}.mseg button{min-height:54px;border:0;border-radius:11px;background:transparent;color:#bbb;font:600 18px Fredoka,sans-serif;cursor:pointer}.mseg button.on{color:#fff}.mseg button.on.p{background:#2e7d32}.mseg button.on.t{background:#f9a825;color:#000}
 </style>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -1261,9 +1262,12 @@ function fourFor(ans, seed) {
   for (const p of o) if (out.length < 4 && !out.includes(p)) out.push(p);
   return out.map(p => p.id).sort((a,b) => hsh("o" + seed + a) - hsh("o" + seed + b));
 }
-const nmOf = id => (P.find(p => p.id === id) || {}).name || "?";
+/* Names, or plain answer choices ("o:Comet") for "pick all the right ones" questions */
+const nmOf = id => String(id).startsWith("o:") ? String(id).slice(2) : (P.find(p => p.id === id) || {}).name || "?";
 const listNm = a => a.length < 2 ? (a[0] || "") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
 function multiQ(c, i) {
+  if (Array.isArray(c.right)) { const ids = [...c.right, ...(c.wrong || [])].sort((a,b) => hsh(c.q + a) - hsh(c.q + b)).map(x => "o:" + x);
+    return {q: c.q, multi: true, see: true, opt: "", top: "", opts: [], g: {}, pids: c.right.map(x => "o:" + x), need: c.right.length, ids, c: ids.map(nmOf), a: -1}; }
   const t = topic(c.k) || TOPICS[0], asked = (S.used || []).includes(i), sn = c.snap && (c.sample || asked) ? c.snap : null;
   const g = sn ? sn.g : groupsOf(c.k), opts = sn ? sn.opts : optsOf(c.k);
   const pids = (g[c.opt] || []).filter(id => P.some(p => p.id === id)), n = pids.length;
@@ -1277,7 +1281,7 @@ let I = [], CQ = [], formFor = null, formDone = false;
 function rebuildQ() {
   Q = BASEQ.concat(CQ.map((c, j) => {
     if (c.multi) return multiQ(c, BASEQ.length + j);
-    if (!c.who) return {q: c.q, c: c.c, a: c.a, x: c.x, lr: !!c.lr};
+    if (!c.who || c.real) return {q: c.q, c: c.c, a: c.a, x: c.x, lr: !!c.lr, see: !!c.who};
     const ans = c.apid && P.some(p => p.id === c.apid) ? c.apid : (P.find(p => p.name === c.ans) || {}).id;
     const ok = Array.isArray(c.four) && c.four.length === 4 && c.four.includes(ans) && c.four.every(id => P.some(p => p.id === id));
     const ids = ok ? c.four : fourFor(ans, c.id || c.q);
@@ -1295,8 +1299,8 @@ function botAns(it, h, p) {
   if (!it.multi) return {c: (h % 100) < 64 ? it.a : (it.a + 1 + (h >>> 8) % (it.c.length - 1)) % it.c.length};
   return {cs: it.ids.slice().sort((a,b) => (hsh(h + a) % 1000 - (it.pids.includes(a) ? 300 : 0)) - (hsh(h + b) % 1000 - (it.pids.includes(b) ? 300 : 0))).slice(0, it.need)};
 }
-const optRow = (it, cls) => `<div class="optr ${cls || ""}">${it.opts.map(o => `<span class="${o === it.opt ? "on" : ""}">${esc(o)}</span>`).join("")}</div>`;
-const pickedList = (it, qi) => fullList(qi) ? `<div class="pwho">${it.opts.map(o => { const l = (it.g[o] || []).map(nmOf); return `<div class="${o === it.opt ? "on" : ""}"><b>${esc(o)}</b>${l.length ? esc(l.join(", ")) : "nobody"}</div>`; }).join("")}</div>` : "";
+const optRow = (it, cls) => !it.opts.length ? "" : `<div class="optr ${cls || ""}">${it.opts.map(o => `<span class="${o === it.opt ? "on" : ""}">${esc(o)}</span>`).join("")}</div>`;
+const pickedList = (it, qi) => it.opts.length && fullList(qi) ? `<div class="pwho">${it.opts.map(o => { const l = (it.g[o] || []).map(nmOf); return `<div class="${o === it.opt ? "on" : ""}"><b>${esc(o)}</b>${l.length ? esc(l.join(", ")) : "nobody"}</div>`; }).join("")}</div>` : "";
 const cs = (i, item) => item.c.length > 4 ? "background:#1f3b63;color:#fff" : `background:${COL[i]};color:${TXT[i]}`;
 const MAIN = 99, GOAL = 550;
 const qpts = () => Number(S.pts) || 3, /* guests marked "Left early" keep their points but stop counting as players */ inGame = () => P.filter(p => !p.left), tsize = t => inGame().filter(p => p.team === t).length, tpts = t => { const a = tsize("s"), b = tsize("e"); return a && b ? (t === "s" ? b : a) : qpts(); }, ptsTag = () => `⛄ ${tpts("s")} · 🧝 ${tpts("e")} points each`, lpts = () => Number(S.livePts) || 15;
@@ -1460,9 +1464,10 @@ const playLink = () => (BASE || "") + "#play";
 const xfLinkFor = id => (BASE || "") + "#t-" + id;
 const partyDay = () => Date.now() >= new Date(2026, 11, 25).getTime();
 let xfLink = false;
-/* Testing mode (before Dec 25): Arrived works like party day. Those guests are marked arr:"test", which never counts on the real day,
-   and it switches itself off after 12 hours. */
-const testing = () => !partyDay() && Number(S.testUntil) > Date.now(), arrd = p => partyDay() ? p.arr === true : testing() && !!p.arr;
+/* Matt (Dec 15 2026): one switch, two modes. Party Mode = the real questions; Testing Mode = practice questions and arrivals that work early.
+   Switching always sets the scores to 0. Christmas Day is always Party Mode. Test arrivals are marked arr:"test", which never counts on the real day. */
+const gmode = () => partyDay() ? "party" : S.mode === "party" ? "party" : "test";
+const testing = () => gmode() === "test", arrd = p => partyDay() ? p.arr === true : testing() && !!p.arr;
 const unlocked = p => xfLink || (testing() && arrd(p)) || (partyDay() && (arrd(p) || (!S.practice && ["question", "reveal", "win"].includes(S.phase))));
 const formedIn = p => I.some(x => x.pid === p.id);
 const xfText = p => `Welcome to the party, ${p.name}! 🎄 Your transformation awaits. Tap here: ${xfLinkFor(p.id)}`;
@@ -1517,6 +1522,7 @@ function route() {
   else if (h === "reveal-e" || h === "reveal-s") { view = "play"; revPrev = h.slice(7); pid = null; rvFor = ""; rvStage = ""; pvObj = null; welcomed = false; }
   else if (h === "win-e" || h === "win-s") { view = "tv"; winPrev = h.slice(4); }
   else if (h === "host") view = "host";
+  else if (h.startsWith("load-")) { view = "host"; try { loadQs = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(h.slice(5).replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0)))); if (!Array.isArray(loadQs)) loadQs = null; } catch(e) { loadQs = null; toast("Those questions didn't come through. Try again from your CC."); } history.replaceState(null, "", "#host"); tryLoad(); }
   else if (h === "kids" || h === "pick") { view = "kids"; kidSel = null; kidPick = null; kidDone = ""; }
   else if (h === "play") { view = "play"; try { pid = localStorage.getItem("pid"); } catch(e) {} }
   else if (h === "menu") view = "menu";
@@ -2073,21 +2079,22 @@ function teamCard(t) {
 }
 
 const q2ok = () => Number.isInteger(S.q2) && S.q2 >= 0 && !!Q[S.q2];
-const isWhoQ = i => i >= BASEQ.length;
+const isWhoQ = i => i >= BASEQ.length, wLabel = i => Q[i] && Q[i].see ? "Did you notice?" : isWhoQ(i) ? "Who at this party?" : "Bonus trivia";
+const topLn = it => it.top ? `<div class="qtop">${esc(it.top)}</div>` : "", tapWhat = (it, n) => it.see ? `${n}` : `${n} ${n === 1 ? "name" : "names"}`;
 function tvBox(qi, k) {
   const item = Q[qi], closed = k === 1 ? !!S.c1 : !!S.c2, list = (k === 1 ? S.res : S.res2) || [];
-  const label = k === 1 ? qLabel() : (isWhoQ(qi) ? "Who at this party?" : "Bonus trivia");
-  const many = item.c.length > 4 ? " many" : "", qh = item.multi ? `<div class="qtop">${esc(item.top)}</div>${optRow(item)}<div class="q">${esc(item.q)}</div>` : `<div class="q">${esc(item.q)}</div>`;
+  const label = k === 1 ? qLabel() : wLabel(qi);
+  const many = item.c.length > 4 ? " many" : "", qh = item.multi ? `${topLn(item)}${optRow(item)}<div class="q">${esc(item.q)}</div>` : `<div class="q">${esc(item.q)}</div>`;
   if (!closed) {
     const here = A.filter(a => a.q === qi);
     const c = t => here.filter(a => (inGame().find(p => p.id === a.pid)||{}).team === t).length, n = t => tsize(t);
     return `<div class="qbox"><div class="tag">★ ${label}</div>${qh}
-      ${item.multi ? `<div class="whoask">Tap ${item.need === 1 ? "1 name" : item.need + " names"} on your phone 📱 Points for each one you get right!</div>` : many ? `<div class="whoask">Answer on your phone 📱</div>` : `<div class="ch">${item.c.map((x,i) => `<div style="${cs(i,item)}">${esc(x)}</div>`).join("")}</div>`}
+      ${item.multi ? `<div class="whoask">Tap ${tapWhat(item, item.need)} on your phone 📱 Points for each one you get right!</div>` : many ? `<div class="whoask">Answer on your phone 📱</div>` : `<div class="ch">${item.c.map((x,i) => `<div style="${cs(i,item)}">${esc(x)}</div>`).join("")}</div>`}
       <div class="cnt"><span>${MINI("s")} ${c("s")} of ${n("s")} answered</span><span>${MINI("e")} ${c("e")} of ${n("e")} answered</span></div></div>`;
   }
   const right = list.map(id => P.find(p => p.id === id)).filter(Boolean), v = S.won || qpts();
-  return `<div class="qbox"><div class="tag">★ ${label} · Answer</div>${item.multi ? `<div class="qtop">${esc(item.top)}</div>` : qh}
-    ${item.multi ? `<div class="whoans">${esc(item.opt)}: <b>${esc(listNm(item.pids.map(nmOf)))}</b>! 🎉</div>${pickedList(item, qi)}` : many ? `<div class="whoans">It's <b>${esc(item.c[item.a])}</b>! 🎉</div>` : `<div class="ch">${item.c.map((x,i) => `<div class="${i===item.a?"yes":"no"}" style="${cs(i,item)}">${esc(x)}</div>`).join("")}</div>`}
+  return `<div class="qbox"><div class="tag">★ ${label} · Answer</div>${item.multi && !item.see ? topLn(item) : qh}
+    ${item.multi ? `<div class="whoans">${item.opt ? esc(item.opt) + ": " : ""}<b>${esc(listNm(item.pids.map(nmOf)))}</b>! 🎉</div>${pickedList(item, qi)}` : many ? `<div class="whoans">It's <b>${esc(item.c[item.a])}</b>! 🎉</div>` : `<div class="ch">${item.c.map((x,i) => `<div class="${i===item.a?"yes":"no"}" style="${cs(i,item)}">${esc(x)}</div>`).join("")}</div>`}
     <div class="cnt"><span>${MINI("s")} +${ptsIn(qi, right, "s")}</span><span>${MINI("e")} +${ptsIn(qi, right, "e")}</span><span class="got">Correct: ${right.slice().sort((a,b) => hitOf(qi, b.id) - hitOf(qi, a.id)).map(p => esc(dn(p)) + (item.multi && hitOf(qi, p.id) > 1 ? ` (${hitOf(qi, p.id)})` : "")).join(", ") || "nobody"}</span></div></div>`;
 }
 function tvStage() {
@@ -2302,7 +2309,7 @@ function renderPlay() {
     const v = tpts(me.team);
     const result = k => { const qi = k === 1 ? S.q : S.q2, it = Q[qi], closed = S.phase === "reveal" || (k === 1 ? S.c1 : S.c2), mine = A.find(a => a.q === qi && a.pid === me.id), ok = ((k === 1 ? S.res : S.res2) || []).includes(me.id);
       if (it.multi) { const h = nHit(mine);
-        return `<div class="qc${closed ? (ok ? " rok" : " rno") : ""}"><div class="qtop">${esc(it.top)}</div><div class="q" style="font-size:19px">${esc(it.q)}</div>` + (closed
+        return `<div class="qc${closed ? (ok ? " rok" : " rno") : ""}">${topLn(it)}<div class="q" style="font-size:19px">${esc(it.q)}</div>` + (closed
           ? `<div style="margin-top:6px">${mine ? `You picked: ${(mine.cs || []).map(id => `<b style="white-space:nowrap">${esc(nmOf(id))} ${it.pids.includes(id) ? "✅" : "❌"}</b>`).join(", ")}<br>` : ""}Correct answer: <b>${esc(listNm(it.pids.map(nmOf)))}</b></div><div style="margin-top:4px;font-weight:600;font-size:22px;color:${ok ? "#2e7d32" : "#a32d2d"}">${ok ? `${h} of ${it.need} right! 🎉 +${h * v} for the ${TEAM[me.team]}` : (mine ? "None right this time" : "You missed this one")}</div>${pickedList(it, qi)}`
           : `<div style="margin-top:6px;font-weight:600">${mine ? "🔒 Locked in" : "⏰ No answer"}</div>`) + `</div>`; }
       return `<div class="qc${closed ? (ok ? " rok" : " rno") : ""}"><div class="q" style="font-size:19px">${esc(it.q)}</div>` + (closed
@@ -2310,13 +2317,13 @@ function renderPlay() {
         : `<div style="margin-top:6px;font-weight:600">${mine ? "🔒 Locked in" : "⏰ No answer"}</div>`) + `</div>`; };
     const cur = S.phase === "question" ? curTarget() : -1;
     if (cur >= 0) {
-      const it = Q[cur], two = cur === S.q2, label = two ? (isWhoQ(cur) ? "Who at this party?" : "Bonus trivia") : qLabel();
+      const it = Q[cur], two = cur === S.q2, label = two ? wLabel(cur) : qLabel();
       const chosen = pick.q === cur ? pick.i : -1, tup = timeLeft() === 0;
       if (it.multi) { const sel = pick.q === cur ? pick.cs : [], left = it.need - sel.length;
-        body = `${two ? `<div class="st" style="margin:-4px 0 8px">✓ Trivia locked in. One more!</div>` : ""}<div class="qc"><div class="tag">★ ${label}</div><div class="qtop">${esc(it.top)}</div>${optRow(it, "ph")}<div class="q">${esc(it.q)}</div></div><div class="tmr ph"></div>
-        <div class="st" style="margin:0 0 8px">${tup ? "⏰ Time's up! Watch the TV for the answer." : `Tap ${it.need} ${it.need === 1 ? "name" : "names"}. +${v} for each one you get right.`}</div>
+        body = `${two ? `<div class="st" style="margin:-4px 0 8px">✓ Trivia locked in. One more!</div>` : ""}<div class="qc"><div class="tag">★ ${label}</div>${topLn(it)}${optRow(it, "ph")}<div class="q">${esc(it.q)}</div></div><div class="tmr ph"></div>
+        <div class="st" style="margin:0 0 8px">${tup ? "⏰ Time's up! Watch the TV for the answer." : `Tap ${tapWhat(it, it.need)}. +${v} for each one you get right.`}</div>
         <div class="ngrid">${it.ids.map(id => `<button class="ans ${sel.includes(id) ? "sel" : left ? "" : "dim"}" style="background:#1f3b63;color:#fff" data-act="ans" data-id="${esc(id)}" aria-pressed="${sel.includes(id)}" ${tup ? "disabled" : ""}>${sel.includes(id) ? "✓ " : ""}${esc(nmOf(id))}</button>`).join("")}</div>
-        ${tup ? "" : left ? `<div class="st mleft">${sel.length ? `${left} more to pick` : "&nbsp;"}</div>` : `<button class="confirm lockin mlock" data-act="confirm">Lock in: ${esc(sel.map(nmOf).join(", "))}</button><div class="st" style="font-size:14px">Tap a name again to take it off</div>`}`;
+        ${tup ? "" : left ? `<div class="st mleft">${sel.length ? `${left} more to pick` : "&nbsp;"}</div>` : `<button class="confirm lockin mlock" data-act="confirm">Lock in: ${esc(sel.map(nmOf).join(", "))}</button><div class="st" style="font-size:14px">Tap one again to take it off</div>`}`;
       } else body = `${two ? `<div class="st" style="margin:-4px 0 8px">✓ Trivia locked in. One more!</div>` : ""}<div class="qc"><div class="tag">★ ${label}</div><div class="q">${esc(it.q)}</div></div><div class="tmr ph"></div>
         <div class="${it.c.length > 4 ? "ngrid" : ""}">${it.c.map((x,i) => `<button class="ans ${chosen < 0 ? "" : (chosen===i?"sel":"dim")}" style="${cs(i,it)}" data-act="ans" data-i="${i}" ${tup ? "disabled" : ""}>${esc(x)}</button>`).join("")}</div>
         ${tup ? `<div class="st">⏰ Time's up! Watch the TV for the answer.</div>`
@@ -2353,18 +2360,19 @@ function renderPlay() {
 let playHtml = "", playNode = null;
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 105: settings and schedule removed</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 106: Party Mode and Testing Mode</p>
   <div class="host">
+    <div class="card" id="modec" style="order:-9"><div class="mseg" role="group" aria-label="Game mode"><button type="button" data-act="mode" data-v="party" id="mdP">🎉 Party Mode</button><button type="button" data-act="mode" data-v="test" id="mdT">🧪 Testing Mode</button></div><p class="info" id="modet" style="margin:10px 0 0"></p></div>
     <details class="card" id="arrc" open><summary><h2 style="display:inline">🚪 Guest arrivals</h2> <span id="arrn"></span></summary>
       <p class="info" style="margin:8px 0 10px">When someone walks in wearing their beads, tap <b>Arrived</b>. It opens a text with their link already written. Hit send, they tap it, and their character transforms. Add their number once (📞) and the text is addressed for you. Numbers are saved only on the device you typed them on.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px"><button class="btn sm ghost" data-act="phcopy">📞 Copy all numbers</button><button class="btn sm ghost" data-act="phpaste">📋 Paste numbers</button></div>
       <div id="arrl"></div>
-      ${partyDay() ? "" : `<button class="btn ghost" id="tmode" data-act="tmode" style="margin-top:14px"></button><p class="info" style="margin:4px 0 0">Makes <b>Arrived</b> and <b>Left early</b> work now, like on Christmas Day. Turns itself off after 12 hours.</p><button class="btn ghost danger" data-act="fresh" style="margin-top:14px">Start everyone fresh</button><p class="info" style="margin:4px 0 0">Clears every guest's name, character, team reveal and question answers, plus the kids' characters. Use it when you're done testing, before you send invites. It goes away on Dec 25.</p>`}</details>
+      ${partyDay() ? "" : `<div class="testonly"><button class="btn ghost danger" data-act="fresh" style="margin-top:14px">Start everyone fresh</button><p class="info" style="margin:4px 0 0">Clears every guest's name, character, team reveal and question answers, plus the kids' characters. Use it when you're done testing, before you send invites. It only shows in Testing Mode.</p></div>`}</details>
     <div class="card"><h2>Quiz rounds</h2><div class="rstat" id="hstat"></div>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next round now</button>
       <button class="btn" data-act="close">Close round and score both now</button>
-      <a class="btn" id="txtall" href="shortcuts://run-shortcut?name=Party%20Text" style="display:block;text-align:center;text-decoration:none;background:#1565c0">📱 Text everyone the link</a>
-      <p class="info" style="margin:-4px 0 10px">Runs the <b>Party Text</b> shortcut on your iPhone. One tap sends one text to each guest, so don't tap it twice.</p>
+      <div class="partyonly"><a class="btn" id="txtall" href="shortcuts://run-shortcut?name=Party%20Text" style="display:block;text-align:center;text-decoration:none;background:#1565c0">📱 Text everyone the link</a>
+      <p class="info" style="margin:-4px 0 10px">Runs the <b>Party Text</b> shortcut on your iPhone. One tap sends one text to each guest, so don't tap it twice.</p></div>
       <label class="info" style="display:none;align-items:center;gap:10px;margin-bottom:10px"><span style="flex:1">Points per right answer<small style="display:block;opacity:.75;font-size:14px">same for both questions</small></span>
         <span class="stp"><button type="button" class="btn sm ghost" data-act="pts" data-k="pts" data-v="-1" aria-label="Fewer points">−</button><input type="number" id="qp" min="1" max="100" inputmode="numeric" aria-label="Points per right answer"><button type="button" class="btn sm ghost" data-act="pts" data-k="pts" data-v="1" aria-label="More points">+</button></span></label>
       <button class="btn ghost" data-act="copytext">Copy the quiz link for the group chat</button>
@@ -2393,9 +2401,9 @@ function buildHost() {
         <p class="info">2. Click the TV screen once. Browsers won't play sound until someone clicks.</p>
         <p class="info">3. Leave it open all party. It does the scoring and sends questions on schedule, so this page will warn you if it disconnects.</p>
         <a class="btn ghost" href="#tv" style="text-align:center;text-decoration:none">Preview the TV screen here</a></details></div>
-    <div class="card"><h2>Practice run</h2><p class="info">Pick who you're playing as. Everyone else answers for you automatically, so you're always the last one to answer and can watch the TV react.</p>
+    <div class="card"><h2 class="testonly">Practice run</h2><h2 class="partyonly">Reset</h2><div class="testonly"><p class="info">Pick who you're playing as. Everyone else answers for you automatically, so you're always the last one to answer and can watch the TV react.</p>
       <div class="pasrow"><label class="info" for="pas">Play as</label><select id="pas" aria-label="Play as"></select><a class="btn sm" id="pasgo" href="#">Play</a></div>
-      <button class="btn" data-act="pstart" style="background:#2e7d32">Start a fresh practice game</button><p class="info" style="margin:-4px 0 10px">Scores reset to 0. As soon as a question goes up, everyone else answers it, and you answer last. When you're done, tap <b>Reset game to 0</b> below to clear it all.</p>
+      <button class="btn" data-act="pstart" style="background:#2e7d32">Start a fresh practice game</button><p class="info" style="margin:-4px 0 10px">Scores reset to 0. As soon as a question goes up, everyone else answers it, and you answer last. When you're done, tap <b>Reset game to 0</b> below to clear it all.</p></div>
       <button class="btn ghost danger" data-act="reset" id="hreset">Reset game to 0</button></div>
     <div class="card"><h2>Kids</h2><p class="info">Theo, Cohen, Walker and Hayes show up on the TV on their parent's team. They don't answer or score.</p>
       <a class="btn" href="#pick" style="display:block;text-align:center;background:#2e7d32">Open character picker</a><p class="info" style="margin-top:6px">Hand them your phone. To get back, press and hold the button at the bottom for 3 seconds.</p>
@@ -2451,7 +2459,7 @@ function renderHost() {
     : `<div class="rt">${rnd ? `Waiting for round ${rnd + 1}` : "Ready for round 1"}</div>`;
   document.getElementById("hnext").textContent = n >= Q.length ? "No more rounds" : `Send round ${rnd + 1} now`;
   { const g = nextW();
-    document.getElementById("upn").innerHTML = n >= Q.length ? `<p class="info">No trivia questions left</p>` : `<div class="unr">Round ${rnd + 1}</div><div class="unq qt"><i>🎄 Trivia</i>${esc(Q[n].q)}</div><div class="unq qw"><i>⭐ Who at this party?</i>${g >= 0 ? esc(Q[g].q) : "None left"}</div>`; }
+    document.getElementById("upn").innerHTML = n >= Q.length ? `<p class="info">No trivia questions left</p>` : `<div class="unr">Round ${rnd + 1}</div><div class="unq qt"><i>🎄 Trivia</i>${esc(Q[n].q)}</div><div class="unq qw"><i>⭐ ${g >= 0 ? wLabel(g) : "Who at this party?"}</i>${g >= 0 ? esc(Q[g].q) : "None left"}</div>`; }
   const act = S.phase === "question" && S.endsAt ? "answer timer" : S.nextAt ? "next-question countdown" : "";
   document.getElementById("adjl").textContent = act === "answer timer" ? "Time left to answer this question. The buttons change it." : act ? "Time until the next question. The buttons change it." : "No timer is running right now.";
   const sqv = S.sq || []; for (let i = 0; i < 10; i++) { const el = document.getElementById("sq" + i); if (el && document.activeElement !== el && !el.dataset.dirty) el.value = sqv[i] ? pmv(sqv[i]) : ""; } document.querySelectorAll(".fgap").forEach(e => e.textContent = gapMin());
@@ -2473,7 +2481,11 @@ function renderHost() {
   if (pas && document.activeElement !== pas) { pas.innerHTML = P.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(p => `<option value="${esc(p.id)}"${p.id === me ? " selected" : ""}>${esc(p.name)} (${p.team === "s" ? "Snowmen" : "Elves"})</option>`).join(""); }
   const pg = document.getElementById("pasgo"); if (pg) pg.href = linkFor(me).replace("#", "?host=1#");
   const hk = document.getElementById("hkids"); if (hk) hk.innerHTML = kidAll().map(k => `<div class="prow"><div class="ptop"><span class="dot" style="background:${k.team==="s"?"#378add":k.team==="e"?"#97c459":"#888"}"></span><span class="nm">${esc(k.name)} <small>(with ${esc(k.parName)}${k.team ? ", " + TEAM[k.team] : ", parent not found"})</small></span><span class="pp">${k.av != null ? "✓ picked" : "not picked"}</span></div>${k.av != null ? `<div class="pbtns"><button class="btn sm ghost" data-act="kredo" data-k="${k.k}">Redo</button></div>` : ""}</div>`).join("");
-  { const tm = document.getElementById("tmode"); if (tm) { tm.textContent = testing() ? "🧪 Testing mode is ON. Tap to turn off" : "🧪 Turn on testing mode"; tm.style.background = testing() ? "#6a4b00" : ""; } }
+  { const t = testing(), rl = CQ.filter(c => c.real), rw = rl.filter(c => c.who).length, a = document.getElementById("mdP"), b = document.getElementById("mdT");
+    a.className = t ? "" : "on p"; b.className = t ? "on t" : ""; a.setAttribute("aria-pressed", !t); b.setAttribute("aria-pressed", t);
+    if (Date.now() > modeSure.t) { a.textContent = "🎉 Party Mode"; b.textContent = "🧪 Testing Mode"; }
+    document.getElementById("modet").innerHTML = t ? `Practice questions. <b>Arrived</b> and <b>Left early</b> work now, and texts to everyone are off.` : rl.length ? `Real questions: <b>${rl.length - rw} trivia</b> and <b>${rw} guest</b> loaded. The built-in trivia only comes up if you run out.` : `<b style="color:#ffd666">Your real questions aren't loaded yet.</b> In your CC, open Christmas Party and tap <b>Send questions to the game</b>.`;
+    document.querySelectorAll(".testonly").forEach(e => e.style.display = t ? "" : "none"); document.querySelectorAll(".partyonly").forEach(e => e.style.display = t ? "none" : ""); }
   { const al = document.getElementById("arrl"), ph = phGet(), st = p => p.left ? `<span style="color:#ffb3b3">👋 Left early. Points still count.</span>` : p.rv ? `<span style="color:#7dff6a">✓ Transformed</span>` : arrd(p) ? `<span style="color:#ffd666">Arrived, hasn't tapped the link yet</span>` : !signedUp(p) ? "Hasn't signed up yet" : formedIn(p) ? "Signed up, questions done" : "Signed up, questions not done";
     if (al) { const h = P.slice().sort((a,b) => a.name.localeCompare(b.name)).map(p => `<div class="arow"><div class="an"><b>${esc(p.name)}</b><small>${st(p)}</small></div>${p.left ? `<button class="btn sm ghost" data-act="left" data-v="0" data-id="${esc(p.id)}">Undo</button>` : p.rv ? `<button class="btn sm ghost" data-act="left" data-v="1" data-id="${esc(p.id)}">Left early</button>` : `<a class="btn sm" data-act="arrive" data-id="${esc(p.id)}" href="${esc(smsFor(p))}">${arrd(p) ? "Text again" : "Arrived"}</a><button class="btn sm ghost" data-act="arrph" data-id="${esc(p.id)}" aria-label="Phone number for ${esc(p.name)}">📞${ph[p.id] ? "✓" : ""}</button><button class="btn sm ghost" data-act="arrcopy" data-id="${esc(p.id)}">Copy</button>${arrd(p) ? `<button class="btn sm ghost" data-act="left" data-v="1" data-id="${esc(p.id)}">Left early</button>` : ""}`}</div>`).join("");
       if (al.dataset.h !== h) { al.innerHTML = h; al.dataset.h = h; }
@@ -2563,12 +2575,45 @@ function fullBody(p) {
   }
   return `<svg class="fbs" viewBox="-20 0 140 228" aria-hidden="true">${body}<g>${head}</g></svg>`;
 }
+let modeSure = {v: "", t: 0};
+/* Each mode keeps its own question order and schedule. Leaving Testing Mode also undoes test arrivals, so every team is secret again.
+   Guests' names, characters and answers are never touched. */
+async function switchMode(to) {
+  const from = S.mode === "party" ? "party" : "test", ordS = {...(S.ordS || {}), [from]: {t: S.ordT || [], w: S.ordW || [], sq: S.sq || []}}, o = ordS[to] || {};
+  let ok = true;
+  for (const p of P.slice()) { const d = {}; if (p.pts) d.pts = 0; if (p.left) d.left = false; if (to === "party" && !(partyDay() && p.arr === true)) { if (p.rv) d.rv = false; if (p.arr) d.arr = false; }
+    if (!Object.keys(d).length) continue; if (!(await write("players/" + p.id, d, "upd"))) ok = false;
+    if ("rv" in d || "arr" in d) try { await db.doc("backup/" + p.id).update({rv: false, arr: false}); } catch(e) {} }
+  for (const a of A.slice()) if (!(await write(`answers/${a.q}-${a.pid}`, null, "del"))) ok = false;
+  if (!ok) return false;
+  const keep = {}; for (const k of ["showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","lrMin"]) if (S[k] !== undefined) keep[k] = S[k];
+  const sq = o.sq || [], n = {...DEF, ...keep, mode: to, ordS, ordT: o.t || [], ordW: o.w || [], sq}; if (sq[0] > Date.now()) n.nextAt = sq[0];
+  if (!(await write("game/state", n))) return false; S = n; A = []; rebuildQ(); return true;
+}
+/* Left in Testing Mode on Christmas Day: clean up once, from the host screen or the TV */
+let dayFix = false;
+setInterval(async () => { if (dayFix || !partyDay() || S.mode === "party" || !loaded.s || !loaded.p || !loaded.a || !(view === "host" || (view === "tv" && Date.now() - BOOT > 30000))) return; dayFix = true; if (!(await switchMode("party"))) dayFix = false; }, 2000);
+/* The real questions come from Matt's CC inside the link (#load-...), so they're never in this public code. */
+let loadQs = null;
+async function tryLoad() {
+  if (!loadQs || !loaded.s || !loaded.c) return; const l = loadQs; loadQs = null;
+  if (gmode() === "party" && S.asked > 0) { toast("A party game is already going, so the questions were left alone"); return; }
+  const str = (v, n) => String(v == null ? "" : v).trim().slice(0, n), arr = v => (Array.isArray(v) ? v : []).map(x => str(x, 80)).filter(Boolean), want = [], t0 = Date.now(); let ok = true;
+  l.slice(0, 60).forEach((x, i) => { const q = str(x && x.q, 200), right = arr(x && x.r), wrong = arr(x && x.w); if (!q || !right.length || !wrong.length) return;
+    const id = "real" + hsh(q + "|" + right.join()).toString(36), old = CQ.find(c => c.id === id), d = {q, real: true, src: "real", who: !!x.g, at: old ? old.at : t0 + i};
+    if (right.length > 1) Object.assign(d, {multi: true, who: true, right, wrong}); else { const c = [right[0], ...wrong].sort((a,b) => hsh(q + a) - hsh(q + b)); Object.assign(d, {c, a: c.indexOf(right[0]), x: str(x.x, 260)}); }
+    want.push({id, ...d}); });
+  if (!want.length) { toast("No questions came through. Try again from your CC."); return; }
+  for (const {id, ...d} of want) if (!(await write("cq/" + id, d))) ok = false;
+  if (!(S.asked > 0)) for (const c of CQ.filter(c => c.real && !want.some(w => w.id === c.id))) if (!(await write("cq/" + c.id, null, "del"))) ok = false;
+  toast(ok ? `Loaded ${want.length} real questions into Party Mode` : "Some questions didn't save. Tap the button in your CC again."); render();
+}
 // Back to a fresh, not-started game. Guests, questions, settings and schedule are kept.
 async function resetGame() {
   for (const p of P) if (p.pts || p.left) await write("players/" + p.id, {pts:0, left:false}, "upd");
   for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del");
   for (const c of CQ.filter(c => c.sample)) await write("cq/" + c.id, null, "del");
-  const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","ordT","ordW","kids","opts","lrMin","testUntil"]) if (S[k] !== undefined) keep[k] = S[k];
+  const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","ordT","ordW","kids","opts","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
   const s0 = (keep.sq || [])[0]; if (s0 && s0 > Date.now()) keep.nextAt = s0;
   return write("game/state", {...DEF, ...keep});
 }
@@ -2612,6 +2657,7 @@ function render() {
   else app.innerHTML = `<div class="home"><h1 style="font-size:52px">Snowmen vs Elves</h1><p>Pick a screen</p>
     <a href="#tv">TV scoreboard</a><a href="#host">Host controls</a><a href="#play">Play (guest)</a><a href="#form">Guest form (before the party)</a></div>`;
   winOverlay();
+  { let tb = document.getElementById("testTag"); if (!tb) { tb = document.createElement("div"); tb.id = "testTag"; tb.textContent = "🧪 TESTING MODE"; tb.style.cssText = "position:fixed;left:50%;bottom:6px;transform:translateX(-50%);z-index:40;background:#f9a825;color:#000;font:600 16px Fredoka,sans-serif;padding:4px 14px;border-radius:99px;pointer-events:none"; document.body.appendChild(tb); } tb.style.display = view === "tv" && loaded.s && testing() ? "block" : "none"; }
   if (view === "tv") startActors();
   const key = S.phase + S.q;
   if (key !== lastPhaseKey) { if (S.phase === "question" && lastPhaseKey) { if (view === "tv") flashNew(); else chime(); } lastPhaseKey = key; }
@@ -2865,12 +2911,15 @@ const BL = () => BASEQ.length;
 const isWho = i => i >= BL() && !!(CQ[i - BL()] || {}).who;
 const qKey = i => i < BL() ? "b" + i : (CQ[i - BL()] || {}).id;
 const qIdx = k => { if (!k) return -1; if (/^b\d+$/.test(k)) { const i = +k.slice(1); return i < BL() ? i : -1; } const j = CQ.findIndex(c => c.id === k); return j < 0 ? -1 : BL() + j; };
-function ordered(kind) { const all = []; for (let i = 0; i < Q.length; i++) if (!Q[i].lr && (kind === "w" ? isWho(i) : !isWho(i))) all.push(i);
+function ordered(kind) { const all = []; const cq = i => CQ[i - BL()] || {}, test = testing();
+  for (let i = 0; i < Q.length; i++) if (!Q[i].lr && (kind === "w" ? isWho(i) : !isWho(i)) && !(test ? cq(i).real : cq(i).sample)) all.push(i);
+  /* Party Mode: the real questions go first, the 20 built-in trivia questions are only backups */
+  if (!test && kind === "t") all.sort((a,b) => (a < BL()) - (b < BL()) || a - b);
   const ord = (kind === "w" ? S.ordW : S.ordT) || [], out = [];
   for (const k of ord) { const i = qIdx(k); if (i >= 0 && all.includes(i) && !out.includes(i)) out.push(i); }
   for (const i of all) if (!out.includes(i)) out.push(i); return out; }
 const nextW = () => { const used = S.used || []; const f = ordered("w").find(i => !used.includes(i) && !(Q[i].multi && !Q[i].need)); return f === undefined ? -1 : f; };
-const upNext = () => { const used = S.used || []; if (Number.isInteger(S.nextQ) && Q[S.nextQ] && !isWho(S.nextQ) && !used.includes(S.nextQ)) return S.nextQ;
+const upNext = () => { const used = S.used || []; if (Number.isInteger(S.nextQ) && Q[S.nextQ] && !isWho(S.nextQ) && !used.includes(S.nextQ) && ordered("t").includes(S.nextQ)) return S.nextQ;
   const f = ordered("t").find(i => !used.includes(i)); return f === undefined ? Q.length : f; };
 const qLabel = () => S.lr ? "⚡ Lightning round" : (S.asked || S.q + 1) <= MAIN ? `Question ${S.asked || S.q + 1}` : "Bonus question";
 const sentFor = {};
@@ -2883,7 +2932,7 @@ async function sendNext() {
   const untilNext = true;
   const sql = S.sq || [], k = S.asked || 0, nextSlot = sql[k + 1] && sql[k + 1] > Date.now() + 60000 ? sql[k + 1] : 0;
   const ends = nextSlot ? Math.max(Date.now() + 60000, nextSlot - showMs()) : Date.now() + gapMin() * 60000, slot = nextSlot || ends + showMs();
-  if (g >= 0 && Q[g].multi && !CQ[g - BL()].sample) await write("cq/" + CQ[g - BL()].id, {snap: {g: Q[g].g, opts: Q[g].opts}}, "upd");
+  if (g >= 0 && Q[g].multi && !Q[g].see && !CQ[g - BL()].sample) await write("cq/" + CQ[g - BL()].id, {snap: {g: Q[g].g, opts: Q[g].opts}}, "upd");
   await setState({paused:null, phase:"question", q:n, q2:g, res:[], res2:[], c1:false, c2:false, used: used.concat(g >= 0 ? [n, g] : [n]), endsAt: ends, nextAt: 0, nextQ: nn, asked: (S.asked || 0) + 1, wasFirst: first, slotEnd: slot, buildStart: S.buildStart || Date.now()});
 }
 const hhmm = ts => { const d = new Date(ts); return `${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`; };
@@ -3005,10 +3054,13 @@ document.addEventListener("click", async e => {
     return;
   }
   if (act === "arrive") { const id = b.dataset.id, p = P.find(x => x.id === id); if (!p) return;
-    if (!partyDay() && !testing()) toast("Nothing is marked before Dec 25. To try it now, turn on testing mode below. Careful, this link does show their team!"); else if (!arrd(p)) write("players/" + id, {arr: testing() ? "test" : true}, "upd"); return; }
+    if (!partyDay() && !testing()) toast("Nothing is marked before Dec 25. To try it now, switch to Testing Mode at the top. Careful, this link does show their team!"); else if (!arrd(p)) write("players/" + id, {arr: testing() ? "test" : true}, "upd"); return; }
   if (act === "left") { const p = P.find(x => x.id === b.dataset.id), on = b.dataset.v === "1"; if (!p) return; b.disabled = true;
     if (await write("players/" + p.id, {left: on}, "upd")) toast(on ? `${p.name} left early. Their points still count.` : `${p.name} is back in the game`); else b.disabled = false; return; }
-  if (act === "tmode") { const on = !testing(); if (await setState({testUntil: on ? Date.now() + 12 * 3600e3 : 0})) toast(on ? "Testing mode is on" : "Testing mode is off"); return; }
+  if (act === "mode") { const v = b.dataset.v; if (v === gmode()) return;
+    if (partyDay()) { toast("It's Christmas Day, so the game stays in Party Mode"); return; }
+    if (modeSure.v !== v || Date.now() > modeSure.t) { modeSure = {v, t: Date.now() + 5000}; b.textContent = "Tap again (scores go to 0)"; setTimeout(render, 5100); return; }
+    modeSure = {v: "", t: 0}; busy = true; try { if (await switchMode(v)) toast(v === "party" ? "Party Mode is on" : "Testing Mode is on"); } finally { busy = false; } render(); return; }
   if (act === "phcopy") { const m = phGet(), l = P.filter(p => m[p.id]).sort((a,z) => a.name.localeCompare(z.name)).map(p => `${p.name}: ${m[p.id]}`);
     if (!l.length) { toast("No numbers saved on this device"); return; }
     try { await navigator.clipboard.writeText(l.join("\n")); toast(`Copied ${l.length} numbers. Now open Paste numbers on your other device.`); }
@@ -3094,6 +3146,7 @@ document.addEventListener("click", async e => {
       const id = b.dataset.id, n = qIdx(id);
       if (n >= 0) { await setState({ordW: [id, ...ordered("w").map(qKey).filter(k => k !== id)]}); toast("Up next: " + Q[n].q); }
     } else if (act === "pstart") {
+      if (!testing()) { b.dataset.fail = "1"; toast("Switch to Testing Mode first"); return; }
       const SQ = [["Who has been to Iceland?","Steve"],["Whose favorite Christmas movie is Elf?","Lulu"],["Who can juggle?","Conor"],["Whose best gift as a kid was a red bike?","Gary"],
         ["Who once met a famous athlete?","Kaytee"],["Who has run a marathon?","AJ"],["Whose favorite Christmas movie is Home Alone?","Brittanie"],["Who has been to Hawaii more than 5 times?","Nick"],
         ["Who can play the piano?","Andria"],["Who has been skydiving?","Jeff"],["Who has never seen Star Wars?","Sandy"],["Who once lived in Alaska?","Cooper"],
@@ -3110,7 +3163,7 @@ document.addEventListener("click", async e => {
       try { const all = await db.collection("answers").get(); for (const d of all.docs) await d.ref.delete(); } catch(err) { for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del"); }
       try { const ps = await db.collection("players").get(); for (const d of ps.docs) if (d.data().pts) await d.ref.update({pts: 0}); } catch(err) {}
       A = []; pick = {q:-1, i:-1, cs:[]};
-      const keep = {}; for (const k of ["showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","lrMin","testUntil"]) if (S[k] !== undefined) keep[k] = S[k];
+      const keep = {}; for (const k of ["showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
       const pool = [...Array(BASEQ.length).keys()].filter(i => i !== 0 && i !== 5), startQ = pool[Math.floor(Math.random() * pool.length)];
       S = {...DEF, ...keep, sq: [], practice: true, nextQ: startQ, ordW: ["samplem1", "sample1", "samplem2"]}; await write("game/state", S);
       await sendNext(); toast(`Practice started. Play as ${(P.find(p => p.id === (S.pAs || "chel01")) || {}).name || "your guest"}.`);
@@ -3130,12 +3183,12 @@ document.addEventListener("click", async e => {
       for (const c of CQ.filter(c => c.sample)) await write("cq/" + c.id, null, "del");
       for (const p of P) if (p.pts || p.left) await write("players/" + p.id, {pts:0, left:false}, "upd");
       for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del");
-      const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","lrMin","testUntil"]) if (S[k] !== undefined) keep[k] = S[k];
+      const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
       S = {...DEF, ...keep}; await write("game/state", S);
       b.dataset.sure = ""; b.textContent = "Done practicing: clear it all"; toast("Practice cleared. Scores are back to 0.");
     } else if (act === "fresh") {
       if (partyDay()) { toast("Not on party day!"); return; }
-      if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Tap again to clear everyone's sign-up"; busy = false; clearTimeout(b.sureT); b.sureT = setTimeout(() => { b.dataset.sure = ""; b.textContent = "Start everyone fresh"; }, 6000); return; }
+      if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = `Tap again: clears ${P.filter(signedUp).length} sign-ups`; busy = false; clearTimeout(b.sureT); b.sureT = setTimeout(() => { b.dataset.sure = ""; b.textContent = "Start everyone fresh"; }, 6000); return; }
       clearTimeout(b.sureT); b.dataset.sure = ""; b.disabled = true; b.textContent = "Clearing...";
       let ok = true; const blank = {sn: "", av: null, rv: false, arr: false, left: false};
       for (const p of P.slice()) { if (!(await write("players/" + p.id, blank, "upd"))) ok = false; try { await db.doc("backup/" + p.id).update(blank); } catch(e) {} }
@@ -3248,7 +3301,7 @@ addEventListener("dblclick", () => { if (view !== "tv") return; try { if (docume
     if (loaded.s && at && at !== seenLive && view === "tv") boom(S.live);
     if (loaded.s && S.ping && S.ping !== seenPing) chime();
     if (view === "tv" && S.reloadAt && S.reloadAt > BOOT && !window.__rl) { window.__rl = 1; setTimeout(() => location.reload(), 300); }
-    seenLive = at; seenPing = S.ping; loaded.s = true; render();
+    seenLive = at; seenPing = S.ping; loaded.s = true; render(); tryLoad();
   }, () => toast("Lost connection"));
   db.collection("players").onSnapshot(s => { P = s.docs.map(d => ({...d.data(), id: d.id})); rebuildQ(); loaded.p = true; render(); });
   db.collection("answers").onSnapshot(s => { A = s.docs.map(d => d.data()); loaded.a = true; render(); });
@@ -3256,7 +3309,7 @@ addEventListener("dblclick", () => { if (view !== "tv") return; try { if (docume
   setInterval(() => { if (view === "tv") db.doc("backup/_tv").set({at: Date.now(), snd: !!(chime.ac && chime.ac.state === "running")}).catch(() => {}); }, 15000);
   if (view === "tv") setTimeout(() => db.doc("backup/_tv").set({at: Date.now(), snd: !!(chime.ac && chime.ac.state === "running")}).catch(() => {}), 3000);
   setInterval(() => { if (view === "host") tvCheck(); }, 10000); setTimeout(() => { if (view === "host") tvCheck(); }, 1500);
-  db.collection("cq").onSnapshot(s => { CQ = s.docs.map(d => ({...d.data(), id: d.id})).sort((a,b) => (a.at||0) - (b.at||0)); rebuildQ(); render(); });
+  db.collection("cq").onSnapshot(s => { CQ = s.docs.map(d => ({...d.data(), id: d.id})).sort((a,b) => (a.at||0) - (b.at||0)); rebuildQ(); loaded.c = true; render(); tryLoad(); });
   route();
 })();
 }

@@ -740,9 +740,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515050</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515120</div>
 <script>
-(function(){const BUILD="121515050";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515120";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -2342,11 +2342,12 @@ function renderPlay() {
 let playHtml = "", playNode = null;
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 94: no buttons once a guest has transformed</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 95: Start everyone fresh button</p>
   <div class="host">
     <details class="card" id="arrc" open><summary><h2 style="display:inline">🚪 Guest arrivals</h2> <span id="arrn"></span></summary>
       <p class="info" style="margin:8px 0 10px">When someone walks in wearing their beads, tap <b>Arrived</b>. It opens a text with their link already written. Hit send, they tap it, and their character transforms. Add their number once (📞) and the text is addressed for you. Numbers stay on this phone only.</p>
-      <div id="arrl"></div></details>
+      <div id="arrl"></div>
+      ${partyDay() ? "" : `<button class="btn ghost danger" data-act="fresh" style="margin-top:14px">Start everyone fresh</button><p class="info" style="margin:4px 0 0">Clears every guest's name, character, team reveal and question answers, plus the kids' characters. Use it when you're done testing, before you send invites. It goes away on Dec 25.</p>`}</details>
     <div class="card"><h2>Quiz rounds</h2><div class="rstat" id="hstat"></div>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next round now</button>
       <button class="btn" data-act="close">Close round and score both now</button>
@@ -3104,6 +3105,16 @@ document.addEventListener("click", async e => {
       const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","lrMin"]) if (S[k] !== undefined) keep[k] = S[k];
       S = {...DEF, ...keep}; await write("game/state", S);
       b.dataset.sure = ""; b.textContent = "Done practicing: clear it all"; toast("Practice cleared. Scores are back to 0.");
+    } else if (act === "fresh") {
+      if (partyDay()) { toast("Not on party day!"); return; }
+      if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Tap again to clear everyone's sign-up"; busy = false; clearTimeout(b.sureT); b.sureT = setTimeout(() => { b.dataset.sure = ""; b.textContent = "Start everyone fresh"; }, 6000); return; }
+      clearTimeout(b.sureT); b.dataset.sure = ""; b.disabled = true; b.textContent = "Clearing...";
+      let ok = true; const blank = {sn: "", av: null, rv: false, arr: false};
+      for (const p of P.slice()) { if (!(await write("players/" + p.id, blank, "upd"))) ok = false; try { await db.doc("backup/" + p.id).update(blank); } catch(e) {} }
+      for (const x of I.slice()) if (x.pid && !(await write("intake/" + x.pid, null, "del"))) ok = false;
+      if (Object.keys(S.kids || {}).length && !(await setState({kids: {}}))) ok = false;
+      b.disabled = false; b.textContent = "Start everyone fresh"; render();
+      toast(ok ? "Done. Everyone is back to not signed up." : "Some didn't clear. Check your connection and tap it again.");
     } else if (act === "lrq") { busy = false; openLRQ(); return;
     } else if (act === "lrout") {
       if (S.lr && S.lr.done) toast("This round is already scored");

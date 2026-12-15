@@ -692,9 +692,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121413759</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121413764</div>
 <script>
-(function(){const BUILD="121413759";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121413764";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1797,8 +1797,8 @@ function zone(a, kind) {
   if (kind === "edge") { const x = Math.random() < .5 ? own.left - a.w * .5 : own.right - a.w * .5; return [x, arnd(own.top, own.bottom - a.h)]; }
   return [arnd(Math.max(10, own.left - 60), Math.min(W - a.w - 10, own.right - a.w + 60)), arnd(Math.max(10, own.top - a.h * .5), H - a.h * 1.3)];
 }
-const TAUNTS = ["You throw like a reindeer!", "Missed me!", "Ha! Missed again!", "Got you!", "Right in the hat!", "Is that all you've got?", "Ow! That's cold!", "Take that!", "No fair!", "Nice shot... NOT!", "My grandma throws harder!", "Brrr! Down my shirt!", "You'll never catch me!", "Bullseye!", "Who taught you to throw?!", "That one had ice in it!", "Duck!", "Incoming!", "I'm made of snow, that doesn't hurt!", "You call that a snowball?", "Revenge!", "Hey, watch the face!", "Too slow!", "That's for last round!"];
-const S_TAUNTS = ["Snowmen never melt under pressure!", "Carrot nose power!", "Snow is OUR thing!"], E_TAUNTS = ["Elves are faster!", "Pointy ears, perfect aim!", "Santa trained us for this!"];
+const TAUNTS = ["You throw like a reindeer!", "Missed me!", "Ha! Missed again!", "Got you!", "Right in the hat!", "Is that all you've got?", "Ow! That's cold!", "Take that!", "No fair!", "Nice shot... NOT!", "My grandma throws harder!", "Brrr! Down my shirt!", "You'll never catch me!", "Bullseye!", "Who taught you to throw?!", "That one had ice in it!", "Duck!", "Incoming!", "You call that a snowball?", "Revenge!", "Hey, watch the face!", "Too slow!", "That's for last round!"];
+const S_TAUNTS = ["Snowmen never melt under pressure!", "Carrot nose power!", "Snow is OUR thing!", "I'm made of snow, that doesn't hurt!"], E_TAUNTS = ["Elves are faster!", "Pointy ears, perfect aim!", "Santa trained us for this!", "Elves don't feel the cold!"];
 const OPENERS = ["Hey! Think fast!", "Heads up!", "Oops... my hand slipped!", "Catch!", "Psst... over here!"];
 const ANSWERS = ["HEY! Who threw that?!", "Oh, it's ON now!", "You did NOT just do that!", "Ohhh, you're gonna get it!", "That's it, you asked for it!"];
 const JOINS = ["I'm in!", "Snowball fight!!", "Save some for me!", "Wait for me!", "Get 'em!", "Cover me!", "Nobody hits my teammate!"];

@@ -694,7 +694,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121507200</div>
 <script>
-(function(){const BUILD="121507200";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121511150";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -764,6 +764,8 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 .wino .fb{width:min(12vw,24vh)}.wino:not(.ph) .crew{flex-wrap:nowrap}.wino .fbs{width:100%;height:auto;display:block;overflow:visible}
 .wino .jmp{animation:wjump .55s ease-in-out infinite alternate}
 .wino .fn{color:#fff;font-weight:700;font-size:clamp(14px,3vh,34px);text-shadow:0 2px 0 #000}
+/* TV only: big names under the winning team. Names may lean a little past their own column so they stay large with 8 on a team */
+.wino:not(.ph) .fb{min-width:0}.wino:not(.ph) .fn{font-size:clamp(20px,min(2.8vw,6vh),110px);line-height:1.15;margin-top:.6vh;display:flex;justify-content:center;white-space:nowrap;text-shadow:0 3px 0 #000}
 .wino .arm.l{transform-origin:30px 120px;animation:wwave .3s ease-in-out infinite alternate}
 .wino .arm.r{transform-origin:70px 120px;animation:wwave .3s ease-in-out infinite alternate-reverse}
 .wino .conf i{position:absolute;top:-30px;border-radius:2px;animation:wfall linear infinite}

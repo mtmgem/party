@@ -740,9 +740,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515653</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515654</div>
 <script>
-(function(){const BUILD="121515653";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515654";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -2233,7 +2233,7 @@ function renderReveal(me) {
     const done = formedIn(ob);
     app.innerHTML = `<div class="phone">${WIFI}<div class="big" style="padding-bottom:0"><b style="font-size:32px">${done ? "You're all set" : "Looking good"}, ${esc(ob.sn)}! 🎄</b></div>
       <div class="xfwait">${AV.draw(ob.av).replace('<svg viewBox="0 0 120 134"', '<svg width="210" height="234" viewBox="0 0 120 134"')}</div>
-      <div class="big" style="padding-top:0"><b style="font-size:24px;color:var(--gold)">Your character has a secret... ❄️</b>When you arrive at the party on Christmas Day, it will transform!</div>
+      <div class="big" style="padding-top:0"><b style="font-size:24px;color:var(--gold)">Your character has a secret... ❄️</b>When you arrive at the party on Christmas Day, you will be assigned a team!</div>
       ${!loaded.i ? "" : done ? `<a class="btn ghost" href="#f-${esc(ob.id)}" style="display:block;text-align:center;text-decoration:none">Change my answers</a>` : `<a class="confirm" href="#f-${esc(ob.id)}" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box">Last step: answer ${formQs(ob).length} quick questions</a>`}
       ${hostPh ? `<button class="btn sm ghost" data-act="xfnow" data-id="${esc(ob.id)}" style="display:block;margin:22px auto 0;opacity:.7">Host only: play the transformation now</button>` : ""}</div>`;
     return;
@@ -2586,7 +2586,7 @@ function renderForm() {
   const mv = fdir > 0 ? "fin" : "finb";
   if (fstep === "done") {
     app.innerHTML = `<div class="phone fapp"><div class="fslide ${mv}"><div class="fbig">🎉</div><h1 class="fttl">You're all set, ${esc(dn(me))}!</h1><p class="fsub">Your answers might show up in the party quiz. Don't tell anyone what you picked! 🤫</p>
-      ${me.rv ? "" : `<div class="xfwait">${AV.draw(me.av).replace('<svg viewBox="0 0 120 134"', '<svg width="170" height="190" viewBox="0 0 120 134"')}</div><p class="fsub"><b>See you on Christmas Day! ❄️</b>Your character has a secret. It will transform when you arrive at the party.</p>`}</div>
+      ${me.rv ? "" : `<div class="xfwait">${AV.draw(me.av).replace('<svg viewBox="0 0 120 134"', '<svg width="170" height="190" viewBox="0 0 120 134"')}</div><p class="fsub"><b>See you on Christmas Day! ❄️</b>Your character has a secret. You will be assigned a team when you arrive at the party.</p>`}</div>
       <button class="btn ghost" data-act="fedit">Change my answers</button></div>`;
     return;
   }

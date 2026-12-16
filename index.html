@@ -68,7 +68,7 @@ body.hostv{background:#111}
 .qoi.first{border-color:#4caf50;background:#13260f}.qoi.drag{border-color:var(--gold);background:#3a2e12;box-shadow:0 6px 20px rgba(0,0,0,.6);transform:scale(1.02);position:relative;z-index:2}
 .qol.dragging{user-select:none;-webkit-user-select:none;cursor:grabbing}.qol.dragging .qoi:not(.drag){transition:transform .15s}.qoh{font-size:26px;padding:12px 16px;margin:-8px 0 -8px -10px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;color:var(--gold)}.qon{min-width:38px;font-weight:700;font-size:14px;opacity:.85}.qoi.first .qon{color:#7dff6a}.qot{flex:1}.qot em{opacity:.6;font-size:13px}.qot small,.qodone small{display:block;margin-top:3px;font-size:13.5px;line-height:1.3;color:var(--gold);opacity:.9}
 .qodone{margin-top:16px;opacity:.5;font-size:14px}.qodone b{display:block;margin-bottom:4px}.qodone div{padding:3px 0;border-top:1px solid #333}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--r);color:#fff;padding:10px 16px;border-radius:12px;border:2px solid var(--gold);display:none;z-index:9}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--r);color:#fff;padding:10px 16px;border-radius:12px;border:2px solid var(--gold);display:none;z-index:99995}
 </style>
 </head>
 <body>
@@ -741,9 +741,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515680</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515681</div>
 <script>
-(function(){const BUILD="121515680";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515681";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){

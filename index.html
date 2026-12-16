@@ -751,9 +751,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515762</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515763</div>
 <script>
-(function(){const BUILD="121515762";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515763";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1333,7 +1333,8 @@ const top6 = () => { const u = S.used || [], l = ordered("w"); return [...u.filt
 function planG() {
   if (testing()) return {};
   const six = top6(), u = S.used || [], gs = inGame(), N = gs.length, at = new Map(gs.map((p, n) => [p.id, n])), done = new Set(six.filter(i => u.includes(i)).flatMap(i => subj(Q[i])));
-  const cs6 = six.filter(i => !u.includes(i) && isAbout(CQ[i - BL()])).map(i => CQ[i - BL()]), ms = cs6.filter(c => MATCH[c.k]).map(c => ({k: c.k, l: matchPool(c.k)})), ps = cs6.filter(c => !MATCH[c.k]).map(c => ({k: c.k, o: autoOpts(c.k)})).filter(x => x.o.length);
+  const pinned = i => !!MATCH[CQ[i - BL()].k] && !!mPin(CQ[i - BL()].k); six.filter(i => !u.includes(i) && isAbout(CQ[i - BL()]) && pinned(i)).forEach(i => subj(Q[i]).forEach(x => done.add(x)));
+  const cs6 = six.filter(i => !u.includes(i) && isAbout(CQ[i - BL()]) && !pinned(i)).map(i => CQ[i - BL()]), ms = cs6.filter(c => MATCH[c.k]).map(c => ({k: c.k, l: matchPool(c.k)})), ps = cs6.filter(c => !MATCH[c.k]).map(c => ({k: c.k, o: autoOpts(c.k)})).filter(x => x.o.length);
   /* Seats in the match-ups: up to 4 guests each, all with different answers. Moves people around when that fits one more in */
   const tx = (q, g) => ((ms[q].l.find(x => x.p === g) || {}).t || "").toLowerCase();
   const place = (st, g, from, seen) => { for (let q = 0; q < ms.length; q++) { const t = tx(q, g); if (q === from || !t) continue; const same = st[q].filter(h => tx(q, h) === t), sw = l => st.map((y, n) => n === q ? l : y);
@@ -1359,6 +1360,10 @@ function planG() {
   ms.forEach((m, q) => { if (st[q].length === 4) out[m.k] = {m: row(q, st[q])}; });
   return out;
 }
+/* Match-up guests Matt chose himself in the preview (Dec 16 2026): S.mPick = {car: [4 guest ids], album: [...]}. If one of them leaves or their answer is
+   cleared, the others stay and the game fills that spot. Kept in the game state */
+function mPin(k) { const ids = (S.mPick || {})[k]; if (!Array.isArray(ids) || !ids.length) return null; const l = matchPool(k), out = [], add = x => { if (x && out.length < 4 && !out.some(y => y.p === x.p || y.t.toLowerCase() === x.t.toLowerCase())) out.push(x); };
+  ids.forEach(id => add(l.find(x => x.p === id))); if (!out.length) return null; l.forEach(add); return out.length === 4 ? out : null; }
 /* Guests whose answer can go in a match-up, Matt last */
 function matchPool(k) { const out = [];
   for (const p of [...inGame().sort((a,b) => hsh(k + a.id) - hsh(k + b.id)), MATT]) { const t = String(((I.find(x => x.pid === p.id) || {}).a || {})[k] || "").replace(/[>]/g, "").replace(/\s+/g, " ").trim().slice(0, 60);
@@ -1376,6 +1381,7 @@ function top6Note() {
 function matchQ(c, i) {
   const sn = c.snap && c.snap.m && (c.sample || (S.used || []).includes(i)) ? c.snap.m : null; let m = [];
   if (sn) m = sn.filter(x => whoP(x.p));
+  else if (c.auto && mPin(c.k)) m = mPin(c.k);
   else if (c.auto && GP[c.k] && GP[c.k].m) m = GP[c.k].m;
   else { const seen = new Set(), by = {s: [], e: []}, mt = []; // Matt only fills an empty 4th spot
     for (const p of [...inGame().sort((a,b) => hsh(c.k + a.id) - hsh(c.k + b.id)), MATT]) { const t = String(((I.find(x => x.pid === p.id) || {}).a || {})[c.k] || "").replace(/[>]/g, "").replace(/\s+/g, " ").trim().slice(0, 60), low = t.toLowerCase();
@@ -1426,7 +1432,7 @@ function applyEd(it, key) {
   if (typeof e.x === "string") { n.x0 = it.x; n.x = e.x; }
   return n; }
 function rebuildQ() {
-  const sig = JSON.stringify([I, S.used, S.ordW, S.qOff, S.fOff, S.opts, S.fOrd, gmode(), CQ, P.map(p => [p.id, p.team, p.left])]);
+  const sig = JSON.stringify([I, S.used, S.ordW, S.qOff, S.fOff, S.opts, S.fOrd, S.mPick, gmode(), CQ, P.map(p => [p.id, p.team, p.left])]);
   if (sig !== gpSig) { gpSig = sig; GP = {}; buildQ(); try { GP = planG(); } catch (e) { GP = {}; console.warn(e); } }
   buildQ();
 }
@@ -2268,6 +2274,8 @@ function teamCard(t) {
 }
 
 const q2ok = () => Number.isInteger(S.q2) && S.q2 >= 0 && !!Q[S.q2];
+/* No "Who at this party?" line above guest questions on the phones, TV and preview (Matt, Dec 16 2026). The host lists still use the name */
+const tagH = (l, a) => l === "Who at this party?" ? (a ? `<div class="tag">★ Answer</div>` : "") : `<div class="tag">★ ${l}${a ? " · Answer" : ""}</div>`;
 const isWhoQ = i => i >= BASEQ.length, wLabel = i => Q[i] && Q[i].see && !Q[i].match ? "Did you notice?" : isWhoQ(i) ? "Who at this party?" : "Bonus trivia";
 const topLn = (it, cls) => it.top ? `<div class="qask ${cls || ""}"><div class="qtop">Everyone was asked: <b>${esc(it.top)}</b></div>${optRow(it, cls)}</div>` : optRow(it, cls), tapWhat = (it, n) => it.see ? `${n}` : `${n} ${n === 1 ? "name" : "names"}`;
 function tvBox(qi, k) {
@@ -2277,12 +2285,12 @@ function tvBox(qi, k) {
   if (!closed) { watchPic(qi);
     const here = A.filter(a => a.q === qi);
     const c = t => here.filter(a => (inGame().find(p => p.id === a.pid)||{}).team === t).length, n = t => tsize(t);
-    return `<div class="qbox">${qPic(qi)}<div class="tag">★ ${label}</div>${qh}${matchTop(item)}
+    return `<div class="qbox">${qPic(qi)}${tagH(label)}${qh}${matchTop(item)}
       ${item.num ? `<div class="whoask">Type your guess on your phone 📱 The ${item.win} closest win points!</div>` : item.multi ? `<div class="whoask">${item.match ? "Match them" : "Choose " + tapWhat(item, item.need)} on your phone 📱 Points for each one you get right!</div>${item.match ? `<div class="mtv">${item.things.map(t => `<div>${esc(t)}</div>`).join("")}</div>` : tvGuests(item)}` : many ? `<div class="whoask">Answer on your phone 📱</div>` : `<div class="ch">${item.c.map((x,i) => `<div style="${cs(i,item)}">${withFace(item, x, esc(x))}</div>`).join("")}</div>`}
       <div class="cnt"><span>${MINI("s")} ${c("s")} of ${n("s")} answered</span><span>${MINI("e")} ${c("e")} of ${n("e")} answered</span></div></div>`;
   }
   const right = list.map(id => P.find(p => p.id === id)).filter(Boolean), v = S.won || qpts();
-  return `<div class="qbox">${picHtml(qi)}<div class="tag">★ ${label} · Answer</div>${item.multi && !item.see ? `<div class="q">${qT(item.q)}</div>` : qh}
+  return `<div class="qbox">${picHtml(qi)}${tagH(label, true)}${item.multi && !item.see ? `<div class="q">${qT(item.q)}</div>` : qh}
     ${item.num ? `<div class="whoans">It's <b>${numF(item.n)}</b>! 🎉</div>${gRow(closest(qi))}` : item.match ? `<div class="mtv a">${item.pids.map(x => `<div style="${gSt(x)}">${qGuests(item).some(hasFace) ? faceImg(gidOf(x)) : ""}<b>${esc(nmOf(x.split(">")[0]))}</b>${esc(x.slice(x.indexOf(">") + 1))}</div>`).join("")}</div>` : item.multi ? `<div class="whoans">${item.opt ? esc(item.opt) + ": " : ""}<b>${gList(item.pids)}</b> 🎉</div>${faceRow(aGuests(item), "an")}${pickedList(item, qi)}` : many ? `<div class="whoans">It's <b>${esc(item.c[item.a])}</b>! 🎉</div>` : `<div class="ch">${item.c.map((x,i) => `<div class="${i===item.a?"yes":"no"}" style="${cs(i,item)}">${withFace(item, x, esc(x))}</div>`).join("")}</div>`}
     <div class="cnt"><span>${MINI("s")} +${ptsIn(qi, right, "s")}</span><span>${MINI("e")} +${ptsIn(qi, right, "e")}</span>${item.num ? "" : `<span class="got">Correct: ${right.slice().sort((a,b) => hitOf(qi, b.id) - hitOf(qi, a.id)).map(p => esc(dn(p)) + (item.multi && hitOf(qi, p.id) > 1 ? ` (${hitOf(qi, p.id)})` : "")).join(", ") || "nobody"}</span>`}</div></div>`;
 }
@@ -2700,14 +2708,14 @@ function renderPlay() {
     if (cur >= 0) {
       const it = Q[cur], two = cur === S.q2, label = two ? wLabel(cur) : qLabel();
       const chosen = pick.q === cur ? pick.i : -1, tup = timeLeft() === 0;
-      if (it.num) body = `${two ? `<div class="st" style="margin:-4px 0 8px">✓ Trivia locked in. One more!</div>` : ""}<div class="qc"><div class="tag">★ ${label}</div><div class="q">${qT(it.q)}</div>${qPic(cur)}</div><div class="tmr ph"></div>
+      if (it.num) body = `${two ? `<div class="st" style="margin:-4px 0 8px">✓ Trivia locked in. One more!</div>` : ""}<div class="qc">${tagH(label)}<div class="q">${qT(it.q)}</div>${qPic(cur)}</div><div class="tmr ph"></div>
         ${tup ? `<div class="st">⏰ Time's up! Watch the TV for the answer.</div>` : `<div class="st" style="margin:0 0 8px">Type your best guess. The ${it.win} closest win!</div>${numIn("gnum")}<button class="confirm lockin" data-act="confirm">Lock in my guess</button>`}`;
       else if (it.multi) { const sel = pick.q === cur ? pick.cs : [], left = it.need - sel.length;
-        body = `${two ? `<div class="st" style="margin:-4px 0 8px">✓ Trivia locked in. One more!</div>` : ""}<div class="qc"><div class="tag">★ ${label}</div><div class="q">${qT(it.q)}</div>${topLn(it, "ph")}${matchTop(it)}${qPic(cur)}</div><div class="tmr ph"></div>
+        body = `${two ? `<div class="st" style="margin:-4px 0 8px">✓ Trivia locked in. One more!</div>` : ""}<div class="qc">${tagH(label)}<div class="q">${qT(it.q)}</div>${topLn(it, "ph")}${matchTop(it)}${qPic(cur)}</div><div class="tmr ph"></div>
         <div class="st" style="margin:0 0 8px">${tup ? "⏰ Time's up! Watch the TV for the answer." : `${it.match ? pickOne(it) : "Choose " + tapWhat(it, it.need)}.`}</div>
         ${it.match ? it.things.map(t => `<div class="mt"><b>${esc(t)}</b><div class="mtg">${it.gs.map((g, k) => { const id = g + ">" + t, on = sel.includes(id), gone = !on && sel.some(x => x.split(">")[0] === g || x.slice(x.indexOf(">") + 1) === t); return `<button class="${on ? "on" : gone ? "dim" : ""}" style="${gSt(g)}" data-act="ans" data-id="${esc(id)}" aria-pressed="${on}" ${tup ? "disabled" : ""}>${withFace(it, g, (on ? "✓ " : "") + esc(nmOf(g)))}</button>`; }).join("")}</div></div>`).join("") : `<div class="ngrid">${it.ids.map((id, k) => `<button class="ans ${sel.includes(id) ? "sel" : left ? "" : "dim"}" style="${gSt(id) || csG(k)}" data-act="ans" data-id="${esc(id)}" aria-pressed="${sel.includes(id)}" ${tup ? "disabled" : ""}>${withFace(it, id, (sel.includes(id) ? "✓ " : "") + esc(nmOf(id)))}</button>`).join("")}</div>`}
         ${tup ? "" : left ? `<div class="st mleft">${sel.length ? `${left} more to pick` : "&nbsp;"}</div>` : `<button class="confirm lockin mlock" data-act="confirm">${it.match ? "Lock in my matches" : `Lock in: ${esc(sel.map(nmOf).join(", "))}`}</button><div class="st" style="font-size:14px">${it.match ? "Tap a different name to change one" : "Tap one again to take it off"}</div>`}`;
-      } else body = `${two ? `<div class="st" style="margin:-4px 0 8px">✓ Trivia locked in. One more!</div>` : ""}<div class="qc"><div class="tag">★ ${label}</div><div class="q">${qT(it.q)}</div>${qPic(cur)}</div><div class="tmr ph"></div>
+      } else body = `${two ? `<div class="st" style="margin:-4px 0 8px">✓ Trivia locked in. One more!</div>` : ""}<div class="qc">${tagH(label)}<div class="q">${qT(it.q)}</div>${qPic(cur)}</div><div class="tmr ph"></div>
         <div class="${it.c.length > 4 ? "ngrid" : ""}">${it.c.map((x,i) => `<button class="ans ${chosen < 0 ? "" : (chosen===i?"sel":"dim")}" style="${cs(i,it)}" data-act="ans" data-i="${i}" ${tup ? "disabled" : ""}>${withFace(it, x, esc(x))}</button>`).join("")}</div>
         ${tup ? `<div class="st">⏰ Time's up! Watch the TV for the answer.</div>`
           : chosen < 0 ? `<div class="st">Tap your answer</div>`
@@ -3071,7 +3079,7 @@ async function switchMode(to) {
     if ("rv" in d || "arr" in d) try { await db.doc("backup/" + p.id).update({rv: false, arr: false}); } catch(e) {} }
   for (const a of A.slice()) if (!(await write(`answers/${a.q}-${a.pid}`, null, "del"))) ok = false;
   if (!ok) return false;
-  const keep = {}; for (const k of ["showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","qEd","lastQ","fOrd","fOff","qOff","invMsg","inv","lrMin"]) if (S[k] !== undefined) keep[k] = S[k];
+  const keep = {}; for (const k of ["showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","mPick","qEd","lastQ","fOrd","fOff","qOff","invMsg","inv","lrMin"]) if (S[k] !== undefined) keep[k] = S[k];
   const sq = o.sq || [], n = {...DEF, ...keep, mode: to, ordS, ordT: o.t || [], ordW: o.w || [], sq}; if (sq[0] > Date.now()) n.nextAt = sq[0];
   if (!(await write("game/state", n))) return false; S = n; A = []; rebuildQ(); return true;
 }
@@ -3119,7 +3127,7 @@ async function resetGame() {
   for (const p of P) if (p.pts || p.left) await write("players/" + p.id, {pts:0, left:false}, "upd");
   for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del");
   for (const c of CQ.filter(c => c.sample)) await write("cq/" + c.id, null, "del");
-  const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","ordT","ordW","kids","opts","optOrd","qEd","lastQ","fOrd","fOff","qOff","invMsg","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
+  const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","ordT","ordW","kids","opts","optOrd","mPick","qEd","lastQ","fOrd","fOff","qOff","invMsg","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
   const s0 = (keep.sq || [])[0]; if (s0 && s0 > Date.now()) keep.nextAt = s0;
   return write("game/state", {...DEF, ...keep});
 }
@@ -3261,7 +3269,7 @@ function openPreview(i, r, back) {
   const key = qKey(i), fresh = () => (waitQ(i) ? applyEd(simQ(i), key) : null) || Q[i], sim = waitQ(i) ? simQ(i) : null; it = fresh();
   const who = isWho(i), ready = !it.multi || it.need > 0, big = h => `<div class="pvh">${h}</div>`, thing = x => x.slice(x.indexOf(">") + 1);
   let sel = [], step = "pick"; // pick, answer, or order (dragging the choices). No "waiting for players" screen here: locking in goes straight to the answer (Matt, Dec 15 2026)
-  const tag = `<div class="tag">★ ${who ? wLabel(i) : `Question ${r || (S.asked || 0) + 1}`}</div>`;
+  const tag = tagH(who ? wLabel(i) : `Question ${r || (S.asked || 0) + 1}`);
   const choice = (v, x, st, dim) => { const on = sel.includes(v); return `<button type="button" class="ans ${on ? "sel" : dim ? "dim" : ""}" style="${st}" data-pv="${esc(v)}" aria-pressed="${on}">${withFace(it, it.multi ? v : x, (on && it.multi ? "✓ " : "") + esc(x))}</button>`; };
   const fakeG = () => P.filter(p => p.id !== "matt00").map(p => ({pid: p.id, g: Math.round(it.n * (0.5 + (hsh("jar" + p.id) % 1000) / 900))}));
   const pickView = () => { const left = it.need - sel.length;
@@ -3278,8 +3286,8 @@ function openPreview(i, r, back) {
     const mine = !did ? "" : it.multi ? `You picked: ${sel.map(x => `<b style="white-space:nowrap">${gChip(x)} ${it.pids.includes(x) ? "✅" : "❌"}</b>`).join(", ")}<br>` : `Your answer: <b>${cChip(it, it.c[sel[0]])}</b><br>`;
     const right = it.multi ? `<b>${gList(it.pids)}</b>` : `<b>${cChip(it, it.c[it.a])}</b>`;
     return `<div class="qc ${!did || h ? "rok" : "rno"}">${verd ? `<div style="margin:0 0 8px;font-weight:600;font-size:24px;color:${h ? "#2e7d32" : "#a32d2d"}">${verd}</div>` : ""}${it.match ? matchRows(it, sel) : `<div style="margin-top:6px">${mine}${it.opt ? esc(it.opt) : `Correct answer${it.multi && it.need > 1 ? "s" : ""}`}: ${right}</div>${faceAns(it)}`}${picHtml(i)}${it.x ? `<div class="qx">${xLines(it.x)}</div>` : ""}${it.multi && !it.match ? pickedList(it, i) : ""}</div>`; };
-  const lockN = (S.used || []).includes(i);
-  const m = modal(`<div class="qmh"><b>Preview</b><button class="btn sm" data-x style="background:#2e7d32;color:#fff;border-color:#2e7d32">Done</button></div><p class="info" style="margin:0">Try it like a guest. Nothing here counts or gets sent.</p><div class="pvtop pvb"></div>${sim ? `<div class="pvsim">🧪 ${it.num ? "Pretending the count is 500 until you add the real one below." : "Made-up answers, so you can see how it looks. The real ones fill in as guests answer their questions."}</div>` : ""}${big("📱 On guests' phones")}<div class="pvp"></div><div class="pvf"></div>${it.num ? `${big("🔢 The real count")}<p class="info" style="margin:0 0 8px">${lockN ? "This question was already asked, so the count can't change." : Q[i].n ? "Saved. Change it here if you recount." : "Add this once the jar is filled. The question is skipped until then."} Guests don't see it until the answer.</p>${lockN ? "" : `<div class="pvnr"><input id="pvcount" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="How many?" aria-label="The real count" value="${Q[i].n || ""}"><button type="button" class="btn" data-pvcount>Save</button></div>`}` : ""}<div class="pvc"></div>`);
+  const lockN = (S.used || []).includes(i), cqD = CQ[i - BL()] || {};
+  const m = modal(`<div class="qmh"><b>Preview</b><button class="btn sm" data-x style="background:#2e7d32;color:#fff;border-color:#2e7d32">Done</button></div><p class="info" style="margin:0">Try it like a guest. Nothing here counts or gets sent.</p><div class="pvtop pvb"></div>${cqD.auto && cqD.match && !(S.used || []).includes(i) ? `<div class="pvcg" style="margin:10px 0"></div>` : ""}${sim ? `<div class="pvsim">🧪 ${it.num ? "Pretending the count is 500 until you add the real one below." : "Made-up answers, so you can see how it looks. The real ones fill in as guests answer their questions."}</div>` : ""}${big("📱 On guests' phones")}<div class="pvp"></div><div class="pvf"></div>${it.num ? `${big("🔢 The real count")}<p class="info" style="margin:0 0 8px">${lockN ? "This question was already asked, so the count can't change." : Q[i].n ? "Saved. Change it here if you recount." : "Add this once the jar is filled. The question is skipped until then."} Guests don't see it until the answer.</p>${lockN ? "" : `<div class="pvnr"><input id="pvcount" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="How many?" aria-label="The real count" value="${Q[i].n || ""}"><button type="button" class="btn" data-pvcount>Save</button></div>`}` : ""}<div class="pvc"></div>`);
   const lock = (S.used || []).includes(i), ordOk = !sim && ready && !lock && canOrd(it), edOk = ready, many = it.c.length > 4;
   const ordView = () => `<div class="qc">${tag}<div class="q">${qT(it.q)}</div></div><div class="st pvs">Drag ☰ to change the order.</div><div class="qol pvo">${it.c.map(x => `<div class="qoi" data-c="${esc(x)}"><span class="qoh" aria-label="Drag">☰</span><span class="qot">${esc(x)}</span></div>`).join("")}</div>`;
   const saveOrd = async () => { if ((S.used || []).includes(i)) { toast("This question was already asked, so its order can't change"); step = "pick"; draw(); return; }
@@ -3301,6 +3309,7 @@ function openPreview(i, r, back) {
   const draw = () => {
     const tb = m.querySelector(".pvtop"), busyEd = step === "order" || step === "edit"; tb.style.display = busyEd || !edOk ? "none" : "";
     tb.innerHTML = `<button type="button" class="btn ghost" data-pvgo="edit">✏️ Edit question</button>${ordOk ? `<button type="button" class="btn ghost" data-pvgo="order">☰ Reorder answers</button>` : ""}`;
+    const cg = m.querySelector(".pvcg"); if (cg) { const k = cqD.k, mine = !!mPin(k), n = matchPool(k).length; cg.style.display = busyEd ? "none" : ""; cg.innerHTML = `<button type="button" class="btn" data-cg style="width:100%">👥 Choose the 4 guests</button><p class="info" style="margin:6px 0 0">${mine ? `✅ You chose: <b>${esc(it.gs.map(nmOf).join(", "))}</b>` : n < 4 ? "You can choose them once guests fill out the questionnaire." : "The game picked these 4. Tap to choose your own."}</p>`; }
     if (step === "edit") { m.querySelector(".pvp").innerHTML = edView(); m.querySelector(".pvf").innerHTML = `<div class="pvb"><button type="button" class="btn" data-pved="save" style="background:#2e7d32">✓ Save</button><button type="button" class="btn ghost" data-pvgo="pick">Cancel</button></div>${(S.qEd || {})[key] ? `<button type="button" class="btn ghost" data-pved="orig">↩ Use the original wording</button>` : ""}`; return; }
     if (step === "order") { m.querySelector(".pvp").innerHTML = ordView(); m.querySelector(".pvf").innerHTML = `<button type="button" class="btn" data-pvgo="pick" style="background:#2e7d32">✓ Done with the order</button>`;
       const ol = m.querySelector(".pvo"), paint = els => els.forEach((e, k) => { const n = many ? SCAT[k % 16] : k % 4; e.style.background = COL[n]; e.style.color = TXT[n]; });
@@ -3325,6 +3334,7 @@ function openPreview(i, r, back) {
   m.querySelector("[data-x]").onclick = shut;
   m.addEventListener("click", async e => { if (e.target === m) return shut();
     const rm = e.target.closest("[data-pvrm]"); if (rm) { if (!rm.dataset.sure) { rm.dataset.sure = "1"; rm.textContent = "Tap again to remove"; return; } rm.disabled = true; const k = rm.closest("[data-pk]").dataset.pk; try { await inTime(db.doc("backup/_pic_" + k + pid0).delete()); drawPic(k); } catch(x) { drawPic(k); say(k, "⚠️ That didn't work. Try again."); } return; }
+    if (e.target.closest("[data-cg]")) { openMPick(i, r, back); return; }
     const go = e.target.closest("[data-pvgo]"), b = e.target.closest("[data-pv]");
     const ed = e.target.closest("[data-pved]"); if (ed) { ed.disabled = true; try { if (ed.dataset.pved === "save") await saveEd(); else { const all = {...(S.qEd || {})}; delete all[key]; const ok = await setState({qEd: all}); it = fresh(); sel = []; step = "pick"; draw(); toast(ok === false ? "That didn't save. Try again." : "Back to the original"); } } finally { ed.disabled = false; } return; }
     if (e.target.closest("[data-pvnum]")) { const g = numOf(m.querySelector("#pvnum").value); if (!g) { toast("Type a number first"); return; } sel = [String(g)]; step = "answer"; draw(); m.querySelector(".qmbox").scrollTop = 0; return; }
@@ -3365,6 +3375,27 @@ function openOrder(kind) {
     if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Delete?"; setTimeout(() => { b.dataset.sure = ""; b.textContent = "🗑"; }, 4000); return; }
     const k = b.closest(".qoi").dataset.k; if ((S.used || []).includes(qIdx(k))) { toast("That one was already asked"); return; } b.disabled = true; redo([...new Set([...(S.qOff || []), k])], "Question deleted"); });
   m.querySelectorAll("[data-qback]").forEach(b => b.onclick = () => { b.disabled = true; redo((S.qOff || []).filter(x => x !== b.dataset.qback), "Question is back"); });
+}
+/* Choose which 4 guests go in a match-up (Matt, Dec 16 2026) */
+function openMPick(i, r, back) {
+  const c = CQ[i - BL()] || {}, k = c.k, pool = matchPool(k), by = new Map(pool.map(x => [x.p, x.t])), all = [...inGame().sort((a,b) => a.name.localeCompare(b.name)), ...(by.has(MATT.id) ? [MATT] : [])];
+  let sel = (mPin(k) || []).map(x => x.p); const had = !!((S.mPick || {})[k] || []).length, wd = k === "album" ? "first album" : "first car";
+  const m = modal(`<div class="qmh"><b>Choose 4 guests</b><button class="btn sm ghost" data-x>Cancel</button></div>
+    <p class="info" style="margin:6px 0 10px">Tap 4 guests for the ${wd} question. ${all.filter(p => by.has(p.id)).length} of ${all.length} have answered it.</p><div class="qol mpl"></div>
+    <div style="position:sticky;bottom:0;padding:10px 0 2px;background:inherit"><button type="button" class="btn" data-mps style="width:100%"></button></div>${had ? `<button type="button" class="btn ghost" data-mpa style="width:100%;margin-top:8px">↩ Let the game choose</button>` : ""}`);
+  const out = () => openPreview(i, r, back), sv = m.querySelector("[data-mps]"), box = m.querySelector(".mpl");
+  const draw = () => { box.innerHTML = all.map(p => { const t = by.get(p.id), on = sel.includes(p.id); return `<button type="button" class="qoi" data-mp="${esc(p.id)}" aria-pressed="${on}" ${t ? "" : "disabled"} style="width:100%;min-height:56px;text-align:left;color:#fff;font-family:inherit;${on ? "border-color:#7dff6a;background:#1d4a22;" : ""}${t ? "cursor:pointer" : "opacity:.5"}"><span style="flex:none;width:26px;font-size:20px">${on ? "✅" : t ? "⬜" : ""}</span><span class="qot"><b>${esc(p.name)}</b><small style="display:block">${t ? esc(t) : "No answer yet"}</small></span></button>`; }).join("");
+    sv.disabled = sel.length !== 4; sv.style.opacity = sel.length === 4 ? 1 : .55; sv.style.background = "#2e7d32"; sv.textContent = sel.length === 4 ? "✓ Save these 4" : `${4 - sel.length} more to pick`;
+    box.querySelectorAll("[data-mp]").forEach(b => b.onclick = () => { const id = b.dataset.mp;
+      if (sel.includes(id)) sel = sel.filter(x => x !== id);
+      else { if (sel.length >= 4) { toast("That's 4 already. Tap one to take it off first."); return; }
+        const same = sel.find(x => by.get(x).toLowerCase() === by.get(id).toLowerCase()); if (same) { toast(`${nmOf(same)} and ${nmOf(id)} gave the same answer, so only one can be in it`); return; } sel = [...sel, id]; }
+      const y = m.querySelector(".qmbox").scrollTop; draw(); m.querySelector(".qmbox").scrollTop = y; }); };
+  const save = async (ids, msg) => { if ((S.used || []).includes(i)) { toast("This question was already asked, so its guests can't change"); out(); return; }
+    const mp = {...(S.mPick || {})}; if (ids) mp[k] = ids; else delete mp[k]; const ok = await setState({mPick: mp}); render(); out(); toast(ok === false ? "That didn't save. Try again." : msg); };
+  m.querySelector("[data-x]").onclick = out; sv.onclick = () => { if (sel.length === 4) { sv.disabled = true; save(sel, "Guests saved"); } };
+  const a = m.querySelector("[data-mpa]"); if (a) a.onclick = () => { a.disabled = true; save(null, "The game will choose"); };
+  draw();
 }
 /* The order of one questionnaire question's choices, from the preview */
 function openFormOrder(k) {
@@ -3419,7 +3450,7 @@ async function tvCheck() { const el = document.getElementById("tvstat"); if (!el
     if (age < 45000) { el.className = "tvstat ok"; el.innerHTML = t.snd ? "✅ TV is connected and sound is on" : "✅ TV is connected<br><small>🔇 Sound is off until someone clicks the TV screen once</small>"; }
     else { el.className = "tvstat bad"; el.innerHTML = "⚠️ The TV isn't connected<br><small>Check the TV computer, or tap Reload TV screen</small>"; }
   } catch(e) { el.className = "tvstat"; el.textContent = "Couldn't check the TV"; } }
-const setState = o => { S = {...DEF, ...S, ...o}; if (o.used || o.opts || o.optOrd || o.qEd || o.fOrd || o.ordW || o.qOff || o.fOff) rebuildQ(); return write("game/state", S); };
+const setState = o => { S = {...DEF, ...S, ...o}; if (o.mPick || o.used || o.opts || o.optOrd || o.qEd || o.fOrd || o.ordW || o.qOff || o.fOff) rebuildQ(); return write("game/state", S); };
 
 function winner(adj) {
   for (const t of ["s","e"]) if (tot(t) + (adj?.[t]||0) >= GOAL) return t;
@@ -3878,7 +3909,7 @@ document.addEventListener("click", async e => {
       try { const all = await db.collection("answers").get(); for (const d of all.docs) await d.ref.delete(); } catch(err) { for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del"); }
       try { const ps = await db.collection("players").get(); for (const d of ps.docs) if (d.data().pts) await d.ref.update({pts: 0}); } catch(err) {}
       A = []; pick = {q:-1, i:-1, cs:[]};
-      const keep = {}; for (const k of ["showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","qEd","fOrd","fOff","qOff","invMsg","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
+      const keep = {}; for (const k of ["showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","mPick","qEd","fOrd","fOff","qOff","invMsg","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
       const pool = [...Array(BASEQ.length).keys()].filter(i => i !== 0 && i !== 5), startQ = pool[Math.floor(Math.random() * pool.length)];
       S = {...DEF, ...keep, sq: [], practice: true, nextQ: startQ, ordW: ["samplem1", "samplem3", "samplem2", "sample1"]}; await write("game/state", S);
       await sendNext(); toast(`Practice started. Play as ${(P.find(p => p.id === (S.pAs || "chel01")) || {}).name || "your guest"}.`);
@@ -3898,7 +3929,7 @@ document.addEventListener("click", async e => {
       for (const c of CQ.filter(c => c.sample)) await write("cq/" + c.id, null, "del");
       for (const p of P) if (p.pts || p.left) await write("players/" + p.id, {pts:0, left:false}, "upd");
       for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del");
-      const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","qEd","fOrd","fOff","qOff","invMsg","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
+      const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","mPick","qEd","fOrd","fOff","qOff","invMsg","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
       S = {...DEF, ...keep}; await write("game/state", S);
       b.dataset.sure = ""; b.textContent = "Done practicing: clear it all"; toast("Practice cleared. Scores are back to 0.");
     } else if (act === "iclr" || act === "iclrall") {

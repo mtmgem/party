@@ -745,9 +745,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515724</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515725</div>
 <script>
-(function(){const BUILD="121515724";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515725";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1110,7 +1110,7 @@ form{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;margin-b
 input,select{font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid #bcd3f5;background:#000;color:#fff;min-height:44px}
 .plist{display:grid;gap:8px}
 .prow{display:flex!important;flex-direction:column;align-items:stretch;gap:10px;padding:12px 14px!important;border-radius:12px;background:#000}
-.arow{display:flex;align-items:center;gap:6px;padding:9px 0;border-top:1px solid rgba(255,255,255,.14)}.arow .an{flex:1;min-width:0}@media (max-width:600px){.arow{flex-wrap:wrap}.arow .an{flex:1 0 100%}.arow a.btn{flex:1!important;text-align:center}}.arow .an b{display:block;font-size:20px;line-height:1.2}.arow .an small{display:block;font-size:14px;opacity:.85;line-height:1.25}.arow .btn.sm{flex:none!important;width:auto;margin:0;padding:9px 11px;font-size:16px;text-decoration:none;white-space:nowrap}.arow a.btn:not(.ghost){background:#2e7d32}#arrc summary{cursor:pointer}#arrn{font-size:16px;opacity:.85;margin-left:6px}.xfwait{text-align:center;margin:2px 0 6px;filter:drop-shadow(0 0 22px rgba(160,210,255,.55))}.xfwait svg{animation:xfb 3.2s ease-in-out infinite}@keyframes xfb{50%{transform:translateY(-7px)}}
+#invm{width:100%;box-sizing:border-box;font:17px/1.4 Fredoka,sans-serif;padding:10px 12px;border-radius:10px;border:2px solid #666;background:#000;color:#fff}.invp{background:rgba(255,255,255,.07);border-left:4px solid var(--gold2);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:16px;line-height:1.4;overflow-wrap:anywhere}#invn{white-space:nowrap;font:500 15px Fredoka,sans-serif;color:#fff;opacity:.85;margin-left:6px}#invm{display:block}.arow{display:flex;align-items:center;gap:6px;padding:9px 0;border-top:1px solid rgba(255,255,255,.14)}.arow .an{flex:1;min-width:0}@media (max-width:600px){.arow{flex-wrap:wrap}.arow .an{flex:1 0 100%}.arow a.btn{flex:1!important;text-align:center}}.arow .an b{display:block;font-size:20px;line-height:1.2}.arow .an small{display:block;font-size:14px;opacity:.85;line-height:1.25}.arow .btn.sm{flex:none!important;width:auto;margin:0;padding:9px 11px;font-size:16px;text-decoration:none;white-space:nowrap}.arow a.btn{border-radius:14px}.arow a.btn:not(.ghost){background:#2e7d32}#arrc summary{cursor:pointer}#arrn{font-size:16px;opacity:.85;margin-left:6px}.xfwait{text-align:center;margin:2px 0 6px;filter:drop-shadow(0 0 22px rgba(160,210,255,.55))}.xfwait svg{animation:xfb 3.2s ease-in-out infinite}@keyframes xfb{50%{transform:translateY(-7px)}}
 .prow .ptop{display:flex;align-items:center;gap:10px}
 .prow .nm{flex:1 1 auto!important;font-weight:700;font-size:22px;line-height:1.2;min-width:0;overflow-wrap:anywhere}
 .prow .nm small{font-weight:500;font-size:.8em;opacity:.7}
@@ -1549,7 +1549,23 @@ const unlocked = p => xfLink || (testing() && arrd(p)) || (partyDay() && (arrd(p
 const formedIn = p => I.some(x => x.pid === p.id);
 const xfText = p => `Welcome to the party, ${p.name}! 🎄 Your transformation awaits. Tap here: ${xfLinkFor(p.id)}`;
 const phGet = () => { try { return JSON.parse(localStorage.getItem("svPh") || "{}") || {}; } catch(e) { return {}; } };
-const smsFor = p => `sms:${phGet()[p.id] || ""}${/Android/i.test(navigator.userAgent) ? "?" : "&"}body=${encodeURIComponent(xfText(p))}`;
+const smsTo = (p, txt) => `sms:${phGet()[p.id] || ""}${/Android/i.test(navigator.userAgent) ? "?" : "&"}body=${encodeURIComponent(txt)}`, smsFor = p => smsTo(p, xfText(p));
+/* Invite texts (Matt, Dec 16 2026): one message for everyone, with each guest's name and own sign-up link filled in. S.invMsg = his wording, S.inv = {guest id: when it was opened to send} */
+const INVMSG = `Hi {name}! You're invited to Matt & Chelsea's Christmas party on Christmas Day! 🎄 We're playing a game, so tap your link to pick a screen name and character, then answer a few quick questions. Keep your answers secret! 🤫\n\n{link}`;
+let invDirty = false, invT = 0;
+const invMsg = () => { const e = document.getElementById("invm"); return invDirty && e ? e.value : S.invMsg || INVMSG; };
+const invText = p => { let m = invMsg().replace(/\{name\}/gi, () => p.name); m = /\{link\}/i.test(m) ? m.replace(/\{link\}/gi, () => linkFor(p.id)) : m.trimEnd() + "\n\n" + linkFor(p.id); return m; };
+const invSave = async () => { clearTimeout(invT); if (!invDirty) return; const v = invMsg().trim(), ok = await setState({invMsg: v === INVMSG.trim() ? "" : v}); if (ok !== false && document.getElementById("invm").value.trim() === v) invDirty = false; toast(ok === false ? "Your message didn't save. Try again." : "Message saved"); };
+function renderInv() {
+  const box = document.getElementById("invl"), ta = document.getElementById("invm"); if (!box) return;
+  if (!invDirty && document.activeElement !== ta && ta.value !== invMsg()) ta.value = invMsg();
+  const ph = phGet(), inv = S.inv || {}, l = P.slice().sort((a,b) => a.name.localeCompare(b.name));
+  const st = p => formedIn(p) ? `<span style="color:#7dff6a">✓ Signed up, questions done</span>` : signedUp(p) ? `<span style="color:#ffd666">Signed up, questions not done</span>` : inv[p.id] ? `Texted ${new Date(inv[p.id]).toLocaleDateString([], {month: "short", day: "numeric"})}, hasn't signed up yet` : "Not texted yet";
+  const h = l.map(p => `<div class="arow"><div class="an"><b>${esc(p.name)}</b><small>${st(p)}</small></div><a class="btn sm${inv[p.id] ? " ghost" : ""}" data-act="invsend" data-id="${esc(p.id)}" href="${esc(smsTo(p, invText(p)))}">${inv[p.id] ? "Text again" : "💬 Text"}</a><button class="btn sm ghost" data-act="arrph" data-id="${esc(p.id)}" aria-label="Phone number for ${esc(p.name)}">📞${ph[p.id] ? "✓" : ""}</button><button class="btn sm ghost" data-act="invcopy" data-id="${esc(p.id)}">Copy</button>${inv[p.id] ? `<button class="btn sm ghost" data-act="invundo" data-id="${esc(p.id)}">Not sent</button>` : ""}</div>`).join("") || `<p class="info">No guests yet.</p>`;
+  if (box.dataset.h !== h) { box.innerHTML = h; box.dataset.h = h; }
+  document.getElementById("invn").textContent = `${l.filter(p => inv[p.id]).length} of ${l.length}`;
+  const x = l.find(p => !inv[p.id]) || l[0]; document.getElementById("invp").innerHTML = x ? `<b>${esc(x.name)} gets:</b><br>${esc(invText(x)).replace(/\n/g, "<br>")}` : "";
+}
 
 document.getElementById("lights").innerHTML = Array.from({length:18}, (_,i) => `<i style="--c:${["#ff4d4d","#ffc233","#4da6ff","#7dff6a","#ff7ad9"][i%5]};animation-delay:${((i*7)%10)*.2}s"></i>`).join("");
 {
@@ -2509,6 +2525,15 @@ function buildHost() {
   app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 116: Real questions always come first</p>
   <div class="host">
     <div class="card" id="modec" style="order:-9"><div class="mseg" role="group" aria-label="Game mode"><button type="button" data-act="mode" data-v="party" id="mdP">🎉 Party Mode</button><button type="button" data-act="mode" data-v="test" id="mdT">🧪 Testing Mode</button></div><p class="info" id="modet" style="margin:10px 0 0"></p></div>
+    <div class="card" id="invc"><h2>💌 Invite texts <span id="invn"></span></h2>
+      <p class="info" style="margin:8px 0 10px">Send these before the party. Tap <b>Text</b> and the message opens with that guest's name and own link filled in, then you hit send. Never send one guest's link to someone else.</p>
+      <label class="qlab" for="invm">Your message. Keep <b>{name}</b> and <b>{link}</b> where you want them.</label>
+      <textarea id="invm" rows="9" maxlength="700"></textarea>
+      <p class="invp" id="invp"></p>
+      <button class="btn sm ghost" data-act="invreset" style="margin:0 0 10px">↺ Use the original message</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px"><button class="btn sm ghost" data-act="phcopy">📞 Copy all numbers</button><button class="btn sm ghost" data-act="phpaste">📋 Paste numbers</button></div>
+      <p class="info" style="margin:0 0 6px">Add each number once with 📞. They're saved only on this device, and Guest arrivals uses the same ones.</p>
+      <div id="invl"></div></div>
     <div class="card" id="arrc"><h2>🚪 Guest arrivals <span id="arrn"></span></h2>
       <p class="info" style="margin:8px 0 10px">When someone walks in wearing their beads, tap <b>Arrived</b>. It opens a text with their link already written. Hit send, they tap it, and their character transforms. Add their number once (📞) and the text is addressed for you. Numbers are saved only on the device you typed them on.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px"><button class="btn sm ghost" data-act="phcopy">📞 Copy all numbers</button><button class="btn sm ghost" data-act="phpaste">📋 Paste numbers</button></div>
@@ -2584,6 +2609,7 @@ function buildHost() {
     <div class="card" id="lrcard"><h2>⚡ Lightning round</h2><div id="lrbox"></div></div>
   </div>`;
   document.getElementById("addf").addEventListener("submit", addPlayer);
+  { const ta = document.getElementById("invm"); invDirty = false; ta.value = S.invMsg || INVMSG; ta.addEventListener("input", () => { invDirty = true; renderInv(); clearTimeout(invT); invT = setTimeout(invSave, 1500); }); }
   TOPICS.forEach(t => document.getElementById("op-" + t.k).addEventListener("input", e => { e.target.dataset.dirty = "1"; }));
   document.getElementById("pas").addEventListener("change", e => { setState({pAs: e.target.value}); const pg = document.getElementById("pasgo"); if (pg) pg.href = linkFor(e.target.value).replace("#", "?host=1#"); toast("Playing as " + e.target.selectedOptions[0].textContent); });
   document.getElementById("dur").addEventListener("change", e => setState({dur: Number(e.target.value)}));
@@ -2653,6 +2679,7 @@ function renderHost() {
     document.getElementById("modet").innerHTML = t ? `Practice questions. <b>Arrived</b> and <b>Left early</b> work now, and texts to everyone are off.` : rl.length ? `Real questions: <b>${rl.length - rw} trivia</b> and <b>${rw} guest</b> loaded. <br>Who at this party: <b>${CQ.filter((c, j) => c.auto && !fOff(c.k) && Q[BL() + j] && Q[BL() + j].need).length} of ${AUTO.filter(k => !fOff(k)).length}</b> ready. They fill in by themselves as guests answer the form (${P.filter(formedIn).length} of ${P.length} so far).` : `<b style="color:#ffd666">Your real questions aren't loaded yet.</b> In your CC, open Christmas Party and tap <b>Send questions to the game</b>.`;
     document.body.classList.toggle("mtest", !!t); document.body.classList.toggle("mparty", !t);
     document.querySelectorAll(".testonly").forEach(e => e.style.display = t ? "" : "none"); document.querySelectorAll(".partyonly").forEach(e => e.style.display = t ? "none" : ""); }
+  renderInv();
   { const al = document.getElementById("arrl"), ph = phGet(), st = p => p.left ? `<span style="color:#ffb3b3">👋 Left early. Points still count.</span>` : p.rv ? `<span style="color:#7dff6a">✓ Transformed</span>` : arrd(p) ? `<span style="color:#ffd666">Arrived, hasn't tapped the link yet</span>` : !signedUp(p) ? "Hasn't signed up yet" : formedIn(p) ? "Signed up, questions done" : "Signed up, questions not done";
     if (al) { const h = P.slice().sort((a,b) => a.name.localeCompare(b.name)).map(p => `<div class="arow"><div class="an"><b>${esc(p.name)}</b><small>${st(p)}</small></div>${p.left ? `<button class="btn sm ghost" data-act="left" data-v="0" data-id="${esc(p.id)}">Undo</button>` : p.rv ? `<button class="btn sm ghost" data-act="left" data-v="1" data-id="${esc(p.id)}">Left early</button>` : `<a class="btn sm" data-act="arrive" data-id="${esc(p.id)}" href="${esc(smsFor(p))}">${arrd(p) ? "Text again" : "Arrived"}</a><button class="btn sm ghost" data-act="arrph" data-id="${esc(p.id)}" aria-label="Phone number for ${esc(p.name)}">📞${ph[p.id] ? "✓" : ""}</button><button class="btn sm ghost" data-act="arrcopy" data-id="${esc(p.id)}">Copy</button>${arrd(p) ? `<button class="btn sm ghost" data-act="left" data-v="1" data-id="${esc(p.id)}">Left early</button>` : ""}`}</div>`).join("");
       if (al.dataset.h !== h) { al.innerHTML = h; al.dataset.h = h; }
@@ -2799,7 +2826,7 @@ async function switchMode(to) {
     if ("rv" in d || "arr" in d) try { await db.doc("backup/" + p.id).update({rv: false, arr: false}); } catch(e) {} }
   for (const a of A.slice()) if (!(await write(`answers/${a.q}-${a.pid}`, null, "del"))) ok = false;
   if (!ok) return false;
-  const keep = {}; for (const k of ["showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","fOrd","fOff","lrMin"]) if (S[k] !== undefined) keep[k] = S[k];
+  const keep = {}; for (const k of ["showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","fOrd","fOff","invMsg","inv","lrMin"]) if (S[k] !== undefined) keep[k] = S[k];
   const sq = o.sq || [], n = {...DEF, ...keep, mode: to, ordS, ordT: o.t || [], ordW: o.w || [], sq}; if (sq[0] > Date.now()) n.nextAt = sq[0];
   if (!(await write("game/state", n))) return false; S = n; A = []; rebuildQ(); return true;
 }
@@ -2840,7 +2867,7 @@ async function resetGame() {
   for (const p of P) if (p.pts || p.left) await write("players/" + p.id, {pts:0, left:false}, "upd");
   for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del");
   for (const c of CQ.filter(c => c.sample)) await write("cq/" + c.id, null, "del");
-  const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","ordT","ordW","kids","opts","optOrd","fOrd","fOff","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
+  const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","ordT","ordW","kids","opts","optOrd","fOrd","fOff","invMsg","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
   const s0 = (keep.sq || [])[0]; if (s0 && s0 > Date.now()) keep.nextAt = s0;
   return write("game/state", {...DEF, ...keep});
 }
@@ -3420,6 +3447,11 @@ document.addEventListener("click", async e => {
     if (await write("players/" + me.id, {sn: v}, "upd")) { try { await db.doc("backup/" + me.id).update({sn: v}); } catch(e) {} me.sn = v; rvFor = ""; formFor = null; render(); }
     return;
   }
+  if (act === "invsend" || act === "invundo") { const id = b.dataset.id, p = P.find(x => x.id === id), inv = {...(S.inv || {})}; if (!p) return;
+    if (act === "invsend") inv[id] = Date.now(); else delete inv[id]; await setState({inv}); render(); if (act === "invsend" && !phGet()[id]) toast(`No number saved for ${p.name}, so pick them in your texts`); return; }
+  if (act === "invcopy") { const p = P.find(x => x.id === b.dataset.id); if (!p) return; try { await navigator.clipboard.writeText(invText(p)); toast(`Copied ${p.name}'s invite`); } catch(err) { toast(invText(p)); } return; }
+  if (act === "invreset") { if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Tap again to replace your message"; setTimeout(() => { b.dataset.sure = ""; b.textContent = "↺ Use the original message"; }, 4000); return; }
+    b.dataset.sure = ""; b.textContent = "↺ Use the original message"; document.getElementById("invm").value = INVMSG; invDirty = true; renderInv(); await invSave(); return; }
   if (act === "arrive") { const id = b.dataset.id, p = P.find(x => x.id === id); if (!p) return;
     if (!partyDay() && !testing()) toast("Nothing is marked before Dec 25. To try it now, switch to Testing Mode at the top. Careful, this link does show their team!"); else if (!arrd(p)) write("players/" + id, {arr: testing() ? "test" : true}, "upd"); return; }
   if (act === "left") { const p = P.find(x => x.id === b.dataset.id), on = b.dataset.v === "1"; if (!p) return; b.disabled = true;
@@ -3546,7 +3578,7 @@ document.addEventListener("click", async e => {
       try { const all = await db.collection("answers").get(); for (const d of all.docs) await d.ref.delete(); } catch(err) { for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del"); }
       try { const ps = await db.collection("players").get(); for (const d of ps.docs) if (d.data().pts) await d.ref.update({pts: 0}); } catch(err) {}
       A = []; pick = {q:-1, i:-1, cs:[]};
-      const keep = {}; for (const k of ["showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","fOrd","fOff","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
+      const keep = {}; for (const k of ["showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","fOrd","fOff","invMsg","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
       const pool = [...Array(BASEQ.length).keys()].filter(i => i !== 0 && i !== 5), startQ = pool[Math.floor(Math.random() * pool.length)];
       S = {...DEF, ...keep, sq: [], practice: true, nextQ: startQ, ordW: ["samplem1", "samplem3", "samplem2", "sample1"]}; await write("game/state", S);
       await sendNext(); toast(`Practice started. Play as ${(P.find(p => p.id === (S.pAs || "chel01")) || {}).name || "your guest"}.`);
@@ -3566,7 +3598,7 @@ document.addEventListener("click", async e => {
       for (const c of CQ.filter(c => c.sample)) await write("cq/" + c.id, null, "del");
       for (const p of P) if (p.pts || p.left) await write("players/" + p.id, {pts:0, left:false}, "upd");
       for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del");
-      const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","fOrd","fOff","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
+      const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","fOrd","fOff","invMsg","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
       S = {...DEF, ...keep}; await write("game/state", S);
       b.dataset.sure = ""; b.textContent = "Done practicing: clear it all"; toast("Practice cleared. Scores are back to 0.");
     } else if (act === "iclr" || act === "iclrall") {
@@ -3584,7 +3616,7 @@ document.addEventListener("click", async e => {
       let ok = true; const blank = {sn: "", av: null, rv: false, arr: false, left: false};
       for (const p of P.slice()) { if (!(await write("players/" + p.id, blank, "upd"))) ok = false; try { await db.doc("backup/" + p.id).update(blank); } catch(e) {} }
       for (const x of I.slice()) if (x.pid && !(await write("intake/" + x.pid, null, "del"))) ok = false;
-      if (Object.keys(S.kids || {}).length && !(await setState({kids: {}}))) ok = false;
+      if ((Object.keys(S.kids || {}).length || Object.keys(S.inv || {}).length) && !(await setState({kids: {}, inv: {}}))) ok = false;
       b.disabled = false; b.textContent = "Start everyone fresh"; render();
       toast(ok ? "Done. Everyone is back to not signed up." : "Some didn't clear. Check your connection and tap it again.");
     } else if (act === "lrq") { busy = false; openLRQ(); return;

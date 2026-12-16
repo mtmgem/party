@@ -741,9 +741,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515714</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515715</div>
 <script>
-(function(){const BUILD="121515714";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515715";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -2548,7 +2548,7 @@ function buildHost() {
       <details class="tvsetup" id="optsbox"><summary>Change the answer choices</summary><p class="info">One choice per line. Set these before guests fill out the form. To drag them into a different order, tap <b>Preview the questionnaire</b> above.</p>
         ${TOPICS.map(t => `<label class="qlab" for="op-${t.k}">${esc(t.l)}</label><textarea id="op-${t.k}" rows="4" maxlength="400" placeholder="One per line"></textarea>`).join("")}
         <button class="btn" data-act="saveopts" style="background:#2e7d32;margin-top:10px">Save choices</button></details>
-      <div id="intk"></div></div>
+      <div id="intclr"></div><div id="intk"></div></div>
     <div class="card" id="setcard" style="display:none"><h2>Settings and schedule</h2>
       
       <label class="info" style="display:none">Time to answer
@@ -2713,6 +2713,9 @@ function renderIntake() {
   const done = new Set(I.map(x => x.pid)), wait = P.filter(p => !done.has(p.id)).map(p => p.name).sort();
   document.getElementById("fstat").textContent = `${I.filter(x => P.some(p => p.id === x.pid)).length} of ${P.length} guests filled it out.` + (wait.length && P.length ? ` Still waiting on: ${wait.join(", ")}.` : "");
   document.getElementById("mattf").textContent = done.has(MATT.id) ? "✅ Change my own answers" : "✍️ Fill out my own answers";
+  /* Clear one guest's answers, or everyone's, without touching their sign-up */
+  const cb = document.getElementById("intclr"), in1 = I.filter(x => x.pid).map(x => ({id: x.pid, n: x.pid === MATT.id ? "Matt" : (P.find(p => p.id === x.pid) || {}).name || x.name || "?"})).sort((a,b) => a.n.localeCompare(b.n)), cs = JSON.stringify(in1) + partyDay();
+  if (cb && cb.dataset.sig !== cs) { cb.dataset.sig = cs; cb.innerHTML = !in1.length ? "" : `<h3 class="hsub">Filled out so far</h3>${in1.map(x => `<div class="iq" style="display:flex;align-items:center;justify-content:space-between"><b>${esc(x.n)}</b><button class="btn sm ghost danger" data-act="iclr" data-id="${esc(x.id)}" data-n="${esc(x.n)}">Clear answers</button></div>`).join("")}${in1.length > 1 && !partyDay() ? `<button class="btn ghost danger" data-act="iclrall">Clear everyone's answers</button>` : ""}<p class="info">Clearing only erases questionnaire answers. Their name and character stay.</p>`; }
   if (box.contains(document.activeElement)) return;
   const sig = JSON.stringify([I, S.opts, S.fOrd, S.used, S.asked, S.ordW, CQ.map(c => c.src), P.map(p => p.id + p.name + p.team)]);
   if (box.dataset.sig === sig) return; box.dataset.sig = sig;
@@ -3536,6 +3539,14 @@ document.addEventListener("click", async e => {
       const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","fOrd","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
       S = {...DEF, ...keep}; await write("game/state", S);
       b.dataset.sure = ""; b.textContent = "Done practicing: clear it all"; toast("Practice cleared. Scores are back to 0.");
+    } else if (act === "iclr" || act === "iclrall") {
+      const all = act === "iclrall", ids = all ? I.map(x => x.pid).filter(Boolean) : [b.dataset.id], lbl = all ? "Clear everyone's answers" : "Clear answers";
+      if (all && partyDay()) { toast("Not on party day!"); return; }
+      if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = all ? `Tap again: clears ${ids.length} people's answers` : "Tap again to clear"; clearTimeout(b.sureT); b.sureT = setTimeout(() => { b.dataset.sure = ""; b.textContent = lbl; }, 6000); return; }
+      clearTimeout(b.sureT); b.dataset.sure = ""; b.disabled = true; b.textContent = "Clearing...";
+      let ok = true; for (const id of ids) { if (await write("intake/" + id, null, "del")) { try { localStorage.removeItem(fKey(id)); } catch(e) {} } else ok = false; }
+      b.disabled = false; b.textContent = lbl;
+      toast(!ok ? "That didn't all clear. Try again." : all ? "Everyone's answers are cleared" : `${b.dataset.n}'s answers are cleared`);
     } else if (act === "fresh") {
       if (partyDay()) { toast("Not on party day!"); return; }
       if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = `Tap again: clears ${P.filter(signedUp).length} sign-ups`; busy = false; clearTimeout(b.sureT); b.sureT = setTimeout(() => { b.dataset.sure = ""; b.textContent = "Start everyone fresh"; }, 6000); return; }

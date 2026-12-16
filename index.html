@@ -58,7 +58,7 @@ body.hostv{background:#111}
 .upnav{display:flex;align-items:center;gap:10px}.upnav span{flex:1;text-align:center;font-size:15px;opacity:.8}.upnav .btn.sm{min-width:56px}
 .qmodal{position:fixed;inset:0;z-index:99990;background:rgba(0,0,0,.75);display:flex;align-items:flex-end;justify-content:center}
 .qmbox{background:#111;border:2px solid var(--gold);border-bottom:0;border-radius:18px 18px 0 0;width:100%;max-width:560px;max-height:92vh;overflow:auto;padding:16px 16px calc(24px + env(safe-area-inset-bottom));color:#fff;font-family:Fredoka,sans-serif;-webkit-overflow-scrolling:touch}
-.pvh{font-weight:700;font-size:18px;color:var(--gold);margin:14px 0 8px}.pvp .ans{border-radius:14px;cursor:pointer;font-family:inherit}.pvp .confirm{font-family:inherit}.qot{cursor:pointer}.apic{display:block;width:auto;height:auto;max-width:100%;max-height:52vh;border-radius:14px;margin:10px auto;border:3px solid #C9A45C;box-sizing:border-box}.qbox,.stage{display:flow-root}.qbox .apic,.stage>.apic{float:right;height:30vh;max-height:none;max-width:36%;object-fit:contain;margin:0 0 1vh 1.6vw;border:0}.pvc .apic{max-height:30vh}.pvb .btn{border-radius:14px}.tvpic{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.82);animation:tvpin .5s 2.5s both;transition:opacity .6s}.tvpic.out{opacity:0!important;animation:none}.tvpic>div{text-align:center;animation:tvpop .7s 2.6s cubic-bezier(.2,1.5,.4,1) both}.tvpic img{display:block;margin:0 auto;width:auto;height:auto;max-width:88vw;max-height:76vh;min-height:60vh;object-fit:contain;border:8px solid #C9A45C;border-radius:24px;box-shadow:0 0 70px rgba(255,200,90,.6)}.tvpic b{display:block;margin-top:2vh;font:700 9vh/1.1 Fredoka,sans-serif;color:#ffd666;text-shadow:0 4px 0 #000}@keyframes tvpin{from{opacity:0}to{opacity:1}}@keyframes tvpop{from{transform:scale(.2)}to{transform:scale(1)}}.pvb{display:flex;gap:10px}.pvb .btn{flex:1;text-align:center;cursor:pointer;display:flex;align-items:center;justify-content:center}.pvf{margin-top:14px}.pvf .btn{width:100%}.pvsim{background:#3a2e12;border:2px solid #f9a825;border-radius:12px;padding:10px 12px;margin:10px 0 0;font-size:16px;line-height:1.35;color:#ffe9b8}.pvs{text-align:center;margin:0 0 10px;font-size:16px}
+.pvh{font-weight:700;font-size:18px;color:var(--gold);margin:14px 0 8px}.pvp .ans{border-radius:14px;cursor:pointer;font-family:inherit}.pvp .confirm{font-family:inherit}.qot{cursor:pointer}.apic{display:block;width:auto;height:auto;max-width:100%;max-height:52vh;border-radius:14px;margin:10px auto;border:3px solid #C9A45C;box-sizing:border-box}.apic.qp{max-height:34vh}.qbox,.stage{display:flow-root}.qbox .apic,.stage>.apic{float:right;height:30vh;max-height:none;max-width:36%;object-fit:contain;margin:0 0 1vh 1.6vw;border:0}.pvc .apic{max-height:30vh}.pvc>div+div{margin-top:22px}.pvb .btn{border-radius:14px}.tvpic{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.82);animation:tvpin .5s 2.5s both;transition:opacity .6s}.tvpic.out{opacity:0!important;animation:none}.tvpic>div{text-align:center;animation:tvpop .7s 2.6s cubic-bezier(.2,1.5,.4,1) both}.tvpic img{display:block;margin:0 auto;width:auto;height:auto;max-width:88vw;max-height:76vh;min-height:60vh;object-fit:contain;border:8px solid #C9A45C;border-radius:24px;box-shadow:0 0 70px rgba(255,200,90,.6)}.tvpic b{display:block;margin-top:2vh;font:700 9vh/1.1 Fredoka,sans-serif;color:#ffd666;text-shadow:0 4px 0 #000}@keyframes tvpin{from{opacity:0}to{opacity:1}}@keyframes tvpop{from{transform:scale(.2)}to{transform:scale(1)}}.pvb{display:flex;gap:10px}.pvb .btn{flex:1;text-align:center;cursor:pointer;display:flex;align-items:center;justify-content:center}.pvf{margin-top:14px}.pvf .btn{width:100%}.pvsim{background:#3a2e12;border:2px solid #f9a825;border-radius:12px;padding:10px 12px;margin:10px 0 0;font-size:16px;line-height:1.35;color:#ffe9b8}.pvs{text-align:center;margin:0 0 10px;font-size:16px}
 .qmh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.qmh b{font-size:24px;color:var(--gold)}
 .qtabs{display:flex;gap:6px;margin-bottom:10px}.qtabs button{flex:1;padding:10px;border-radius:10px;border:2px solid #555;background:#1a1a1a;color:#fff;font:600 16px Fredoka,sans-serif}.qtabs button.on{border-color:var(--gold);background:#3a2e12}
 .qlab{display:block;font-size:15px;opacity:.85;margin:10px 0 4px}.qmbox textarea,.qmbox input[type=text],.qmbox select{width:100%;box-sizing:border-box;font:17px Fredoka,sans-serif;padding:10px;border-radius:10px;border:2px solid #555;background:#000;color:#fff}
@@ -741,9 +741,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515705</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515706</div>
 <script>
-(function(){const BUILD="121515705";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515706";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -2144,7 +2144,7 @@ function tvBox(qi, k) {
   if (!closed) { watchPic(qi);
     const here = A.filter(a => a.q === qi);
     const c = t => here.filter(a => (inGame().find(p => p.id === a.pid)||{}).team === t).length, n = t => tsize(t);
-    return `<div class="qbox"><div class="tag">★ ${label}</div>${qh}
+    return `<div class="qbox">${qPic(qi)}<div class="tag">★ ${label}</div>${qh}
       ${item.multi ? `<div class="whoask">${item.match ? "Match them" : "Choose " + tapWhat(item, item.need)} on your phone 📱 Points for each one you get right!</div>${item.match ? `<div class="mtv">${item.things.map(t => `<div>${esc(t)}</div>`).join("")}</div><div class="whoask">Guests: ${esc(listNm(item.gs.map(nmOf)))}</div>` : ""}` : many ? `<div class="whoask">Answer on your phone 📱</div>` : `<div class="ch">${item.c.map((x,i) => `<div style="${cs(i,item)}">${esc(x)}</div>`).join("")}</div>`}
       <div class="cnt"><span>${MINI("s")} ${c("s")} of ${n("s")} answered</span><span>${MINI("e")} ${c("e")} of ${n("e")} answered</span></div></div>`;
   }
@@ -2175,10 +2175,13 @@ function picSet(p, d) { const img = d && d.img, ok = /^data:image\/jpeg;base64,[
   if (p.url) URL.revokeObjectURL(p.url); p.url = ""; p.at = ok ? d.at : 0;
   if (ok) { const b = Uint8Array.from(atob(img.split(",")[1]), c => c.charCodeAt(0)); p.url = URL.createObjectURL(new Blob([b], {type: "image/jpeg"})); p.w = Number(d.w) || 3; p.h = Number(d.h) || 4; }
   return true; }
-function watchPic(i) { const id = picId(i); if (!id || !db) return null; if (pics[id]) return pics[id]; const p = pics[id] = {url: "", at: 0};
+/* Question photos (Matt, Dec 16 2026) work the same way, saved as backup/_pic_q_<question id>: k is "q_" for those and "" for answer photos */
+function watchPic(i, k = "") { const id = picId(i) && k + picId(i); if (!id || !db) return null; if (pics[id]) return pics[id]; const p = pics[id] = {url: "", at: 0};
   try { db.doc("backup/_pic_" + id).onSnapshot(d => { if (!picSet(p, d.exists ? d.data() : null)) return; render(); dispatchEvent(new Event("picchange")); }, () => { delete pics[id]; }); } catch(e) { delete pics[id]; }
   return p; }
-const picHtml = i => { const p = watchPic(i); return p && p.url ? `<img class="apic" src="${p.url}" width="${p.w}" height="${p.h}" alt="Answer photo">` : ""; };
+const picTag = (p, cls, alt) => p && p.url ? `<img class="apic${cls}" src="${p.url}" width="${p.w}" height="${p.h}" alt="${alt}">` : "";
+const qPic = i => picTag(watchPic(i, "q_"), " qp", "Question photo");
+const picHtml = i => picTag(watchPic(i), "", "Answer photo") || qPic(i); // with the answer: the answer photo, or the question's own photo if there isn't one
 /* On the TV, each answer photo pops up big for 9 seconds when the answers come out, then stays small beside its question */
 const bigPics = {};
 function tvBigPic() {
@@ -2209,7 +2212,7 @@ function tvStage() {
   if (S.phase === "question") {
     const c = t => here.filter(a => (inGame().find(p => p.id === a.pid)||{}).team === t).length;
     const n = t => tsize(t);
-    return `<div class="stage"><span class="tmr big"></span><div class="tag">★ ${num}</div><div class="q">${esc(item.q)}</div>
+    return `<div class="stage"><span class="tmr big"></span>${qPic(S.q)}<div class="tag">★ ${num}</div><div class="q">${esc(item.q)}</div>
       <div class="ch${item.c.length > 4 ? " many" : ""}">${item.c.map((x,i) => `<div style="${cs(i,item)}">${esc(x)}</div>`).join("")}</div>
       <div class="cnt"><span>${MINI("s")} Snowmen: ${c("s")} of ${n("s")} answered</span><span>${MINI("e")} Elves: ${c("e")} of ${n("e")} answered</span></div></div>`;
   }
@@ -2431,11 +2434,11 @@ function renderPlay() {
       const it = Q[cur], two = cur === S.q2, label = two ? wLabel(cur) : qLabel();
       const chosen = pick.q === cur ? pick.i : -1, tup = timeLeft() === 0;
       if (it.multi) { const sel = pick.q === cur ? pick.cs : [], left = it.need - sel.length;
-        body = `${two ? `<div class="st" style="margin:-4px 0 8px">✓ Trivia locked in. One more!</div>` : ""}<div class="qc"><div class="tag">★ ${label}</div>${topLn(it)}${optRow(it, "ph")}<div class="q">${esc(it.q)}</div></div><div class="tmr ph"></div>
+        body = `${two ? `<div class="st" style="margin:-4px 0 8px">✓ Trivia locked in. One more!</div>` : ""}<div class="qc"><div class="tag">★ ${label}</div>${topLn(it)}${optRow(it, "ph")}<div class="q">${esc(it.q)}</div>${qPic(cur)}</div><div class="tmr ph"></div>
         <div class="st" style="margin:0 0 8px">${tup ? "⏰ Time's up! Watch the TV for the answer." : `${it.match ? "Pick the right guest for each one" : "Choose " + tapWhat(it, it.need)}.`}</div>
         ${it.match ? it.things.map((t, j) => `<div class="mt"><b>${esc(t)}</b><div class="mtg">${it.gs.map((g, k) => { const id = g + ">" + t, on = sel.includes(id), gone = !on && sel.some(x => x.split(">")[0] === g || x.slice(x.indexOf(">") + 1) === t); return `<button class="${on ? "on" : gone ? "dim" : ""}" style="${csG(j * 4 + k)}" data-act="ans" data-id="${esc(id)}" aria-pressed="${on}" ${tup ? "disabled" : ""}>${on ? "✓ " : ""}${esc(nmOf(g))}</button>`; }).join("")}</div></div>`).join("") : `<div class="ngrid">${it.ids.map((id, k) => `<button class="ans ${sel.includes(id) ? "sel" : left ? "" : "dim"}" style="${csG(k)}" data-act="ans" data-id="${esc(id)}" aria-pressed="${sel.includes(id)}" ${tup ? "disabled" : ""}>${sel.includes(id) ? "✓ " : ""}${esc(nmOf(id))}</button>`).join("")}</div>`}
         ${tup ? "" : left ? `<div class="st mleft">${sel.length ? `${left} more to pick` : "&nbsp;"}</div>` : `<button class="confirm lockin mlock" data-act="confirm">${it.match ? "Lock in my matches" : `Lock in: ${esc(sel.map(nmOf).join(", "))}`}</button><div class="st" style="font-size:14px">${it.match ? "Tap a different name to change one" : "Tap one again to take it off"}</div>`}`;
-      } else body = `${two ? `<div class="st" style="margin:-4px 0 8px">✓ Trivia locked in. One more!</div>` : ""}<div class="qc"><div class="tag">★ ${label}</div><div class="q">${esc(it.q)}</div></div><div class="tmr ph"></div>
+      } else body = `${two ? `<div class="st" style="margin:-4px 0 8px">✓ Trivia locked in. One more!</div>` : ""}<div class="qc"><div class="tag">★ ${label}</div><div class="q">${esc(it.q)}</div>${qPic(cur)}</div><div class="tmr ph"></div>
         <div class="${it.c.length > 4 ? "ngrid" : ""}">${it.c.map((x,i) => `<button class="ans ${chosen < 0 ? "" : (chosen===i?"sel":"dim")}" style="${cs(i,it)}" data-act="ans" data-i="${i}" ${tup ? "disabled" : ""}>${esc(x)}</button>`).join("")}</div>
         ${tup ? `<div class="st">⏰ Time's up! Watch the TV for the answer.</div>`
           : chosen < 0 ? `<div class="st">Tap your answer</div>`
@@ -2450,7 +2453,7 @@ function renderPlay() {
     const num = qLabel();
     const chosen = mine ? mine.c : (pick.q === S.q ? pick.i : -1);
     const tup = timeLeft() === 0;
-    body = `<div class="qc"><div class="tag">★ ${num}</div><div class="q">${esc(item.q)}</div></div><div class="tmr ph"></div>
+    body = `<div class="qc"><div class="tag">★ ${num}</div><div class="q">${esc(item.q)}</div>${qPic(S.q)}</div><div class="tmr ph"></div>
       <div class="${item.c.length > 4 ? "ngrid" : ""}">${item.c.map((x,i) => `<button class="ans ${chosen < 0 ? "" : (chosen===i?"sel":"dim")}" style="${cs(i,item)}" data-act="ans" data-i="${i}" ${mine || tup ? "disabled" : ""}>${esc(x)}</button>`).join("")}</div>
       ${mine ? `<div class="st">🔒 Locked in! Waiting for all players to answer...</div>${psb()}`
         : tup ? `<div class="st">⏰ Time's up! Watch the TV for the answer.</div>`
@@ -2940,7 +2943,7 @@ function openPreview(i, r, back) {
   const tag = `<div class="tag">★ ${who ? wLabel(i) : `Question ${r || (S.asked || 0) + 1}`}</div>`, small = `<div class="q" style="font-size:19px">${esc(it.q)}</div>`;
   const choice = (v, x, st, dim) => { const on = sel.includes(v); return `<button type="button" class="ans ${on ? "sel" : dim ? "dim" : ""}" style="${st}" data-pv="${esc(v)}" aria-pressed="${on}">${on && it.multi ? "✓ " : ""}${esc(x)}</button>`; };
   const pickView = () => { const left = it.need - sel.length;
-    return `<div class="qc">${tag}${it.multi ? topLn(it) + optRow(it, "ph") : ""}<div class="q">${esc(it.q)}</div></div>` + (!ready ? `<p class="info">This one fills in by itself as guests answer their questions.</p>`
+    return `<div class="qc">${tag}${it.multi ? topLn(it) + optRow(it, "ph") : ""}<div class="q">${esc(it.q)}</div>${qPic(i)}</div>` + (!ready ? `<p class="info">This one fills in by itself as guests answer their questions.</p>`
       : it.match ? `<div class="st pvs">Pick the right guest for each one.</div>` + it.things.map((t, j) => `<div class="mt"><b>${esc(t)}</b><div class="mtg">${it.gs.map((g, k) => { const v = g + ">" + t, on = sel.includes(v), gone = !on && sel.some(x => x.split(">")[0] === g || thing(x) === t); return `<button type="button" class="${on ? "on" : gone ? "dim" : ""}" style="${csG(j * 4 + k)}" data-pv="${esc(v)}" aria-pressed="${on}">${on ? "✓ " : ""}${esc(nmOf(g))}</button>`; }).join("")}</div></div>`).join("")
       : it.multi ? `<div class="st pvs">Choose ${tapWhat(it, it.need)}.</div><div class="ngrid">${it.ids.map((id, k) => choice(id, nmOf(id), csG(k), !left)).join("")}</div>`
       : `<div class="${it.c.length > 4 ? "ngrid" : ""}">${it.c.map((x, k) => choice(String(k), x, cs(k, it), sel.length)).join("")}</div>`)
@@ -2953,22 +2956,24 @@ function openPreview(i, r, back) {
   const m = modal(`<div class="qmh"><b>Preview</b><button class="btn sm" data-x style="background:#2e7d32;color:#fff;border-color:#2e7d32">Done</button></div><p class="info" style="margin:0">Try it like a guest. Nothing here counts or gets sent.</p>${sim ? `<div class="pvsim">🧪 Made-up answers, so you can see how it looks. The real ones fill in as guests answer their questions.</div>` : ""}${big("📱 On guests' phones")}<div class="pvp"></div><div class="pvf"></div><div class="pvc"></div>`);
   const draw = () => { m.querySelector(".pvp").innerHTML = step === "pick" ? pickView() : ansView();
     m.querySelector(".pvf").innerHTML = !ready ? "" : step === "answer" ? `<button type="button" class="btn ghost" data-pvgo="pick">↺ Try it again</button>` : `<button type="button" class="btn ghost" data-pvgo="answer">Show the answer</button>`; };
-  /* Photo that shows with the answer */
-  const pid0 = picId(i), say = t => { const e = m.querySelector(".pvst"); if (e) e.textContent = t; };
-  const drawPic = () => { const p = watchPic(i), c = m.querySelector(".pvc"); if (!pid0) return;
-    c.innerHTML = `${big("📷 Answer photo")}${p && p.url ? `<img class="apic" src="${p.url}" width="${p.w}" height="${p.h}" alt="Answer photo">` : ""}<p class="info pvst" style="margin:0 0 8px" aria-live="polite">${p && p.url ? "Shows on the TV and on phones with the answer." : "Add a photo to show on the TV and on phones with the answer."}</p>
-      <div class="pvb"><label class="btn${p && p.url ? " ghost" : ""}">${p && p.url ? "Change photo" : "＋ Add a photo"}<input type="file" accept="image/*" hidden></label>${p && p.url ? `<button type="button" class="btn ghost" data-pvrm>Remove</button>` : ""}</div>`; };
-  const onPic = () => { if (!document.body.contains(m)) return removeEventListener("picchange", onPic); drawPic(); if (step === "answer") draw(); };
+  /* Photos: one that shows with the question, one that shows with the answer */
+  const pid0 = picId(i), PK = {"q_": ["🖼️ Question photo", "with the question"], "": ["📷 Answer photo", "with the answer"]}, sec = k => m.querySelector(`[data-pk="${k}"]`), say = (k, t) => { const e = sec(k) && sec(k).querySelector(".pvst"); if (e) e.textContent = t; };
+  if (pid0) m.querySelector(".pvc").innerHTML = Object.keys(PK).map(k => `<div data-pk="${k}"></div>`).join("");
+  const saving = {}, drawPic = k => { if (!pid0 || saving[k]) return; const p = watchPic(i, k), has = p && p.url;
+    sec(k).innerHTML = `${big(PK[k][0])}${picTag(p, "", PK[k][0].slice(3))}<p class="info pvst" style="margin:0 0 8px" aria-live="polite">${has ? "Shows" : "Add a photo to show"} on the TV and on phones ${PK[k][1]}.</p>
+      <div class="pvb"><label class="btn${has ? " ghost" : ""}">${has ? "Change photo" : "＋ Add a photo"}<input type="file" accept="image/*" hidden></label>${has ? `<button type="button" class="btn ghost" data-pvrm>Remove</button>` : ""}</div>`; };
+  const drawPics = () => Object.keys(PK).forEach(drawPic);
+  const onPic = () => { if (!document.body.contains(m)) return removeEventListener("picchange", onPic); drawPics(); draw(); };
   addEventListener("picchange", onPic);
   const inTime = pr => Promise.race([pr, new Promise((_, no) => setTimeout(() => no(new Error("slow")), 25000))]);
-  m.addEventListener("change", async e => { const f = e.target.type === "file" && e.target.files[0]; if (!f) return; m.querySelector(".pvb").style.display = "none"; say("⏳ Saving your photo...");
-    try { const d = await shrinkPic(f); await inTime(db.doc("backup/_pic_" + pid0).set({...d, at: Date.now()})); drawPic(); say("✅ Saved. It shows on the TV and on phones with the answer."); }
-    catch(x) { drawPic(); say(x.message === "read" ? "⚠️ That photo couldn't be opened. Try a different one." : "⚠️ The photo didn't save. Check your connection and try again."); } });
-  draw(); drawPic();
+  m.addEventListener("change", async e => { const f = e.target.type === "file" && e.target.files[0]; if (!f) return; const k = e.target.closest("[data-pk]").dataset.pk; saving[k] = true; sec(k).querySelector(".pvb").style.display = "none"; say(k, "⏳ Saving your photo...");
+    try { const d = await shrinkPic(f); await inTime(db.doc("backup/_pic_" + k + pid0).set({...d, at: Date.now()})); saving[k] = false; drawPic(k); say(k, `✅ Saved. It shows on the TV and on phones ${PK[k][1]}.`); }
+    catch(x) { saving[k] = false; drawPic(k); say(k, x.message === "read" ? "⚠️ That photo couldn't be opened. Try a different one." : "⚠️ The photo didn't save. Check your connection and try again."); } });
+  draw(); drawPics();
   const shut = () => back ? openOrder(back) : closeModal();
   m.querySelector("[data-x]").onclick = shut;
   m.addEventListener("click", async e => { if (e.target === m) return shut();
-    const rm = e.target.closest("[data-pvrm]"); if (rm) { if (!rm.dataset.sure) { rm.dataset.sure = "1"; rm.textContent = "Tap again to remove"; return; } rm.disabled = true; try { await inTime(db.doc("backup/_pic_" + pid0).delete()); drawPic(); } catch(x) { drawPic(); say("⚠️ That didn't work. Try again."); } return; }
+    const rm = e.target.closest("[data-pvrm]"); if (rm) { if (!rm.dataset.sure) { rm.dataset.sure = "1"; rm.textContent = "Tap again to remove"; return; } rm.disabled = true; const k = rm.closest("[data-pk]").dataset.pk; try { await inTime(db.doc("backup/_pic_" + k + pid0).delete()); drawPic(k); } catch(x) { drawPic(k); say(k, "⚠️ That didn't work. Try again."); } return; }
     const go = e.target.closest("[data-pvgo]"), b = e.target.closest("[data-pv]");
     if (go) { step = go.dataset.pvgo; if (step === "pick") sel = []; draw(); m.querySelector(".qmbox").scrollTop = 0; return; }
     if (!b) return;
@@ -3119,18 +3124,18 @@ async function lrUndo() {
 }
 function lrTV() {
   const it = Q[S.q], L = S.lr, cnt = t => lrPl(t).filter(p => A.some(a => a.q === S.q && a.pid === p.id)).length;
-  if (!L.done) return `<div class="stage duo lrs"><span class="tmr big"></span><div class="qbox"><div class="tag">⚡ LIGHTNING ROUND · Last question!</div><div class="q">${esc(it.q)}</div>
+  if (!L.done) return `<div class="stage duo lrs"><span class="tmr big"></span><div class="qbox">${qPic(S.q)}<div class="tag">⚡ LIGHTNING ROUND · Last question!</div><div class="q">${esc(it.q)}</div>
     <div class="ch">${it.c.map((x,i) => `<div style="${cs(i,it)}">${esc(x)}</div>`).join("")}</div>
     <div class="lrb">All or nothing: your WHOLE team has to get it right for <b>+${lrBonus()}</b></div><div class="lrk">${esc(lrStakes())}</div>
     <div class="cnt"><span>${MINI("s")} ${cnt("s")} of ${lrPl("s").length} answered</span><span>${MINI("e")} ${cnt("e")} of ${lrPl("e").length} answered</span></div></div></div>`;
-  return `<div class="stage duo lrs"><div class="qbox"><div class="tag">⚡ LIGHTNING ROUND · Answer</div><div class="q">${esc(it.q)}</div>
+  return `<div class="stage duo lrs"><div class="qbox">${qPic(S.q)}<div class="tag">⚡ LIGHTNING ROUND · Answer</div><div class="q">${esc(it.q)}</div>
     <div class="ch">${it.c.map((x,i) => `<div class="${i === it.a ? "yes" : "no"}" style="${cs(i,it)}">${esc(x)}</div>`).join("")}</div>
     <div class="lrt">${["s","e"].map(t => `<div class="${L.give[t] ? "hit" : ""}">${MINI(t)}<span><b>${L.n[t][0]} of ${L.n[t][1]} right</b>${L.give[t] ? `Everyone got it! +${L.give[t]}` : "No bonus"}</span></div>`).join("")}</div>
     <div class="lrk">${L.win ? "And the winner is... 🥁" : "Still tied! 😱"}</div></div></div>`;
 }
 function lrPhone(me) {
   const it = Q[S.q], L = S.lr, mine = A.find(a => a.q === S.q && a.pid === me.id), out = !!me.left;
-  const head = `<div class="qc"><div class="tag">⚡ Lightning round · Last question!</div><div class="q">${esc(it.q)}</div></div>`;
+  const head = `<div class="qc"><div class="tag">⚡ Lightning round · Last question!</div><div class="q">${esc(it.q)}</div>${qPic(S.q)}</div>`;
   if (L.done) { const ok = mine && nHit(mine) > 0, g = L.give[me.team];
     return `<div class="qc ${ok ? "rok" : "rno"}"><div class="tag">⚡ Lightning round</div><div class="q">${esc(it.q)}</div><div style="margin-top:8px">${mine ? `Your answer: <b>${esc(it.c[mine.c] ?? "")}</b><br>` : ""}Correct answer: <b>${esc(it.c[it.a])}</b></div>${it.x ? `<div class="qx">${esc(it.x)}</div>` : ""}</div>
       <div class="big"><b>${g ? `+${g} for the ${TEAM[me.team]}! 🎉` : "No bonus"}</b>${g ? "Your whole team got it right!" : `${L.n[me.team][0]} of ${L.n[me.team][1]} ${TEAM[me.team]} got it right. It takes everyone.`}<br>Watch the TV! 📺</div>${psb()}`; }

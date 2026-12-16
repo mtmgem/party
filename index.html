@@ -741,9 +741,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515690</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515691</div>
 <script>
-(function(){const BUILD="121515690";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515691";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -2155,7 +2155,8 @@ const STATES = {Fargo: "Fargo, North Dakota", Seattle: "Seattle, Washington", Mi
 const FIRST = {Apple: "Apple Inc.", "Fenway Park (Red Sox stadium)": "Fenway Park built"};
 const TIE = {"Light blue": "Blue", Navy: "Black", Grey: "Green", Gray: "Green"};
 const ORDERS = [["Fenway Park built", "Apple Inc.", "Nintendo Co.", "The sinking of the Titanic"]];
-const fixQ = q => { if (Array.isArray(q.c)) q.c = q.c.map(x => x === "Light yellow" ? "Yellow" : /farthest north/i.test(q.q || "") && STATES[x] || /came first/i.test(q.q || "") && FIRST[x] || /color tie/i.test(q.q || "") && TIE[x] || x); 
+const fixQ = q => { if (typeof q.q === "string") q.q = q.q.replace("tells Buddy he hopes he finds his dad", "tells Buddy they hope he finds his dad"); // "he" gave away that it isn't Mrs. Claus
+  if (Array.isArray(q.c)) q.c = q.c.map(x => x === "Light yellow" ? "Yellow" : /farthest north/i.test(q.q || "") && STATES[x] || /came first/i.test(q.q || "") && FIRST[x] || /color tie/i.test(q.q || "") && TIE[x] || x); 
   /* Answer orders Matt picked himself; the right answer moves with them */
   const o = Array.isArray(q.c) && !q.multi && ORDERS.find(l => l.length === q.c.length && l.every(x => q.c.includes(x))); if (o) { const right = q.c[q.a]; q.c = o.slice(); q.a = o.indexOf(right); }
   return q; };

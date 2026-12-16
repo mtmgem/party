@@ -751,9 +751,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515778</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515779</div>
 <script>
-(function(){const BUILD="121515778";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515779";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -2056,7 +2056,7 @@ async function runAction() {
   if (ACT.fight) return;
   if (Date.now() > ACT.nextFight) { snowballFight(); return; }
   const cap = Math.random() < 0.55 ? 1 : 2;
-  if (ACT.busy.size >= cap) return;
+  if (ACT.busy.size || Date.now() < (ACT.rest || 0)) return; // one act at a time, then a quiet break (Matt, Dec 16 2026)
   const free = P.concat(kidsTV()).filter(p => !ACT.busy.has(p.id) && spotOf(p.id));
   if (!free.length) return;
   const g = ++ACT.gid;
@@ -2078,6 +2078,7 @@ async function runAction() {
       await f(A); await A.home();
     }
   } catch (e) { console.warn("act", e); [...ACT.busy.values()].forEach(x => { try { x.el.remove(); } catch(_) {} }); ACT.busy.clear(); hideBusy(); }
+  ACT.rest = Date.now() + arnd(15, 25) * 1000;
 }
 
 Object.assign(ASOLO, {
@@ -2266,7 +2267,7 @@ async function snowballFight(force) {
     await fightEnd(S1, S2);
   } catch (e) { console.warn("fight", e); end = Date.now(); }
   await Promise.all(fighters.map((a, i) => asleep(i * 150).then(() => a.home())));
-  ACT.nextFight = Date.now() + arnd(5, 10) * 60000; ACT.fight = false;
+  ACT.nextFight = Date.now() + arnd(5, 10) * 60000; ACT.fight = false; ACT.rest = Date.now() + arnd(15, 25) * 1000;
 }
 window.__act = {get ACT() { return ACT; }, snowballFight, FIGHTS: STYLES, Actor, ASOLO, AROLEACT, APAIR, get P() { return P; }};
 function startActors() {

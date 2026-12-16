@@ -751,9 +751,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515773</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515774</div>
 <script>
-(function(){const BUILD="121515773";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515774";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -2303,7 +2303,7 @@ function tvBox(qi, k) {
   if (!closed) { watchPic(qi);
     const here = A.filter(a => a.q === qi);
     const c = t => here.filter(a => (inGame().find(p => p.id === a.pid)||{}).team === t).length, n = t => tsize(t);
-    return `<div class="qbox">${qPic(qi)}${tagH(label)}${qh}${matchTop(item)}
+    return `<div class="qbox">${tagH(label)}${qh}${matchTop(item)}
       ${item.num ? `<div class="whoask">Type your guess on your phone 📱 The ${item.win} closest win points!</div>` : item.multi ? `<div class="whoask">${item.match ? "Match them" : "Choose " + tapWhat(item, item.need)} on your phone 📱 Points for each one you get right!</div>${item.match ? `<div class="mtv">${item.things.map(t => `<div>${esc(t)}</div>`).join("")}</div>` : tvGuests(item)}` : many ? `<div class="whoask">Answer on your phone 📱</div>` : `<div class="ch">${item.c.map((x,i) => `<div style="${cs(i,item)}">${withFace(item, x, esc(x))}</div>`).join("")}</div>`}
       <div class="cnt"><span>${MINI("s")} ${c("s")} of ${n("s")} answered</span><span>${MINI("e")} ${c("e")} of ${n("e")} answered</span></div></div>`;
   }
@@ -2345,6 +2345,7 @@ const picTag = (p, cls, alt) => p && p.url ? `<img class="apic${cls}" src="${p.u
 const qPic = i => picTag(watchPic(i, "q_"), " qp", "Question photo");
 /* Questions about guests: the answer photo is the guests who are the answer, so the question's own photo isn't repeated (Matt, Dec 16 2026) */
 const guestAns = i => { const c = CQ[i - BASEQ.length]; return !!c && (isAbout(c) && !(Q[i] && Q[i].how) || !!(Q[i] && aGuests(Q[i]).length)); };
+/* The TV leaves question photos out while a question is open (Matt, Dec 16 2026). Phones still show them */
 const picHtml = i => picTag(watchPic(i), "", "Answer photo") || (guestAns(i) ? "" : qPic(i)); // with the answer: the answer photo, or the question's own photo if there isn't one
 /* ---- Guest photos (Matt, Dec 16 2026): one headshot per guest, saved as backup/_face_<guest id>, so resets keep them.
    Every guest who is a choice in a question shows with their headshot, and the right guests' headshots show with the answer. ---- */
@@ -2496,7 +2497,7 @@ function tvStage() {
   if (S.phase === "question") {
     const c = t => here.filter(a => (inGame().find(p => p.id === a.pid)||{}).team === t).length;
     const n = t => tsize(t);
-    return `<div class="stage"><span class="tmr big"></span>${qPic(S.q)}<div class="tag">★ ${num}</div><div class="q">${qT(item.q)}</div>
+    return `<div class="stage"><span class="tmr big"></span><div class="tag">★ ${num}</div><div class="q">${qT(item.q)}</div>
       <div class="ch${item.c.length > 4 ? " many" : ""}">${item.c.map((x,i) => `<div style="${cs(i,item)}">${esc(x)}</div>`).join("")}</div>
       <div class="cnt"><span>${MINI("s")} Snowmen: ${c("s")} of ${n("s")} answered</span><span>${MINI("e")} Elves: ${c("e")} of ${n("e")} answered</span></div></div>`;
   }
@@ -2806,7 +2807,7 @@ function buildHost() {
       <div class="cdbox"><h3 class="hsub" style="margin-top:0">Countdown</h3><div class="hclock"></div><p class="info" id="adjl" style="margin-top:8px"></p>
       <div class="adj">${[-300,-60,-30,30,60,300].map(v=>`<button class="btn sm ${v<0?"minus":"plus"}" data-act="adj" data-v="${v}">${v<0?"−":"+"}${Math.abs(v)>=60?Math.abs(v)/60+" min":Math.abs(v)+" sec"}</button>`).join("")}</div>
       <div class="row2" style="margin-top:10px"><button class="btn ghost" data-act="cdstart" id="cdstart">Start countdown</button><button class="btn" data-act="cdpause" id="cdpause" style="background:#f9a825;color:#000">⏸ Pause</button></div>
-      <div class="answ"><h3 class="hsub">Time between the answers and the next round</h3>
+      <div class="answ"><h3 class="hsub">How long the answers show before the next round</h3>
         <div class="answr"><select id="saM" aria-label="Minutes">${Array.from({length:16}, (_, v) => `<option value="${v}">${v} min</option>`).join("")}</select><select id="saS" aria-label="Seconds">${[0,15,30,45].map(v => `<option value="${v}">${v} sec</option>`).join("")}</select></div>
         <button class="btn sm ghost" data-act="sanow" id="sanow"></button><p class="info" id="sanote" style="margin:6px 0 0"></p></div></div>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next round now</button>
@@ -2953,7 +2954,7 @@ function renderHost() {
   { const t = Math.round(showMs() / 1000), m = document.getElementById("saM"), c = document.getElementById("saS"), nb = document.getElementById("sanow"), rv = S.phase === "reveal" && !S.lr && Q[upNext()];
     if (document.activeElement !== m) m.value = String(Math.floor(t / 60)); if (document.activeElement !== c) c.value = String(Math.round(t % 60 / 15) * 15 % 60);
     nb.style.display = rv ? "" : "none"; nb.textContent = `▶ Start ${mmss(showMs())} now`;
-    document.getElementById("sanote").textContent = rv ? "Tap to count down to the next round from this time right now." : `Guests get ${mmss(Math.max(0, gapMin() * 60000 - showMs()))} to answer, then the answers show for ${mmss(showMs())}. If everyone answers early, the answers stay up longer so rounds still start every ${gapMin()} minutes.`; }
+    document.getElementById("sanote").textContent = rv ? `Tap it and the next round starts in ${mmss(showMs())}.` : `Each round is ${gapMin()} minutes: ${mmss(Math.max(0, gapMin() * 60000 - showMs()))} to answer, then ${mmss(showMs())} of answers.`; }
   document.getElementById("cdstart").textContent = `Start ${gapMin()}-minute countdown`;
   const cp = document.getElementById("cdpause"); if (cp && !cp.classList.contains("fbwork") && !cp.classList.contains("fbok") && !cp.classList.contains("fbno")) { cp.textContent = S.paused ? "▶ Resume" : "⏸ Pause"; cp.style.background = S.paused ? "#2e7d32" : "#f9a825"; cp.style.color = S.paused ? "#fff" : "#000"; }
   for (const [id,v] of [["qp",qpts()],["lp",lpts()]]) { const el = document.getElementById(id); if (document.activeElement !== el) el.value = String(v); }
@@ -3362,14 +3363,14 @@ function openPreview(i, r, back) {
   if (pid0) m.querySelector(".pvc").innerHTML = Object.keys(PK).map(k => `<div data-pk="${k}"></div>`).join("");
   const saving = {}, drawPic = k => { if (!pid0 || saving[k]) return; const p = watchPic(i, k), has = p && p.url;
     if (!k && !has && guestAns(i)) { const l = aGuests(it); sec(k).innerHTML = `${big(PK[k][0])}${faceRow(l, "an") || (l.length ? `<div class="gchs">${l.map(x => gChip(x)).join("")}</div>` : "")}<p class="info pvst" style="margin:0 0 8px" aria-live="polite">✅ The guests who are the answer show here by themselves, on the TV and on phones.${sim ? " These ones are made up for now." : ""}</p><div class="pvb"><label class="btn ghost">Use a different photo instead<input type="file" accept="image/*" hidden></label></div>`; return; }
-    sec(k).innerHTML = `${big(PK[k][0])}${picTag(p, "", PK[k][0].slice(3))}<p class="info pvst" style="margin:0 0 8px" aria-live="polite">${has ? "Shows" : "Add a photo to show"} on the TV and on phones ${PK[k][1]}.</p>
+    sec(k).innerHTML = `${big(PK[k][0])}${picTag(p, "", PK[k][0].slice(3))}<p class="info pvst" style="margin:0 0 8px" aria-live="polite">${has ? "Shows" : "Add a photo to show"} ${k ? "on phones" : "on the TV and on phones"} ${PK[k][1]}.</p>
       <div class="pvb"><label class="btn${has ? " ghost" : ""}">${has ? "Change photo" : "＋ Add a photo"}<input type="file" accept="image/*" hidden></label>${has ? `<button type="button" class="btn ghost" data-pvrm>Remove</button>` : ""}</div>`; };
   const drawPics = () => Object.keys(PK).forEach(drawPic);
   const onPic = () => { if (!document.body.contains(m)) return removeEventListener("picchange", onPic); drawPics(); if (step !== "order" && step !== "edit") draw(); };
   addEventListener("picchange", onPic);
   const inTime = pr => Promise.race([pr, new Promise((_, no) => setTimeout(() => no(new Error("slow")), 25000))]);
   m.addEventListener("change", async e => { const f = e.target.type === "file" && e.target.files[0]; if (!f) return; const k = e.target.closest("[data-pk]").dataset.pk; saving[k] = true; sec(k).querySelector(".pvb").style.display = "none"; say(k, "⏳ Saving your photo...");
-    try { const d = await shrinkPic(f); await inTime(db.doc("backup/_pic_" + k + pid0).set({...d, at: Date.now()})); saving[k] = false; drawPic(k); say(k, `✅ Saved. It shows on the TV and on phones ${PK[k][1]}.`); }
+    try { const d = await shrinkPic(f); await inTime(db.doc("backup/_pic_" + k + pid0).set({...d, at: Date.now()})); saving[k] = false; drawPic(k); say(k, `✅ Saved. It shows ${k ? "on phones" : "on the TV and on phones"} ${PK[k][1]}.`); }
     catch(x) { saving[k] = false; drawPic(k); say(k, x.message === "read" ? "⚠️ That photo couldn't be opened. Try a different one." : "⚠️ The photo didn't save. Check your connection and try again."); } });
   draw(); drawPics();
   const shut = () => back ? openOrder(back) : closeModal();
@@ -3613,7 +3614,7 @@ async function lrUndo() {
 }
 function lrTV() {
   const it = Q[S.q], L = S.lr, cnt = t => lrPl(t).filter(p => A.some(a => a.q === S.q && a.pid === p.id)).length;
-  if (!L.done) return `<div class="stage duo lrs"><span class="tmr big"></span><div class="qbox">${qPic(S.q)}<div class="tag">⚡ LIGHTNING ROUND · Last question!</div><div class="q">${qT(it.q)}</div>
+  if (!L.done) return `<div class="stage duo lrs"><span class="tmr big"></span><div class="qbox"><div class="tag">⚡ LIGHTNING ROUND · Last question!</div><div class="q">${qT(it.q)}</div>
     <div class="ch">${it.c.map((x,i) => `<div style="${cs(i,it)}">${withFace(it, x, esc(x))}</div>`).join("")}</div>
     <div class="lrb">All or nothing: your WHOLE team has to get it right for <b>+${lrBonus()}</b></div><div class="lrk">${esc(lrStakes())}</div>
     <div class="cnt"><span>${MINI("s")} ${cnt("s")} of ${lrPl("s").length} answered</span><span>${MINI("e")} ${cnt("e")} of ${lrPl("e").length} answered</span></div></div></div>`;

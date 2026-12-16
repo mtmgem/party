@@ -751,9 +751,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515779</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515780</div>
 <script>
-(function(){const BUILD="121515779";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515780";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1299,7 +1299,8 @@ const FQ = [
  {k:"time", pick:true, l:"If you had a time machine, where would you go?"},
  {k:"food", pick:true, l:"If you could only eat one food for the rest of your life, which would it be?"},
  {k:"meal", pick:true, l:"The waiter brings you the wrong meal. What do you do?"},
- {k:"power", pick:true, l:"Pick a superpower"}
+ {k:"power", pick:true, l:"Pick a superpower"},
+ {k:"scare", pick:true, l:"Which one scares you the most?"}
 ];
 const TOPICS = [
  {k:"xmovie", l:"Christmas movie", top:"You can only choose one Christmas movie...", d:["Christmas Vacation","Elf","Die Hard","Home Alone"]},
@@ -1309,6 +1310,7 @@ const TOPICS = [
  {k:"toon", l:"Which character are you?", top:"Which character are you?", d:["Hank Hill","Phoebe from Friends","Batman","Jerry Seinfeld","The Dude from The Big Lebowski","Marge Simpson"]},
  {k:"meal", l:"Wrong meal", top:"The waiter brings you the wrong meal. What do you do?", d:["Eat it and say nothing","Send it back","Eat it, then complain in the car","Trade with someone at the table"]},
  {k:"power", l:"Superpower", top:"Pick a superpower", d:["Read minds","Fly","Be invisible","Pause time"]},
+ {k:"scare", l:"What's scariest?", top:"Which one scares you the most?", d:["Spiders","Snakes","Heights","Public speaking"]}, // Matt, Dec 16 2026
  {k:"santa", l:"Bad Santa", top:"Have you seen the movie Bad Santa?", fixed:true, d:["Yes, I've seen it","No, never seen it"]} // Matt, Dec 16 2026. Asks about whichever group is smaller: who's seen it, or who never has
 ];
 /* Matt, Dec 15 2026: the "which character are you most like" question replaced the celebrity lookalikes (men and women). It reuses the old "auto-lookm" record, so it keeps that spot in his saved order. */
@@ -1364,7 +1366,7 @@ const qT = q => esc(q).replace(/\b(YOUNGER|NEVER)\b/g, "<u>$&</u>"); // underlin
 const xLines = x => { const out = []; let cur = ""; for (const p of String(x).trim().replace(/\.$/, "").split(/,\s+(?![^(]*\))/)) { cur += (cur ? ", " : "") + p; if (/\d/.test(p)) { out.push(cur); cur = ""; } }
   return cur || out.length < 3 || out.some(l => l.length > 70) ? esc(x) : `<ul class="qxl">${out.map(l => `<li>${esc(l[0].toUpperCase() + l.slice(1))}</li>`).join("")}</ul>`; };
 const MATCH = {car: "first car", album: "first music album"}, pickOne = it => `Pick one person for each ${it.k === "album" ? "album" : "car"}`;
-const AUTO = ["xmovie", "car", "show", "album", "food", "time", "toon", "meal", "power", "santa"];
+const AUTO = ["xmovie", "car", "show", "album", "food", "time", "toon", "meal", "power", "santa", "scare"];
 const aLbl = k => MATCH[k] ? (k === "car" ? "First car" : "First album") : (topic(k) || {}).l;
 /* Every guest in the first 6 "Who at this party?" questions (Matt, Dec 16 2026). Guest questions used to pick their people one at a time, so some guests came up
    twice and some never. planG() picks them together: which answer each pick-one question asks about, and which 4 guests each match-up shows, so as many guests
@@ -1462,8 +1464,8 @@ function multiQ(c, i) {
   /* One full question that makes sense on its own; what everyone was asked goes under it (Matt, Dec 16 2026) */
   const w = n === 1 ? "Which guest" : `Which ${n} guests`, o = c.opt, saw = /^yes/i.test(c.opt || "") ? "seen" : "NEVER seen", lo = c.k === "santa" ? `${n === 1 ? "has" : "have"} ${saw}` : String(o || "").replace(/^[A-Z](?=[a-z])/, x => x.toLowerCase());
   const askOf = (w, o, lo) => ({xmovie: `${w} picked ${o} as their one Christmas movie?`, show: `${w} picked ${o} as the one show to keep?`, food: `${w} picked ${o} as the one food they'd eat forever?`, time: `${w} picked this for their time machine trip: “${o}”?`,
-    toon: `${w} said they're most like ${o}?`, meal: `${w} would “${lo}” if they got the wrong meal?`, power: `${w} picked “${o}” as their superpower?`, santa: `${w} ${lo} the movie Bad Santa?`})[c.k] || `${w} picked “${o}”?`;
-  return {q: askOf(w, o, lo), tpl: askOf("Which [number] guests", "[answer]", "[answer]"), fill: {n, o: c.k === "meal" || c.k === "santa" ? lo : o}, multi: true, k: c.k, opt: c.opt, top: t.top, opts, g, pids, need: n, ids, c: ids.map(nmOf), a: -1};
+    toon: `${w} said they're most like ${o}?`, meal: `${w} would “${lo}” if they got the wrong meal?`, power: `${w} picked “${o}” as their superpower?`, santa: `${w} ${lo} the movie Bad Santa?`, scare: `${w} ${w === "Which guest" ? "is" : "are"} most scared of ${lo}?`})[c.k] || `${w} picked “${o}”?`;
+  return {q: askOf(w, o, lo), tpl: askOf("Which [number] guests", "[answer]", "[answer]"), fill: {n, o: ["meal", "santa", "scare"].includes(c.k) ? lo : o}, multi: true, k: c.k, opt: c.opt, top: t.top, opts, g, pids, need: n, ids, c: ids.map(nmOf), a: -1};
 }
 /* The full "who picked what" list waits until no other question on the same topic is still to come */
 const fullList = qi => !CQ.some((c, j) => c.multi && c.k === Q[qi].k && BASEQ.length + j !== qi && !(S.used || []).includes(BASEQ.length + j) && Q[BASEQ.length + j].need);
@@ -2522,7 +2524,7 @@ function popText(it) {
   const one = it.need === 1, w = one ? "Only one guest" : "They", o = it.opt, lo = lowA(String(o || ""));
   if (it.match) return {t: it.k === "album" ? "Their first music albums" : "Their first cars"};
   if (o && it.k) return {t: {santa: /^yes/i.test(o) ? `${one ? "Only one guest has" : "They've"} seen Bad Santa` : `${one ? "Only one guest has" : "They've"} never seen Bad Santa`, xmovie: `${w} picked ${o} as ${one ? "the" : "their"} one Christmas movie`, show: `${w} picked ${o} as the one show to keep`,
-    food: `${one ? w + " would" : "They'd"} eat ${lo} for the rest of ${one ? "their life" : "their lives"}`, time: `${one ? w + " would" : "They'd"} take a time machine to ${lo}`, toon: `${one ? "Only one guest is" : "They're"} most like ${o}`, meal: `Wrong meal? ${one ? w + " would" : "They'd"} ${lo}`, power: `${w} picked the power to ${lo}`}[it.k] || `${w} picked ${o}`};
+    food: `${one ? w + " would" : "They'd"} eat ${lo} for the rest of ${one ? "their life" : "their lives"}`, time: `${one ? w + " would" : "They'd"} take a time machine to ${lo}`, toon: `${one ? "Only one guest is" : "They're"} most like ${o}`, meal: `Wrong meal? ${one ? w + " would" : "They'd"} ${lo}`, power: `${w} picked the power to ${lo}`, scare: `${one ? "Only one guest is" : "They're"} most scared of ${lo}`}[it.k] || `${w} picked ${o}`};
   const a = it.how ? "" : it.num ? numF(it.n) : it.multi ? listNm(it.pids.map(nmOf)) : it.c[it.a], q = `${it.q0 || ""} ${it.q}`, p = !it.how && POPS.find(x => x[0].test(q));
   if (it.how) return {t: String(it.x || "").replace(/ it!?$/, " Bad Santa")};
   return p ? {t: p[1](a)} : {t: a, q: it.q}; }
@@ -3065,8 +3067,8 @@ function renderHost() {
 /* Questionnaire, one question per screen like an app. Nothing is sent until the guest taps Send on the last screen,
    but picks are kept on their phone, so closing the page doesn't lose them. #form-try is Matt's preview and never saves. */
 let fdraft = {id:"", a:{}}, fstep = null, fdir = 1, fback = false, fTry = false, fMove = 0;
-const FICON = [[/christmas vacation/i,"🚙"],[/^elf$/i,"🧝"],[/die hard/i,"💥"],[/home alone/i,"🏠"],[/^friends$/i,"🛋️"],[/ted lasso/i,"⚽"],[/the office/i,"📎"],[/game of thrones/i,"🐉"],[/hank hill/i,"🔥"],[/phoebe/i,"🎸"],[/batman/i,"🦇"],[/seinfeld/i,"🎤"],[/^the dude\b/i,"🎳"],[/marge/i,"💙"],[/homer/i,"🍩"],[/griswold/i,"🎄"],[/monica/i,"🧹"],[/michael scott/i,"☕"],[/elle woods/i,"💖"],[/pizza/i,"🍕"],[/taco/i,"🌮"],[/burger/i,"🍔"],[/steak/i,"🥩"],[/sushi/i,"🍣"],[/pasta/i,"🍝"],[/wild west/i,"🤠"],[/gatsby/i,"🥂"],[/babe ruth/i,"⚾"],[/pyramid/i,"🐫"],[/^eat it and say/i,"🤐"],[/^send it back/i,"↩️"],[/complain in the car/i,"🚗"],[/^trade with/i,"🔄"],[/^read minds/i,"🧠"],[/^fly$/i,"🦸"],[/invisible/i,"👻"],[/pause time/i,"⏸️"],[/^yes, i.ve seen/i,"🍿"],[/^no, never seen/i,"🙈"]];
-const FQI = {xmovie:"🎬", toon:"🎭", car:"🚗", show:"📺", album:"💿", time:"⏰", food:"🍽️", meal:"🤵", power:"⚡", santa:"🎅"};
+const FICON = [[/christmas vacation/i,"🚙"],[/^elf$/i,"🧝"],[/die hard/i,"💥"],[/home alone/i,"🏠"],[/^friends$/i,"🛋️"],[/ted lasso/i,"⚽"],[/the office/i,"📎"],[/game of thrones/i,"🐉"],[/hank hill/i,"🔥"],[/phoebe/i,"🎸"],[/batman/i,"🦇"],[/seinfeld/i,"🎤"],[/^the dude\b/i,"🎳"],[/marge/i,"💙"],[/homer/i,"🍩"],[/griswold/i,"🎄"],[/monica/i,"🧹"],[/michael scott/i,"☕"],[/elle woods/i,"💖"],[/pizza/i,"🍕"],[/taco/i,"🌮"],[/burger/i,"🍔"],[/steak/i,"🥩"],[/sushi/i,"🍣"],[/pasta/i,"🍝"],[/wild west/i,"🤠"],[/gatsby/i,"🥂"],[/babe ruth/i,"⚾"],[/pyramid/i,"🐫"],[/^eat it and say/i,"🤐"],[/^send it back/i,"↩️"],[/complain in the car/i,"🚗"],[/^trade with/i,"🔄"],[/^read minds/i,"🧠"],[/^fly$/i,"🦸"],[/invisible/i,"👻"],[/pause time/i,"⏸️"],[/^yes, i.ve seen/i,"🍿"],[/^no, never seen/i,"🙈"],[/^spiders$/i,"🕷️"],[/^snakes$/i,"🐍"],[/^heights$/i,"🎢"],[/^public speaking$/i,"🎤"]];
+const FQI = {xmovie:"🎬", toon:"🎭", car:"🚗", show:"📺", album:"💿", time:"⏰", food:"🍽️", meal:"🤵", power:"⚡", santa:"🎅", scare:"😱"};
 const ficon = o => (FICON.find(x => x[0].test(o)) || [0, ""])[1];
 const fKey = id => "svForm-" + id;
 const fKeep = () => { if (fTry || !fdraft.id) return; try { localStorage.setItem(fKey(fdraft.id), JSON.stringify(fdraft.a)); } catch(e) {} };
@@ -3124,7 +3126,7 @@ function renderForm() {
       : `<input class="fin1" id="f-${f.k}" data-fk="${f.k}" maxlength="80" autocomplete="off" autocapitalize="words" enterkeyhint="next" aria-labelledby="fl-${f.k}" placeholder="${esc(f.ph)}" value="${esc(cur || "")}">`}</div>
     <div class="ffoot">${f.pick ? (cur ? `<button class="confirm" data-act="fnext">${fback ? "Done" : "Next"}</button>` : "") : `<button class="confirm" data-act="fnext" id="fnx"${cur ? "" : " disabled"}>${fback ? "Done" : "Next"}</button>`}${cur ? "" : `<button type="button" class="fskip" data-act="fskip">Skip this one</button>`}${fTry && f.pick ? `<button type="button" class="btn ghost" data-act="ford" data-k="${f.k}" style="margin-top:10px">☰ Change the order</button>` : ""}</div></div>`;
 }
-const FSHORT = {xmovie:"Christmas movie", toon:"TV or movie character", car:"First car", show:"The show you're keeping", album:"First album", time:"Time machine", food:"One food for life", meal:"Wrong meal", power:"Superpower", santa:"Bad Santa"};
+const FSHORT = {xmovie:"Christmas movie", toon:"TV or movie character", car:"First car", show:"The show you're keeping", album:"First album", time:"Time machine", food:"One food for life", meal:"Wrong meal", power:"Superpower", santa:"Bad Santa", scare:"What's scariest?"};
 
 function renderIntake() {
   const box = document.getElementById("intk"); if (!box) return;

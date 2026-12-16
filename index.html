@@ -740,9 +740,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515655</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515656</div>
 <script>
-(function(){const BUILD="121515655";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515656";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1244,7 +1244,7 @@ const FQ = [
 const TOPICS = [
  {k:"xmovie", l:"Christmas movie", top:"You can only choose one Christmas movie...", d:["Christmas Vacation","Elf","Die Hard","Home Alone"]},
  {k:"show", l:"TV show", top:"One stays, three go. Which show are you keeping?", d:["Friends","Ted Lasso","The Office","Game of Thrones"]},
- {k:"food", l:"One food for life", top:"If you could only eat one food for the rest of your life...", d:["Pizza","Tacos","Burgers","Sushi","Pasta"]},
+ {k:"food", l:"One food for life", top:"If you could only eat one food for the rest of your life...", d:["Pizza","Tacos","Steak","Sushi","Pasta"]},
  {k:"time", l:"Time machine", top:"If you had a time machine, where would you go?", d:["Walk into a real saloon in the Wild West, 1880s","Dance at Gatsby's party, 1920s","Watch Babe Ruth at Yankee Stadium, 1927","See how the pyramids were built in Ancient Egypt, 2500 BC"]},
  {k:"lookm", a:"look", l:"Lookalike: men", top:"Which celebrity do you look most like?", d:[]},
  {k:"lookf", a:"look", l:"Lookalike: women", top:"Which celebrity do you look most like?", d:[]}
@@ -1255,7 +1255,9 @@ const topic = k => TOPICS.find(t => t.k === k);
 const OLDTIME = '["The Wild West","The 1950s","The 1980s","Ancient Rome","100 years from now"]';
 /* Same for the first Christmas movie list, before Die Hard took It's a Wonderful Life's place */
 const OLDMOVIE = JSON.stringify(["Christmas Vacation","Elf","It's a Wonderful Life","Home Alone"]);
-const optsOf = k => { const o = (S.opts || {})[k], j = JSON.stringify(o); return Array.isArray(o) && !(k === "time" && j === OLDTIME) && !(k === "xmovie" && j === OLDMOVIE) ? o : topic(k).d; };
+/* Same for the first food list, before Steak took Burgers' place */
+const OLDFOOD = JSON.stringify(["Pizza","Tacos","Burgers","Sushi","Pasta"]);
+const optsOf = k => { const o = (S.opts || {})[k], j = JSON.stringify(o); return Array.isArray(o) && !(k === "time" && j === OLDTIME) && !(k === "xmovie" && j === OLDMOVIE) && !(k === "food" && j === OLDFOOD) ? o : topic(k).d; };
 /* Which choices this guest sees on the form */
 const formOpts = (f, p) => f.k !== "look" ? optsOf(f.k) : [...new Set([...(MEN.includes(p.id) ? [] : optsOf("lookf")), ...(WOMEN.includes(p.id) ? [] : optsOf("lookm"))])];
 const formCount = () => FQ.length - (optsOf("lookm").length > 1 || optsOf("lookf").length > 1 ? 0 : 1);
@@ -2553,7 +2555,7 @@ function renderHost() {
 /* Questionnaire, one question per screen like an app. Nothing is sent until the guest taps Send on the last screen,
    but picks are kept on their phone, so closing the page doesn't lose them. #form-try is Matt's preview and never saves. */
 let fdraft = {id:"", a:{}}, fstep = null, fdir = 1, fback = false, fTry = false, fMove = 0;
-const FICON = [[/christmas vacation/i,"🚙"],[/^elf$/i,"🧝"],[/die hard/i,"💥"],[/home alone/i,"🏠"],[/^friends$/i,"🛋️"],[/ted lasso/i,"⚽"],[/the office/i,"📎"],[/game of thrones/i,"🐉"],[/pizza/i,"🍕"],[/taco/i,"🌮"],[/burger/i,"🍔"],[/sushi/i,"🍣"],[/pasta/i,"🍝"],[/wild west/i,"🤠"],[/gatsby/i,"🥂"],[/babe ruth/i,"⚾"],[/pyramid/i,"🐫"]];
+const FICON = [[/christmas vacation/i,"🚙"],[/^elf$/i,"🧝"],[/die hard/i,"💥"],[/home alone/i,"🏠"],[/^friends$/i,"🛋️"],[/ted lasso/i,"⚽"],[/the office/i,"📎"],[/game of thrones/i,"🐉"],[/pizza/i,"🍕"],[/taco/i,"🌮"],[/burger/i,"🍔"],[/steak/i,"🥩"],[/sushi/i,"🍣"],[/pasta/i,"🍝"],[/wild west/i,"🤠"],[/gatsby/i,"🥂"],[/babe ruth/i,"⚾"],[/pyramid/i,"🐫"]];
 const FQI = {xmovie:"🎬", look:"🤩", car:"🚗", show:"📺", album:"💿", time:"⏰", food:"🍽️"};
 const ficon = o => (FICON.find(x => x[0].test(o)) || [0, ""])[1];
 const fKey = id => "svForm-" + id;
@@ -3263,7 +3265,7 @@ document.addEventListener("click", async e => {
         ["Who has a black belt?","Gary"],["Who has been to Disneyland more than 10 times?","Kaytee"],["Who has met a president?","AJ"],["Whose first concert was Britney Spears?","Brittanie"]];
       const t0 = Date.now(), have = new Set(CQ.map(c => c.id)), add = [];
       const MS = [["xmovie","Elf",{"Christmas Vacation":["jeff01","stev01","chel01","gary01"],"Elf":["lulu01","coop01","nick01"],"Die Hard":["sand01","andr01"],"Home Alone":["brit01","cono01","aj0001","kayt01","ali001","tomm01"]}],
-        ["food","Sushi",{"Pizza":["aj0001","cono01","jeff01","tomm01"],"Tacos":["kayt01","stev01","ali001"],"Burgers":["coop01","nick01"],"Sushi":["gary01","lulu01","chel01"],"Pasta":["sand01","andr01","brit01"]}]];
+        ["food","Sushi",{"Pizza":["aj0001","cono01","jeff01","tomm01"],"Tacos":["kayt01","stev01","ali001"],"Steak":["coop01","nick01"],"Sushi":["gary01","lulu01","chel01"],"Pasta":["sand01","andr01","brit01"]}]];
       for (let i = 0; i < SQ.length; i++) { const id = "sample" + (i + 1); if (!have.has(id)) { const d = {q: SQ[i][0], who: true, ans: SQ[i][1], at: t0 + i, src: "sample:" + (i + 1), sample: true}; await write("cq/" + id, d); add.push({id, ...d}); } }
       for (let i = 0; i < MS.length; i++) { const id = "samplem" + (i + 1); if (!have.has(id)) { const d = {q: "", who: true, multi: true, k: MS[i][0], opt: MS[i][1], snap: {g: MS[i][2], opts: Object.keys(MS[i][2])}, at: t0 + 50 + i, src: "sample:m" + (i + 1), sample: true}; await write("cq/" + id, d); add.push({id, ...d}); } }
       if (!have.has("samplem3")) { const d = {q: "", who: true, multi: true, match: true, k: "car", snap: {m: [{p: "gary01", t: "1972 Chevy pickup"}, {p: "lulu01", t: "Red Geo Metro"}, {p: "sand01", t: "VW Beetle"}, {p: "jeff01", t: "1988 brown Ford Taurus"}]}, at: t0 + 60, src: "sample:m3", sample: true}; await write("cq/samplem3", d); add.push({id: "samplem3", ...d}); }

@@ -751,9 +751,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515742</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515743</div>
 <script>
-(function(){const BUILD="121515742";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515743";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1185,7 +1185,7 @@ input,select{font:inherit;font-size:16px;padding:10px;border-radius:10px;border:
     {id:"jeff01",look:6,name:"Jeff",team:"e"},{id:"kayt01",look:4,name:"Kaytee",tag:"K",team:"s"},
     {id:"lulu01",look:2,name:"Lulu",team:"s"},{id:"nick01",face:0,look:6,name:"Nick",team:"s"},
     {id:"sand01",look:1,name:"Sandy",team:"s"},{id:"stev01",look:1,name:"Steve",team:"e"},
-    {id:"tomm01",look:7,name:"Tommy",team:"e"}
+    {id:"tomm01",look:7,name:"Tommy",team:"e"},{id:"came01",look:7,name:"Cameron",team:"s"}
   ];
   let ready = null;
   window.claude = { use: () => ready || (ready = (async () => {
@@ -1392,7 +1392,7 @@ const pickedList = (it, qi) => it.opts.length && fullList(qi) ? `<div class="pwh
 /* Every guest has one color for good, in every question and answer (Matt, Dec 16 2026). 0 black, 1 gold, 2 red, 3 cream. Set up so that in the full
    two-column guest list no box matches its neighbors, and each team has some of every color. A new guest gets one from their id. */
 const CNM = ["Black", "Gold", "Red", "Cream"]; // the color names shown in Guest photos
-const GCOL = {aj0001: 2, ali001: 0, andr01: 0, brit01: 3, chel01: 2, cono01: 1, coop01: 3, gary01: 2, jeff01: 1, kayt01: 0, lulu01: 3, matt00: 2, nick01: 1, sand01: 3, stev01: 0, tomm01: 1}, gCol = id => GCOL[id] ?? hsh("col" + id) % 4, gSt = x => { const id = gidOf(x); return id ? csN(gCol(id)) : ""; };
+const GCOL = {aj0001: 2, ali001: 0, andr01: 0, brit01: 3, came01: 2, chel01: 2, cono01: 1, coop01: 3, gary01: 2, jeff01: 1, kayt01: 0, lulu01: 3, matt00: 2, nick01: 1, sand01: 3, stev01: 0, tomm01: 1}, gCol = id => GCOL[id] ?? hsh("col" + id) % 4, gSt = x => { const id = gidOf(x); return id ? csN(gCol(id)) : ""; };
 const gChip = (x, txt) => gidOf(x) ? `<span class="gch" style="${gSt(x)}">${esc(txt ?? nmOf(x))}</span>` : esc(txt ?? nmOf(x));
 const gList = ids => ids.some(gidOf) ? ids.map(x => gChip(x)).join(" ") : esc(listNm(ids.map(nmOf)));
 /* Match-ups: of the guests who answered, take the first 4 (2 per team when possible) who all have different colors */

@@ -741,9 +741,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515711</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515712</div>
 <script>
-(function(){const BUILD="121515711";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515712";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1241,7 +1241,7 @@ const an = a => /^(an?|the|my)\s/i.test(a) ? a : (/^([aeiou]|8|11\b|18\b)/i.test
 /* Questions guests fill in before the party. "pick" ones have set choices, the others are typed. */
 const FQ = [
  {k:"xmovie", pick:true, l:"You can only choose one Christmas movie. Which one?"},
- {k:"toon", pick:true, l:"Which TV or movie character are you most like?"},
+ {k:"toon", pick:true, l:"Which character are you?"},
  {k:"car", l:"What was your first car?", ph:"1988 brown Ford Taurus", hint:"Can you remember the color?", t:a => `Whose first car was ${an(a)}?`},
  {k:"show", pick:true, l:"One stays, three go. Which show are you keeping?"},
  {k:"album", l:"First album you bought? (record, tape or CD)", ph:"Thriller on cassette", t:a => `Whose first album was ${a}?`},
@@ -1255,7 +1255,7 @@ const TOPICS = [
  {k:"show", l:"TV show", top:"One stays, three go. Which show are you keeping?", d:["Friends","Ted Lasso","The Office","Game of Thrones"]},
  {k:"food", l:"One food for life", top:"If you could only eat one food for the rest of your life...", d:["Pizza","Tacos","Steak","Sushi","Pasta"]},
  {k:"time", l:"Time machine", top:"If you had a time machine, where would you go?", d:["Walk into a real saloon in the Wild West, 1880s","Dance at Gatsby's party, the Roaring 20s","Watch Babe Ruth at Yankee Stadium, 1927","See how the pyramids were built in Ancient Egypt, 2500 BC"]},
- {k:"toon", l:"Which character are you?", top:"Which TV or movie character are you most like?", d:["Hank Hill","Phoebe from Friends","Batman","Jerry Seinfeld","The Dude from The Big Lebowski","Marge Simpson"]},
+ {k:"toon", l:"Which character are you?", top:"Which character are you?", d:["Hank Hill","Phoebe from Friends","Batman","Jerry Seinfeld","The Dude from The Big Lebowski","Marge Simpson"]},
  {k:"meal", l:"Wrong meal", top:"The waiter brings you the wrong meal. What do you do?", d:["Eat it and say nothing","Send it back","Eat it, then complain in the car","Trade with someone at the table"]},
  {k:"power", l:"Superpower", top:"Pick a superpower", d:["Read minds","Fly","Be invisible","Pause time"]}
 ];
@@ -1328,7 +1328,7 @@ function multiQ(c, i) {
   const g = sn ? sn.g : groupsOf(c.k), opts = sn ? sn.opts : optsOf(c.k);
   const pids = (g[c.opt] || []).filter(id => P.some(p => p.id === id)), n = pids.length;
   const ids = P.filter(p => inTopic(c.k, p.id)).sort((a,b) => a.name.localeCompare(b.name)).map(p => p.id);
-  const look = c.k === "toon", head = look ? `${n} ${n === 1 ? "person" : "people"} said they're most like ${c.opt}.` : `${n} ${n === 1 ? "person" : "people"} picked ${["time", "meal", "power"].includes(c.k) ? `“${c.opt}.”` : c.opt + "."}`;
+  const look = c.k === "toon", head = look ? `${n} ${n === 1 ? "person" : "people"} said they're ${c.opt}.` : `${n} ${n === 1 ? "person" : "people"} picked ${["time", "meal", "power"].includes(c.k) ? `“${c.opt}.”` : c.opt + "."}`;
   return {q: `${head} ${n === 1 ? "Who?" : `Which ${n}?`}`, multi: true, k: c.k, opt: c.opt, top: t.top, opts, g, pids, need: n, ids, c: ids.map(nmOf), a: -1};
 }
 /* The full "who picked what" list waits until no other question on the same topic is still to come */

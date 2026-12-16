@@ -740,9 +740,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515654</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515655</div>
 <script>
-(function(){const BUILD="121515654";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515655";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1235,7 +1235,7 @@ const an = a => /^(an?|the|my)\s/i.test(a) ? a : (/^([aeiou]|8|11\b|18\b)/i.test
 const FQ = [
  {k:"xmovie", pick:true, l:"You can only choose one Christmas movie. Which one?"},
  {k:"look", pick:true, l:"Which celebrity do you look most like?"},
- {k:"car", l:"What was your first car?", ph:"1988 brown Ford Taurus", hint:"Year, color, make and model if you remember", t:a => `Whose first car was ${an(a)}?`},
+ {k:"car", l:"What was your first car?", ph:"1988 brown Ford Taurus", hint:"Can you remember the color?", t:a => `Whose first car was ${an(a)}?`},
  {k:"show", pick:true, l:"One stays, three go. Which show are you keeping?"},
  {k:"album", l:"First album you bought? (record, tape or CD)", ph:"Thriller on cassette", t:a => `Whose first album was ${a}?`},
  {k:"time", pick:true, l:"If you had a time machine, where would you go?"},

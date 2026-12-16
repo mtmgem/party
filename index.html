@@ -751,9 +751,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515774</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515775</div>
 <script>
-(function(){const BUILD="121515774";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515775";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1081,6 +1081,33 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 .tv h1.ansh{font-family:"Luckiest Guy","Arial Black",sans-serif;font-weight:400;font-size:clamp(56px,min(23vh,11.5vw),420px);line-height:.95;letter-spacing:.05em;margin:.06em 0 0;padding-left:.05em;white-space:nowrap;color:#ffd35c;text-shadow:0 .035em 0 #c62828,0 .07em 0 #7a1212,0 0 .35em rgba(255,180,60,.45)}
 @media (min-width:900px) and (min-aspect-ratio:2/1){.tv h1.ansh{font-size:min(28vh,8.7vw);margin:.08em 0 -.1em}}
 .sound{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:2;margin:0;background:transparent;color:#bcd3f5;border:1px solid #bcd3f5;padding:6px 14px;font-size:14px}
+/* Two questions up: they get as much of the TV as possible, with a slim top row and a countdown that glows (Matt, Dec 16 2026) */
+@media (min-width:900px){
+ .tv.bigq{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:1.2vh;padding:1vh 1vw;margin-top:-8px;overflow:hidden}
+ .bigq .hd{display:block;margin:0}.bigq .hd>.logo{display:none}
+ .bigq .hd>div{display:flex;align-items:center;justify-content:center;gap:1.6vw;min-height:8vh}
+ .tv.bigq h1{font-size:min(6vh,3vw);margin:0;white-space:nowrap}.bigq .sub{font-size:min(3vh,1.5vw);margin:0;white-space:nowrap}
+ .tv.bigq h1.ansh{font-size:min(9vh,6vw);margin:0}
+ .bigq .hclock{font-size:min(6vh,3.2vw);margin:.4vh 0;white-space:nowrap;line-height:1.15}
+ .bigq .hclock:not(:empty){animation:clkglow 1.5s ease-in-out infinite}
+ .bigq .hclock.low{animation-duration:.7s}
+ .stagebox{min-height:0;min-width:0;overflow:hidden}
+ .bigq .stage.duo{display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;margin:0;gap:1.2vh}
+ .bigq .stage.duo .qbox{flex:1 1 auto;align-content:center;margin:0!important;padding:1vh 1.1vw}
+ .bigq .stage.duo .nxt{margin-top:0;font-size:4vh}
+ .bigq .teams{display:grid;grid-template-columns:1fr 1fr;gap:1vw;zoom:.5}
+}
+@media (min-width:900px) and (min-aspect-ratio:2/1){
+ .tv.bigq{grid-template-columns:minmax(0,1fr) minmax(0,3.4fr) minmax(0,1fr);grid-template-areas:"ts title te" "ts stage te";grid-template-rows:auto minmax(0,1fr);gap:1vh .8vw}
+ .bigq .hd,.bigq .teams{display:contents;zoom:1}.bigq .stagebox{grid-area:stage}
+ .bigq .hd>div>*{flex:none}.tv.bigq h1{font-size:min(6vh,2.35vw)}.bigq .sub{font-size:min(3vh,1.15vw)}.bigq .hclock{font-size:min(6vh,2.5vw)}.tv.bigq h1.ansh{font-size:min(9vh,5vw)}
+ .bigq .team{min-height:0;min-width:0;padding:1.2vh .6vw}
+ .bigq .tlogo svg{height:min(22vh,10vw)}.bigq .th{flex-wrap:wrap;gap:.4vw}.bigq .th .sc b{font-size:min(14vh,6vw)}.bigq .th .sc span{font-size:min(4vh,1.8vw)}
+ .bigq .bar{--t:3vh}.bigq .flag{font-size:min(4vh,1.8vw)}
+ .bigq .pl{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4vh .2vw}.bigq .pl .av svg{width:min(13vh,5.2vw);height:min(13vh,5.2vw)}.bigq .pl b{font-size:min(5.2vh,2.2vw)}.bigq .pl div{font-size:min(4.8vh,2vw)}
+}
+@keyframes clkglow{0%,100%{box-shadow:0 0 0 2px rgba(255,90,90,.7),0 0 12px rgba(255,70,70,.6)}50%{box-shadow:0 0 0 5px rgba(255,110,110,.95),0 0 34px rgba(255,70,70,1),0 0 70px rgba(255,60,60,.7)}}
+@media (prefers-reduced-motion:reduce){.bigq .hclock:not(:empty){animation:none;box-shadow:0 0 24px rgba(255,70,70,.9)}}
 </style>
 
 <style>
@@ -1380,7 +1407,7 @@ function matchPool(k) { const out = [];
 /* Who's in the first 6, for the note on the Question order list */
 function top6Note() {
   if (testing() || !P.length) return "";
-  const u = S.used || [], six = [...u.filter(i => isWho(i)), ...ordered("w").filter(i => !u.includes(i))].slice(0, TOP6), ab = six.filter(i => isAbout(CQ[i - BL()])), wait = ab.filter(waitQ), inn = new Set(ab.flatMap(i => subj(Q[i]))), miss = inGame().filter(p => !inn.has(p.id)).map(p => p.name).sort((a,b) => a.localeCompare(b)), N = inGame().length;
+  const u = S.used || [], six = [...u.filter(i => isWho(i)), ...ordered("w").filter(i => !u.includes(i))].slice(0, TOP6), ab = six.filter(i => isAbout(CQ[i - BL()])), wait = ab.filter(i => waitQ(i) || Q[i].pretend), inn = new Set(ab.filter(i => !Q[i].pretend).flatMap(i => subj(Q[i]))), miss = inGame().filter(p => !inn.has(p.id)).map(p => p.name).sort((a,b) => a.localeCompare(b)), N = inGame().length;
   const few = ab.length < 4 ? ` Only <b>${ab.length} of the first 6</b> ${ab.length === 1 ? "is" : "are"} about guests, and each one covers about 4 people. Move ${4 - ab.length} more up to fit everyone.` : "";
   if (!miss.length) return `✅ <b>All ${N} guests</b> are in at least one of the first 6.`;
   if (wait.length === ab.length) return few ? `👥${few}` : `👥 ${ab.length} of the first 6 are about guests. Once the questionnaires are in, the game picks people so everyone is in at least one.`;
@@ -1452,7 +1479,13 @@ function applyEd(it, key) {
 function rebuildQ() {
   const sig = JSON.stringify([I, S.used, S.ordW, S.qOff, S.fOff, S.opts, S.fOrd, S.mPick, gmode(), CQ, P.map(p => [p.id, p.team, p.left])]);
   if (sig !== gpSig) { gpSig = sig; GP = {}; buildQ(); try { GP = planG(); } catch (e) { GP = {}; console.warn(e); } }
-  buildQ();
+  buildQ(); pretend();
+}
+/* Before party day, guest questions still waiting on questionnaires use made-up answers, so Matt can run every question in its real order in Party Mode
+   (Dec 16 2026). Real answers take over as soon as there are enough. Never on party day */
+function pretend() {
+  if (gmode() !== "party" || partyDay()) return;
+  CQ.forEach((c, j) => { const i = BL() + j; if (!c.auto || !isAbout(c) || fOff(c.k) || (S.used || []).includes(i) || !waitQ(i)) return; const q = applyEd(simQ(i), qKey(i)); if (q && q.need) Q[i] = {...q, pretend: true}; });
 }
 function buildQ() {
   Q = BASEQ.concat(CQ.map((c, j) => {
@@ -2488,7 +2521,7 @@ async function shrinkPic(file) {
 function tvStage() {
   if (lrOn()) { if (S.lr.done) document.querySelectorAll(".nqflash").forEach(e => e.remove()); return lrTV(); }
   if (S.phase !== "win" && S.phase !== "idle" && Q[S.q] && q2ok())
-    return `<div class="stage duo">${S.phase === "question" ? `<span class="tmr big"></span>` : ""}${tvBox(S.q, 1)}${tvBox(S.q2, 2)}<div class="nxt"></div></div>`;
+    return `<div class="stagebox"><div class="stage duo">${S.phase === "question" ? `<span class="tmr big"></span>` : ""}${tvBox(S.q, 1)}${tvBox(S.q2, 2)}<div class="nxt"></div></div></div>`;
   if (S.phase === "win") return `<div class="win">${icon(S.win,120)}<h2>${TEAM[S.win] || ""} win!</h2><p class="sub" style="font-size:22px">${winLine()}</p></div>`;
   const item = Q[S.q];
   if (!item || S.phase === "idle") return `<div class="stage"><div class="q">Get ready! The next question is coming soon.</div><div class="nxt"></div></div>`;
@@ -2509,10 +2542,21 @@ function tvStage() {
 
 /* Fill the whole screen, whatever its shape (Matt, Dec 16 2026). Shrinking also makes lines wrap less, so the right size can't be worked out from one
    measurement: try sizes until the biggest one that fits is found, then stretch the boxes down to the bottom edge. #tvend sits right under the scoreboard */
+/* With two questions up (Matt, Dec 16 2026): the scoreboard is exactly one screen tall, the top row is slim, and the questions grow until they fill all the room
+   that's left. The team cards only shrink if they don't fit */
+function fitBig(tv) {
+  tv.style.boxSizing = "border-box"; tv.style.height = Math.floor(innerHeight - tv.getBoundingClientRect().top - 6) + "px";
+  const box = tv.querySelector(".stagebox"), st = box.firstElementChild, fits = z => { st.style.zoom = z; return box.scrollHeight <= box.clientHeight + 1 && box.scrollWidth <= box.clientWidth + 1; };
+  st.style.minHeight = ""; let lo = 0.3, hi = 3; for (let n = 0; n < 10; n++) { const m = (lo + hi) / 2; if (fits(m)) lo = m; else hi = m; }
+  lo = Math.floor(lo * 990) / 1000; fits(lo); st.style.minHeight = Math.floor(box.clientHeight / lo) - 1 + "px";
+  if (box.scrollHeight > box.clientHeight + 1) st.style.minHeight = "";
+  for (const t of tv.querySelectorAll(".team")) { const w = t.querySelector(".pl"); w.style.zoom = 1; for (let z = 0.95; z > 0.4 && w.offsetParent && t.lastElementChild.getBoundingClientRect().bottom > t.getBoundingClientRect().bottom - 4; z -= 0.05) w.style.zoom = z.toFixed(2); }
+}
 function fitTV() {
   const tv = app.querySelector(".tv"), end = document.getElementById("tvend"); if (!tv || !end) return;
   tv.style.zoom = 1; tv.style.minHeight = "";
-  if (innerWidth < 900) return;
+  tv.style.height = ""; if (innerWidth < 900) return;
+  if (tv.classList.contains("bigq")) { fitBig(tv); return; }
   const top = tv.getBoundingClientRect().top, avail = innerHeight - top - 6, tall = z => { tv.style.zoom = z; return end.getBoundingClientRect().top - top; };
   let z = 1;
   if (tall(1) > avail) { let lo = 0.4, hi = 1; for (let n = 0; n < 8; n++) { const m = (lo + hi) / 2; if (tall(m) > avail) hi = m; else lo = m; } z = Math.floor(lo * 1000) / 1000; }
@@ -2529,9 +2573,10 @@ const fairNote = () => { const a = tsize("s"), b = tsize("e"); if (!a || !b || a
   return `<div class="fairnote">⚖️ ${TEAM[big]} have ${tsize(big)} players and ${TEAM[sm]} have ${tsize(sm)}, so ${TEAM[sm]} get ${tpts(sm)} points per right answer and ${TEAM[big]} get ${tpts(big)}. ${tsize(big)} × ${tsize(sm)} = ${tsize(big) * tsize(sm)} points for both teams. Keeps it fair!</div>`; };
 function renderTV() {
   app.classList.add("full");
-  app.innerHTML = `<div class="tv">
+  const stg = tvStage();
+  app.innerHTML = `<div class="tv${stg.startsWith('<div class="stagebox">') ? " bigq" : ""}">
     <header class="hd">${LOGO("s")}<div>${S.phase === "reveal" ? `<h1 class="ansh">ANSWERS</h1>` : `<h1>Snowmen vs Elves</h1><p class="sub">★ Race to ${GOAL} ★</p>`}<div class="hclock"></div></div>${LOGO("e")}</header>
-    ${tvStage()}
+    ${stg}
     <div class="teams">${teamCard("s")}${teamCard("e")}</div></div><div id="tvend"></div>${fairNote()}`;
   fitTV(); requestAnimationFrame(fitTV);
 }
@@ -2971,7 +3016,7 @@ function renderHost() {
   { const t = testing(), rl = CQ.filter((c, j) => c.src === "real" && !qGone(BL() + j)), rw = rl.filter(c => c.who).length, a = document.getElementById("mdP"), b = document.getElementById("mdT");
     a.className = t ? "" : "on p"; b.className = t ? "on t" : ""; a.setAttribute("aria-pressed", !t); b.setAttribute("aria-pressed", t);
     if (Date.now() > modeSure.t) { a.textContent = "🎉 Party Mode"; b.textContent = "🧪 Testing Mode"; }
-    document.getElementById("modet").innerHTML = t ? `Practice questions. <b>Arrived</b> and <b>Left early</b> work now, and texts to everyone are off.` : rl.length ? `Real questions: <b>${rl.length - rw} trivia</b> and <b>${rw} guest</b> loaded. <br>Who at this party: <b>${CQ.filter((c, j) => c.auto && !fOff(c.k) && !qGone(BL() + j) && Q[BL() + j] && (Q[BL() + j].need || Q[BL() + j].how)).length} of ${AUTO.filter(k => !fOff(k) && !(S.qOff || []).includes(autoId(k))).length}</b> ready. They fill in by themselves as guests answer the form (${P.filter(formedIn).length} of ${P.length} so far).` : `<b style="color:#ffd666">Your real questions aren't loaded yet.</b> In your CC, open Christmas Party and tap <b>Send questions to the game</b>.`;
+    document.getElementById("modet").innerHTML = t ? `Practice questions. <b>Arrived</b> and <b>Left early</b> work now, and texts to everyone are off.` : rl.length ? `Real questions: <b>${rl.length - rw} trivia</b> and <b>${rw} guest</b> loaded. <br>Who at this party: <b>${CQ.filter((c, j) => c.auto && !fOff(c.k) && !qGone(BL() + j) && Q[BL() + j] && !Q[BL() + j].pretend && (Q[BL() + j].need || Q[BL() + j].how)).length} of ${AUTO.filter(k => !fOff(k) && !(S.qOff || []).includes(autoId(k))).length}</b> ready. They fill in by themselves as guests answer the form (${P.filter(formedIn).length} of ${P.length} so far).` : `<b style="color:#ffd666">Your real questions aren't loaded yet.</b> In your CC, open Christmas Party and tap <b>Send questions to the game</b>.`;
     document.body.classList.toggle("mtest", !!t); document.body.classList.toggle("mparty", !t);
     document.querySelectorAll(".testonly").forEach(e => e.style.display = t ? "" : "none"); document.querySelectorAll(".partyonly").forEach(e => e.style.display = t ? "none" : ""); }
   renderInv();
@@ -3308,7 +3353,7 @@ function simQ(i) {
 }
 function openPreview(i, r, back) {
   let it = Q[i]; if (!it) return;
-  const key = qKey(i), fresh = () => (waitQ(i) ? applyEd(simQ(i), key) : null) || Q[i], sim = waitQ(i) ? simQ(i) : null; it = fresh();
+  const key = qKey(i), fresh = () => (waitQ(i) ? applyEd(simQ(i), key) : null) || Q[i], sim = waitQ(i) ? simQ(i) : Q[i].pretend ? Q[i] : null; it = fresh();
   const who = isWho(i), ready = !it.multi || it.need > 0, big = h => `<div class="pvh">${h}</div>`, thing = x => x.slice(x.indexOf(">") + 1);
   let sel = [], step = "pick"; // pick, answer, or order (dragging the choices). No "waiting for players" screen here: locking in goes straight to the answer (Matt, Dec 15 2026)
   const tag = tagH(who ? wLabel(i) : `Question ${r || (S.asked || 0) + 1}`);
@@ -3710,7 +3755,7 @@ const ansCnt = k => { const f = (topic(k) || {}).a || k, el = P.filter(p => inTo
   return `Waiting on guests: ${el.filter(p => { const v = String(((I.find(x => x.pid === p.id) || {}).a || {})[f] || "").trim(); return o ? o.includes(v) : v; }).length} of ${el.length} answered`; };
 const waitName = i => Q[i].q.replace(/: waiting for guest answers$/, "");
 /* Small line of answer choices under a question on the host page, so two "Which came first?" questions can be told apart */
-const choiceLine = i => { const it = Q[i]; if (it.num) return `<small>Guests type a number · closest ${it.win} score${it.n ? " · count added ✓" : ""}</small>`; const c = (!it.multi ? it.c : it.match ? it.things : it.see ? it.c : it.opts) || []; return c.length ? `<small>${c.map(esc).join(" · ")}</small>` : ""; };
+const choiceLine = i => { const it = Q[i]; if (it.pretend) return `<small>🧪 Made-up answers for testing. ${ansCnt(it.k)}</small>`; if (it.num) return `<small>Guests type a number · closest ${it.win} score${it.n ? " · count added ✓" : ""}</small>`; const c = (!it.multi ? it.c : it.match ? it.things : it.see ? it.c : it.opts) || []; return c.length ? `<small>${c.map(esc).join(" · ")}</small>` : ""; };
 let rvw = {k: "", n: 0};
 const upNext = () => { const used = S.used || []; if (testing() && Number.isInteger(S.nextQ) && Q[S.nextQ] && !isWho(S.nextQ) && !used.includes(S.nextQ) && ordered("t").includes(S.nextQ)) return S.nextQ;
   const f = ordered("t").find(i => !used.includes(i)); return f === undefined ? Q.length : f; };

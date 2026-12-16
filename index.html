@@ -751,9 +751,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515775</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515776</div>
 <script>
-(function(){const BUILD="121515775";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515776";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1096,6 +1096,13 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
  .bigq .stage.duo .qbox{flex:1 1 auto;align-content:center;margin:0!important;padding:1vh 1.1vw}
  .bigq .stage.duo .nxt{margin-top:0;font-size:4vh}
  .bigq .teams{display:grid;grid-template-columns:1fr 1fr;gap:1vw;zoom:.5}
+ .bigq .pl{grid-template-columns:repeat(10,minmax(0,1fr))} /* eight guests plus the kids in one row on a regular TV */
+ /* Guest photos much bigger on the TV (Matt, Dec 16 2026) */
+ .bigq .stage .qbox .mtop{gap:1vh 4vw;margin:.6vh 0 .4vh;justify-content:center}.bigq .stage .qbox .mtop .fc{width:25vh;height:25vh;font-size:11vh;border-width:5px}.bigq .stage .qbox .mtop figcaption{font-size:4vh}
+ .bigq .stage .qbox .facs.qs{display:grid;grid-template-columns:repeat(9,auto);justify-content:space-evenly;gap:.8vh .4vw;margin:.6vh 0}.bigq .stage .qbox .facs.qs .fc{width:15vh;height:15vh;font-size:7vh;border-width:4px}.bigq .stage .qbox .facs.qs figcaption{font-size:3vh}
+ .bigq .stage .qbox .facs.an{gap:1vh 2vw;margin:.6vh 0}.bigq .stage .qbox .facs.an .fc{width:23vh;height:23vh;font-size:10vh}.bigq .stage .qbox .facs.an figcaption{font-size:3.6vh}
+ .bigq .stage .mtv.a .fc{width:21vh;height:21vh;font-size:9vh}
+ .bigq .stage .qask{display:flex;align-items:center;gap:1.4vw;flex-wrap:wrap;margin:.2vh 0}.bigq .stage .qask>*{margin:0}
 }
 @media (min-width:900px) and (min-aspect-ratio:2/1){
  .tv.bigq{grid-template-columns:minmax(0,1fr) minmax(0,3.4fr) minmax(0,1fr);grid-template-areas:"ts title te" "ts stage te";grid-template-rows:auto minmax(0,1fr);gap:1vh .8vw}

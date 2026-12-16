@@ -751,9 +751,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515783</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515784</div>
 <script>
-(function(){const BUILD="121515783";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515784";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -811,6 +811,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 .ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:12px}
 .ch div{padding:12px 14px;border-radius:12px;color:#fff;font-weight:600;font-size:20px}
 .ch div.no{opacity:.35}.answ{margin:18px 0 22px;padding-top:4px}.answr{display:flex;gap:10px;margin:8px 0 10px}.answr select{flex:1;min-width:0;min-height:52px;font-size:20px;font-weight:600;text-align:center;text-align-last:center}#sanow{width:100%}
+.rtset{display:flex;gap:10px;margin:8px 0 4px}.rtset input{flex:1;min-width:0;min-height:52px;font-size:22px;font-weight:600;text-align:center}.rtset .btn{width:auto;flex:none;margin:0;padding:10px 26px}.rtr{display:flex;align-items:baseline;gap:10px;padding:10px 12px;border-radius:12px;background:#1c1c1c;margin:0 0 6px;font-size:18px}.rtr b{flex:none;min-width:5em}.rtr span{font-weight:700;color:var(--gold)}.rtr small{font-size:15px;color:#cfe0ff}.rtr em{margin-left:auto;font-style:normal;font-weight:600;font-size:15px;color:#bbb}.rtr.done{opacity:.55}.rtr.live{background:#1d4a22;border:2px solid #4caf50}.rtr.live em{color:#b9f6ca}
 .holdb{position:relative;overflow:hidden;background:#8a1c1c!important;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;min-height:72px;margin:14px 0 10px}.holdb i{position:absolute;left:0;top:0;bottom:0;width:0;background:#ff5252}.holdb.on i{width:100%;transition:width 3s linear}.holdb span{position:relative}
 .ch div.yes{outline:0}
 /* Right answers on the TV get a green outline that glows (Matt, Dec 16 2026). Guests pick with a blue glow, so green only ever means correct */
@@ -2960,6 +2961,10 @@ function buildHost() {
       <div class="sched">${Array.from({length:10},(_,i)=>`<label class="info">Question Set ${i+1} <span class="pmw"><input type="text" inputmode="numeric" placeholder="3:45" maxlength="5" autocomplete="off" id="sq${i}"><span>PM</span></span></label>`).join("")}</div>
       <button class="btn ghost" data-act="fillsched">Fill the empty ones every <span class="fgap">20</span> minutes</button>
       <div class="row2"><button class="btn" data-act="sched">Save schedule</button><button class="btn ghost" data-act="unsched">Clear schedule</button></div></div>
+    <div class="card" id="rtcard"><h2>🕒 Round times</h2>
+      <h3 class="hsub" style="margin-top:0">Round 1 starts at</h3>
+      <div class="rtset"><input type="time" id="rt1" aria-label="Round 1 start time"><button class="btn" data-act="rtset" style="background:#2e7d32">Save</button></div>
+      <div id="rtl"></div></div>
     <div class="card" id="lrcard"><h2>⚡ Lightning round</h2><div id="lrbox"></div></div>
   </div><button class="btn ghost" data-act="secorder" style="margin-top:16px">☰ Reorder sections</button>`;
   document.getElementById("addf").addEventListener("submit", addPlayer);
@@ -2977,17 +2982,42 @@ function buildHost() {
     let t = Number(document.getElementById("saM").value) * 60 + Number(document.getElementById("saS").value); t = Math.max(15, t);
     const ms = t * 1000, o = {showAns: t / 60}; if (S.phase === "question" && !S.lr) { if (S.paused && S.paused.e) o.paused = {...S.paused, s: S.paused.e + ms}; else if (S.endsAt) o.slotEnd = S.endsAt + ms; } // a round that's open now uses it too; the time to answer stays the same
     document.activeElement && document.activeElement.blur(); const ok = await setState(o); render(); toast(ok === false ? "That didn't save. Try again." : `Set to ${mmss(ms)}`); });
+  document.getElementById("rt1").addEventListener("input", e => { e.target.dataset.dirty = "1"; });
   document.getElementById("gap").addEventListener("change", e => { const g = Number(e.target.value); setState(S.nextAt ? {gap:g, nextAt: Date.now() + g*60000} : {gap:g}); });
   foldCards(); placeSecs();
   if (!secSub && db) { secSub = true; db.doc("backup/_secs").onSnapshot(d => { const o = d.exists && d.data().o; if (Array.isArray(o)) { secOrd = o; placeSecs(); } }, () => { secSub = false; }); }
 }
+
+/* Round times (Matt, Dec 16 2026): when every round starts. Round 1's time for the party is S.sq[0]; it starts by itself if the TV is open. Each later round comes
+   after the time to answer plus the time the answers show. While a game is going, the list follows the real clock, so pauses and changes move it. S.rt = {round: when it really started} */
+const PDAY = () => { const d = new Date(2026, 11, 25), n = new Date(); return n >= d ? new Date(n.getFullYear(), n.getMonth(), n.getDate()) : d; };
+const clk = t => new Date(t).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"}), farOff = t => t - Date.now() > 12 * 3600000, dayOf = t => new Date(t).toLocaleDateString([], {month: "long", day: "numeric"});
+const rtRow = (n, a, b, tag, cls) => `<div class="rtr ${cls || ""}"><b>Round ${n}</b><span>${a}</span><small>${b}</small>${tag ? `<em>${tag}</em>` : ""}</div>`;
+function renderTimes() {
+  const box = document.getElementById("rtl"); if (!box) return; const now = Date.now(), gap = gapMin() * 60000, step = gap + showMs(), tr = ordered("t").length, plan = (S.sq || [])[0] || 0, going = S.asked > 0, MAXR = 10;
+  const inp = document.getElementById("rt1"); if (document.activeElement !== inp && !inp.dataset.dirty) inp.value = plan ? hhmm(plan) : "";
+  let h = "";
+  const list = (t0, from, to) => { let x = ""; for (let i = from; i <= to; i++) { const t = t0 + (i - from) * step; x += rtRow(i, clk(t), `answers ${clk(t + gap)}`, "", ""); } return x; };
+  if (!going) { const t = S.paused && S.paused.n ? now + S.paused.n : S.nextAt || (plan > now ? plan : 0);
+    h = !t ? `<p class="info">Pick a time and every round fills in here.</p>` : `<h3 class="hsub">${farOff(t) ? `Party day, ${dayOf(t)}` : "Today"}</h3>${list(t, 1, Math.min(MAXR, tr))}<p class="info">Round 1 starts by itself at ${clk(t)} as long as the TV screen is open.${S.autoNext === false ? " Automatic rounds are off right now, so send each one yourself." : ""}</p>`; }
+  else { const k = S.asked, rt = S.rt || {}, q = S.phase === "question", left = Math.min(MAXR, Math.max(k, tr)); let x = "";
+    for (let i = 1; i < k; i++) x += rtRow(i, rt[i] ? clk(rt[i]) : "", "", "Done", "done");
+    const end = S.paused && S.paused.e ? now + S.paused.e : S.endsAt, s0 = rt[k] || (S.slotEnd ? S.slotEnd - step : 0);
+    x += rtRow(k, s0 ? clk(s0) : "", q && end ? `answers ${clk(end)}` : "", S.lr ? "Done" : q ? "Live now" : S.phase === "reveal" ? "Answers up" : "Done", q || S.phase === "reveal" ? "live" : "done");
+    const nx = S.lr || S.phase === "win" ? 0 : S.paused ? (S.paused.s ? now + S.paused.s : S.paused.n ? now + S.paused.n : S.paused.e ? now + S.paused.e + showMs() : 0) : q ? S.slotEnd || (end ? end + showMs() : 0) : S.nextAt;
+    if (nx) x += list(nx, k + 1, left);
+    h = `<h3 class="hsub">${S.paused ? "This game (paused, so these times keep moving back)" : "This game"}</h3>${x}`;
+    if (plan > now) h = `<h3 class="hsub">Party day, ${dayOf(plan)}</h3>${list(plan, 1, Math.min(MAXR, tr))}<p class="info">⚠️ A game is going now. Reset it before the party, or Round 1 won't start by itself.</p>` + h; }
+  if (box.dataset.h !== h) { box.dataset.h = h; box.innerHTML = h; }
+}
+setInterval(() => { if (view === "host" && loaded.s) renderTimes(); }, 5000);
 
 /* Section order (Matt, Dec 16 2026). Saved as backup/_secs, so it's the same on his phone and computer and game resets never touch it.
    The mode switch always stays on top. Sections missing from the saved list (new ones) go at the end. */
 let secOrd = [], secSub = false;
 const secList = () => { const L = [...document.querySelectorAll(".host > .card")].filter(c => c.id !== "modec" && !c.hidden && c.style.display !== "none" && c.querySelector(":scope > h2"))
     .map((c, i) => ({c, i, k: c.id || c.querySelector(":scope > h2").textContent.trim(), b: Number(c.dataset.o0 ?? (c.dataset.o0 = getComputedStyle(c).order)) || 0}));
-  const at = x => { const n = secOrd.indexOf(x.k); return n < 0 ? 999 : n; };
+  const at = x => { const n = secOrd.indexOf(x.k), rc = secOrd.indexOf("Round controls"); return n >= 0 ? n : x.k === "rtcard" && rc >= 0 ? rc + .5 : 999; }; // Round times starts out right under Round controls
   return L.sort((x, y) => at(x) - at(y) || x.b - y.b || x.i - y.i); };
 const placeSecs = () => { if (secOrd.length) secList().forEach((x, n) => { x.c.style.order = String(n + 1); }); };
 function openSecs() {
@@ -3039,6 +3069,7 @@ function renderHost() {
   document.getElementById("autoNext").checked = S.autoNext !== false;
   { const rb = document.getElementById("rsround"); rb.style.display = canRestart() ? "block" : "none"; if (!rb.classList.contains("fbok")) rb.textContent = `↺ Restart round ${S.asked || ""}`; }
   const gs = document.getElementById("gap"); if (document.activeElement !== gs) gs.value = String(gapMin());
+  renderTimes();
   { const pt = document.getElementById("popT"); if (document.activeElement !== pt) pt.value = String(popMs() / 1000); }
   { const t = Math.round(showMs() / 1000), m = document.getElementById("saM"), c = document.getElementById("saS"), nb = document.getElementById("sanow"), rv = S.phase === "reveal" && !S.lr && Q[upNext()];
     if (document.activeElement !== m) m.value = String(Math.floor(t / 60)); if (document.activeElement !== c) c.value = String(Math.round(t % 60 / 15) * 15 % 60);
@@ -3635,7 +3666,7 @@ async function restartRound() {
   for (const a of A.filter(a => qs.includes(a.q))) await write(`answers/${a.q}-${a.pid}`, null, "del");
   A = A.filter(a => !qs.includes(a.q));
   const at = (S.sq || [])[S.asked], slot = at > Date.now() + 60000 ? at : Date.now() + gapMin() * 60000 + showMs();
-  const ok = await setState({paused: null, phase: "question", win: "", res: [], res2: [], c1: false, c2: false, gave: {}, nextAt: 0, slotEnd: slot, endsAt: Math.max(Date.now() + 60000, slot - showMs()), rs: (S.rs || 0) + 1});
+  const ok = await setState({paused: null, phase: "question", win: "", res: [], res2: [], c1: false, c2: false, gave: {}, nextAt: 0, slotEnd: slot, endsAt: Math.max(Date.now() + 60000, slot - showMs()), rs: (S.rs || 0) + 1, rt: {...(S.rt || {}), [S.asked]: Date.now()}});
   if (ok === false) { toast("That didn't go through. Try again."); return false; }
   freshRound(); return true;
 }
@@ -3815,7 +3846,7 @@ async function sendNext() {
   const due = S.nextAt && Math.abs(Date.now() - S.nextAt) < 60000 ? S.nextAt : Date.now(), slot = nextSlot || due + gapMin() * 60000 + showMs(), /* the full 20 minutes to answer, then the answers on top of that (Matt, Dec 16 2026) */ ends = Math.max(Date.now() + 60000, slot - showMs());
   if (g >= 0 && Q[g].how) { const {q, c, a, x} = Q[g], sn = {how: {q, c, a, x}}; CQ[g - BL()].snap = sn; await write("cq/" + CQ[g - BL()].id, {snap: sn}, "upd"); }
   if (g >= 0 && Q[g].multi && (Q[g].match || !Q[g].see) && !CQ[g - BL()].sample) { const sn = Q[g].match ? {m: Q[g].m} : {g: Q[g].g, opts: Q[g].opts, opt: Q[g].opt}; CQ[g - BL()].snap = sn; await write("cq/" + CQ[g - BL()].id, {snap: sn}, "upd"); }
-  await setState({paused:null, phase:"question", q:n, q2:g, res:[], res2:[], c1:false, c2:false, gave:{}, used: used.concat(g >= 0 ? [n, g] : [n]), endsAt: ends, nextAt: 0, nextQ: nn, asked: (S.asked || 0) + 1, wasFirst: first, slotEnd: slot, buildStart: S.buildStart || Date.now()});
+  await setState({paused:null, phase:"question", q:n, q2:g, res:[], res2:[], c1:false, c2:false, gave:{}, used: used.concat(g >= 0 ? [n, g] : [n]), endsAt: ends, nextAt: 0, nextQ: nn, asked: (S.asked || 0) + 1, rt: {...(first ? {} : S.rt || {}), [(S.asked || 0) + 1]: Date.now()}, wasFirst: first, slotEnd: slot, buildStart: S.buildStart || Date.now()});
 }
 const hhmm = ts => { const d = new Date(ts); return `${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`; };
 const pmv = ts => { const d = new Date(ts); return `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2,"0")}`; };
@@ -3839,7 +3870,7 @@ setInterval(() => {
   document.querySelectorAll(".hclock").forEach(el => {
     const q = timeLeft(), was = el.textContent;
     setTimeout(() => { if (view === "tv" && !was !== !el.textContent) fitTV(); }, 0);
-    el.textContent = q !== null ? (q > 0 ? `⏱ ${mmss(q*1000)} to answer` : "⏱ Time's up!") : waiting && (S.phase !== "reveal" || view !== "tv") ? (S.nextAt > Date.now() ? `⏰ ${nl} ${mmss(S.nextAt - Date.now())}` : `⏰ ${nl} now!`) : "";
+    el.textContent = q !== null ? (q > 0 ? `⏱ ${mmss(q*1000)} to answer` : "⏱ Time's up!") : waiting && (S.phase !== "reveal" || view !== "tv") ? (farOff(S.nextAt) ? `⏰ Round 1: ${dayOf(S.nextAt)}, ${clk(S.nextAt)}` : S.nextAt > Date.now() ? `⏰ ${nl} ${mmss(S.nextAt - Date.now())}` : `⏰ ${nl} now!`) : "";
     if (view === "host") el.textContent = el.textContent.replace(/^⏱ (.+) to answer$/, "Time left $1").replace("⏱ ", "").replace("⏰ ", "");
     if (S.paused) el.textContent = view === "host" ? `⏸ Paused at ${mmss(S.paused.e || S.paused.n)}` : `⏸ Paused ${mmss(S.paused.e || S.paused.n)}`;
     el.classList.toggle("low", q !== null && q > 0 && q <= 10);
@@ -3847,12 +3878,12 @@ setInterval(() => {
   });
   document.querySelectorAll(".pnxt").forEach(el => {
     const t = S.nextAt, left = t ? t - Date.now() : 0;
-    const h = !t ? `<b>${nl}</b> coming soon` : left > 0 ? `<b>${nl}</b> at ${new Date(t).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"})}<div class="pnc">${mmss(left)}</div>` : `<b>${nl}</b> coming up!`;
+    const h = !t ? `<b>${nl}</b> coming soon` : farOff(t) ? `<b>Round 1</b> is ${dayOf(t)} at ${clk(t)}` : left > 0 ? `<b>${nl}</b> at ${new Date(t).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"})}<div class="pnc">${mmss(left)}</div>` : `<b>${nl}</b> coming up!`;
     if (el.innerHTML !== h) el.innerHTML = h;
   });
   document.querySelectorAll(".nxt").forEach(el => {
     if (!el.textContent && waiting && view === "tv") requestAnimationFrame(fitTV);
-    el.textContent = waiting ? (S.nextAt > Date.now() ? `⏰ ${nl} at ${new Date(S.nextAt).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"})} · ${mmss(S.nextAt - Date.now())}` : `⏰ ${nl} coming up!`) : "";
+    el.textContent = waiting ? (farOff(S.nextAt) ? `⏰ Round 1 is ${dayOf(S.nextAt)} at ${clk(S.nextAt)}` : S.nextAt > Date.now() ? `⏰ ${nl} at ${new Date(S.nextAt).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"})} · ${mmss(S.nextAt - Date.now())}` : `⏰ ${nl} coming up!`) : "";
   });
   if (waiting && Date.now() >= S.nextAt && view === "tv" && S.autoNext !== false && Q[upNext()] && !sentFor[S.nextAt]) { sentFor[S.nextAt] = true; sendNext(); }
   const pMe = view === "play" && pid === (S.pAs || "chel01");
@@ -4137,6 +4168,10 @@ document.addEventListener("click", async e => {
       const k = b.dataset.k, cur = k === "pts" ? qpts() : lpts(), v = Math.max(1, cur + Number(b.dataset.v));
       await setState({[k]: v}); toast(k === "pts" ? `Right answers now worth ${v} points` : `Live challenges now worth ${v} points`);
     } else if (act === "qadd") { busy = false; openAddQ(); return;
+    } else if (act === "rtset") {
+      const el = document.getElementById("rt1"), m = /^(\d\d):(\d\d)/.exec(el.value); if (!m) { toast("Pick a time first"); return; }
+      const d = PDAY(); d.setHours(+m[1], +m[2], 0, 0); const t = d.getTime(); if (t < Date.now()) { toast("That time already passed today"); return; }
+      delete el.dataset.dirty; el.blur(); const idle = !(S.asked > 0) && S.phase === "idle", ok = await setState({sq: [t], ...(idle ? {nextAt: t, paused: null, autoNext: true} : {})}); render(); toast(ok === false ? "That didn't save. Try again." : `Round 1 starts at ${clk(t)} on ${dayOf(t)}`);
     } else if (act === "sanow") {
       if (S.phase !== "reveal" || S.lr) toast("This works while the answers are showing"); else { await setState({paused: null, nextAt: Date.now() + showMs()}); toast(`Next round in ${mmss(showMs())}`); }
     } else if (act === "rsround") { busy = false; openRestart(); return;

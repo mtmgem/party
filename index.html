@@ -745,9 +745,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515721</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515722</div>
 <script>
-(function(){const BUILD="121515721";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515722";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -971,7 +971,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 .smoke span{position:absolute;top:58%;border-radius:50%;background:radial-gradient(circle,rgba(235,235,245,.55) 0%,rgba(200,200,215,.28) 45%,rgba(200,200,215,0) 70%);filter:blur(6px);transform:translate(-50%,0) scale(.3);opacity:0;animation:smk 1.7s ease-out forwards}
 @keyframes smk{0%{opacity:0;transform:translate(-50%,0) scale(.3)}25%{opacity:.9}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),-170px) scale(1.6)}}
 @media (prefers-reduced-motion:reduce){.smoke{display:none}}
-.celeb .cfall.sf{color:#fff;font-family:"Segoe UI Symbol","Apple Symbols",Arial,sans-serif;font-variant-emoji:text;text-shadow:0 0 8px rgba(160,210,255,.9)}.celeb .cfall{position:absolute;top:-50px;animation:cfall linear forwards}
+.celeb .cfall.eh{top:-70px;animation-name:ehfall}.celeb .cfall.eh svg{display:block;width:1.2em;height:1.3em}@keyframes ehfall{0%{transform:translateY(0) rotate(-20deg)}25%{transform:translateY(200px) rotate(18deg)}50%{transform:translateY(400px) rotate(-18deg)}75%{transform:translateY(600px) rotate(18deg);opacity:1}100%{transform:translateY(800px) rotate(-16deg);opacity:0}}.celeb .cfall.sf{color:#fff;font-family:"Segoe UI Symbol","Apple Symbols",Arial,sans-serif;font-variant-emoji:text;text-shadow:0 0 8px rgba(160,210,255,.9)}.celeb .cfall{position:absolute;top:-50px;animation:cfall linear forwards}
 .celeb .cburst{position:absolute;left:50%;top:40%;opacity:0;transform:translate(-50%,-50%);animation:cburst 1.4s cubic-bezier(.1,.8,.3,1) forwards}
 @keyframes cfall{0%{transform:translateY(0) rotate(0);opacity:1}85%{opacity:1}100%{transform:translateY(720px) rotate(540deg);opacity:0}}
 @keyframes cburst{0%{transform:translate(-50%,-50%) scale(.2);opacity:1}70%{opacity:1}100%{transform:translate(calc(-50% + var(--bx)),calc(-50% + var(--by))) scale(1.2) rotate(30deg);opacity:0}}
@@ -2379,15 +2379,14 @@ function sgReveal(ob, onDone) {
     setTimeout(() => { if (!stage) return; stage.classList.remove("m-shake"); stage.classList.add("m-morph"); if (globe) { globe.classList.remove("sg-shake"); globe.classList.add(isS ? "glowS" : "glowE"); }
       if (st) st.textContent = isS ? "YOU'RE A SNOWMAN! ⛄" : "YOU'RE AN ELF! 🧝";
       try { navigator.vibrate && navigator.vibrate([60,40,60,40,200]); } catch(e) {}
-      /* Snowmen get falling snowflakes and nothing else (Matt, Dec 16 2026) */
-      const em = isS ? ["❄"] : ["🧝","🎄","🎁","🍬","🍭","🔔","⭐","🛷","🧸","🎀","🧝","🔔"];
+      /* Snowmen get falling snowflakes, Elves get falling pointed green elf hats, and nothing else (Matt, Dec 16 2026) */
+      const hat = `<svg viewBox="0 0 46 50" aria-hidden="true"><path d="M7 38 Q10 15 25 5 Q34 1 42 11 Q33 11 33 19 Q37 28 37 38 Z" fill="#2fa84f" stroke="#12351c" stroke-width="2" stroke-linejoin="round"/><path d="M14 33 Q16 19 26 10" fill="none" stroke="#8be79b" stroke-width="2.2" stroke-linecap="round" opacity=".7"/><circle cx="42" cy="13" r="3.8" fill="#f2c94c" stroke="#12351c" stroke-width="1.6"/><rect x="3" y="35" width="38" height="10" rx="5" fill="#e24b4a" stroke="#5e1414" stroke-width="2"/></svg>`;
       stage.classList.add(isS ? "th-s" : "th-e");
       const fx = document.createElement("div"); fx.className = "celeb";
       let h = isS
         ? `<div class="frost"></div><svg class="icicles" viewBox="0 0 400 60" preserveAspectRatio="none">${Array.from({length: 20}, (_, i) => `<path d="M${i*20} 0 L${i*20+10} ${18 + (i*37)%40} L${i*20+20} 0 Z" fill="rgba(220,240,255,.9)" stroke="#9fc3e3" stroke-width="1"/>`).join("")}</svg><div class="banner bs">❄️ LET IT SNOW! ❄️</div>`
         : `<div class="caneborder"></div><div class="bells">${"🔔".repeat(9)}</div><div class="banner be">🔔 WELCOME TO THE WORKSHOP! 🔔</div>`;
-      if (!isS) for (let w = 0; w < 3; w++) for (let i = 0; i < 18; i++) { const a = (i + w * 0.5) * Math.PI * 2 / 18, d = 140 + ((i + w) % 3) * 50; h += `<span class="cburst" style="--bx:${(Math.cos(a) * d).toFixed(0)}px;--by:${(Math.sin(a) * d).toFixed(0)}px;font-size:${28 + (i % 3) * 8}px;animation-delay:${w * 0.45}s">${em[(i + w * 5) % em.length]}</span>`; }
-      for (let i = 0; i < 60; i++) h += `<span class="cfall${isS ? " sf" : ""}" style="left:${(i * 37) % 100}%;font-size:${20 + (i % 4) * 9}px;animation-delay:${((i * 13) % 40) / 10}s;animation-duration:${2.4 + (i % 5) * 0.5}s">${em[i % em.length]}</span>`;
+      for (let i = 0; i < 60; i++) h += `<span class="cfall ${isS ? "sf" : "eh"}" style="left:${(i * 37) % 100}%;font-size:${20 + (i % 4) * 9}px;animation-delay:${((i * 13) % 40) / 10}s;animation-duration:${2.4 + (i % 5) * 0.5}s">${isS ? "❄" : hat}</span>`;
       if (isS) for (let i = 0; i < 70; i++) h += `<i class="flake" style="left:${(i * 53) % 100}%;width:${3 + i % 4}px;height:${3 + i % 4}px;animation-delay:${((i * 7) % 50) / 10}s;animation-duration:${2 + (i % 5) * 0.6}s"></i>`;
       fx.innerHTML = h; stage.appendChild(fx);
       stage.classList.add("quake"); setTimeout(() => stage.classList.remove("quake"), 700);

@@ -741,9 +741,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515698</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515699</div>
 <script>
-(function(){const BUILD="121515698";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515699";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1241,7 +1241,7 @@ const an = a => /^(an?|the|my)\s/i.test(a) ? a : (/^([aeiou]|8|11\b|18\b)/i.test
 /* Questions guests fill in before the party. "pick" ones have set choices, the others are typed. */
 const FQ = [
  {k:"xmovie", pick:true, l:"You can only choose one Christmas movie. Which one?"},
- {k:"look", pick:true, l:"Which celebrity do you look most like?"},
+ {k:"toon", pick:true, l:"Which TV or movie character are you most like?"},
  {k:"car", l:"What was your first car?", ph:"1988 brown Ford Taurus", hint:"Can you remember the color?", t:a => `Whose first car was ${an(a)}?`},
  {k:"show", pick:true, l:"One stays, three go. Which show are you keeping?"},
  {k:"album", l:"First album you bought? (record, tape or CD)", ph:"Thriller on cassette", t:a => `Whose first album was ${a}?`},
@@ -1253,10 +1253,10 @@ const TOPICS = [
  {k:"show", l:"TV show", top:"One stays, three go. Which show are you keeping?", d:["Friends","Ted Lasso","The Office","Game of Thrones"]},
  {k:"food", l:"One food for life", top:"If you could only eat one food for the rest of your life...", d:["Pizza","Tacos","Steak","Sushi","Pasta"]},
  {k:"time", l:"Time machine", top:"If you had a time machine, where would you go?", d:["Walk into a real saloon in the Wild West, 1880s","Dance at Gatsby's party, the Roaring 20s","Watch Babe Ruth at Yankee Stadium, 1927","See how the pyramids were built in Ancient Egypt, 2500 BC"]},
- {k:"lookm", a:"look", l:"Lookalike: men", top:"Which celebrity do you look most like?", d:[]},
- {k:"lookf", a:"look", l:"Lookalike: women", top:"Which celebrity do you look most like?", d:[]}
+ {k:"toon", l:"Which character are you?", top:"Which TV or movie character are you most like?", d:["Homer Simpson","Clark Griswold","Monica from Friends","Michael Scott","Elle Woods"]}
 ];
-const WOMEN = ["chel01","sand01","andr01","ali001","lulu01","kayt01","brit01"], MEN = ["aj0001","cono01","coop01","gary01","jeff01","nick01","stev01","tomm01"];
+/* Matt, Dec 15 2026: the "which character are you most like" question replaced the celebrity lookalikes (men and women). It reuses the old "auto-lookm" record, so it keeps that spot in his saved order. */
+const autoId = k => k === "toon" ? "auto-lookm" : "auto-" + k;
 const topic = k => TOPICS.find(t => t.k === k);
 /* A saved copy of the first time machine list counts as "not changed", so the new list shows */
 const OLDTIME = '["The Wild West","The 1950s","The 1980s","Ancient Rome","100 years from now"]';
@@ -1268,10 +1268,10 @@ const OLDFOOD = JSON.stringify(["Pizza","Tacos","Burgers","Sushi","Pasta"]);
 const reword = o => o === "Dance at Gatsby's party, 1920s" ? "Dance at Gatsby's party, the Roaring 20s" : o;
 const optsOf = k => { const o = (S.opts || {})[k], j = JSON.stringify(o); return Array.isArray(o) && !(k === "time" && j === OLDTIME) && !(k === "xmovie" && j === OLDMOVIE) && !(k === "food" && j === OLDFOOD) ? o.map(reword) : topic(k).d; };
 /* Which choices this guest sees on the form */
-const formOpts = (f, p) => f.k !== "look" ? optsOf(f.k) : [...new Set([...(MEN.includes(p.id) || p.as === "m" ? [] : optsOf("lookf")), ...(WOMEN.includes(p.id) || p.as === "w" ? [] : optsOf("lookm"))])];
-const formCount = () => FQ.length - (optsOf("lookm").length > 1 || optsOf("lookf").length > 1 ? 0 : 1);
+const formOpts = f => optsOf(f.k);
+const formCount = () => formQs().length;
 const formQs = p => FQ.filter(f => !f.pick || formOpts(f, p).length > 1);
-const inTopic = (k, id) => k === "lookm" ? !WOMEN.includes(id) : k === "lookf" ? !MEN.includes(id) : true;
+const inTopic = () => true;
 /* Who picked what, live from the questionnaires: {choice: [guest ids]} */
 function groupsOf(k) {
   const t = topic(k), g = {}; optsOf(k).forEach(o => g[o] = []);
@@ -1294,7 +1294,7 @@ const listNm = a => a.length < 2 ? (a[0] || "") : a.slice(0, -1).join(", ") + " 
    the pick-one topics become "3 people picked Elf. Which 3?", first car and first album become a match-up (4 guests, 4 cars). They keep
    updating as guests answer, and freeze (snap) when they're asked. */
 const MATCH = {car: "first car", album: "first album"};
-const AUTO = ["xmovie", "car", "show", "album", "food", "time", "lookf", "lookm"];
+const AUTO = ["xmovie", "car", "show", "album", "food", "time", "toon"];
 const aLbl = k => MATCH[k] ? (k === "car" ? "First car" : "First album") : (topic(k) || {}).l;
 function matchQ(c, i) {
   const sn = c.snap && c.snap.m && (c.sample || (S.used || []).includes(i)) ? c.snap.m : null; let m = [];
@@ -1322,7 +1322,7 @@ function multiQ(c, i) {
   const g = sn ? sn.g : groupsOf(c.k), opts = sn ? sn.opts : optsOf(c.k);
   const pids = (g[c.opt] || []).filter(id => P.some(p => p.id === id)), n = pids.length;
   const ids = P.filter(p => inTopic(c.k, p.id)).sort((a,b) => a.name.localeCompare(b.name)).map(p => p.id);
-  const look = t.a === "look", head = look ? `${n} ${n === 1 ? "person" : "people"} said they look like ${c.opt}.` : `${n} ${n === 1 ? "person" : "people"} picked ${c.k === "time" ? `“${c.opt}.”` : c.opt + "."}`;
+  const look = c.k === "toon", head = look ? `${n} ${n === 1 ? "person" : "people"} said they're most like ${c.opt}.` : `${n} ${n === 1 ? "person" : "people"} picked ${c.k === "time" ? `“${c.opt}.”` : c.opt + "."}`;
   return {q: `${head} ${n === 1 ? "Who?" : `Which ${n}?`}`, multi: true, k: c.k, opt: c.opt, top: t.top, opts, g, pids, need: n, ids, c: ids.map(nmOf), a: -1};
 }
 /* The full "who picked what" list waits until no other question on the same topic is still to come */
@@ -2158,7 +2158,8 @@ const STATES = {Fargo: "Fargo, North Dakota", Seattle: "Seattle, Washington", Mi
 const FIRST = {Apple: "Apple Inc.", "Fenway Park (Red Sox stadium)": "Fenway Park built"};
 const TIE = {"Light blue": "Blue", Navy: "Black", Grey: "Green", Gray: "Green"};
 const ORDERS = [["Fenway Park built", "Apple Inc.", "Nintendo Co.", "The sinking of the Titanic"]];
-const fixQ = q => { if (typeof q.q === "string") q.q = q.q.replace("tells Buddy he hopes he finds his dad", "tells Buddy they hope he finds his dad"); // "he" gave away that it isn't Mrs. Claus
+const fixQ = q => { if (q.k === "lookm" || q.k === "lookf") q.k = "toon";
+  if (typeof q.q === "string") q.q = q.q.replace("tells Buddy he hopes he finds his dad", "tells Buddy they hope he finds his dad"); // "he" gave away that it isn't Mrs. Claus
   if (Array.isArray(q.c)) q.c = q.c.map(x => x === "Light yellow" ? "Yellow" : /farthest north/i.test(q.q || "") && STATES[x] || /came first/i.test(q.q || "") && FIRST[x] || /color tie/i.test(q.q || "") && TIE[x] || x); 
   /* Answer orders Matt picked himself; the right answer moves with them */
   const o = Array.isArray(q.c) && !q.multi && ORDERS.find(l => l.length === q.c.length && l.every(x => q.c.includes(x))); if (o) { const right = q.c[q.a]; q.c = o.slice(); q.a = o.indexOf(right); }
@@ -2519,7 +2520,7 @@ function buildHost() {
     <div class="card" id="gcard"><h2>Questionnaire</h2><button class="btn" data-act="ftry" style="background:#2e7d32;margin:2px 0 12px">👀 Preview the questionnaire</button><p class="info" id="fstat"></p>
       <button class="btn ghost" data-act="copyform">Copy a questionnaire message for the group chat</button>
       <p class="info">For each guest's own link, use the <b>Questionnaire</b> button next to their name in Guests.</p>
-      <details class="tvsetup" id="optsbox"><summary>Change the answer choices</summary><p class="info">One choice per line. Set these before guests fill out the form. The lookalike question stays hidden until it has at least 2 celebrities.</p>
+      <details class="tvsetup" id="optsbox"><summary>Change the answer choices</summary><p class="info">One choice per line. Set these before guests fill out the form. </p>
         ${TOPICS.map(t => `<label class="qlab" for="op-${t.k}">${esc(t.l)}</label><textarea id="op-${t.k}" rows="4" maxlength="400" placeholder="One per line"></textarea>`).join("")}
         <button class="btn" data-act="saveopts" style="background:#2e7d32;margin-top:10px">Save choices</button></details>
       <div id="intk"></div></div>
@@ -2621,20 +2622,20 @@ function renderHost() {
 /* Questionnaire, one question per screen like an app. Nothing is sent until the guest taps Send on the last screen,
    but picks are kept on their phone, so closing the page doesn't lose them. #form-try is Matt's preview and never saves. */
 let fdraft = {id:"", a:{}}, fstep = null, fdir = 1, fback = false, fTry = false, fMove = 0;
-const FICON = [[/christmas vacation/i,"🚙"],[/^elf$/i,"🧝"],[/die hard/i,"💥"],[/home alone/i,"🏠"],[/^friends$/i,"🛋️"],[/ted lasso/i,"⚽"],[/the office/i,"📎"],[/game of thrones/i,"🐉"],[/pizza/i,"🍕"],[/taco/i,"🌮"],[/burger/i,"🍔"],[/steak/i,"🥩"],[/sushi/i,"🍣"],[/pasta/i,"🍝"],[/wild west/i,"🤠"],[/gatsby/i,"🥂"],[/babe ruth/i,"⚾"],[/pyramid/i,"🐫"]];
-const FQI = {xmovie:"🎬", look:"🤩", car:"🚗", show:"📺", album:"💿", time:"⏰", food:"🍽️"};
+const FICON = [[/christmas vacation/i,"🚙"],[/^elf$/i,"🧝"],[/die hard/i,"💥"],[/home alone/i,"🏠"],[/^friends$/i,"🛋️"],[/ted lasso/i,"⚽"],[/the office/i,"📎"],[/game of thrones/i,"🐉"],[/homer/i,"🍩"],[/griswold/i,"🎄"],[/monica/i,"🧹"],[/michael scott/i,"☕"],[/elle woods/i,"💖"],[/pizza/i,"🍕"],[/taco/i,"🌮"],[/burger/i,"🍔"],[/steak/i,"🥩"],[/sushi/i,"🍣"],[/pasta/i,"🍝"],[/wild west/i,"🤠"],[/gatsby/i,"🥂"],[/babe ruth/i,"⚾"],[/pyramid/i,"🐫"]];
+const FQI = {xmovie:"🎬", toon:"🎭", car:"🚗", show:"📺", album:"💿", time:"⏰", food:"🍽️"};
 const ficon = o => (FICON.find(x => x[0].test(o)) || [0, ""])[1];
 const fKey = id => "svForm-" + id;
 const fKeep = () => { if (fTry || !fdraft.id) return; try { localStorage.setItem(fKey(fdraft.id), JSON.stringify(fdraft.a)); } catch(e) {} };
 /* Preview from the host page (#form-try): walks through the real questions, keeps picks only on this screen, never saves */
-let fTryAs = "m", fBack = false;
+let fBack = false;
 function tryBar() {
   let e = document.getElementById("trybar"); if (view !== "form" || !fTry) { if (e) e.remove(); return; }
   if (!e) { e = document.createElement("div"); e.id = "trybar"; app.before(e); }
-  const look = optsOf("lookm").length > 1 || optsOf("lookf").length > 1, h = `<div><b>👀 Preview</b><span>Nothing is saved</span></div><button type="button" data-act="ftryre">↺ Start over</button><button type="button" class="dn" data-act="ftryx">Done</button>${look ? `<div class="as">See it as a <button type="button" data-act="ftryas" data-v="m" aria-pressed="${fTryAs === "m"}">Man</button><button type="button" data-act="ftryas" data-v="w" aria-pressed="${fTryAs === "w"}">Woman</button></div>` : ""}`;
+  const h = `<div><b>👀 Preview</b><span>Nothing is saved</span></div><button type="button" data-act="ftryre">↺ Start over</button><button type="button" class="dn" data-act="ftryx">Done</button>`;
   if (e.dataset.h !== h) { e.innerHTML = h; e.dataset.h = h; }
 }
-const fMe = () => fTry ? {id:"try", name:"Matt", sn:"Matt", av:10, team:"s", as:fTryAs} : P.find(p => p.id === pid);
+const fMe = () => fTry ? {id:"try", name:"Matt", sn:"Matt", av:10, team:"s"} : P.find(p => p.id === pid);
 /* Saved answers plus anything picked since, minus choices that are no longer offered */
 const fAns = me => { const a = {...((I.find(x => x.pid === me.id) || {}).a || {}), ...fdraft.a}; formQs(me).forEach(f => { if (f.pick ? !formOpts(f, me).includes(a[f.k]) : !String(a[f.k] || "").trim()) delete a[f.k]; }); return a; };
 function fGo(n) { clearTimeout(fMove); fMove = 0; const i = document.activeElement; if (i && i.blur) i.blur(); fdir = n === "done" || (fstep !== "done" && n > fstep) ? 1 : -1; fstep = n; formFor = null; render(); scrollTo(0, 0); }
@@ -2680,7 +2681,7 @@ function renderForm() {
       : `<input class="fin1" id="f-${f.k}" data-fk="${f.k}" maxlength="80" autocomplete="off" autocapitalize="words" enterkeyhint="next" aria-labelledby="fl-${f.k}" placeholder="${esc(f.ph)}" value="${esc(cur || "")}">`}</div>
     <div class="ffoot">${f.pick ? (cur ? `<button class="confirm" data-act="fnext">${fback ? "Done" : "Next"}</button>` : "") : `<button class="confirm" data-act="fnext" id="fnx"${cur ? "" : " disabled"}>${fback ? "Done" : "Next"}</button>`}${cur ? "" : `<button type="button" class="fskip" data-act="fskip">Skip this one</button>`}</div></div>`;
 }
-const FSHORT = {xmovie:"Christmas movie", look:"Celebrity lookalike", car:"First car", show:"The show you're keeping", album:"First album", time:"Time machine", food:"One food for life"};
+const FSHORT = {xmovie:"Christmas movie", toon:"TV or movie character", car:"First car", show:"The show you're keeping", album:"First album", time:"Time machine", food:"One food for life"};
 
 function renderIntake() {
   const box = document.getElementById("intk"); if (!box) return;
@@ -2757,8 +2758,8 @@ setInterval(async () => { if (dayFix || !partyDay() || S.mode === "party" || !lo
 /* The real questions come from Matt's CC inside the link (#load-...), so they're never in this public code. */
 let autoBusy = false;
 async function ensureAuto() {
-  if (autoBusy || view !== "host" || !loaded.s || !loaded.c || gmode() !== "party") return; const miss = AUTO.filter(k => !CQ.some(c => c.id === "auto-" + k)); if (!miss.length) return; autoBusy = true;
-  const t0 = Date.now(); let ok = true; for (const [i, k] of miss.entries()) if (!(await write("cq/auto-" + k, {q: "", who: true, multi: true, real: true, auto: true, match: !!MATCH[k], k, src: "auto", at: t0 + i}))) ok = false;
+  if (autoBusy || view !== "host" || !loaded.s || !loaded.c || gmode() !== "party") return; const miss = AUTO.filter(k => !CQ.some(c => c.id === autoId(k))); if (!miss.length) return; autoBusy = true;
+  const t0 = Date.now(); let ok = true; for (const [i, k] of miss.entries()) if (!(await write("cq/" + autoId(k), {q: "", who: true, multi: true, real: true, auto: true, match: !!MATCH[k], k, src: "auto", at: t0 + i}))) ok = false;
   setTimeout(() => { autoBusy = false; }, ok ? 3000 : 15000);
 }
 setInterval(ensureAuto, 1500);
@@ -2921,7 +2922,7 @@ function simQ(i) {
   const c = CQ[i - BASEQ.length] || {}, pl = P.filter(p => inTopic(c.k, p.id)).sort((a,b) => hsh("sim" + c.k + a.id) - hsh("sim" + c.k + b.id)); if (!c.k || pl.length < 4) return null;
   if (c.match) { const s = pl.filter(p => p.team === "s").slice(0, 2), e = pl.filter(p => p.team === "e").slice(0, 2), four = [...s, ...e, ...pl.filter(p => !s.includes(p) && !e.includes(p))].slice(0, 4);
     return matchQ({...c, sample: true, snap: {m: four.map((p, k) => ({p: p.id, t: SIMT[c.k][k]}))}}, i); }
-  const o = optsOf(c.k), opts = o.length > 1 ? o : ["Celebrity 1", "Celebrity 2", "Celebrity 3", "Celebrity 4"], g = {}; opts.forEach(x => g[x] = []);
+  const o = optsOf(c.k), opts = o.length > 1 ? o : ["Choice 1", "Choice 2", "Choice 3", "Choice 4"], g = {}; opts.forEach(x => g[x] = []);
   const main = opts[1]; pl.forEach((p, k) => g[k < 3 ? main : opts.filter(x => x !== main)[k % (opts.length - 1)]].push(p.id));
   return multiQ({...c, auto: false, sample: true, opt: main, snap: {g, opts}}, i);
 }
@@ -3198,7 +3199,7 @@ const planT = () => { const u = S.used || [], f = upNext(), l = ordered("t").fil
 const planW = () => { const u = S.used || []; return ordered("w").filter(i => !u.includes(i)); };
 /* "3 of 15 answered" for a question that's filled in from the questionnaires */
 const ansCnt = k => { const f = (topic(k) || {}).a || k, el = P.filter(p => inTopic(k, p.id)), o = MATCH[k] ? null : optsOf(k);
-  if (o && o.length < 2) return "Needs celebrities picked first";
+  if (o && o.length < 2) return "Needs answer choices first";
   return `Waiting on guests: ${el.filter(p => { const v = String(((I.find(x => x.pid === p.id) || {}).a || {})[f] || "").trim(); return o ? o.includes(v) : v; }).length} of ${el.length} answered`; };
 const waitName = i => Q[i].q.replace(/: waiting for guest answers$/, "");
 /* Small line of answer choices under a question on the host page, so two "Which came first?" questions can be told apart */
@@ -3393,7 +3394,7 @@ document.addEventListener("click", async e => {
     fMove = setTimeout(() => { fMove = 0; if (view === "form") fNext(me); }, 380); return; }
   if (act === "ftry") { location.hash = "form-try"; scrollTo(0, 0); return; }
   if (act === "ftryx") { fBack = true; location.hash = "host"; return; }
-  if (act === "ftryre" || act === "ftryas") { if (act === "ftryas") fTryAs = b.dataset.v; clearTimeout(fMove); fMove = 0; fdraft = {id:"", a:{}}; fstep = null; fback = false; fdir = 1; formFor = null; render(); scrollTo(0, 0); return; }
+  if (act === "ftryre") { clearTimeout(fMove); fMove = 0; fdraft = {id:"", a:{}}; fstep = null; fback = false; fdir = 1; formFor = null; render(); scrollTo(0, 0); return; }
   if (act === "fnext") { const me = fMe(); if (me) fNext(me); return; }
   if (act === "fskip") { const me = fMe(), f = me && formQs(me)[fstep]; if (f) { fdraft.a[f.k] = ""; fKeep(); fNext(me); } return; }
   if (act === "fprev") { const me = fMe(); if (me) fGo(fback ? formQs(me).length : Math.max(0, fstep - 1)); return; }
@@ -3600,7 +3601,7 @@ addEventListener("dblclick", () => { if (view !== "tv") return; try { if (docume
   setInterval(() => { if (view === "tv") db.doc("backup/_tv").set({at: Date.now(), snd: !!(chime.ac && chime.ac.state === "running")}).catch(() => {}); }, 15000);
   if (view === "tv") setTimeout(() => db.doc("backup/_tv").set({at: Date.now(), snd: !!(chime.ac && chime.ac.state === "running")}).catch(() => {}), 3000);
   setInterval(() => { if (view === "host") tvCheck(); }, 10000); setTimeout(() => { if (view === "host") tvCheck(); }, 1500);
-  db.collection("cq").onSnapshot(s => { CQ = s.docs.map(d => fixQ({...d.data(), id: d.id})).sort((a,b) => (a.at||0) - (b.at||0)); rebuildQ(); loaded.c = true; render(); tryLoad(); ensureAuto(); });
+  db.collection("cq").onSnapshot(s => { CQ = s.docs.filter(d => d.id !== "auto-lookf").map(d => fixQ({...d.data(), id: d.id})).sort((a,b) => (a.at||0) - (b.at||0)); rebuildQ(); loaded.c = true; render(); tryLoad(); ensureAuto(); });
   route();
 })();
 }

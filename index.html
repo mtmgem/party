@@ -751,9 +751,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515766</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515767</div>
 <script>
-(function(){const BUILD="121515766";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515767";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -2329,7 +2329,9 @@ function watchKey(id, path) { if (!db) return null; if (pics[id]) return pics[id
   return p; }
 const picTag = (p, cls, alt) => p && p.url ? `<img class="apic${cls}" src="${p.url}" width="${p.w}" height="${p.h}" alt="${alt}">` : "";
 const qPic = i => picTag(watchPic(i, "q_"), " qp", "Question photo");
-const picHtml = i => picTag(watchPic(i), "", "Answer photo") || qPic(i); // with the answer: the answer photo, or the question's own photo if there isn't one
+/* Questions about guests: the answer photo is the guests who are the answer, so the question's own photo isn't repeated (Matt, Dec 16 2026) */
+const guestAns = i => { const c = CQ[i - BASEQ.length]; return !!c && (isAbout(c) || !!(Q[i] && aGuests(Q[i]).length)); };
+const picHtml = i => picTag(watchPic(i), "", "Answer photo") || (guestAns(i) ? "" : qPic(i)); // with the answer: the answer photo, or the question's own photo if there isn't one
 /* ---- Guest photos (Matt, Dec 16 2026): one headshot per guest, saved as backup/_face_<guest id>, so resets keep them.
    Every guest who is a choice in a question shows with their headshot, and the right guests' headshots show with the answer. ---- */
 const watchFace = id => watchKey("_face_" + id, "backup/_face_" + id);
@@ -3324,6 +3326,7 @@ function openPreview(i, r, back) {
   const pid0 = picId(i), PK = {"q_": ["🖼️ Question photo", "with the question"], "": ["📷 Answer photo", "with the answer"]}, sec = k => m.querySelector(`[data-pk="${k}"]`), say = (k, t) => { const e = sec(k) && sec(k).querySelector(".pvst"); if (e) e.textContent = t; };
   if (pid0) m.querySelector(".pvc").innerHTML = Object.keys(PK).map(k => `<div data-pk="${k}"></div>`).join("");
   const saving = {}, drawPic = k => { if (!pid0 || saving[k]) return; const p = watchPic(i, k), has = p && p.url;
+    if (!k && !has && guestAns(i)) { const l = aGuests(it); sec(k).innerHTML = `${big(PK[k][0])}${faceRow(l, "an") || (l.length ? `<div class="gchs">${l.map(x => gChip(x)).join("")}</div>` : "")}<p class="info pvst" style="margin:0 0 8px" aria-live="polite">✅ The guests who are the answer show here by themselves, on the TV and on phones.${sim ? " These ones are made up for now." : ""}</p><div class="pvb"><label class="btn ghost">Use a different photo instead<input type="file" accept="image/*" hidden></label></div>`; return; }
     sec(k).innerHTML = `${big(PK[k][0])}${picTag(p, "", PK[k][0].slice(3))}<p class="info pvst" style="margin:0 0 8px" aria-live="polite">${has ? "Shows" : "Add a photo to show"} on the TV and on phones ${PK[k][1]}.</p>
       <div class="pvb"><label class="btn${has ? " ghost" : ""}">${has ? "Change photo" : "＋ Add a photo"}<input type="file" accept="image/*" hidden></label>${has ? `<button type="button" class="btn ghost" data-pvrm>Remove</button>` : ""}</div>`; };
   const drawPics = () => Object.keys(PK).forEach(drawPic);

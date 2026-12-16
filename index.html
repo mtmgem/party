@@ -745,9 +745,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515717</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515718</div>
 <script>
-(function(){const BUILD="121515717";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515718";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -2273,9 +2273,20 @@ let resetPid = "";
 let pvObj = null, pickSel = null, welcomed = false;
 /* Shown first when guests pick a character. Display order only: players save the character's number, so never reorder V itself.
    Fisherman, astronaut, superhero, pitcher, paraglider, veggie farmer, tourist, coffee lover, firefighter. Then the 12 added Dec 15 (soccer, cowboy, lacrosse, tennis, painter, block world) */
-const AV_FIRST = [123, 10, 19, 17, 16, 82, 84, 75, 73, 63, 58, 25, 31, 122, 119, 115, 113, 111, 112, 114, 116, 117, 118, 120, 121]; // 123 and 10 golfer men, 19 wine lover, 17 gardener, 122 block world girl, 119 painter, 115 lacrosse man, 113 cowboy
-const AV_HIDE = [116]; // lacrosse woman: hidden from both pickers, still drawn for anyone who already has her
+const AV_FIRST = [6, 10, 19, 17, 16, 82, 84, 75, 73, 63, 58, 25, 31, 122, 119, 115, 113, 111, 112, 114, 116, 117, 118, 120, 121]; // 6 baseball kid with the bat, 10 golfer man, 19 wine lover, 17 gardener, 122 block world girl, 119 painter, 115 lacrosse man, 113 cowboy
+const AV_HIDE = [116, 123]; // lacrosse woman, golfer man in green: hidden from both pickers, still drawn for anyone who already has her
 const avOrder = () => [...AV_FIRST, ...Array.from({length: AV.n}, (_, i) => i).filter(i => !AV_FIRST.includes(i))].filter(i => !AV_HIDE.includes(i));
+/* Characters that are versions of each other, like the soccer man and soccer woman, are never in the same row or the next row of the 3-wide picker (Matt, Dec 16 2026).
+   Golfers, cowboys, sunglasses, farmers, baseball, racquets, coffee, soccer, paragliders, dirt bikes, block world, painters, superheroes, fashion, travelers, readers, flowers, gamers, miners, snow, beach */
+const AV_KIN = [[10,11,123],[1,2,113,114],[3,4],[5,61,62,63],[6,75,76,77,78,79],[15,48,117,118],[25,50,51,52],[40,41,104,105,106,107,111,112],[73,74],[108,109,110],[121,122],[0,119,120],[83,84],[53,54,55,56],[57,58,60],[23,69,70,71,72],[17,58,65,66,68],[26,92],[100,101,102,103],[13,38],[22,59]];
+const avKin = (a, b) => AV_KIN.some(k => k.includes(a) && k.includes(b));
+const avNear = p => { const t = p - p % 3 - 3; return Array.from({length: 9}, (_, k) => t + k).filter(q => q >= 0 && q !== p); };
+function avSpread(list) {
+  const left = list.slice(), out = [], bad = p => avNear(p).some(q => out[q] !== undefined && avKin(out[p], out[q]));
+  while (left.length) { const p = out.length, k = left.findIndex(x => !avNear(p).some(q => out[q] !== undefined && avKin(x, out[q]))); out.push(left.splice(Math.max(0, k), 1)[0]); }
+  /* Any still touching at the very end trade places with the closest one that fits */
+  for (let p = out.length - 1; p >= 0; p--) if (bad(p)) for (let q = out.length - 1; q >= 0; q--) { if (q === p) continue; const t = out[p]; out[p] = out[q]; out[q] = t; if (!bad(p) && !bad(q)) break; out[q] = out[p]; out[p] = t; }
+  return out; }
 const takenAv = (meId, kidK) => { const t = new Set(); P.forEach(p => { if (p.id !== meId && Number.isInteger(p.av)) t.add(p.av); }); Object.entries(S.kids || {}).forEach(([k, v]) => { if (k !== kidK && Number.isInteger(v)) t.add(v); }); return t; };
 const signedUp = p => !!p && !!p.sn && p.av != null;
 const onboarding = p => !!p && (!signedUp(p) || !p.rv);
@@ -2309,7 +2320,7 @@ function renderReveal(me) {
   if (stage === "pick") {
     const tk = takenAv(ob.id); if (pickSel != null && tk.has(pickSel)) pickSel = null;
     app.innerHTML = `<div class="phone">${WIFI}<div class="big" style="padding-bottom:4px"><b style="font-size:30px">Pick your character</b>Hi ${esc(ob.sn)}! Tap the one that's most you.</div>
-      <div class="avgrid">${avOrder().filter(i => !tk.has(i)).map(i => `<button class="avb${pickSel === i ? " sel" : ""}" data-act="avpick" data-i="${i}" aria-label="Character ${i+1}">${AV.draw(i)}</button>`).join("")}</div>
+      <div class="avgrid">${avSpread(avOrder().filter(i => !tk.has(i))).map(i => `<button class="avb${pickSel === i ? " sel" : ""}" data-act="avpick" data-i="${i}" aria-label="Character ${i+1}">${AV.draw(i)}</button>`).join("")}</div>
       <div class="avbar"><button class="confirm" data-act="avsave" id="avgo"${pickSel == null ? " disabled" : ""}>This is me!</button></div></div>`;
     return;
   }
@@ -2406,7 +2417,7 @@ function renderKids() {
   const k = ks.find(x => x.k === kidSel);
   if (kidDone) h = `<div class="phone kidsv"><div class="big"><b style="font-size:40px">All set, ${esc(kidDone)}! 🎉</b>Look for yourself on the TV! 📺</div></div>`;
   else if (k) h = `<div class="phone kidsv"><button class="btn ghost sm" data-act="kback">← Back</button><div class="big" style="padding-bottom:4px"><b style="font-size:34px">Hi ${esc(k.name)}!</b>Tap the one that's most you.</div>
-      <div class="avgrid">${(tkK => avOrder().filter(i => !tkK.has(i)))(takenAv("", kidSel)).map(i => `<button class="avb${kidPick === i ? " sel" : ""}" data-act="kpick" data-i="${i}" aria-label="Character ${i+1}">${AV.draw(i)}</button>`).join("")}</div>
+      <div class="avgrid">${(tkK => avSpread(avOrder().filter(i => !tkK.has(i))))(takenAv("", kidSel)).map(i => `<button class="avb${kidPick === i ? " sel" : ""}" data-act="kpick" data-i="${i}" aria-label="Character ${i+1}">${AV.draw(i)}</button>`).join("")}</div>
       <div class="avbar"><button class="confirm" data-act="ksave" id="kgo"${kidPick == null ? " disabled" : ""}>This is me!</button></div></div>`;
   else h = `<div class="phone kidsv"><div class="big"><b style="font-size:38px">Pick your character! ⭐</b>Tap your name</div>
       <div class="kidlist">${ks.map(x => `<button class="kidb ${x.av != null ? x.team : ""}" data-act="ksel" data-k="${x.k}"${x.team ? "" : " disabled"}><i>${x.av != null ? charFor(x, 64) : "❔"}</i><span>${esc(x.name)}<small>${!x.team ? "Team not set" : x.av != null ? "Team " + TEAM[x.team] + " · ✓ done" : "Tap to start"}</small></span></button>`).join("")}</div>

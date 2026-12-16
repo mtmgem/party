@@ -741,9 +741,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515695</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515696</div>
 <script>
-(function(){const BUILD="121515695";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515696";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1252,7 +1252,7 @@ const TOPICS = [
  {k:"xmovie", l:"Christmas movie", top:"You can only choose one Christmas movie...", d:["Christmas Vacation","Elf","Die Hard","Home Alone"]},
  {k:"show", l:"TV show", top:"One stays, three go. Which show are you keeping?", d:["Friends","Ted Lasso","The Office","Game of Thrones"]},
  {k:"food", l:"One food for life", top:"If you could only eat one food for the rest of your life...", d:["Pizza","Tacos","Steak","Sushi","Pasta"]},
- {k:"time", l:"Time machine", top:"If you had a time machine, where would you go?", d:["Walk into a real saloon in the Wild West, 1880s","Dance at Gatsby's party, 1920s","Watch Babe Ruth at Yankee Stadium, 1927","See how the pyramids were built in Ancient Egypt, 2500 BC"]},
+ {k:"time", l:"Time machine", top:"If you had a time machine, where would you go?", d:["Walk into a real saloon in the Wild West, 1880s","Dance at Gatsby's party, the Roaring 20s","Watch Babe Ruth at Yankee Stadium, 1927","See how the pyramids were built in Ancient Egypt, 2500 BC"]},
  {k:"lookm", a:"look", l:"Lookalike: men", top:"Which celebrity do you look most like?", d:[]},
  {k:"lookf", a:"look", l:"Lookalike: women", top:"Which celebrity do you look most like?", d:[]}
 ];
@@ -1264,7 +1264,9 @@ const OLDTIME = '["The Wild West","The 1950s","The 1980s","Ancient Rome","100 ye
 const OLDMOVIE = JSON.stringify(["Christmas Vacation","Elf","It's a Wonderful Life","Home Alone"]);
 /* Same for the first food list, before Steak took Burgers' place */
 const OLDFOOD = JSON.stringify(["Pizza","Tacos","Burgers","Sushi","Pasta"]);
-const optsOf = k => { const o = (S.opts || {})[k], j = JSON.stringify(o); return Array.isArray(o) && !(k === "time" && j === OLDTIME) && !(k === "xmovie" && j === OLDMOVIE) && !(k === "food" && j === OLDFOOD) ? o : topic(k).d; };
+/* Reworded choices: saved lists and answers already sent in move to the new words */
+const reword = o => o === "Dance at Gatsby's party, 1920s" ? "Dance at Gatsby's party, the Roaring 20s" : o;
+const optsOf = k => { const o = (S.opts || {})[k], j = JSON.stringify(o); return Array.isArray(o) && !(k === "time" && j === OLDTIME) && !(k === "xmovie" && j === OLDMOVIE) && !(k === "food" && j === OLDFOOD) ? o.map(reword) : topic(k).d; };
 /* Which choices this guest sees on the form */
 const formOpts = (f, p) => f.k !== "look" ? optsOf(f.k) : [...new Set([...(MEN.includes(p.id) || p.as === "m" ? [] : optsOf("lookf")), ...(WOMEN.includes(p.id) || p.as === "w" ? [] : optsOf("lookm"))])];
 const formCount = () => FQ.length - (optsOf("lookm").length > 1 || optsOf("lookf").length > 1 ? 0 : 1);
@@ -3588,7 +3590,7 @@ addEventListener("dblclick", () => { if (view !== "tv") return; try { if (docume
   }, () => toast("Lost connection"));
   db.collection("players").onSnapshot(s => { P = s.docs.map(d => ({...d.data(), id: d.id})); rebuildQ(); loaded.p = true; render(); });
   db.collection("answers").onSnapshot(s => { A = s.docs.map(d => d.data()); loaded.a = true; render(); });
-  db.collection("intake").onSnapshot(s => { I = s.docs.map(d => d.data()); rebuildQ(); loaded.i = true; render(); });
+  db.collection("intake").onSnapshot(s => { I = s.docs.map(d => { const x = d.data(); if (x.a && x.a.time) x.a = {...x.a, time: reword(x.a.time)}; return x; }); rebuildQ(); loaded.i = true; render(); });
   setInterval(() => { if (view === "tv") db.doc("backup/_tv").set({at: Date.now(), snd: !!(chime.ac && chime.ac.state === "running")}).catch(() => {}); }, 15000);
   if (view === "tv") setTimeout(() => db.doc("backup/_tv").set({at: Date.now(), snd: !!(chime.ac && chime.ac.state === "running")}).catch(() => {}), 3000);
   setInterval(() => { if (view === "host") tvCheck(); }, 10000); setTimeout(() => { if (view === "host") tvCheck(); }, 1500);

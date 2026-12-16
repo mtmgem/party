@@ -751,9 +751,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515781</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515782</div>
 <script>
-(function(){const BUILD="121515781";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515782";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -2648,7 +2648,7 @@ function renderReveal(me) {
       <h1>Welcome to Matt &amp; Chelsea's 2026 Christmas Party! 🎄</h1>
       <div class="wvs wlg"><span class="wl">${LOGO("s")}</span><i>vs</i><span class="wl">${LOGO("e")}</span></div>
       <p>This Christmas, everyone at the party is on a team. Answer questions on your phone, win points for your team, and winners receive prizes! 🎁</p>
-      <p class="wsteps">First, let's get you set up:<br>1. Pick a screen name<br>2. Pick your character<br>3. Answer a few quick questions<br>Your team stays a secret until the party! ❄️ <svg class="ehat" viewBox="0 0 40 34" aria-hidden="true"><path d="M5 26 Q8 4 26 3 L37 12 L28 13 Q33 19 33 26 Z" fill="#43a047" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"/><circle cx="37" cy="12" r="3.5" fill="#f2b632" stroke="#1b1b1b" stroke-width="1.5"/><rect x="3" y="24" width="32" height="7" rx="3" fill="#e24b4a" stroke="#1b1b1b" stroke-width="1.8"/></svg></p>
+      <p class="wsteps">First, let's get you set up:<br>1. Pick a screen name<br>2. Pick your character<br>3. Answer a few quick questions<br>Your team stays a secret until the party! 🎄 <svg class="ehat" viewBox="0 0 40 34" aria-hidden="true"><path d="M5 26 Q8 4 26 3 L37 12 L28 13 Q33 19 33 26 Z" fill="#43a047" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"/><circle cx="37" cy="12" r="3.5" fill="#f2b632" stroke="#1b1b1b" stroke-width="1.5"/><rect x="3" y="24" width="32" height="7" rx="3" fill="#e24b4a" stroke="#1b1b1b" stroke-width="1.8"/></svg></p>
       <button class="confirm" data-act="welgo">Let's go!</button></div></div>`;
     return;
   }

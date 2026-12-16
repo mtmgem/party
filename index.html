@@ -740,9 +740,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515661</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515662</div>
 <script>
-(function(){const BUILD="121515661";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515662";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -2245,8 +2245,8 @@ function renderReveal(me) {
     if (await write("players/" + ob.id, {rv: true}, "upd")) { try { await db.doc("backup/" + ob.id).update({rv: true}); } catch(e) {} ob.rv = true; rvFor = ""; formFor = null; if (xfLink) { xfLink = false; try { history.replaceState(null, "", "#p-" + ob.id); } catch(e) {} } render(); }
   });
 }
-/* Matt (Dec 15 2026): 3-2-1 starts the moment the link opens, one second per number (3 seconds total) */
-const CDSTEP = 1000;
+/* Matt (Dec 15 2026): the banner shows the moment the link opens, a short pause (CDWAIT), then 3-2-1 at one second per number */
+const CDWAIT = 1000, CDSTEP = 1000;
 function sgReveal(ob, onDone) {
   app.innerHTML = `<div class="phone">${WIFI}<div class="sgbox" id="sgbox"></div></div>`;
   const box = document.getElementById("sgbox");
@@ -2260,8 +2260,8 @@ function sgReveal(ob, onDone) {
     const stg0 = box.querySelector(".sg-stage"); if (stg0) stg0.appendChild(cd);
     const cdn = cd.querySelector(".cdn");
     cd.classList.add("on");
-    [["3", 0], ["2", CDSTEP], ["1", CDSTEP * 2]].forEach(([n, ms]) => setTimeout(() => { cd.classList.add("num"); cdn.textContent = n; cdn.classList.remove("pop"); void cdn.offsetWidth; cdn.classList.add("pop"); try { navigator.vibrate && navigator.vibrate(40); } catch(e) {} }, ms));
-    setTimeout(() => cd.remove(), CDSTEP * 3);
+    [["3", CDWAIT], ["2", CDWAIT + CDSTEP], ["1", CDWAIT + CDSTEP * 2]].forEach(([n, ms]) => setTimeout(() => { cd.classList.add("num"); cdn.textContent = n; cdn.classList.remove("pop"); void cdn.offsetWidth; cdn.classList.add("pop"); try { navigator.vibrate && navigator.vibrate(40); } catch(e) {} }, ms));
+    setTimeout(() => cd.remove(), CDWAIT + CDSTEP * 3);
     const isS = ob.team === "s";
     const sc = isS ? ["#ffffff","#7fc0ff","#C9A45C"] : ["#9be36a","#e24b4a","#C9A45C"];
     const stars = Array.from({length: 14}, (_, i) => { const a = i * Math.PI * 2 / 14, x = 55 + 78 * Math.cos(a), y = 62 + 78 * Math.sin(a);
@@ -2269,7 +2269,7 @@ function sgReveal(ob, onDone) {
     const swirl = Array.from({length: 40}, (_, i) => { const a = i * 2.4, r = 10 + (i * 17) % 80; return `<circle class="avSw" cx="${(55 + r * Math.cos(a)).toFixed(1)}" cy="${(62 + r * Math.sin(a)).toFixed(1)}" r="${2 + i % 3}" fill="#fff" style="--dx:${((i * 29) % 50) - 25}px;--dy:${((i * 17) % 50) - 25}px;animation-delay:-${(i % 7) * 0.09}s"/>`; }).join("");
     slot.innerHTML = `<g class="avN">${fit(AV.draw(ob.av))}</g><g class="avT">${fit(AV.draw(ob.av, ob.team))}</g><circle class="avFlash" cx="55" cy="62" r="80" fill="#fff"/><g class="avS">${stars}</g><g class="avSnow">${swirl}</g>`;
     const st = box.querySelector(".sg-status"), stage = box.querySelector(".sg-stage"), globe = box.querySelector(".sg-globe");
-    const R0 = CDSTEP * 3;
+    const R0 = CDWAIT + CDSTEP * 3;
     const T1 = R0 + 1000, T2 = T1 + 2700;
     setTimeout(() => { if (!stage) return; stage.classList.add("m-shake"); if (st) st.textContent = "TRANSFORMING..."; if (globe) { globe.classList.add("sg-shake"); globe.style.setProperty("--shake", "10deg"); }
       const sm = document.createElement("div"); sm.className = "smoke"; let sh = ""; for (let i = 0; i < 16; i++) { const x = 22 + (i * 41) % 56, sz = 90 + (i * 29) % 90; sh += `<span style="left:${x}%;width:${sz}px;height:${sz}px;--dx:${((i % 5) - 2) * 18}px;animation-delay:${((i * 17) % 22) / 10}s"></span>`; } sm.innerHTML = sh; stage.appendChild(sm); setTimeout(() => sm.classList.add("out"), 2700); setTimeout(() => sm.remove(), 4200); }, T1);
@@ -2298,7 +2298,7 @@ function playReveal(containerElement,{team='s',name='Guest',onNext=()=>{}}={}){
  const stage=containerElement.querySelector('.sg-stage'), globe=stage.querySelector('.sg-globe'), status=stage.querySelector('.sg-status'), fog=stage.querySelector('.sg-fog'), snow=stage.querySelector('.sg-snow'), canvas=stage.querySelector('canvas'), ctx=canvas.getContext('2d');stage.style.setProperty('--team',color);const nt=stage.querySelector('.sg-name');nt.textContent=name;if(nt.getComputedTextLength()>126){nt.setAttribute('textLength','126');nt.setAttribute('lengthAdjust','spacingAndGlyphs')};stage.querySelector('.sg-next').onclick=onNext;
  const flakes=Array.from({length:130},()=>{const el=document.createElementNS('http://www.w3.org/2000/svg','circle'),r=1+Math.random()*4;el.setAttribute('r',r);el.setAttribute('fill',Math.random()>.3?'#fff':'#b5cde4');snow.appendChild(el);return {el,x:40+Math.random()*280,y:16+Math.random()*280,v:25+Math.random()*65,p:Math.random()*6.28}});
  let raf,start=null,last=0,burst=false,parts=[],w=0,h=0,stopped=false;function resize(){w=stage.clientWidth;h=stage.clientHeight;const d=Math.min(devicePixelRatio||1,2);canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0)}resize();window.addEventListener('resize',resize);
- function frame(now){if(stopped)return;if(start===null)start=now;const t=(now-start)/1000,dt=Math.min(.035,(now-last)/1000||.016);last=now;const revealAt=CDSTEP*3/1000;const power=Math.min(1,t/revealAt);if(!burst){status.textContent='';if(!reduced){globe.classList.add('sg-shake');globe.style.setProperty('--shake',(1+power*8)+'deg')}fog.setAttribute('opacity',String(.91+.06*Math.sin(t*3)));if(t>=revealAt){burst=true;stage.classList.add('sg-revealed');globe.classList.remove('sg-shake');status.textContent='YOUR DESTINY IS SEALED';if(!reduced)for(let i=0;i<105;i++){const a=Math.random()*Math.PI*2,s=100+Math.random()*320;parts.push({x:w/2,y:h*.4,vx:Math.cos(a)*s,vy:Math.sin(a)*s-80,r:2+Math.random()*5,a:Math.random()*6,c:[color,'#fff','#C9A45C',elf?'#a7f46a':'#7acbff'][i%4]})}}}
+ function frame(now){if(stopped)return;if(start===null)start=now;const t=(now-start)/1000,dt=Math.min(.035,(now-last)/1000||.016);last=now;const revealAt=(CDWAIT+CDSTEP*3)/1000;const power=Math.min(1,t/revealAt);if(!burst){status.textContent='';if(t*1000>CDWAIT&&!reduced){globe.classList.add('sg-shake');globe.style.setProperty('--shake',(1+power*8)+'deg')}fog.setAttribute('opacity',String(.91+.06*Math.sin(t*3)));if(t>=revealAt){burst=true;stage.classList.add('sg-revealed');globe.classList.remove('sg-shake');status.textContent='YOUR DESTINY IS SEALED';if(!reduced)for(let i=0;i<105;i++){const a=Math.random()*Math.PI*2,s=100+Math.random()*320;parts.push({x:w/2,y:h*.4,vx:Math.cos(a)*s,vy:Math.sin(a)*s-80,r:2+Math.random()*5,a:Math.random()*6,c:[color,'#fff','#C9A45C',elf?'#a7f46a':'#7acbff'][i%4]})}}}
  const age=Math.max(0,t-revealAt);if(burst)fog.setAttribute('opacity',String(Math.max(0,1-age/1.15)));for(const f of flakes){const speed=burst?Math.max(.18,1-age)*.65:1+power*5;f.x+=Math.sin(t*3+f.p)*f.v*dt*speed;f.y+=f.v*dt*speed*(burst?1:Math.cos(t*2+f.p));if(f.x>325)f.x=35;if(f.x<35)f.x=325;if(f.y>300)f.y=12;if(f.y<12)f.y=300;f.el.setAttribute('cx',f.x.toFixed(1));f.el.setAttribute('cy',f.y.toFixed(1));f.el.setAttribute('opacity',burst?Math.max(.12,.85-age*.25):.85)}ctx.clearRect(0,0,w,h);for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=180*dt;p.vx*=.99;p.a+=dt*5;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.globalAlpha=Math.max(0,1-age/3);ctx.fillStyle=p.c;if(p.r<4){ctx.fillRect(-p.r,-1,p.r*2,2);ctx.fillRect(-1,-p.r,2,p.r*2)}else ctx.fillRect(-p.r,-p.r/2,p.r*2,p.r);ctx.restore()}if(age<3.1)raf=requestAnimationFrame(frame);}
  raf=requestAnimationFrame(frame);containerElement.sgCleanup=()=>{stopped=true;cancelAnimationFrame(raf);window.removeEventListener('resize',resize)};return stage.querySelector('#character');
 }

@@ -741,9 +741,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515673</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515674</div>
 <script>
-(function(){const BUILD="121515673";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515674";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -872,8 +872,8 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 .m-morph .sg-status{visibility:hidden}
 /* MUTATING...: big, gold and pulsing, on top of the smoke */
 .m-word .sg-status,.m-shake .sg-status{position:relative;z-index:9;display:flex;align-items:center;justify-content:center;white-space:nowrap;letter-spacing:1px;font:900 min(44px,10.4vw)/1 Fredoka,system-ui,sans-serif;color:#ffd666;text-shadow:0 0 14px rgba(255,190,70,.95),0 0 34px rgba(255,150,40,.8),0 4px 0 #000,0 0 4px #000;animation:tfpulse .45s ease-in-out infinite alternate}
-.m-word .sg-status{animation:tfbig 2.1s both}
-@keyframes tfbig{0%{transform:translateY(var(--gy,160px)) scale(0);animation-timing-function:ease-out}10%{transform:translateY(var(--gy,160px)) scale(1.2)}17%{transform:translateY(var(--gy,160px)) scale(1.1)}78.5%{transform:translateY(var(--gy,160px)) scale(1.15);animation-timing-function:cubic-bezier(.5,0,.2,1)}100%{transform:translateY(0) scale(.94)}}
+.m-word .sg-status{animation:tfbig 2.7s both}
+@keyframes tfbig{0%{transform:translateY(var(--gy,160px)) scale(0);animation-timing-function:ease-out}7.8%{transform:translateY(var(--gy,160px)) scale(1.2)}13.2%{transform:translateY(var(--gy,160px)) scale(1.1)}83.3%{transform:translateY(var(--gy,160px)) scale(1.15);animation-timing-function:cubic-bezier(.5,0,.2,1)}100%{transform:translateY(0) scale(.94)}}
 @keyframes tfpulse{from{transform:scale(.94)}to{transform:scale(1.07)}}
 .celeb .be{font-size:16px!important}
 .cdown{position:absolute;inset:0;z-index:7;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:2px;opacity:0}
@@ -2279,7 +2279,7 @@ function sgReveal(ob, onDone) {
     slot.innerHTML = `<g class="avN">${fit(AV.draw(ob.av))}</g><g class="avT">${fit(AV.draw(ob.av, ob.team))}</g><circle class="avFlash" cx="55" cy="62" r="80" fill="#fff"/><g class="avS">${stars}</g><g class="avSnow">${swirl}</g>`;
     const st = box.querySelector(".sg-status"), stage = box.querySelector(".sg-stage"), globe = box.querySelector(".sg-globe");
     const R0 = CDWAIT + CDSTEP * 3;
-    const TW = R0 + 1000, T1 = TW + 2100, T2 = T1 + 2700;
+    const TW = R0 + 1000, T1 = TW + 2700, T2 = T1 + 2700;
     /* MUTATING... pops up big across the globe, holds, then flies up to its spot. Everything else waits for it. */
     setTimeout(() => { if (!stage || !st || !globe) return; st.textContent = "MUTATING...";
       const g = globe.getBoundingClientRect(), b = st.getBoundingClientRect();

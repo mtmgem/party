@@ -66,7 +66,7 @@ body.hostv{background:#111}
 .aqnx{display:flex;align-items:center;gap:10px;margin:14px 0;font-size:17px}.aqnx input{width:22px;height:22px;accent-color:#4cff6a}
 .qol{display:flex;flex-direction:column;gap:6px}.qoi{display:flex;align-items:center;gap:10px;background:#1c1c1c;border:2px solid #333;border-radius:12px;padding:8px 10px;font-size:16px;line-height:1.25}
 .qoi.first{border-color:#4caf50;background:#13260f}.qoi.drag{border-color:var(--gold);background:#3a2e12;box-shadow:0 6px 20px rgba(0,0,0,.6);transform:scale(1.02);position:relative;z-index:2}
-.qol.dragging{user-select:none;-webkit-user-select:none;cursor:grabbing}.qol.dragging .qoi:not(.drag){transition:transform .15s}.qoh{font-size:26px;padding:12px 16px;margin:-8px 0 -8px -10px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;color:var(--gold)}.qon{min-width:38px;font-weight:700;font-size:14px;opacity:.85}.qoi.first .qon{color:#7dff6a}.qot{flex:1}.qot em{opacity:.6;font-size:13px}.qot small,.qodone small{display:block;margin-top:3px;font-size:13.5px;line-height:1.3;color:var(--gold);opacity:.9}
+.qol.dragging{user-select:none;-webkit-user-select:none;cursor:grabbing}.qol.dragging .qoi:not(.drag){transition:transform .15s}.qoh{font-size:26px;padding:12px 16px;margin:-8px 0 -8px -10px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;color:var(--gold)}.qon{min-width:38px;font-weight:700;font-size:14px;opacity:.85}.qoi.first .qon{color:#7dff6a}.qoi.wt .qot{opacity:.7}.unr small{font-size:15px;font-weight:500;color:#cfe0ff;margin-left:6px}.upnav .btn:disabled{opacity:.3}.qot{flex:1}.qot em{opacity:.6;font-size:13px}.qot small,.qodone small{display:block;margin-top:3px;font-size:13.5px;line-height:1.3;color:var(--gold);opacity:.9}
 .qodone{margin-top:16px;opacity:.5;font-size:14px}.qodone b{display:block;margin-bottom:4px}.qodone div{padding:3px 0;border-top:1px solid #333}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--r);color:#fff;padding:10px 16px;border-radius:12px;border:2px solid var(--gold);display:none;z-index:99995}
 </style>
@@ -741,9 +741,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515681</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515682</div>
 <script>
-(function(){const BUILD="121515681";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515682";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -2438,7 +2438,7 @@ function buildHost() {
         <span class="stp"><button type="button" class="btn sm ghost" data-act="pts" data-k="pts" data-v="-1" aria-label="Fewer points">−</button><input type="number" id="qp" min="1" max="100" inputmode="numeric" aria-label="Points per right answer"><button type="button" class="btn sm ghost" data-act="pts" data-k="pts" data-v="1" aria-label="More points">+</button></span></label>
       <button class="btn ghost" data-act="copytext">Copy the quiz link for the group chat</button>
     </div>
-    <div class="card" id="qcard"><h2>Questions</h2><h3 class="hsub" style="margin-top:0">Up next</h3><div id="upn"></div><div class="upnav"><button class="btn sm ghost" data-act="prevq" aria-label="Previous trivia question">◀</button><span></span><button class="btn sm ghost" data-act="nextq" aria-label="Next trivia question">▶</button></div><div class="row2" style="margin-top:10px"><button class="btn ghost" data-act="qadd">＋ Add a question</button><button class="btn ghost" data-act="qorder">☰ Reorder</button></div>
+    <div class="card" id="qcard"><h2>Questions</h2><h3 class="hsub" style="margin-top:0">Up next</h3><div id="upn"></div><div class="upnav"><button class="btn sm ghost" data-act="prevq" aria-label="Earlier round">◀</button><span></span><button class="btn sm ghost" data-act="nextq" aria-label="Later round">▶</button></div><div class="row2" style="margin-top:10px"><button class="btn ghost" data-act="qadd">＋ Add a question</button><button class="btn ghost" data-act="qorder">☰ Reorder</button></div>
     </div>
     <div class="card cdcard"><h2>Countdown</h2><div class="hclock"></div><p class="info" id="adjl" style="margin-top:8px"></p>
       <div class="adj">${[-300,-60,-30,30,60,300].map(v=>`<button class="btn sm ${v<0?"minus":"plus"}" data-act="adj" data-v="${v}">${v<0?"−":"+"}${Math.abs(v)>=60?Math.abs(v)/60+" min":Math.abs(v)+" sec"}</button>`).join("")}</div>
@@ -2532,9 +2532,12 @@ function renderHost() {
     : S.phase === "win" ? `<div class="rt">🏆 ${TEAM[S.win]} won!</div><div class="rq"><span>Reset the game to play again</span></div>`
     : `<div class="rt">${rnd ? `Waiting for round ${rnd + 1}` : "Ready for round 1"}</div>`;
   document.getElementById("hnext").textContent = n >= Q.length ? "No more rounds" : `Send round ${rnd + 1} now`;
-  { const g = nextW();
-    const uh = n >= Q.length ? `<p class="info">No trivia questions left</p>` : `<div class="unr">Round ${rnd + 1}</div><div class="unq qt" role="button" tabindex="0" data-act="qprev" data-i="${n}"><i>🎄 Trivia<em>Preview ›</em></i>${esc(Q[n].q)}</div><div class="unq qw"${g >= 0 ? ` role="button" tabindex="0" data-act="qprev" data-i="${g}"` : ""}><i>⭐ ${g >= 0 ? wLabel(g) : "Who at this party?"}${g >= 0 ? "<em>Preview ›</em>" : ""}</i>${g >= 0 ? esc(Q[g].q) : "None left"}</div>`;
-    const ue = document.getElementById("upn"); if (ue.dataset.h !== uh) { ue.innerHTML = uh; ue.dataset.h = uh; } }
+  /* The arrows only look ahead through the rounds (rvw = how many rounds ahead). They never change the order or send anything; Reorder does that. */
+  { const pt = planT(), pw = planW(), key = rnd + gmode(); if (rvw.k !== key) rvw = {k: key, n: 0}; rvw.n = Math.max(0, Math.min(rvw.n, pt.length - 1));
+    const r = rnd + 1 + rvw.n, t = pt[rvw.n], g = rvw.n < pw.length ? pw[rvw.n] : -1, wait = ordered("w").some(i => !(S.used || []).includes(i) && waitQ(i));
+    const uh = !pt.length ? `<p class="info">No trivia questions left</p>` : `<div class="unr">Round ${r}${rvw.n ? " <small>looking ahead</small>" : ""}</div><div class="unq qt" role="button" tabindex="0" data-act="qprev" data-i="${t}" data-r="${r}"><i>🎄 Trivia<em>Preview ›</em></i>${esc(Q[t].q)}</div><div class="unq qw"${g >= 0 ? ` role="button" tabindex="0" data-act="qprev" data-i="${g}" data-r="${r}"` : ""}><i>⭐ ${g >= 0 ? wLabel(g) : "Who at this party?"}${g >= 0 ? "<em>Preview ›</em>" : ""}</i>${g >= 0 ? esc(Q[g].q) : wait ? "Waiting on guest answers" : "None left"}</div>`;
+    const ue = document.getElementById("upn"); if (ue.dataset.h !== uh) { ue.innerHTML = uh; ue.dataset.h = uh; }
+    const pb = document.querySelector('[data-act="prevq"]'), nb = document.querySelector('[data-act="nextq"]'); pb.disabled = !rvw.n; nb.disabled = rvw.n >= pt.length - 1; }
   const act = S.phase === "question" && S.endsAt ? "answer timer" : S.nextAt ? "next-question countdown" : "";
   document.getElementById("adjl").textContent = act === "answer timer" ? "Time left to answer this question. The buttons change it." : act ? "Time until the next question. The buttons change it." : "No timer is running right now.";
   const sqv = S.sq || []; for (let i = 0; i < 10; i++) { const el = document.getElementById("sq" + i); if (el && document.activeElement !== el && !el.dataset.dirty) el.value = sqv[i] ? pmv(sqv[i]) : ""; } document.querySelectorAll(".fgap").forEach(e => e.textContent = gapMin());
@@ -2857,11 +2860,11 @@ function openAddQ() {
 }
 /* Tap a question under "Up next": try it the way guests will on their phones (pick, lock in, see the answer).
    Practice only: picks live in this box. It never touches pick, A, S or the database, so nothing is sent or scored. */
-function openPreview(i) {
+function openPreview(i, r) {
   const it = Q[i]; if (!it) return;
   const who = isWho(i), ready = !it.multi || it.need > 0, big = h => `<div class="pvh">${h}</div>`, thing = x => x.slice(x.indexOf(">") + 1);
   let sel = [], step = "pick"; // pick, locked, answer
-  const tag = `<div class="tag">★ ${who ? wLabel(i) : `Question ${(S.asked || 0) + 1}`}</div>`, small = `<div class="q" style="font-size:19px">${esc(it.q)}</div>`;
+  const tag = `<div class="tag">★ ${who ? wLabel(i) : `Question ${r || (S.asked || 0) + 1}`}</div>`, small = `<div class="q" style="font-size:19px">${esc(it.q)}</div>`;
   const choice = (v, x, st, dim) => { const on = sel.includes(v); return `<button type="button" class="ans ${on ? "sel" : dim ? "dim" : ""}" style="${st}" data-pv="${esc(v)}" aria-pressed="${on}">${on && it.multi ? "✓ " : ""}${esc(x)}</button>`; };
   const pickView = () => { const left = it.need - sel.length;
     return `<div class="qc">${tag}${it.multi ? topLn(it) + optRow(it, "ph") : ""}<div class="q">${esc(it.q)}</div></div>` + (!ready ? `<p class="info">This one fills in by itself as guests answer their questions.</p>`
@@ -2894,17 +2897,17 @@ function openPreview(i) {
     draw(); });
 }
 function openOrder(kind) {
-  const used = S.used || [], list = ordered(kind), up = list.filter(i => !used.includes(i)), done = list.filter(i => used.includes(i));
+  const used = S.used || [], list = ordered(kind), up = kind === "t" ? planT() : list.filter(i => !used.includes(i)), done = list.filter(i => used.includes(i));
   /* Answer choices under each question, so two "Which came first?" questions can be told apart */
   const sub = i => { const c = (Q[i].multi ? Q[i].opts : Q[i].c) || []; return c.length ? `<small>${c.map(esc).join(" · ")}</small>` : ""; };
   const m = modal(`<div class="qmh"><b>Question order</b><button class="btn sm" data-x style="background:#2e7d32;color:#fff;border-color:#2e7d32">Done</button></div>
     <div class="qtabs"><button class="${kind === "t" ? "on" : ""}" data-k="t">🎄 Trivia</button><button class="${kind === "w" ? "on" : ""}" data-k="w">⭐ Who at this party?</button></div>
-    <p class="info" style="margin:6px 0 10px">Drag ☰ to change the order. The top one goes in the next round.</p>
-    <div class="qol" id="qol">${up.map((i, k) => `<div class="qoi" data-k="${esc(qKey(i))}"><span class="qoh" aria-label="Drag">☰</span><span class="qon"></span><span class="qot">${esc(Q[i].q)}${CQ[i - BL()] && CQ[i - BL()].src === "host" ? ' <em>(yours)</em>' : ""}${sub(i)}</span></div>`).join("") || '<p class="info">None left</p>'}</div>
+    <p class="info" style="margin:6px 0 10px">Drag ☰ to change the order. The one marked Next goes in the next round.${up.some(waitQ) ? " Questions marked ⏳ are skipped until enough guests answer." : ""}</p>
+    <div class="qol" id="qol">${up.map((i, k) => `<div class="qoi${waitQ(i) ? " wt" : ""}" data-k="${esc(qKey(i))}"><span class="qoh" aria-label="Drag">☰</span><span class="qon"></span><span class="qot">${esc(waitQ(i) ? Q[i].q.replace(/: waiting for guest answers$/, "") : Q[i].q)}${waitQ(i) ? "<small>Waiting on guests</small>" : ""}${CQ[i - BL()] && CQ[i - BL()].src === "host" ? ' <em>(yours)</em>' : ""}${sub(i)}</span></div>`).join("") || '<p class="info">None left</p>'}</div>
     ${done.length ? `<div class="qodone"><b>Already asked</b>${done.map(i => `<div>${esc(Q[i].q)}${sub(i)}</div>`).join("")}</div>` : ""}`);
   m.querySelector("[data-x]").onclick = closeModal;
   m.querySelectorAll(".qtabs button").forEach(b => b.onclick = () => openOrder(b.dataset.k));
-  const ol = m.querySelector("#qol"), num = () => ol.querySelectorAll(".qoi").forEach((e, k) => { e.querySelector(".qon").textContent = k === 0 ? "Next" : k + 1; e.classList.toggle("first", k === 0); });
+  const ol = m.querySelector("#qol"), tagRows = els => { let r = 0; els.forEach(e => { const w = e.classList.contains("wt"), n = w ? -1 : r++; e.querySelector(".qon").textContent = w ? "⏳" : n === 0 ? "Next" : n + 1; e.classList.toggle("first", n === 0); }); }, num = () => tagRows([...ol.querySelectorAll(".qoi")]);
   num();
   const save = async () => { const keys = [...ol.querySelectorAll(".qoi")].map(e => e.dataset.k); const rest = ordered(kind).filter(i => used.includes(i)).map(qKey);
     await setState(kind === "t" ? {ordT: [...keys, ...rest], nextQ: null} : {ordW: [...keys, ...rest]}); toast("Order saved"); };
@@ -2924,9 +2927,10 @@ function openOrder(kind) {
       to = from;
       for (let k = from + 1; k < pos.length; k++) if (top + me.h > pos[k].top + pos[k].h / 2) to = k;
       for (let k = from - 1; k >= 0; k--) if (top < pos[k].top + pos[k].h / 2) to = k;
-      items.forEach((el, k) => { const d = k > from && k <= to ? -1 : k < from && k >= to ? 1 : 0, n = k === from ? to : k + d;
+      const seq = []; items.forEach((el, k) => { const d = k > from && k <= to ? -1 : k < from && k >= to ? 1 : 0, n = k === from ? to : k + d;
         if (k !== from) el.style.transform = d ? `translateY(${d * (me.h + gap)}px)` : "";
-        el.querySelector(".qon").textContent = n === 0 ? "Next" : n + 1; el.classList.toggle("first", n === 0); });
+        seq[n] = el; });
+      tagRows(seq);
     };
     const tick = () => { const r = box.getBoundingClientRect(), t = Math.max(r.top, 0) + 70, b = Math.min(r.bottom, innerHeight) - 70, v = y < t ? (y - t) / 5 : y > b ? (y - b) / 5 : 0;
       if (v) { const was = box.scrollTop; box.scrollTop += Math.max(-14, Math.min(14, v)); if (box.scrollTop !== was) place(); }
@@ -3108,6 +3112,11 @@ function ordered(kind) { const all = []; const cq = i => CQ[i - BL()] || {}, tes
   if (!test && kind === "t" && late.some(i => i >= BL())) return [...out.filter(i => i >= BL()), ...out.filter(i => i < BL())];
   return out; }
 const nextW = () => { const used = S.used || []; const f = ordered("w").find(i => !used.includes(i) && !(Q[i].multi && !Q[i].need)); return f === undefined ? -1 : f; };
+const waitQ = i => !!(Q[i].multi && !Q[i].need);
+/* What's coming, in order: planT()[0] with planW()[0] is the next round, [1] with [1] is the one after, and so on */
+const planT = () => { const u = S.used || [], f = upNext(), l = ordered("t").filter(i => !u.includes(i)); return f >= 0 && f < Q.length ? [f, ...l.filter(i => i !== f)] : l; };
+const planW = () => { const u = S.used || []; return ordered("w").filter(i => !u.includes(i) && !waitQ(i)); };
+let rvw = {k: "", n: 0};
 const upNext = () => { const used = S.used || []; if (testing() && Number.isInteger(S.nextQ) && Q[S.nextQ] && !isWho(S.nextQ) && !used.includes(S.nextQ) && ordered("t").includes(S.nextQ)) return S.nextQ;
   const f = ordered("t").find(i => !used.includes(i)); return f === undefined ? Q.length : f; };
 const qLabel = () => S.lr ? "⚡ Lightning round" : (S.asked || S.q + 1) <= MAIN ? `Question ${S.asked || S.q + 1}` : "Bonus question";
@@ -3201,7 +3210,8 @@ document.addEventListener("click", async e => {
     try { if (navigator.wakeLock && !window.__wl) window.__wl = await navigator.wakeLock.request("screen"); } catch(err) {}
     return;
   }
-  if (act === "qprev") { openPreview(Number(b.dataset.i)); return; }
+  if (act === "qprev") { openPreview(Number(b.dataset.i), Number(b.dataset.r)); return; }
+  if (act === "prevq" || act === "nextq") { rvw.n += act === "nextq" ? 1 : -1; renderHost(); return; }
   if (act === "ksel") { kidSel = b.dataset.k; kidPick = (S.kids || {})[kidSel]; if (!Number.isInteger(kidPick)) kidPick = null; render(); window.scrollTo(0, 0); return; }
   if (act === "kback") { kidRev = null; kidSel = null; kidPick = null; render(); window.scrollTo(0, 0); return; }
   if (act === "kpick") { kidPick = Number(b.dataset.i); document.querySelectorAll(".avb").forEach(x => x.classList.toggle("sel", x === b)); const g = document.getElementById("kgo"); if (g) g.disabled = false; return; }
@@ -3409,13 +3419,6 @@ document.addEventListener("click", async e => {
       await setState({[k]: v}); toast(k === "pts" ? `Right answers now worth ${v} points` : `Live challenges now worth ${v} points`);
     } else if (act === "qadd") { busy = false; openAddQ(); return;
     } else if (act === "qorder") { busy = false; openOrder("t"); return;
-    } else if (act === "prevq" || act === "nextq") {
-      const used = S.used || [], cur = upNext(), ord = ordered("t"), keys = ord.map(qKey); let un = ord.filter(i => !used.includes(i) && i !== cur);
-      /* Party Mode: the arrows only flip through the real questions while there are any, and never drop one below the built-in trivia */
-      const real = !testing() && un.some(i => i >= BL()), isB = k => /^b\d+$/.test(k); if (real) un = un.filter(i => i >= BL());
-      if (!un.length) toast("No other trivia questions left");
-      else { const pick = act === "nextq" ? un[0] : un[un.length - 1], ck = qKey(cur), pk = qKey(pick), nk = keys.filter(k => k !== pk && k !== ck);
-        const ok = nk.filter(k => qIdx(k) >= 0), out = act !== "nextq" ? [pk, ck, ...nk] : real ? [pk, ...ok.filter(k => !isB(k)), ck, ...ok.filter(isB)] : [pk, ...ok, ck]; await setState({ordT: out, nextQ: null}); }
     } else if (act === "adj") {
       const v = Number(b.dataset.v) * 1000;
       if (S.paused) { const pz = {...S.paused}; if (pz.e) pz.e = Math.max(5000, pz.e + v); else pz.n = Math.max(5000, pz.n + v); await setState({paused: pz}); }

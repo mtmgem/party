@@ -741,9 +741,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515713</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515714</div>
 <script>
-(function(){const BUILD="121515713";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515714";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1272,7 +1272,9 @@ const OLDFOOD = JSON.stringify(["Pizza","Tacos","Burgers","Sushi","Pasta"]);
 const reword = o => o === "Dance at Gatsby's party, 1920s" ? "Dance at Gatsby's party, the Roaring 20s" : o === "The Dude" ? "The Dude from The Big Lebowski" : o;
 /* Same for the first character list */
 const OLDTOON = JSON.stringify(["Homer Simpson","Clark Griswold","Monica from Friends","Michael Scott","Elle Woods"]);
-const optsOf = k => { const o = (S.opts || {})[k], j = JSON.stringify(o); return Array.isArray(o) && !(k === "time" && j === OLDTIME) && !(k === "xmovie" && j === OLDMOVIE) && !(k === "food" && j === OLDFOOD) && !(k === "toon" && j === OLDTOON) ? o.map(reword) : topic(k).d; };
+/* Matt, Dec 16 2026: he sets the order of the questionnaire's choices from its preview. S.fOrd = {question: [choices in order]}; choices added later go at the end */
+const optsOf = k => { const l = optsOf0(k), o = (S.fOrd || {})[k]; if (!Array.isArray(o)) return l; const at = x => { const n = o.indexOf(x); return n < 0 ? 99 : n; }; return l.slice().sort((a,b) => at(a) - at(b)); };
+const optsOf0 = k => { const o = (S.opts || {})[k], j = JSON.stringify(o); return Array.isArray(o) && !(k === "time" && j === OLDTIME) && !(k === "xmovie" && j === OLDMOVIE) && !(k === "food" && j === OLDFOOD) && !(k === "toon" && j === OLDTOON) ? o.map(reword) : topic(k).d; };
 /* Which choices this guest sees on the form */
 const formOpts = f => optsOf(f.k);
 const formCount = () => formQs().length;
@@ -2543,7 +2545,7 @@ function buildHost() {
       <a class="btn ghost" id="mattf" href="#f-matt00" style="display:block;text-align:center;text-decoration:none">✍️ Fill out my own answers</a>
       <button class="btn ghost" data-act="copyform">Copy a questionnaire message for the group chat</button>
       <p class="info">For each guest's own link, use the <b>Questionnaire</b> button next to their name in Guests.</p>
-      <details class="tvsetup" id="optsbox"><summary>Change the answer choices</summary><p class="info">One choice per line. Set these before guests fill out the form. </p>
+      <details class="tvsetup" id="optsbox"><summary>Change the answer choices</summary><p class="info">One choice per line. Set these before guests fill out the form. To drag them into a different order, tap <b>Preview the questionnaire</b> above.</p>
         ${TOPICS.map(t => `<label class="qlab" for="op-${t.k}">${esc(t.l)}</label><textarea id="op-${t.k}" rows="4" maxlength="400" placeholder="One per line"></textarea>`).join("")}
         <button class="btn" data-act="saveopts" style="background:#2e7d32;margin-top:10px">Save choices</button></details>
       <div id="intk"></div></div>
@@ -2655,7 +2657,7 @@ let fBack = false;
 function tryBar() {
   let e = document.getElementById("trybar"); if (view !== "form" || !fTry) { if (e) e.remove(); return; }
   if (!e) { e = document.createElement("div"); e.id = "trybar"; app.before(e); }
-  const h = `<div><b>👀 Preview</b><span>Nothing is saved</span></div><button type="button" data-act="ftryre">↺ Start over</button><button type="button" class="dn" data-act="ftryx">Done</button>`;
+  const h = `<div><b>👀 Preview</b><span>Your picks aren't saved</span></div><button type="button" data-act="ftryre">↺ Start over</button><button type="button" class="dn" data-act="ftryx">Done</button>`;
   if (e.dataset.h !== h) { e.innerHTML = h; e.dataset.h = h; }
 }
 const fMe = () => fTry ? {id:"try", name:"Matt", sn:"Matt", av:10, team:"s"} : whoP(pid);
@@ -2702,7 +2704,7 @@ function renderForm() {
   app.innerHTML = `<div class="phone fapp">${top(`${fstep + 1} of ${n}`)}<div class="fslide ${mv}"><div class="fbig">${FQI[f.k] || "⭐"}</div><h1 class="fttl" id="fl-${f.k}">${esc(f.l)}</h1>${fstep === 0 && !fback ? `<p class="fsub">Don't tell anyone what you pick! 🤫</p>` : f.hint ? `<p class="fsub">${esc(f.hint)}</p>` : ""}
     ${f.pick ? `<div class="fcards" role="group" aria-labelledby="fl-${f.k}">${formOpts(f, me).map(o => `<button type="button" class="fcard${cur === o ? " on" : ""}" data-act="fpick" data-k="${f.k}" data-o="${esc(o)}" aria-pressed="${cur === o}">${ficon(o) ? `<span class="fe" aria-hidden="true">${ficon(o)}</span>` : ""}<span class="ft">${esc(o)}</span><span class="fck" aria-hidden="true">✓</span></button>`).join("")}</div>`
       : `<input class="fin1" id="f-${f.k}" data-fk="${f.k}" maxlength="80" autocomplete="off" autocapitalize="words" enterkeyhint="next" aria-labelledby="fl-${f.k}" placeholder="${esc(f.ph)}" value="${esc(cur || "")}">`}</div>
-    <div class="ffoot">${f.pick ? (cur ? `<button class="confirm" data-act="fnext">${fback ? "Done" : "Next"}</button>` : "") : `<button class="confirm" data-act="fnext" id="fnx"${cur ? "" : " disabled"}>${fback ? "Done" : "Next"}</button>`}${cur ? "" : `<button type="button" class="fskip" data-act="fskip">Skip this one</button>`}</div></div>`;
+    <div class="ffoot">${f.pick ? (cur ? `<button class="confirm" data-act="fnext">${fback ? "Done" : "Next"}</button>` : "") : `<button class="confirm" data-act="fnext" id="fnx"${cur ? "" : " disabled"}>${fback ? "Done" : "Next"}</button>`}${cur ? "" : `<button type="button" class="fskip" data-act="fskip">Skip this one</button>`}${fTry && f.pick ? `<button type="button" class="btn ghost" data-act="ford" data-k="${f.k}" style="margin-top:10px">☰ Change the order</button>` : ""}</div></div>`;
 }
 const FSHORT = {xmovie:"Christmas movie", toon:"TV or movie character", car:"First car", show:"The show you're keeping", album:"First album", time:"Time machine", food:"One food for life", meal:"Wrong meal", power:"Superpower"};
 
@@ -2712,7 +2714,7 @@ function renderIntake() {
   document.getElementById("fstat").textContent = `${I.filter(x => P.some(p => p.id === x.pid)).length} of ${P.length} guests filled it out.` + (wait.length && P.length ? ` Still waiting on: ${wait.join(", ")}.` : "");
   document.getElementById("mattf").textContent = done.has(MATT.id) ? "✅ Change my own answers" : "✍️ Fill out my own answers";
   if (box.contains(document.activeElement)) return;
-  const sig = JSON.stringify([I, S.opts, S.used, S.asked, S.ordW, CQ.map(c => c.src), P.map(p => p.id + p.name + p.team)]);
+  const sig = JSON.stringify([I, S.opts, S.fOrd, S.used, S.asked, S.ordW, CQ.map(c => c.src), P.map(p => p.id + p.name + p.team)]);
   if (box.dataset.sig === sig) return; box.dataset.sig = sig;
   for (const t of TOPICS) { const el = document.getElementById("op-" + t.k); if (el && document.activeElement !== el && !el.dataset.dirty) el.value = optsOf(t.k).join("\n"); }
   const used = S.used || [], up = nextW(), inQ = ci => { const n = BASEQ.length + ci;
@@ -2772,7 +2774,7 @@ async function switchMode(to) {
     if ("rv" in d || "arr" in d) try { await db.doc("backup/" + p.id).update({rv: false, arr: false}); } catch(e) {} }
   for (const a of A.slice()) if (!(await write(`answers/${a.q}-${a.pid}`, null, "del"))) ok = false;
   if (!ok) return false;
-  const keep = {}; for (const k of ["showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","lrMin"]) if (S[k] !== undefined) keep[k] = S[k];
+  const keep = {}; for (const k of ["showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","fOrd","lrMin"]) if (S[k] !== undefined) keep[k] = S[k];
   const sq = o.sq || [], n = {...DEF, ...keep, mode: to, ordS, ordT: o.t || [], ordW: o.w || [], sq}; if (sq[0] > Date.now()) n.nextAt = sq[0];
   if (!(await write("game/state", n))) return false; S = n; A = []; rebuildQ(); return true;
 }
@@ -2813,7 +2815,7 @@ async function resetGame() {
   for (const p of P) if (p.pts || p.left) await write("players/" + p.id, {pts:0, left:false}, "upd");
   for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del");
   for (const c of CQ.filter(c => c.sample)) await write("cq/" + c.id, null, "del");
-  const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","ordT","ordW","kids","opts","optOrd","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
+  const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","ordT","ordW","kids","opts","optOrd","fOrd","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
   const s0 = (keep.sq || [])[0]; if (s0 && s0 > Date.now()) keep.nextAt = s0;
   return write("game/state", {...DEF, ...keep});
 }
@@ -3027,6 +3029,17 @@ function openOrder(kind) {
     await setState(kind === "t" ? {ordT: [...keys, ...rest], nextQ: null} : {ordW: [...keys, ...rest]}); toast("Order saved"); };
   dragRows(ol, m.querySelector(".qmbox"), tagRows, save);
 }
+/* The order of one questionnaire question's choices, from the preview */
+function openFormOrder(k) {
+  if (!loaded.s) { toast("Still connecting. Try again in a second."); return; }
+  const f = FQ.find(x => x.k === k), m = modal(`<div class="qmh"><b>Change the order</b><button class="btn sm" data-x style="background:#2e7d32;color:#fff;border-color:#2e7d32">Done</button></div>
+    <p class="info" style="margin:6px 0 10px"><b>${esc(f.l)}</b><br>Drag ☰ to change the order. Guests see the choices this way on the questionnaire.</p>
+    <div class="qol pvo">${optsOf(k).map(x => `<div class="qoi" data-c="${esc(x)}" style="background:#1f3b63;color:#fff"><span class="qoh" aria-label="Drag">☰</span><span class="qot">${ficon(x) ? ficon(x) + " " : ""}${esc(x)}</span></div>`).join("")}</div>`);
+  m.querySelector("[data-x]").onclick = closeModal; m.addEventListener("click", e => { if (e.target === m) closeModal(); });
+  const ol = m.querySelector(".pvo");
+  dragRows(ol, m.querySelector(".qmbox"), () => {}, async () => {
+    const ok = await setState({fOrd: {...(S.fOrd || {}), [k]: [...ol.querySelectorAll(".qoi")].map(e => e.dataset.c)}}); render(); toast(ok === false ? "Order didn't save. Try again." : "Order saved"); });
+}
 /* Drag ☰ to rearrange a list: question order, and a question's answer choices */
 function dragRows(ol, box, tagRows, save) {
   const num = () => tagRows([...ol.querySelectorAll(".qoi")]);
@@ -3069,7 +3082,7 @@ async function tvCheck() { const el = document.getElementById("tvstat"); if (!el
     if (age < 45000) { el.className = "tvstat ok"; el.innerHTML = t.snd ? "✅ TV is connected and sound is on" : "✅ TV is connected<br><small>🔇 Sound is off until someone clicks the TV screen once</small>"; }
     else { el.className = "tvstat bad"; el.innerHTML = "⚠️ The TV isn't connected<br><small>Check the TV computer, or tap Reload TV screen</small>"; }
   } catch(e) { el.className = "tvstat"; el.textContent = "Couldn't check the TV"; } }
-const setState = o => { S = {...DEF, ...S, ...o}; if (o.used || o.opts || o.optOrd) rebuildQ(); return write("game/state", S); };
+const setState = o => { S = {...DEF, ...S, ...o}; if (o.used || o.opts || o.optOrd || o.fOrd) rebuildQ(); return write("game/state", S); };
 
 function winner(adj) {
   for (const t of ["s","e"]) if (tot(t) + (adj?.[t]||0) >= GOAL) return t;
@@ -3431,6 +3444,7 @@ document.addEventListener("click", async e => {
   if (act === "fpick") { const me = fMe(); if (!me || fMove) return; fdraft.a[b.dataset.k] = b.dataset.o; fKeep();
     b.parentElement.querySelectorAll(".fcard").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
     fMove = setTimeout(() => { fMove = 0; if (view === "form") fNext(me); }, 380); return; }
+  if (act === "ford") { openFormOrder(b.dataset.k); return; }
   if (act === "ftry") { location.hash = "form-try"; scrollTo(0, 0); return; }
   if (act === "ftryx") { fBack = true; location.hash = "host"; return; }
   if (act === "ftryre") { clearTimeout(fMove); fMove = 0; fdraft = {id:"", a:{}}; fstep = null; fback = false; fdir = 1; formFor = null; render(); scrollTo(0, 0); return; }
@@ -3476,7 +3490,7 @@ document.addEventListener("click", async e => {
       const opts = {...(S.opts || {})}; let bad = "";
       for (const t of TOPICS) { const l = [...new Set((document.getElementById("op-" + t.k).value || "").split("\n").map(x => x.trim().slice(0, 60)).filter(Boolean))].slice(0, 8); if (l.length === 1 || (!l.length && !t.a)) bad = t.l; opts[t.k] = l; }
       if (bad) toast(`${bad} needs at least 2 choices`);
-      else if (await setState({opts})) { TOPICS.forEach(t => delete document.getElementById("op-" + t.k).dataset.dirty); toast("Choices saved"); }
+      else if (await setState({opts, fOrd: {}})) { TOPICS.forEach(t => delete document.getElementById("op-" + t.k).dataset.dirty); toast("Choices saved"); }
     } else if (act === "askq") {
       const id = b.dataset.id, n = qIdx(id);
       if (n >= 0) { await setState({ordW: [id, ...ordered("w").map(qKey).filter(k => k !== id)]}); toast("Up next: " + Q[n].q); }
@@ -3499,7 +3513,7 @@ document.addEventListener("click", async e => {
       try { const all = await db.collection("answers").get(); for (const d of all.docs) await d.ref.delete(); } catch(err) { for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del"); }
       try { const ps = await db.collection("players").get(); for (const d of ps.docs) if (d.data().pts) await d.ref.update({pts: 0}); } catch(err) {}
       A = []; pick = {q:-1, i:-1, cs:[]};
-      const keep = {}; for (const k of ["showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
+      const keep = {}; for (const k of ["showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","fOrd","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
       const pool = [...Array(BASEQ.length).keys()].filter(i => i !== 0 && i !== 5), startQ = pool[Math.floor(Math.random() * pool.length)];
       S = {...DEF, ...keep, sq: [], practice: true, nextQ: startQ, ordW: ["samplem1", "samplem3", "samplem2", "sample1"]}; await write("game/state", S);
       await sendNext(); toast(`Practice started. Play as ${(P.find(p => p.id === (S.pAs || "chel01")) || {}).name || "your guest"}.`);
@@ -3519,7 +3533,7 @@ document.addEventListener("click", async e => {
       for (const c of CQ.filter(c => c.sample)) await write("cq/" + c.id, null, "del");
       for (const p of P) if (p.pts || p.left) await write("players/" + p.id, {pts:0, left:false}, "upd");
       for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del");
-      const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
+      const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","fOrd","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
       S = {...DEF, ...keep}; await write("game/state", S);
       b.dataset.sure = ""; b.textContent = "Done practicing: clear it all"; toast("Practice cleared. Scores are back to 0.");
     } else if (act === "fresh") {

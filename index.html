@@ -745,9 +745,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515731</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515732</div>
 <script>
-(function(){const BUILD="121515731";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515732";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -2521,7 +2521,7 @@ function renderPlay() {
 let playHtml = "", playNode = null;
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 116: Real questions always come first</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 117: New round every 20 minutes, reorder sections</p>
   <div class="host">
     <div class="card" id="modec" style="order:-9"><div class="mseg" role="group" aria-label="Game mode"><button type="button" data-act="mode" data-v="party" id="mdP">🎉 Party Mode</button><button type="button" data-act="mode" data-v="test" id="mdT">🧪 Testing Mode</button></div><p class="info" id="modet" style="margin:10px 0 0"></p></div>
     <div class="card" id="invc"><h2>💌 Invite texts <span id="invn"></span></h2>
@@ -2605,7 +2605,7 @@ function buildHost() {
       <button class="btn ghost" data-act="fillsched">Fill the empty ones every <span class="fgap">20</span> minutes</button>
       <div class="row2"><button class="btn" data-act="sched">Save schedule</button><button class="btn ghost" data-act="unsched">Clear schedule</button></div></div>
     <div class="card" id="lrcard"><h2>⚡ Lightning round</h2><div id="lrbox"></div></div>
-  </div>`;
+  </div><button class="btn ghost" data-act="secorder" style="margin-top:16px">☰ Reorder sections</button>`;
   document.getElementById("addf").addEventListener("submit", addPlayer);
   { const ta = document.getElementById("invm"); invDirty = false; ta.value = S.invMsg || INVMSG; ta.addEventListener("input", () => { invDirty = true; renderInv(); clearTimeout(invT); invT = setTimeout(invSave, 1500); }); }
   TOPICS.forEach(t => document.getElementById("op-" + t.k).addEventListener("input", e => { e.target.dataset.dirty = "1"; }));
@@ -2617,7 +2617,27 @@ function buildHost() {
   document.getElementById("autoNext").addEventListener("change", e => setState({autoNext: e.target.checked}));
   document.getElementById("showAns").addEventListener("change", e => { setState({showAns: Number(e.target.value)}); toast(`Answers stay on the TV for ${e.target.value} min`); });
   document.getElementById("gap").addEventListener("change", e => { const g = Number(e.target.value); setState(S.nextAt ? {gap:g, nextAt: Date.now() + g*60000} : {gap:g}); });
-  foldCards();
+  foldCards(); placeSecs();
+  if (!secSub && db) { secSub = true; db.doc("backup/_secs").onSnapshot(d => { const o = d.exists && d.data().o; if (Array.isArray(o)) { secOrd = o; placeSecs(); } }, () => { secSub = false; }); }
+}
+
+/* Section order (Matt, Dec 16 2026). Saved as backup/_secs, so it's the same on his phone and computer and game resets never touch it.
+   The mode switch always stays on top. Sections missing from the saved list (new ones) go at the end. */
+let secOrd = [], secSub = false;
+const secList = () => { const L = [...document.querySelectorAll(".host > .card")].filter(c => c.id !== "modec" && !c.hidden && c.style.display !== "none" && c.querySelector(":scope > h2"))
+    .map((c, i) => ({c, i, k: c.id || c.querySelector(":scope > h2").textContent.trim(), b: Number(c.dataset.o0 ?? (c.dataset.o0 = getComputedStyle(c).order)) || 0}));
+  const at = x => { const n = secOrd.indexOf(x.k); return n < 0 ? 999 : n; };
+  return L.sort((x, y) => at(x) - at(y) || x.b - y.b || x.i - y.i); };
+const placeSecs = () => { if (secOrd.length) secList().forEach((x, n) => { x.c.style.order = String(n + 1); }); };
+function openSecs() {
+  const name = c => { const h = [...c.querySelectorAll(":scope > h2")].find(h => h.style.display !== "none").cloneNode(true); h.querySelectorAll("span").forEach(e => e.remove()); return h.textContent.trim(); };
+  const m = modal(`<div class="qmh"><b>Section order</b><button class="btn sm" data-x style="background:#2e7d32;color:#fff;border-color:#2e7d32">Done</button></div>
+    <p class="info" style="margin:6px 0 10px">Drag ☰ to change the order.</p>
+    <div class="qol" id="sol">${secList().map(x => `<div class="qoi" data-k="${esc(x.k)}"><span class="qoh" aria-label="Drag">☰</span><span class="qot" style="cursor:default;font-size:19px;font-weight:600">${esc(name(x.c))}</span></div>`).join("")}</div>`);
+  m.querySelector("[data-x]").onclick = closeModal;
+  const ol = m.querySelector("#sol");
+  dragRows(ol, m.querySelector(".qmbox"), () => {}, async () => { secOrd = [...ol.querySelectorAll(".qoi")].map(e => e.dataset.k); placeSecs();
+    try { await db.doc("backup/_secs").set({o: secOrd, at: Date.now()}); toast("Order saved"); } catch(e) { toast("⚠️ The order didn't save. Check your connection and try again."); } });
 }
 
 /* Tap a section's title to open or close it. Each device remembers which ones are closed. */
@@ -2657,7 +2677,7 @@ function renderHost() {
   document.getElementById("auto").checked = S.auto !== false;
   document.getElementById("autoNext").checked = S.autoNext !== false;
   const gs = document.getElementById("gap"); if (document.activeElement !== gs) gs.value = String(gapMin());
-  const sa = document.getElementById("showAns"); if (document.activeElement !== sa) sa.value = String(Number(S.showAns) || 1);
+  const sa = document.getElementById("showAns"); if (document.activeElement !== sa) sa.value = String(Number(S.showAns) || 2);
   document.getElementById("cdstart").textContent = `Start ${gapMin()}-minute countdown`;
   const cp = document.getElementById("cdpause"); if (cp && !cp.classList.contains("fbwork") && !cp.classList.contains("fbok") && !cp.classList.contains("fbno")) { cp.textContent = S.paused ? "▶ Resume" : "⏸ Pause"; cp.style.background = S.paused ? "#2e7d32" : "#f9a825"; cp.style.color = S.paused ? "#fff" : "#000"; }
   for (const [id,v] of [["qp",qpts()],["lp",lpts()]]) { const el = document.getElementById(id); if (document.activeElement !== el) el.value = String(v); }
@@ -3172,7 +3192,7 @@ async function closeOne(k) {
   const both = k === 1 ? (!q2ok() || S.c2) : S.c1;
   const patch = k === 1 ? {c1:true, res:right, won:v} : {c2:true, res2:right, won:v};
   if (!w && !both) { await setState(patch); return; }
-  await setState({...patch, paused: null, phase: w ? "win" : "reveal", win: w, nextAt: w ? 0 : ((S.sq || [])[S.asked || 0] ? Math.max(S.sq[S.asked || 0], Date.now() + 3000) : Date.now() + showMs())});
+  await setState({...patch, paused: null, phase: w ? "win" : "reveal", win: w, nextAt: w ? 0 : ((S.sq || [])[S.asked || 0] ? Math.max(S.sq[S.asked || 0], Date.now() + 3000) : slotNext())});
 }
 /* LIGHTNING ROUND: one last question that ends the game. All or nothing: a team gets the bonus only if every one of its
    players is right. The bonus is always the current gap plus 10, so the team behind wins only if all of its players are right
@@ -3276,7 +3296,10 @@ function openLRQ() {
   };
 }
 const gapMin = () => Number(S.gap) || 20;
-const showMs = () => (Number(S.showAns) || 1) * 60000;
+const showMs = () => (Number(S.showAns) || 2) * 60000;
+/* Matt, Dec 16 2026: a new round starts every gapMin() minutes (20), start to start. Answer time is what's left after the answers' time
+   (18 + 2). If everyone answers early the answers go up right away and simply stay up until the round's slot ends. */
+const slotNext = () => { const now = Date.now(), e = S.paused && S.paused.s ? now + S.paused.s : S.slotEnd || 0; return !S.practice && e > now + 30000 ? e : now + showMs(); };
 const BL = () => BASEQ.length;
 const isWho = i => i >= BL() && !!(CQ[i - BL()] || {}).who;
 const qKey = i => i < BL() ? "b" + i : (CQ[i - BL()] || {}).id;
@@ -3319,7 +3342,7 @@ async function sendNext() {
   const first = !(S.asked > 0);
   const untilNext = true;
   const sql = S.sq || [], k = S.asked || 0, nextSlot = sql[k + 1] && sql[k + 1] > Date.now() + 60000 ? sql[k + 1] : 0;
-  const ends = nextSlot ? Math.max(Date.now() + 60000, nextSlot - showMs()) : Date.now() + gapMin() * 60000, slot = nextSlot || ends + showMs();
+  const due = S.nextAt && Math.abs(Date.now() - S.nextAt) < 60000 ? S.nextAt : Date.now(), slot = nextSlot || due + gapMin() * 60000, ends = Math.max(Date.now() + 60000, slot - showMs());
   if (g >= 0 && Q[g].multi && (Q[g].match || !Q[g].see) && !CQ[g - BL()].sample) { const sn = Q[g].match ? {m: Q[g].m} : {g: Q[g].g, opts: Q[g].opts, opt: Q[g].opt}; CQ[g - BL()].snap = sn; await write("cq/" + CQ[g - BL()].id, {snap: sn}, "upd"); }
   await setState({paused:null, phase:"question", q:n, q2:g, res:[], res2:[], c1:false, c2:false, used: used.concat(g >= 0 ? [n, g] : [n]), endsAt: ends, nextAt: 0, nextQ: nn, asked: (S.asked || 0) + 1, wasFirst: first, slotEnd: slot, buildStart: S.buildStart || Date.now()});
 }
@@ -3339,7 +3362,7 @@ setInterval(() => {
   });
   const up = left === 0;
   if (up !== wasUp) { wasUp = up; if (view === "play") render(); }
-  if (up && view === "tv" && S.auto !== false) setTimeout(closeRound, 1500);
+  if (up && view === "tv" && S.auto !== false) setTimeout(() => { if (timeLeft() === 0) closeRound(); }, 1500);
   const waiting = (S.phase === "reveal" || S.phase === "idle") && S.nextAt;
   const nl = (() => { const u = S.used || []; for (let i = BASEQ.length; i < Q.length; i++) if (!u.includes(i) && !Q[i].lr) return "Next 2 questions"; return "Next question"; })();
   document.querySelectorAll(".hclock").forEach(el => {
@@ -3633,11 +3656,12 @@ document.addEventListener("click", async e => {
       const k = b.dataset.k, cur = k === "pts" ? qpts() : lpts(), v = Math.max(1, cur + Number(b.dataset.v));
       await setState({[k]: v}); toast(k === "pts" ? `Right answers now worth ${v} points` : `Live challenges now worth ${v} points`);
     } else if (act === "qadd") { busy = false; openAddQ(); return;
+    } else if (act === "secorder") { busy = false; openSecs(); return;
     } else if (act === "qorder") { busy = false; openOrder("t"); return;
     } else if (act === "adj") {
       const v = Number(b.dataset.v) * 1000;
-      if (S.paused) { const pz = {...S.paused}; if (pz.e) pz.e = Math.max(5000, pz.e + v); else pz.n = Math.max(5000, pz.n + v); await setState({paused: pz}); }
-      else if (S.phase === "question" && S.endsAt) await setState({endsAt: Math.max(Date.now() + 5000, S.endsAt + v)});
+      if (S.paused) { const pz = {...S.paused}; if (pz.e) { const e2 = Math.max(5000, pz.e + v); if (pz.s) pz.s += e2 - pz.e; pz.e = e2; } else pz.n = Math.max(5000, pz.n + v); await setState({paused: pz}); }
+      else if (S.phase === "question" && S.endsAt) { const e2 = Math.max(Date.now() + 5000, S.endsAt + v); await setState({endsAt: e2, ...(S.slotEnd ? {slotEnd: S.slotEnd + e2 - S.endsAt} : {})}); }
       else if (S.nextAt) await setState({nextAt: Math.max(Date.now() + 5000, S.nextAt + v)});
       else toast("No timer is running");
     } else if (act === "sched") {
@@ -3655,10 +3679,10 @@ document.addEventListener("click", async e => {
     } else if (act === "cdstart") {
       await setState({paused: null, nextAt: Date.now() + gapMin() * 60000}); toast(`Next question in ${gapMin()} minutes`);
     } else if (act === "cdpause") {
-      if (S.paused) { const pz = S.paused, now = Date.now(); await setState({endsAt: pz.e ? now + pz.e : S.endsAt, nextAt: pz.n ? now + pz.n : S.nextAt, paused: null}); toast("Countdown resumed"); }
+      if (S.paused) { const pz = S.paused, now = Date.now(); await setState({endsAt: pz.e ? now + pz.e : S.endsAt, nextAt: pz.n ? now + pz.n : S.nextAt, ...(pz.s ? {slotEnd: now + pz.s} : {}), paused: null}); toast("Countdown resumed"); }
       else { const now = Date.now(), e = S.phase === "question" && S.endsAt > now ? S.endsAt - now : 0, n = S.nextAt > now ? S.nextAt - now : 0;
         if (!e && !n) { b.dataset.fail = "1"; toast("No countdown is running"); }
-        else { await setState({paused: {e, n}, endsAt: e ? 0 : S.endsAt, nextAt: n ? 0 : S.nextAt}); toast("Countdown paused"); } }
+        else { await setState({paused: {e, n, s: e && S.slotEnd > now ? S.slotEnd - now : 0}, endsAt: e ? 0 : S.endsAt, nextAt: n ? 0 : S.nextAt}); toast("Countdown paused"); } }
     } else if (act === "close") {
       if (S.phase !== "question") { toast("No question is open"); }
       else await closeRound();

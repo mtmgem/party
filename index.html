@@ -751,9 +751,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515770</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515771</div>
 <script>
-(function(){const BUILD="121515770";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515771";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -810,7 +810,8 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 .stage .tag{color:var(--r);font-weight:600}
 .ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:12px}
 .ch div{padding:12px 14px;border-radius:12px;color:#fff;font-weight:600;font-size:20px}
-.ch div.no{opacity:.35}.ch div.yes{outline:0}
+.ch div.no{opacity:.35}.holdb{position:relative;overflow:hidden;background:#8a1c1c!important;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;min-height:72px;margin:14px 0 10px}.holdb i{position:absolute;left:0;top:0;bottom:0;width:0;background:#ff5252}.holdb.on i{width:100%;transition:width 3s linear}.holdb span{position:relative}
+.ch div.yes{outline:0}
 /* Right answers on the TV get a green outline that glows (Matt, Dec 16 2026). Guests pick with a blue glow, so green only ever means correct */
 .stage .ch div.yes,.stage .mtv.a>div,.stage .facs.an .fc{border:max(5px,.6vh) solid #4cff6a;box-shadow:0 0 0 2px #4cff6a,0 0 22px rgba(76,255,106,.85);animation:okglow 1.8s ease-in-out infinite}
 @keyframes okglow{0%,100%{box-shadow:0 0 0 2px #4cff6a,0 0 16px rgba(76,255,106,.65)}50%{box-shadow:0 0 0 3px #4cff6a,0 0 34px rgba(76,255,106,1),0 0 60px rgba(76,255,106,.5)}}
@@ -2804,6 +2805,7 @@ function buildHost() {
       <div class="row2" style="margin-top:10px"><button class="btn ghost" data-act="cdstart" id="cdstart">Start countdown</button><button class="btn" data-act="cdpause" id="cdpause" style="background:#f9a825;color:#000">⏸ Pause</button></div></div>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next round now</button>
       <button class="btn" data-act="close">Close round and score both now</button>
+      <button class="btn sm ghost" data-act="rsround" id="rsround" style="display:block;margin:0 auto 14px">↺ Restart round</button>
       <div class="partyonly"><a class="btn" id="txtall" href="shortcuts://run-shortcut?name=Party%20Text" style="border-radius:14px;display:block;text-align:center;text-decoration:none;background:#1565c0">📱 Text everyone the link</a>
       <p class="info" style="margin:-4px 0 10px">Runs the <b>Party Text</b> shortcut on your iPhone. One tap sends one text to each guest, so don't tap it twice.</p></div>
       <label class="info" style="display:none;align-items:center;gap:10px;margin-bottom:10px"><span style="flex:1">Points per right answer<small style="display:block;opacity:.75;font-size:14px">same for both questions</small></span>
@@ -2938,6 +2940,7 @@ function renderHost() {
   const ds = document.getElementById("dur"); if (document.activeElement !== ds) ds.value = String(S.dur === 0 ? 0 : (S.dur || 45));
   document.getElementById("auto").checked = S.auto !== false;
   document.getElementById("autoNext").checked = S.autoNext !== false;
+  { const rb = document.getElementById("rsround"); rb.style.display = canRestart() ? "block" : "none"; if (!rb.classList.contains("fbok")) rb.textContent = `↺ Restart round ${S.asked || ""}`; }
   const gs = document.getElementById("gap"); if (document.activeElement !== gs) gs.value = String(gapMin());
   const sa = document.getElementById("showAns"); if (document.activeElement !== sa) sa.value = String(Number(S.showAns) || 2);
   document.getElementById("cdstart").textContent = `Start ${gapMin()}-minute countdown`;
@@ -3203,7 +3206,7 @@ function render() {
   { let tb = document.getElementById("testTag"); if (!tb) { tb = document.createElement("div"); tb.id = "testTag"; tb.textContent = "🧪 TESTING MODE"; tb.style.cssText = "position:fixed;left:50%;bottom:6px;transform:translateX(-50%);z-index:40;background:#7c4dff;color:#fff;font:600 16px Fredoka,sans-serif;padding:4px 14px;border-radius:99px;pointer-events:none"; document.body.appendChild(tb); } tb.style.display = view === "tv" && loaded.s && testing() ? "block" : "none"; }
   tvBigPic();
   if (view === "tv") startActors();
-  const key = S.phase + S.q;
+  const key = S.phase + S.q + ":" + (S.rs || 0);
   if (key !== lastPhaseKey) { if (S.phase === "question" && lastPhaseKey) { if (view === "tv") flashNew(); else chime(); } lastPhaseKey = key; }
 }
 
@@ -3510,15 +3513,53 @@ async function closeOne(k) {
   if (S.phase !== "question" || !Q[qi] || (k === 1 ? S.c1 : S.c2) || closing[key]) return;
   closing[key] = true;
   const item = Q[qi], right = A.filter(a => a.q === qi && nHit(a) > 0).map(a => a.pid).filter(id => P.some(p => p.id === id));
-  const adj = {s:0,e:0};
+  const adj = {s:0,e:0}, gave = {};
   const v = qpts();
   for (const id of right) { const p = P.find(x => x.id === id); adj[p.team] += tpts(p.team) * hitOf(qi, id); }
   const w = winner(adj);
-  for (const id of right) { const p = P.find(x => x.id === id), pv = tpts(p.team) * hitOf(qi, id), inc = incr(pv); await write("players/" + id, {pts: inc || (p.pts||0) + pv}, "upd"); p.pts = (p.pts||0) + pv; }
-  const both = k === 1 ? (!q2ok() || S.c2) : S.c1;
-  const patch = k === 1 ? {c1:true, res:right, won:v} : {c2:true, res2:right, won:v};
+  for (const id of right) { const p = P.find(x => x.id === id), pv = tpts(p.team) * hitOf(qi, id), inc = incr(pv); gave[id] = pv; await write("players/" + id, {pts: inc || (p.pts||0) + pv}, "upd"); p.pts = (p.pts||0) + pv; }
+  const both = k === 1 ? (!q2ok() || S.c2) : S.c1, all = {...(S.gave || {})}; for (const id in gave) all[id] = (all[id] || 0) + gave[id];
+  const patch = {...(k === 1 ? {c1:true, res:right, won:v} : {c2:true, res2:right, won:v}), gave: all}; // gave = points handed out this round, so a restart can take back exactly those
   if (!w && !both) { await setState(patch); return; }
   await setState({...patch, paused: null, phase: w ? "win" : "reveal", win: w, nextAt: w ? 0 : ((S.sq || [])[S.asked || 0] ? Math.max(S.sq[S.asked || 0], Date.now() + 3000) : slotNext())});
+}
+/* Restart the round (Matt, Dec 16 2026): the same two questions again with a fresh timer. Everyone's answers to them are erased and the points they earned in
+   this round are taken back. S.rs counts restarts, so the TV and phones forget what they'd already done for this round */
+const canRestart = () => S.asked > 0 && !S.lr && !!Q[S.q] && ["question", "reveal", "win"].includes(S.phase);
+async function restartRound() {
+  if (!canRestart()) { toast("There's no round to restart"); return false; }
+  const qs = [S.q, q2ok() ? S.q2 : -1].filter(i => i >= 0); let gave = S.gave;
+  if (!gave) { gave = {}; for (const [c, l, qi] of [[S.c1, S.res, S.q], [S.c2, S.res2, S.q2]]) if (c) for (const id of l || []) { const p = P.find(x => x.id === id); if (p) gave[id] = (gave[id] || 0) + tpts(p.team) * hitOf(qi, id); } }
+  const left = {...gave}; for (const id in gave) { const p = P.find(x => x.id === id), n = gave[id]; if (!p || !n) { delete left[id]; continue; }
+    if ((await write("players/" + id, {pts: incr(-n) || Math.max(0, (p.pts || 0) - n)}, "upd")) === false) { await setState({gave: left}); toast("That didn't go through. Try again."); return false; } delete left[id]; p.pts = Math.max(0, (p.pts || 0) - n); }
+  for (const a of A.filter(a => qs.includes(a.q))) await write(`answers/${a.q}-${a.pid}`, null, "del");
+  A = A.filter(a => !qs.includes(a.q));
+  const at = (S.sq || [])[S.asked], slot = at > Date.now() + 60000 ? at : Date.now() + gapMin() * 60000;
+  const ok = await setState({paused: null, phase: "question", win: "", res: [], res2: [], c1: false, c2: false, gave: {}, nextAt: 0, slotEnd: slot, endsAt: Math.max(Date.now() + 60000, slot - showMs()), rs: (S.rs || 0) + 1});
+  if (ok === false) { toast("That didn't go through. Try again."); return false; }
+  freshRound(); return true;
+}
+let seenRs; function freshRound() { if (seenRs === undefined) seenRs = S.rs || 0; if ((S.rs || 0) === seenRs) return; seenRs = S.rs || 0;
+  for (const o of [closing, allIn_t, bigPics]) for (const k in o) delete o[k]; pick = {q:-1, i:-1, cs:[]}; }
+/* Asks twice, and the second one has to be held for 3 seconds */
+function openRestart() {
+  if (!canRestart()) { toast("There's no round to restart"); return; }
+  const n = S.asked, two = q2ok() ? "Both questions open again" : "The question opens again", pts = S.phase !== "question" || S.c1 || S.c2;
+  const ask = modal(`<div class="qmh"><b>Restart round ${n}?</b></div><p class="info" style="font-size:18px">${two} with a fresh timer. Everyone's answers for this round are erased${pts ? ", and the points from this round are taken back" : ""}.</p>
+    <div class="row2" style="margin-top:14px"><button class="btn ghost" data-x>Cancel</button><button class="btn" data-go>Yes, restart</button></div>`);
+  ask.querySelector("[data-x]").onclick = closeModal; ask.addEventListener("click", e => { if (e.target === ask) closeModal(); });
+  ask.querySelector("[data-go]").onclick = () => {
+    const m = modal(`<div class="qmh"><b>Are you sure?</b></div><p class="info" style="font-size:18px">This can't be undone. Hold the red button for 3 seconds to restart round ${n}.</p>
+      <button class="btn holdb" data-hold><i></i><span>Hold to restart</span></button><button class="btn ghost" data-x>Cancel</button>`);
+    const b = m.querySelector("[data-hold]"), t = b.querySelector("span"); let h = 0, tk = 0, done = false;
+    const stop = () => { if (done || !h) return; clearTimeout(h); clearInterval(tk); h = 0; b.classList.remove("on"); t.textContent = "Keep holding for 3 seconds"; };
+    const start = e => { if (done || h) return; if (e.pointerId !== undefined) try { b.setPointerCapture(e.pointerId); } catch(x) {} const t0 = Date.now(); b.classList.add("on"); t.textContent = "Keep holding... 3";
+      tk = setInterval(() => { t.textContent = `Keep holding... ${Math.max(1, Math.ceil((3000 - Date.now() + t0) / 1000))}`; }, 100);
+      h = setTimeout(async () => { done = true; clearInterval(tk); b.disabled = true; t.textContent = "Restarting..."; try { navigator.vibrate && navigator.vibrate(80); } catch(x) {} const ok = S.asked === n && await restartRound(); closeModal(); render(); if (ok) toast(`Round ${n} restarted`); else if (S.asked !== n) toast("A new round already started, so nothing was changed"); }, 3000); };
+    b.addEventListener("pointerdown", start); for (const ev of ["pointerup", "pointercancel", "lostpointercapture", "blur"]) b.addEventListener(ev, stop);
+    b.addEventListener("keydown", e => { if ((e.key === " " || e.key === "Enter")) { e.preventDefault(); if (!e.repeat) start(e); } }); b.addEventListener("keyup", stop); b.addEventListener("contextmenu", e => e.preventDefault());
+    m.querySelector("[data-x]").onclick = () => { stop(); closeModal(); }; m.addEventListener("click", e => { if (e.target === m) { stop(); closeModal(); } });
+  };
 }
 /* LIGHTNING ROUND: one last question that ends the game. All or nothing: a team gets the bonus only if every one of its
    players is right. The bonus is always the current gap plus 10, so the team behind wins only if all of its players are right
@@ -3674,7 +3715,7 @@ async function sendNext() {
   const due = S.nextAt && Math.abs(Date.now() - S.nextAt) < 60000 ? S.nextAt : Date.now(), slot = nextSlot || due + gapMin() * 60000, ends = Math.max(Date.now() + 60000, slot - showMs());
   if (g >= 0 && Q[g].how) { const {q, c, a, x} = Q[g], sn = {how: {q, c, a, x}}; CQ[g - BL()].snap = sn; await write("cq/" + CQ[g - BL()].id, {snap: sn}, "upd"); }
   if (g >= 0 && Q[g].multi && (Q[g].match || !Q[g].see) && !CQ[g - BL()].sample) { const sn = Q[g].match ? {m: Q[g].m} : {g: Q[g].g, opts: Q[g].opts, opt: Q[g].opt}; CQ[g - BL()].snap = sn; await write("cq/" + CQ[g - BL()].id, {snap: sn}, "upd"); }
-  await setState({paused:null, phase:"question", q:n, q2:g, res:[], res2:[], c1:false, c2:false, used: used.concat(g >= 0 ? [n, g] : [n]), endsAt: ends, nextAt: 0, nextQ: nn, asked: (S.asked || 0) + 1, wasFirst: first, slotEnd: slot, buildStart: S.buildStart || Date.now()});
+  await setState({paused:null, phase:"question", q:n, q2:g, res:[], res2:[], c1:false, c2:false, gave:{}, used: used.concat(g >= 0 ? [n, g] : [n]), endsAt: ends, nextAt: 0, nextQ: nn, asked: (S.asked || 0) + 1, wasFirst: first, slotEnd: slot, buildStart: S.buildStart || Date.now()});
 }
 const hhmm = ts => { const d = new Date(ts); return `${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`; };
 const pmv = ts => { const d = new Date(ts); return `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2,"0")}`; };
@@ -3730,7 +3771,7 @@ setInterval(() => {
   if (S.phase === "question" && !S.lr && (S.practice ? pMe : view === "tv") && S.auto !== false && inGame().length > 0) for (const k of [1, 2]) {
     const qi = k === 1 ? S.q : S.q2, key = `${S.asked}-${qi}-${k}`;
     if (!Q[qi] || (k === 1 ? S.c1 : S.c2) || allIn_t[key]) continue;
-    if (inGame().every(p => A.some(a => a.q === qi && a.pid === p.id))) { allIn_t[key] = true; setTimeout(() => closeOne(k), 2000); }
+    if (inGame().every(p => A.some(a => a.q === qi && a.pid === p.id))) { allIn_t[key] = true; const rs = S.rs; setTimeout(() => { if (S.rs === rs) closeOne(k); }, 2000); }
   }
 }, 250);
 
@@ -3995,6 +4036,7 @@ document.addEventListener("click", async e => {
       const k = b.dataset.k, cur = k === "pts" ? qpts() : lpts(), v = Math.max(1, cur + Number(b.dataset.v));
       await setState({[k]: v}); toast(k === "pts" ? `Right answers now worth ${v} points` : `Live challenges now worth ${v} points`);
     } else if (act === "qadd") { busy = false; openAddQ(); return;
+    } else if (act === "rsround") { busy = false; openRestart(); return;
     } else if (act === "secorder") { busy = false; openSecs(); return;
     } else if (act === "qorder") { busy = false; openOrder("t"); return;
     } else if (act === "adj") {
@@ -4075,7 +4117,7 @@ addEventListener("dblclick", () => { if (view !== "tv") return; try { if (docume
   clearTimeout(fail);
   let seenLive = null, seenPing = 0;
   db.doc("game/state").onSnapshot(s => {
-    S = s.exists ? {...DEF, ...s.data()} : {...DEF}; rebuildQ();
+    S = s.exists ? {...DEF, ...s.data()} : {...DEF}; freshRound(); rebuildQ();
     const at = S.live && S.live.at;
     if (loaded.s && at && at !== seenLive && view === "tv") boom(S.live);
     if (loaded.s && S.ping && S.ping !== seenPing) chime();

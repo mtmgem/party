@@ -751,9 +751,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515763</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515764</div>
 <script>
-(function(){const BUILD="121515763";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515764";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1321,7 +1321,7 @@ const listNm = a => a.length < 2 ? (a[0] || "") : a.slice(0, -1).join(", ") + " 
 const qT = q => esc(q).replace(/\bYOUNGER\b/g, "<u>$&</u>"); // underlined (Matt, Dec 16 2026)
 const xLines = x => { const out = []; let cur = ""; for (const p of String(x).trim().replace(/\.$/, "").split(/,\s+(?![^(]*\))/)) { cur += (cur ? ", " : "") + p; if (/\d/.test(p)) { out.push(cur); cur = ""; } }
   return cur || out.length < 3 || out.some(l => l.length > 70) ? esc(x) : `<ul class="qxl">${out.map(l => `<li>${esc(l[0].toUpperCase() + l.slice(1))}</li>`).join("")}</ul>`; };
-const MATCH = {car: "first car", album: "first album"}, pickOne = it => `Pick one person for each ${it.k === "album" ? "album" : "car"}`;
+const MATCH = {car: "first car", album: "first music album"}, pickOne = it => `Pick one person for each ${it.k === "album" ? "album" : "car"}`;
 const AUTO = ["xmovie", "car", "show", "album", "food", "time", "toon", "meal", "power"];
 const aLbl = k => MATCH[k] ? (k === "car" ? "First car" : "First album") : (topic(k) || {}).l;
 /* Every guest in the first 6 "Who at this party?" questions (Matt, Dec 16 2026). Guest questions used to pick their people one at a time, so some guests came up

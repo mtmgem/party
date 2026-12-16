@@ -740,9 +740,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515603</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515604</div>
 <script>
-(function(){const BUILD="121515603";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515604";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1133,6 +1133,7 @@ input,select{font:inherit;font-size:16px;padding:10px;border-radius:10px;border:
 .fl{font-weight:600;margin:22px 0 8px;font-size:20px;line-height:1.3}.fh{font-size:16px;opacity:.85;margin:-2px 0 6px}.fopts{display:grid;gap:8px}.fopt{width:100%;text-align:left;font:inherit;font-size:19px;font-weight:600;padding:13px 16px;min-height:52px;border-radius:14px;border:3px solid rgba(201,164,92,.6);background:#1f3b63;color:#fff;cursor:pointer}.fopt.on{border-color:#4cff6a;background:#2e7d32}.fopt.on::before{content:"✓ "}
 .inote{font-size:15px;opacity:.9}.iq small{font-size:15px;opacity:.85}.iq input{width:100%}.four{display:flex;flex-wrap:wrap;gap:6px}.four span,.four button{font:inherit;font-size:16px;font-weight:600;padding:8px 12px;min-height:44px;border-radius:10px;border:2px solid var(--gold);display:inline-flex;align-items:center}.four span{background:#2e7d32;color:#fff}.four button{background:#1f3b63;color:#fff;cursor:pointer}#optsbox textarea{width:100%;font-size:17px}
 .fq label{display:block;font-weight:600;margin:12px 0 6px;font-size:20px}.fq input{width:100%;font-size:18px}.fq + .confirm{margin-top:18px}.sched label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0}
+.card>h2.fold{cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;margin:0 0 4px;-webkit-user-select:none;user-select:none;touch-action:manipulation}.card>h2.fold::after{content:"";flex:none;width:10px;height:10px;margin:-6px 6px 0 auto;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .15s}.card.shut>h2.fold{margin:0}.card.shut>h2.fold::after{transform:rotate(-45deg);margin-top:0}.card.shut>*:not(h2){display:none!important}.card.shut{padding-top:8px;padding-bottom:8px}#arrn{white-space:nowrap;font:500 15px Fredoka,sans-serif;color:#fff;opacity:.85}
 .mseg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#000;border:2px solid #3a3a3a;border-radius:16px;padding:6px}.mseg button{min-height:54px;border:0;border-radius:11px;background:transparent;color:#bbb;font:600 18px Fredoka,sans-serif;cursor:pointer}.mseg button.on{color:#fff}.mseg button.on.p{background:#2e7d32}.mseg button.on.t{background:#f9a825;color:#000}
 </style>
 
@@ -2360,14 +2361,14 @@ function renderPlay() {
 let playHtml = "", playNode = null;
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 109: Round controls and Questions split</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 110: Tap a title to open or close it</p>
   <div class="host">
     <div class="card" id="modec" style="order:-9"><div class="mseg" role="group" aria-label="Game mode"><button type="button" data-act="mode" data-v="party" id="mdP">🎉 Party Mode</button><button type="button" data-act="mode" data-v="test" id="mdT">🧪 Testing Mode</button></div><p class="info" id="modet" style="margin:10px 0 0"></p></div>
-    <details class="card" id="arrc" open><summary><h2 style="display:inline">🚪 Guest arrivals</h2> <span id="arrn"></span></summary>
+    <div class="card" id="arrc"><h2>🚪 Guest arrivals <span id="arrn"></span></h2>
       <p class="info" style="margin:8px 0 10px">When someone walks in wearing their beads, tap <b>Arrived</b>. It opens a text with their link already written. Hit send, they tap it, and their character transforms. Add their number once (📞) and the text is addressed for you. Numbers are saved only on the device you typed them on.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px"><button class="btn sm ghost" data-act="phcopy">📞 Copy all numbers</button><button class="btn sm ghost" data-act="phpaste">📋 Paste numbers</button></div>
       <div id="arrl"></div>
-      ${partyDay() ? "" : `<div class="testonly"><button class="btn ghost danger" data-act="fresh" style="margin-top:14px">Start everyone fresh</button><p class="info" style="margin:4px 0 0">Clears every guest's name, character, team reveal and question answers, plus the kids' characters. Use it when you're done testing, before you send invites. It only shows in Testing Mode.</p></div>`}</details>
+      ${partyDay() ? "" : `<div class="testonly"><button class="btn ghost danger" data-act="fresh" style="margin-top:14px">Start everyone fresh</button><p class="info" style="margin:4px 0 0">Clears every guest's name, character, team reveal and question answers, plus the kids' characters. Use it when you're done testing, before you send invites. It only shows in Testing Mode.</p></div>`}</div>
     <div class="card"><h2>Round controls</h2><div class="rstat" id="hstat"></div>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next round now</button>
       <button class="btn" data-act="close">Close round and score both now</button>
@@ -2445,6 +2446,18 @@ function buildHost() {
   document.getElementById("autoNext").addEventListener("change", e => setState({autoNext: e.target.checked}));
   document.getElementById("showAns").addEventListener("change", e => { setState({showAns: Number(e.target.value)}); toast(`Answers stay on the TV for ${e.target.value} min`); });
   document.getElementById("gap").addEventListener("change", e => { const g = Number(e.target.value); setState(S.nextAt ? {gap:g, nextAt: Date.now() + g*60000} : {gap:g}); });
+  foldCards();
+}
+
+/* Tap a section's title to open or close it. Each device remembers which ones are closed. */
+const shutGet = () => { try { return JSON.parse(localStorage.getItem("svShut") || "[]") || []; } catch(e) { return []; } };
+function foldCards() {
+  const shut = shutGet();
+  document.querySelectorAll(".host > .card").forEach(c => { const hs = [...c.children].filter(x => x.tagName === "H2"); if (!hs.length) return;
+    const k = c.id || hs[0].textContent.trim(), set = v => { c.classList.toggle("shut", v); hs.forEach(h => h.setAttribute("aria-expanded", !v)); };
+    const flip = () => { const v = !c.classList.contains("shut"), l = shutGet().filter(x => x !== k); if (v) l.push(k); try { localStorage.setItem("svShut", JSON.stringify(l)); } catch(e) {} set(v); };
+    hs.forEach(h => { h.classList.add("fold"); h.tabIndex = 0; h.setAttribute("role", "button"); h.onclick = flip; h.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } }; });
+    set(shut.includes(k)); });
 }
 
 function renderHost() {
@@ -2490,7 +2503,7 @@ function renderHost() {
   { const al = document.getElementById("arrl"), ph = phGet(), st = p => p.left ? `<span style="color:#ffb3b3">👋 Left early. Points still count.</span>` : p.rv ? `<span style="color:#7dff6a">✓ Transformed</span>` : arrd(p) ? `<span style="color:#ffd666">Arrived, hasn't tapped the link yet</span>` : !signedUp(p) ? "Hasn't signed up yet" : formedIn(p) ? "Signed up, questions done" : "Signed up, questions not done";
     if (al) { const h = P.slice().sort((a,b) => a.name.localeCompare(b.name)).map(p => `<div class="arow"><div class="an"><b>${esc(p.name)}</b><small>${st(p)}</small></div>${p.left ? `<button class="btn sm ghost" data-act="left" data-v="0" data-id="${esc(p.id)}">Undo</button>` : p.rv ? `<button class="btn sm ghost" data-act="left" data-v="1" data-id="${esc(p.id)}">Left early</button>` : `<a class="btn sm" data-act="arrive" data-id="${esc(p.id)}" href="${esc(smsFor(p))}">${arrd(p) ? "Text again" : "Arrived"}</a><button class="btn sm ghost" data-act="arrph" data-id="${esc(p.id)}" aria-label="Phone number for ${esc(p.name)}">📞${ph[p.id] ? "✓" : ""}</button><button class="btn sm ghost" data-act="arrcopy" data-id="${esc(p.id)}">Copy</button>${arrd(p) ? `<button class="btn sm ghost" data-act="left" data-v="1" data-id="${esc(p.id)}">Left early</button>` : ""}`}</div>`).join("");
       if (al.dataset.h !== h) { al.innerHTML = h; al.dataset.h = h; }
-      document.getElementById("arrn").textContent = `${P.filter(p => p.rv).length} of ${P.length} transformed`; } }
+      document.getElementById("arrn").textContent = `${P.filter(p => p.rv).length} of ${P.length}`; } }
   document.getElementById("hplist").innerHTML = P.slice().sort((a,b)=>a.team.localeCompare(b.team)||a.name.localeCompare(b.name)).map(p => `<div class="prow">
     <div class="ptop"><span class="dot" style="background:${p.team==="s"?"#378add":"#97c459"}"></span><span class="nm">${esc(p.name)}${p.sn ? ` <small>(${esc(p.sn)})</small>` : ""}</span><span class="pp">${p.pts||0} pts</span></div>
     <div class="pbtns"><button class="btn sm pinv" data-act="copylink" data-id="${esc(p.id)}">Invite</button><button class="btn sm ghost" data-act="copyflink" data-id="${esc(p.id)}">Questionnaire</button></div>

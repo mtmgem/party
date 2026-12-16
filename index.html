@@ -741,9 +741,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515701</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515702</div>
 <script>
-(function(){const BUILD="121515701";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515702";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1253,7 +1253,7 @@ const TOPICS = [
  {k:"show", l:"TV show", top:"One stays, three go. Which show are you keeping?", d:["Friends","Ted Lasso","The Office","Game of Thrones"]},
  {k:"food", l:"One food for life", top:"If you could only eat one food for the rest of your life...", d:["Pizza","Tacos","Steak","Sushi","Pasta"]},
  {k:"time", l:"Time machine", top:"If you had a time machine, where would you go?", d:["Walk into a real saloon in the Wild West, 1880s","Dance at Gatsby's party, the Roaring 20s","Watch Babe Ruth at Yankee Stadium, 1927","See how the pyramids were built in Ancient Egypt, 2500 BC"]},
- {k:"toon", l:"Which character are you?", top:"Which TV or movie character are you most like?", d:["Homer Simpson","Clark Griswold","Monica from Friends","Michael Scott","Elle Woods"]}
+ {k:"toon", l:"Which character are you?", top:"Which TV or movie character are you most like?", d:["Hank Hill","Phoebe from Friends","Batman","The Dude","Marge Simpson"]}
 ];
 /* Matt, Dec 15 2026: the "which character are you most like" question replaced the celebrity lookalikes (men and women). It reuses the old "auto-lookm" record, so it keeps that spot in his saved order. */
 const autoId = k => k === "toon" ? "auto-lookm" : "auto-" + k;
@@ -1266,7 +1266,9 @@ const OLDMOVIE = JSON.stringify(["Christmas Vacation","Elf","It's a Wonderful Li
 const OLDFOOD = JSON.stringify(["Pizza","Tacos","Burgers","Sushi","Pasta"]);
 /* Reworded choices: saved lists and answers already sent in move to the new words */
 const reword = o => o === "Dance at Gatsby's party, 1920s" ? "Dance at Gatsby's party, the Roaring 20s" : o;
-const optsOf = k => { const o = (S.opts || {})[k], j = JSON.stringify(o); return Array.isArray(o) && !(k === "time" && j === OLDTIME) && !(k === "xmovie" && j === OLDMOVIE) && !(k === "food" && j === OLDFOOD) ? o.map(reword) : topic(k).d; };
+/* Same for the first character list */
+const OLDTOON = JSON.stringify(["Homer Simpson","Clark Griswold","Monica from Friends","Michael Scott","Elle Woods"]);
+const optsOf = k => { const o = (S.opts || {})[k], j = JSON.stringify(o); return Array.isArray(o) && !(k === "time" && j === OLDTIME) && !(k === "xmovie" && j === OLDMOVIE) && !(k === "food" && j === OLDFOOD) && !(k === "toon" && j === OLDTOON) ? o.map(reword) : topic(k).d; };
 /* Which choices this guest sees on the form */
 const formOpts = f => optsOf(f.k);
 const formCount = () => formQs().length;
@@ -2626,7 +2628,7 @@ function renderHost() {
 /* Questionnaire, one question per screen like an app. Nothing is sent until the guest taps Send on the last screen,
    but picks are kept on their phone, so closing the page doesn't lose them. #form-try is Matt's preview and never saves. */
 let fdraft = {id:"", a:{}}, fstep = null, fdir = 1, fback = false, fTry = false, fMove = 0;
-const FICON = [[/christmas vacation/i,"🚙"],[/^elf$/i,"🧝"],[/die hard/i,"💥"],[/home alone/i,"🏠"],[/^friends$/i,"🛋️"],[/ted lasso/i,"⚽"],[/the office/i,"📎"],[/game of thrones/i,"🐉"],[/homer/i,"🍩"],[/griswold/i,"🎄"],[/monica/i,"🧹"],[/michael scott/i,"☕"],[/elle woods/i,"💖"],[/pizza/i,"🍕"],[/taco/i,"🌮"],[/burger/i,"🍔"],[/steak/i,"🥩"],[/sushi/i,"🍣"],[/pasta/i,"🍝"],[/wild west/i,"🤠"],[/gatsby/i,"🥂"],[/babe ruth/i,"⚾"],[/pyramid/i,"🐫"]];
+const FICON = [[/christmas vacation/i,"🚙"],[/^elf$/i,"🧝"],[/die hard/i,"💥"],[/home alone/i,"🏠"],[/^friends$/i,"🛋️"],[/ted lasso/i,"⚽"],[/the office/i,"📎"],[/game of thrones/i,"🐉"],[/hank hill/i,"🔥"],[/phoebe/i,"🎸"],[/batman/i,"🦇"],[/^the dude$/i,"🎳"],[/marge/i,"💙"],[/homer/i,"🍩"],[/griswold/i,"🎄"],[/monica/i,"🧹"],[/michael scott/i,"☕"],[/elle woods/i,"💖"],[/pizza/i,"🍕"],[/taco/i,"🌮"],[/burger/i,"🍔"],[/steak/i,"🥩"],[/sushi/i,"🍣"],[/pasta/i,"🍝"],[/wild west/i,"🤠"],[/gatsby/i,"🥂"],[/babe ruth/i,"⚾"],[/pyramid/i,"🐫"]];
 const FQI = {xmovie:"🎬", toon:"🎭", car:"🚗", show:"📺", album:"💿", time:"⏰", food:"🍽️"};
 const ficon = o => (FICON.find(x => x[0].test(o)) || [0, ""])[1];
 const fKey = id => "svForm-" + id;

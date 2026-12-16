@@ -751,9 +751,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515767</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515768</div>
 <script>
-(function(){const BUILD="121515767";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515768";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1395,13 +1395,21 @@ function matchQ(c, i) {
 /* The best answer to ask about: about 3 people picked it, from both teams */
 const autoOpt = k => (GP[k] || {}).opt || (autoOpts(k)[0] || {}).o || "";
 function autoOpts(k) {
-  if (topic(k).fixed) { const g = groupsOf(k), all = optsOf(k).flatMap(o => g[o]).length; // yes or no. Waits for 6 answers with at least one of each
-    return all < 6 || !optsOf(k).every(o => g[o].length) ? [] : optsOf(k).slice().sort((a,b) => g[a].length - g[b].length).slice(0, 1).map(o => ({o, sc: 0, l: g[o]})); } // always the answer the fewest guests gave (Matt, Dec 16 2026)
+  if (topic(k).fixed) { const g = groupsOf(k), all = optsOf(k).flatMap(o => g[o]).length; // yes or no. If everyone gave the same answer, howQ() asks it another way
+    return !optsOf(k).every(o => g[o].length) ? [] : optsOf(k).slice().sort((a,b) => g[a].length - g[b].length).slice(0, 1).map(o => ({o, sc: 0, l: g[o]})); } // always the answer the fewest guests gave (Matt, Dec 16 2026)
   const g = groupsOf(k), sc = o => { const l = g[o], n = l.length, tm = new Set(l.map(id => (P.find(p => p.id === id) || {}).team).filter(Boolean)).size; return (n < 2 ? 50 : 0) + (n > 5 ? 20 : 0) + Math.abs(n - 3) * 2 + (tm < 2 ? 5 : 0); };
   return optsOf(k).filter(o => g[o].length > 1 && g[o].length < 7).sort((a,b) => sc(a) - sc(b)).map(o => ({o, sc: sc(o), l: g[o]}));
 }
+/* Never skip Bad Santa (Matt, Dec 16 2026). When every answer is the same there are no names to pick, so it becomes "How many guests have NEVER seen it?" with
+   four choices, worth a normal answer. Frozen (snap.how) when it's asked, like the others */
+function howQ(c, i) {
+  if (!c.auto || !(topic(c.k) || {}).fixed) return null; if ((S.used || []).includes(i) && c.snap) return c.snap.how ? {...c.snap.how, how: true} : null;
+  const g = groupsOf(c.k), [yes, no] = optsOf(c.k).map(o => g[o].length); if (!yes === !no) return null;
+  return {q: `How many guests have ${yes ? "NEVER seen" : "seen"} the movie Bad Santa?`, c: ["Nobody", "2 guests", "4 guests", "7 guests"], a: 0, x: `Everyone who answered ${yes ? "has seen it!" : "has never seen it!"}`, how: true};
+}
 function multiQ(c, i) {
   if (c.match) return matchQ(c, i);
+  const how = howQ(c, i); if (how) return how;
   if (c.auto) { const asked = (S.used || []).includes(i) && c.snap, opt = asked ? c.snap.opt : CQ.some(x => x.multi && x.k === c.k && !x.auto && !x.sample) ? "" : autoOpt(c.k);
     if (!opt) return {q: `${aLbl(c.k)}: waiting for guest answers`, multi: true, k: c.k, opt: "", top: "", opts: [], g: {}, pids: [], need: 0, ids: [], c: [], a: -1};
     c = {...c, opt}; }
@@ -1430,7 +1438,7 @@ function reOpt(it, key) {
    Kept in the game state, so sending the questions from the CC again doesn't undo it. q0/c0/x0 hold the originals, which the pictures go by.
    Guest questions keep [number] and [answer] in their text, filled in from the questionnaires. */
 function applyEd(it, key) {
-  const e = (S.qEd || {})[key]; if (!it || !e || (it.multi && !it.need)) return it; const n = {...it};
+  const e = (S.qEd || {})[key]; if (!it || !e || it.how || (it.multi && !it.need)) return it; const n = {...it};
   if (e.q) { const f = it.fill; n.q0 = it.q; n.q = f ? e.q.replace(/(w)hich \[number\] guests/gi, (_, w) => f.n === 1 ? `${w}hich guest` : `${w}hich ${f.n} guests`).replace(/\[number\]/gi, f.n).replace(/\[answer\]/gi, () => f.o) : e.q; }
   if (e.c && !it.multi && !it.ids && Array.isArray(it.c)) { const c = it.c.map(x => typeof e.c[x] === "string" && e.c[x] ? e.c[x] : x); if (new Set(c).size === c.length) { n.c0 = Object.fromEntries(c.map((y, k) => [y, it.c[k]])); n.c = c; } }
   if (typeof e.x === "string") { n.x0 = it.x; n.x = e.x; }
@@ -2330,7 +2338,7 @@ function watchKey(id, path) { if (!db) return null; if (pics[id]) return pics[id
 const picTag = (p, cls, alt) => p && p.url ? `<img class="apic${cls}" src="${p.url}" width="${p.w}" height="${p.h}" alt="${alt}">` : "";
 const qPic = i => picTag(watchPic(i, "q_"), " qp", "Question photo");
 /* Questions about guests: the answer photo is the guests who are the answer, so the question's own photo isn't repeated (Matt, Dec 16 2026) */
-const guestAns = i => { const c = CQ[i - BASEQ.length]; return !!c && (isAbout(c) || !!(Q[i] && aGuests(Q[i]).length)); };
+const guestAns = i => { const c = CQ[i - BASEQ.length]; return !!c && (isAbout(c) && !(Q[i] && Q[i].how) || !!(Q[i] && aGuests(Q[i]).length)); };
 const picHtml = i => picTag(watchPic(i), "", "Answer photo") || (guestAns(i) ? "" : qPic(i)); // with the answer: the answer photo, or the question's own photo if there isn't one
 /* ---- Guest photos (Matt, Dec 16 2026): one headshot per guest, saved as backup/_face_<guest id>, so resets keep them.
    Every guest who is a choice in a question shows with their headshot, and the right guests' headshots show with the answer. ---- */
@@ -2935,7 +2943,7 @@ function renderHost() {
   { const t = testing(), rl = CQ.filter((c, j) => c.src === "real" && !qGone(BL() + j)), rw = rl.filter(c => c.who).length, a = document.getElementById("mdP"), b = document.getElementById("mdT");
     a.className = t ? "" : "on p"; b.className = t ? "on t" : ""; a.setAttribute("aria-pressed", !t); b.setAttribute("aria-pressed", t);
     if (Date.now() > modeSure.t) { a.textContent = "🎉 Party Mode"; b.textContent = "🧪 Testing Mode"; }
-    document.getElementById("modet").innerHTML = t ? `Practice questions. <b>Arrived</b> and <b>Left early</b> work now, and texts to everyone are off.` : rl.length ? `Real questions: <b>${rl.length - rw} trivia</b> and <b>${rw} guest</b> loaded. <br>Who at this party: <b>${CQ.filter((c, j) => c.auto && !fOff(c.k) && !qGone(BL() + j) && Q[BL() + j] && Q[BL() + j].need).length} of ${AUTO.filter(k => !fOff(k) && !(S.qOff || []).includes(autoId(k))).length}</b> ready. They fill in by themselves as guests answer the form (${P.filter(formedIn).length} of ${P.length} so far).` : `<b style="color:#ffd666">Your real questions aren't loaded yet.</b> In your CC, open Christmas Party and tap <b>Send questions to the game</b>.`;
+    document.getElementById("modet").innerHTML = t ? `Practice questions. <b>Arrived</b> and <b>Left early</b> work now, and texts to everyone are off.` : rl.length ? `Real questions: <b>${rl.length - rw} trivia</b> and <b>${rw} guest</b> loaded. <br>Who at this party: <b>${CQ.filter((c, j) => c.auto && !fOff(c.k) && !qGone(BL() + j) && Q[BL() + j] && (Q[BL() + j].need || Q[BL() + j].how)).length} of ${AUTO.filter(k => !fOff(k) && !(S.qOff || []).includes(autoId(k))).length}</b> ready. They fill in by themselves as guests answer the form (${P.filter(formedIn).length} of ${P.length} so far).` : `<b style="color:#ffd666">Your real questions aren't loaded yet.</b> In your CC, open Christmas Party and tap <b>Send questions to the game</b>.`;
     document.body.classList.toggle("mtest", !!t); document.body.classList.toggle("mparty", !t);
     document.querySelectorAll(".testonly").forEach(e => e.style.display = t ? "" : "none"); document.querySelectorAll(".partyonly").forEach(e => e.style.display = t ? "none" : ""); }
   renderInv();
@@ -3294,7 +3302,7 @@ function openPreview(i, r, back) {
     return `<div class="qc ${!did || h ? "rok" : "rno"}">${verd ? `<div style="margin:0 0 8px;font-weight:600;font-size:24px;color:${h ? "#2e7d32" : "#a32d2d"}">${verd}</div>` : ""}${it.match ? matchRows(it, sel) : `<div style="margin-top:6px">${mine}${it.opt ? esc(it.opt) : `Correct answer${it.multi && it.need > 1 ? "s" : ""}`}: ${right}</div>${faceAns(it)}`}${picHtml(i)}${it.x ? `<div class="qx">${xLines(it.x)}</div>` : ""}${it.multi && !it.match ? pickedList(it, i) : ""}</div>`; };
   const lockN = (S.used || []).includes(i), cqD = CQ[i - BL()] || {};
   const m = modal(`<div class="qmh"><b>Preview</b><button class="btn sm" data-x style="background:#2e7d32;color:#fff;border-color:#2e7d32">Done</button></div><p class="info" style="margin:0">Try it like a guest. Nothing here counts or gets sent.</p><div class="pvtop pvb"></div>${cqD.auto && cqD.match && !(S.used || []).includes(i) ? `<div class="pvcg" style="margin:10px 0"></div>` : ""}${sim ? `<div class="pvsim">🧪 ${it.num ? "Pretending the count is 500 until you add the real one below." : "Made-up answers, so you can see how it looks. The real ones fill in as guests answer their questions."}</div>` : ""}${big("📱 On guests' phones")}<div class="pvp"></div><div class="pvf"></div>${it.num ? `${big("🔢 The real count")}<p class="info" style="margin:0 0 8px">${lockN ? "This question was already asked, so the count can't change." : Q[i].n ? "Saved. Change it here if you recount." : "Add this once the jar is filled. The question is skipped until then."} Guests don't see it until the answer.</p>${lockN ? "" : `<div class="pvnr"><input id="pvcount" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="How many?" aria-label="The real count" value="${Q[i].n || ""}"><button type="button" class="btn" data-pvcount>Save</button></div>`}` : ""}<div class="pvc"></div>`);
-  const lock = (S.used || []).includes(i), ordOk = !sim && ready && !lock && canOrd(it), edOk = ready, many = it.c.length > 4;
+  const lock = (S.used || []).includes(i), ordOk = !sim && ready && !lock && canOrd(it), edOk = ready && !it.how, many = it.c.length > 4;
   const ordView = () => `<div class="qc">${tag}<div class="q">${qT(it.q)}</div></div><div class="st pvs">Drag ☰ to change the order.</div><div class="qol pvo">${it.c.map(x => `<div class="qoi" data-c="${esc(x)}"><span class="qoh" aria-label="Drag">☰</span><span class="qot">${esc(x)}</span></div>`).join("")}</div>`;
   const saveOrd = async () => { if ((S.used || []).includes(i)) { toast("This question was already asked, so its order can't change"); step = "pick"; draw(); return; }
     const ok = await setState({optOrd: {...(S.optOrd || {}), [qKey(i)]: [...m.querySelectorAll(".pvo .qoi")].map(e => (it.c0 || {})[e.dataset.c] || e.dataset.c)}}); it = Q[i]; sel = []; toast(ok === false ? "Order didn't save. Try again." : "Order saved"); };
@@ -3651,6 +3659,7 @@ async function sendNext() {
   const untilNext = true;
   const sql = S.sq || [], k = S.asked || 0, nextSlot = sql[k + 1] && sql[k + 1] > Date.now() + 60000 ? sql[k + 1] : 0;
   const due = S.nextAt && Math.abs(Date.now() - S.nextAt) < 60000 ? S.nextAt : Date.now(), slot = nextSlot || due + gapMin() * 60000, ends = Math.max(Date.now() + 60000, slot - showMs());
+  if (g >= 0 && Q[g].how) { const {q, c, a, x} = Q[g], sn = {how: {q, c, a, x}}; CQ[g - BL()].snap = sn; await write("cq/" + CQ[g - BL()].id, {snap: sn}, "upd"); }
   if (g >= 0 && Q[g].multi && (Q[g].match || !Q[g].see) && !CQ[g - BL()].sample) { const sn = Q[g].match ? {m: Q[g].m} : {g: Q[g].g, opts: Q[g].opts, opt: Q[g].opt}; CQ[g - BL()].snap = sn; await write("cq/" + CQ[g - BL()].id, {snap: sn}, "upd"); }
   await setState({paused:null, phase:"question", q:n, q2:g, res:[], res2:[], c1:false, c2:false, used: used.concat(g >= 0 ? [n, g] : [n]), endsAt: ends, nextAt: 0, nextQ: nn, asked: (S.asked || 0) + 1, wasFirst: first, slotEnd: slot, buildStart: S.buildStart || Date.now()});
 }

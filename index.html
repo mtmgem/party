@@ -741,9 +741,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515675</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515676</div>
 <script>
-(function(){const BUILD="121515675";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515676";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1349,8 +1349,8 @@ function botAns(it, h, p) {
 }
 const optRow = (it, cls) => !it.opts.length ? "" : `<div class="optr ${cls || ""}">${it.opts.map(o => `<span class="${o === it.opt ? "on" : ""}">${esc(o)}</span>`).join("")}</div>`;
 const pickedList = (it, qi) => it.opts.length && fullList(qi) ? `<div class="pwho">${it.opts.map(o => { const l = (it.g[o] || []).map(nmOf); return `<div class="${o === it.opt ? "on" : ""}"><b>${esc(o)}</b>${l.length ? esc(l.join(", ")) : "nobody"}</div>`; }).join("")}</div>` : "";
-/* Same four colors on every question; longer lists repeat them (black, gold, red, cream, black...) */
-const cs = i => `background:${COL[i % 4]};color:${TXT[i % 4]}`;
+/* Same four colors on every question. Longer lists sit in two columns, and the colors run DOWN each column (black, gold, red, cream, black...), so csG goes by row */
+const csN = i => `background:${COL[i % 4]};color:${TXT[i % 4]}`, csG = i => csN(i >> 1), cs = (i, item) => item.c.length > 4 ? csG(i) : csN(i);
 const MAIN = 99, GOAL = 550;
 const qpts = () => Number(S.pts) || 3, /* guests marked "Left early" keep their points but stop counting as players */ inGame = () => P.filter(p => !p.left), tsize = t => inGame().filter(p => p.team === t).length, tpts = t => { const a = tsize("s"), b = tsize("e"); return a && b ? (t === "s" ? b : a) : qpts(); }, ptsTag = () => `⛄ ${tpts("s")} · 🧝 ${tpts("e")} points each`, lpts = () => Number(S.livePts) || 15;
 const COL = ["#111111","#C9A45C","#5c0b16","#f5efe2"];
@@ -2382,7 +2382,7 @@ function renderPlay() {
       if (it.multi) { const sel = pick.q === cur ? pick.cs : [], left = it.need - sel.length;
         body = `${two ? `<div class="st" style="margin:-4px 0 8px">✓ Trivia locked in. One more!</div>` : ""}<div class="qc"><div class="tag">★ ${label}</div>${topLn(it)}${optRow(it, "ph")}<div class="q">${esc(it.q)}</div></div><div class="tmr ph"></div>
         <div class="st" style="margin:0 0 8px">${tup ? "⏰ Time's up! Watch the TV for the answer." : `${it.match ? "Pick the right guest for each one" : "Tap " + tapWhat(it, it.need)}. +${v} for each one you get right.`}</div>
-        ${it.match ? it.things.map(t => `<div class="mt"><b>${esc(t)}</b><div class="mtg">${it.gs.map(g => { const id = g + ">" + t, on = sel.includes(id), gone = !on && sel.some(x => x.split(">")[0] === g || x.slice(x.indexOf(">") + 1) === t); return `<button class="${on ? "on" : gone ? "dim" : ""}" data-act="ans" data-id="${esc(id)}" aria-pressed="${on}" ${tup ? "disabled" : ""}>${on ? "✓ " : ""}${esc(nmOf(g))}</button>`; }).join("")}</div></div>`).join("") : `<div class="ngrid">${it.ids.map((id, k) => `<button class="ans ${sel.includes(id) ? "sel" : left ? "" : "dim"}" style="${cs(k)}" data-act="ans" data-id="${esc(id)}" aria-pressed="${sel.includes(id)}" ${tup ? "disabled" : ""}>${sel.includes(id) ? "✓ " : ""}${esc(nmOf(id))}</button>`).join("")}</div>`}
+        ${it.match ? it.things.map(t => `<div class="mt"><b>${esc(t)}</b><div class="mtg">${it.gs.map(g => { const id = g + ">" + t, on = sel.includes(id), gone = !on && sel.some(x => x.split(">")[0] === g || x.slice(x.indexOf(">") + 1) === t); return `<button class="${on ? "on" : gone ? "dim" : ""}" data-act="ans" data-id="${esc(id)}" aria-pressed="${on}" ${tup ? "disabled" : ""}>${on ? "✓ " : ""}${esc(nmOf(g))}</button>`; }).join("")}</div></div>`).join("") : `<div class="ngrid">${it.ids.map((id, k) => `<button class="ans ${sel.includes(id) ? "sel" : left ? "" : "dim"}" style="${csG(k)}" data-act="ans" data-id="${esc(id)}" aria-pressed="${sel.includes(id)}" ${tup ? "disabled" : ""}>${sel.includes(id) ? "✓ " : ""}${esc(nmOf(id))}</button>`).join("")}</div>`}
         ${tup ? "" : left ? `<div class="st mleft">${sel.length ? `${left} more to pick` : "&nbsp;"}</div>` : `<button class="confirm lockin mlock" data-act="confirm">${it.match ? "Lock in my matches" : `Lock in: ${esc(sel.map(nmOf).join(", "))}`}</button><div class="st" style="font-size:14px">${it.match ? "Tap a different name to change one" : "Tap one again to take it off"}</div>`}`;
       } else body = `${two ? `<div class="st" style="margin:-4px 0 8px">✓ Trivia locked in. One more!</div>` : ""}<div class="qc"><div class="tag">★ ${label}</div><div class="q">${esc(it.q)}</div></div><div class="tmr ph"></div>
         <div class="${it.c.length > 4 ? "ngrid" : ""}">${it.c.map((x,i) => `<button class="ans ${chosen < 0 ? "" : (chosen===i?"sel":"dim")}" style="${cs(i,it)}" data-act="ans" data-i="${i}" ${tup ? "disabled" : ""}>${esc(x)}</button>`).join("")}</div>
@@ -2861,7 +2861,7 @@ function openPreview(i) {
   const btn = (x, st) => `<div class="ans" style="${st}">${esc(x)}</div>`;
   const ask = `<div class="qc"><div class="tag">★ ${who ? wLabel(i) : `Question ${(S.asked || 0) + 1}`}</div>${it.multi ? topLn(it) + optRow(it, "ph") : ""}<div class="q">${esc(it.q)}</div></div>`
     + (!ready ? "" : it.match ? `<div class="st pvs">Pick the right guest for each one. ${pt} for each one right.</div>` + it.things.map(t => `<div class="mt"><b>${esc(t)}</b><div class="mtg">${it.gs.map(g => `<button type="button" tabindex="-1">${esc(nmOf(g))}</button>`).join("")}</div></div>`).join("")
-      : it.multi ? `<div class="st pvs">Tap ${tapWhat(it, it.need)}. ${pt} for each one right.</div><div class="ngrid">${it.ids.map((id, k) => btn(nmOf(id), cs(k))).join("")}</div>`
+      : it.multi ? `<div class="st pvs">Tap ${tapWhat(it, it.need)}. ${pt} for each one right.</div><div class="ngrid">${it.ids.map((id, k) => btn(nmOf(id), csG(k))).join("")}</div>`
       : `<div class="${it.c.length > 4 ? "ngrid" : ""}">${it.c.map((x, k) => btn(x, cs(k, it))).join("")}</div>`);
   const ans = it.match ? it.pids.map(x => `<b>${esc(nmOf(x))}</b>`).join("<br>") : it.multi ? `<b>${esc(listNm(it.pids.map(nmOf)))}</b>` : `<b>${esc(it.c[it.a])}</b>`;
   const m = modal(`<div class="qmh"><b>Preview</b><button class="btn sm" data-x style="background:#2e7d32;color:#fff;border-color:#2e7d32">Done</button></div>

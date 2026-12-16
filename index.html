@@ -741,9 +741,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515693</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515694</div>
 <script>
-(function(){const BUILD="121515693";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515694";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -2326,6 +2326,7 @@ function sgReveal(ob, onDone) {
     setTimeout(() => { if (!stage || !st || !globe) return; st.textContent = "MUTATING...";
       const g = globe.getBoundingClientRect(), b = st.getBoundingClientRect();
       st.style.setProperty("--gy", (g.top + g.height * 0.4 - b.top - b.height / 2).toFixed(0) + "px"); stage.classList.add("m-word");
+      globe.style.setProperty("--shake", "7deg"); globe.classList.add("sg-shake"); // the globe shakes behind the word, then harder once it slides up
       try { navigator.vibrate && navigator.vibrate(80); } catch(e) {} }, TW);
     setTimeout(() => { if (!stage) return; stage.classList.remove("m-word"); stage.classList.add("m-shake"); if (st) st.textContent = "MUTATING..."; if (globe) { globe.classList.add("sg-shake"); globe.style.setProperty("--shake", "10deg"); }
       const sm = document.createElement("div"); sm.className = "smoke"; let sh = ""; for (let i = 0; i < 16; i++) { const x = 22 + (i * 41) % 56, sz = 90 + (i * 29) % 90; sh += `<span style="left:${x}%;width:${sz}px;height:${sz}px;--dx:${((i % 5) - 2) * 18}px;animation-delay:${((i * 17) % 22) / 10}s"></span>`; } sm.innerHTML = sh; stage.appendChild(sm); setTimeout(() => sm.classList.add("out"), 2700); setTimeout(() => sm.remove(), 4200); }, T1);

@@ -751,9 +751,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515771</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515772</div>
 <script>
-(function(){const BUILD="121515771";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515772";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -810,7 +810,8 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 .stage .tag{color:var(--r);font-weight:600}
 .ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:12px}
 .ch div{padding:12px 14px;border-radius:12px;color:#fff;font-weight:600;font-size:20px}
-.ch div.no{opacity:.35}.holdb{position:relative;overflow:hidden;background:#8a1c1c!important;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;min-height:72px;margin:14px 0 10px}.holdb i{position:absolute;left:0;top:0;bottom:0;width:0;background:#ff5252}.holdb.on i{width:100%;transition:width 3s linear}.holdb span{position:relative}
+.ch div.no{opacity:.35}.answ{margin:18px 0 22px;padding-top:4px}.answr{display:flex;gap:10px;margin:8px 0 10px}.answr select{flex:1;min-width:0;min-height:52px;font-size:20px;font-weight:600;text-align:center;text-align-last:center}#sanow{width:100%}
+.holdb{position:relative;overflow:hidden;background:#8a1c1c!important;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;min-height:72px;margin:14px 0 10px}.holdb i{position:absolute;left:0;top:0;bottom:0;width:0;background:#ff5252}.holdb.on i{width:100%;transition:width 3s linear}.holdb span{position:relative}
 .ch div.yes{outline:0}
 /* Right answers on the TV get a green outline that glows (Matt, Dec 16 2026). Guests pick with a blue glow, so green only ever means correct */
 .stage .ch div.yes,.stage .mtv.a>div,.stage .facs.an .fc{border:max(5px,.6vh) solid #4cff6a;box-shadow:0 0 0 2px #4cff6a,0 0 22px rgba(76,255,106,.85);animation:okglow 1.8s ease-in-out infinite}
@@ -2802,7 +2803,10 @@ function buildHost() {
       <a class="btn" id="tvopen" href="#tv" target="_blank" rel="noopener" style="border-radius:14px;display:block;text-align:center;text-decoration:none;background:#1565c0;margin:10px 0 14px">📺 Open the TV scoreboard</a>
       <div class="cdbox"><h3 class="hsub" style="margin-top:0">Countdown</h3><div class="hclock"></div><p class="info" id="adjl" style="margin-top:8px"></p>
       <div class="adj">${[-300,-60,-30,30,60,300].map(v=>`<button class="btn sm ${v<0?"minus":"plus"}" data-act="adj" data-v="${v}">${v<0?"−":"+"}${Math.abs(v)>=60?Math.abs(v)/60+" min":Math.abs(v)+" sec"}</button>`).join("")}</div>
-      <div class="row2" style="margin-top:10px"><button class="btn ghost" data-act="cdstart" id="cdstart">Start countdown</button><button class="btn" data-act="cdpause" id="cdpause" style="background:#f9a825;color:#000">⏸ Pause</button></div></div>
+      <div class="row2" style="margin-top:10px"><button class="btn ghost" data-act="cdstart" id="cdstart">Start countdown</button><button class="btn" data-act="cdpause" id="cdpause" style="background:#f9a825;color:#000">⏸ Pause</button></div>
+      <div class="answ"><h3 class="hsub">Time between the answers and the next round</h3>
+        <div class="answr"><select id="saM" aria-label="Minutes">${Array.from({length:16}, (_, v) => `<option value="${v}">${v} min</option>`).join("")}</select><select id="saS" aria-label="Seconds">${[0,15,30,45].map(v => `<option value="${v}">${v} sec</option>`).join("")}</select></div>
+        <button class="btn sm ghost" data-act="sanow" id="sanow"></button><p class="info" id="sanote" style="margin:6px 0 0"></p></div></div>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next round now</button>
       <button class="btn" data-act="close">Close round and score both now</button>
       <button class="btn sm ghost" data-act="rsround" id="rsround" style="display:block;margin:0 auto 14px">↺ Restart round</button>
@@ -2858,8 +2862,7 @@ function buildHost() {
       <label class="info" style="display:none">Time to answer
         <select id="dur" aria-label="Time to answer"><option value="0">Until the next question</option><option value="20">20 seconds</option><option value="30">30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option><option value="90">90 seconds</option></select></label>
       <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><input type="checkbox" id="auto" style="min-height:0;width:22px;height:22px"> Score automatically when time runs out or everyone has answered</label>
-      <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px">Show the answer on the TV for
-        <select id="showAns" aria-label="How long the answer stays on the TV">${[1,2,3,4,5].map(v=>`<option value="${v}">${v} minute${v>1?"s":""}</option>`).join("")}</select></label>
+      
       <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px">Time to answer
         <select id="gap" aria-label="Minutes between questions">${[5,10,15,20,25,30].map(v=>`<option value="${v}">${v} minutes</option>`).join("")}</select></label>
       <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><input type="checkbox" id="autoNext" style="min-height:0;width:22px;height:22px"> Send the next question automatically when the countdown ends</label>
@@ -2879,7 +2882,10 @@ function buildHost() {
   document.getElementById("lp").addEventListener("change", e => { const v = Math.max(1, Math.min(200, Math.round(Number(e.target.value)) || 1)); setState({livePts: v}); toast(`Live challenges now worth ${v} points`); });
   document.getElementById("auto").addEventListener("change", e => setState({auto: e.target.checked}));
   document.getElementById("autoNext").addEventListener("change", e => setState({autoNext: e.target.checked}));
-  document.getElementById("showAns").addEventListener("change", e => { setState({showAns: Number(e.target.value)}); toast(`Answers stay on the TV for ${e.target.value} min`); });
+  for (const id of ["saM", "saS"]) document.getElementById(id).addEventListener("change", async () => {
+    let t = Number(document.getElementById("saM").value) * 60 + Number(document.getElementById("saS").value); const top = gapMin() * 60 - 60, msg = t > top ? `That's the longest that fits in a ${gapMin()}-minute round` : ""; t = Math.max(15, Math.min(top, t));
+    const ms = t * 1000, o = {showAns: t / 60}; if (S.phase === "question" && !S.paused && !S.lr && S.endsAt && S.slotEnd) o.endsAt = Math.max(Date.now() + 5000, S.slotEnd - ms); // a round that's open now uses it too
+    document.activeElement && document.activeElement.blur(); const ok = await setState(o); render(); toast(ok === false ? "That didn't save. Try again." : msg || `Set to ${mmss(ms)}`); });
   document.getElementById("gap").addEventListener("change", e => { const g = Number(e.target.value); setState(S.nextAt ? {gap:g, nextAt: Date.now() + g*60000} : {gap:g}); });
   foldCards(); placeSecs();
   if (!secSub && db) { secSub = true; db.doc("backup/_secs").onSnapshot(d => { const o = d.exists && d.data().o; if (Array.isArray(o)) { secOrd = o; placeSecs(); } }, () => { secSub = false; }); }
@@ -2942,7 +2948,10 @@ function renderHost() {
   document.getElementById("autoNext").checked = S.autoNext !== false;
   { const rb = document.getElementById("rsround"); rb.style.display = canRestart() ? "block" : "none"; if (!rb.classList.contains("fbok")) rb.textContent = `↺ Restart round ${S.asked || ""}`; }
   const gs = document.getElementById("gap"); if (document.activeElement !== gs) gs.value = String(gapMin());
-  const sa = document.getElementById("showAns"); if (document.activeElement !== sa) sa.value = String(Number(S.showAns) || 2);
+  { const t = Math.round(showMs() / 1000), m = document.getElementById("saM"), c = document.getElementById("saS"), nb = document.getElementById("sanow"), rv = S.phase === "reveal" && !S.lr && Q[upNext()];
+    if (document.activeElement !== m) m.value = String(Math.floor(t / 60)); if (document.activeElement !== c) c.value = String(Math.round(t % 60 / 15) * 15 % 60);
+    nb.style.display = rv ? "" : "none"; nb.textContent = `▶ Start ${mmss(showMs())} now`;
+    document.getElementById("sanote").textContent = rv ? "Tap to count down to the next round from this time right now." : `Guests get ${mmss(Math.max(0, gapMin() * 60000 - showMs()))} to answer, then the answers show for ${mmss(showMs())}. If everyone answers early, the answers stay up longer so rounds still start every ${gapMin()} minutes.`; }
   document.getElementById("cdstart").textContent = `Start ${gapMin()}-minute countdown`;
   const cp = document.getElementById("cdpause"); if (cp && !cp.classList.contains("fbwork") && !cp.classList.contains("fbok") && !cp.classList.contains("fbno")) { cp.textContent = S.paused ? "▶ Resume" : "⏸ Pause"; cp.style.background = S.paused ? "#2e7d32" : "#f9a825"; cp.style.color = S.paused ? "#fff" : "#000"; }
   for (const [id,v] of [["qp",qpts()],["lp",lpts()]]) { const el = document.getElementById(id); if (document.activeElement !== el) el.value = String(v); }
@@ -4036,6 +4045,8 @@ document.addEventListener("click", async e => {
       const k = b.dataset.k, cur = k === "pts" ? qpts() : lpts(), v = Math.max(1, cur + Number(b.dataset.v));
       await setState({[k]: v}); toast(k === "pts" ? `Right answers now worth ${v} points` : `Live challenges now worth ${v} points`);
     } else if (act === "qadd") { busy = false; openAddQ(); return;
+    } else if (act === "sanow") {
+      if (S.phase !== "reveal" || S.lr) toast("This works while the answers are showing"); else { await setState({paused: null, nextAt: Date.now() + showMs()}); toast(`Next round in ${mmss(showMs())}`); }
     } else if (act === "rsround") { busy = false; openRestart(); return;
     } else if (act === "secorder") { busy = false; openSecs(); return;
     } else if (act === "qorder") { busy = false; openOrder("t"); return;

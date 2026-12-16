@@ -745,9 +745,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515727</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515728</div>
 <script>
-(function(){const BUILD="121515727";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515728";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1561,7 +1561,7 @@ function renderInv() {
   if (!invDirty && document.activeElement !== ta && ta.value !== invMsg()) ta.value = invMsg();
   const ph = phGet(), inv = S.inv || {}, l = P.slice().sort((a,b) => a.name.localeCompare(b.name));
   const st = p => formedIn(p) ? `<span style="color:#7dff6a">✓ Signed up, questions done</span>` : signedUp(p) ? `<span style="color:#ffd666">Signed up, questions not done</span>` : inv[p.id] ? `Texted ${new Date(inv[p.id]).toLocaleDateString([], {month: "short", day: "numeric"})}, hasn't signed up yet` : "Not texted yet";
-  const h = l.map(p => `<div class="arow"><div class="an"><b>${esc(p.name)}</b><small>${st(p)}</small></div><a class="btn sm${inv[p.id] ? " ghost" : ""}" data-act="invsend" data-id="${esc(p.id)}" href="${esc(smsTo(p, invText(p)))}">${inv[p.id] ? "Text again" : "💬 Text"}</a><button class="btn sm ghost" data-act="arrph" data-id="${esc(p.id)}" aria-label="Phone number for ${esc(p.name)}">📞${ph[p.id] ? "✓" : ""}</button><button class="btn sm ghost" data-act="invcopy" data-id="${esc(p.id)}">Copy</button>${inv[p.id] ? `<button class="btn sm ghost" data-act="invundo" data-id="${esc(p.id)}">Not sent</button>` : ""}</div>`).join("") || `<p class="info">No guests yet.</p>`;
+  const h = l.map(p => `<div class="arow"><div class="an"><b>${esc(p.name)}</b><small>${st(p)}</small></div><a class="btn sm${inv[p.id] ? " ghost" : ""}" data-act="invsend" data-id="${esc(p.id)}" href="${esc(smsTo(p, invText(p)))}">${inv[p.id] ? "Text again" : "💬 Text"}</a><button class="btn sm ghost" data-act="arrph" data-id="${esc(p.id)}" aria-label="Phone number for ${esc(p.name)}">📞${ph[p.id] ? "✓" : ""}</button><button class="btn sm ghost" data-act="invcopy" data-id="${esc(p.id)}">🔗 Copy link</button>${inv[p.id] ? `<button class="btn sm ghost" data-act="invundo" data-id="${esc(p.id)}">Not sent</button>` : ""}</div>`).join("") || `<p class="info">No guests yet.</p>`;
   if (box.dataset.h !== h) { box.innerHTML = h; box.dataset.h = h; }
   document.getElementById("invn").textContent = `${l.filter(p => inv[p.id]).length} of ${l.length}`;
   const x = l.find(p => !inv[p.id]) || l[0]; document.getElementById("invp").innerHTML = x ? `<b>${esc(x.name)} gets:</b><br>${esc(invText(x)).replace(/\n/g, "<br>")}` : "";
@@ -2526,7 +2526,7 @@ function buildHost() {
   <div class="host">
     <div class="card" id="modec" style="order:-9"><div class="mseg" role="group" aria-label="Game mode"><button type="button" data-act="mode" data-v="party" id="mdP">🎉 Party Mode</button><button type="button" data-act="mode" data-v="test" id="mdT">🧪 Testing Mode</button></div><p class="info" id="modet" style="margin:10px 0 0"></p></div>
     <div class="card" id="invc"><h2>💌 Invite texts <span id="invn"></span></h2>
-      <p class="info" style="margin:8px 0 10px">Send these before the party. Tap <b>Text</b> and the message opens with that guest's name and own link filled in, then you hit send. Never send one guest's link to someone else.</p>
+      <p class="info" style="margin:8px 0 10px">Send these before the party. Tap <b>Text</b> and the message opens with that guest's name and own link filled in, then you hit send. <b>Copy link</b> copies just their link. Never send one guest's link to someone else.</p>
       <label class="qlab" for="invm">Your message. Keep <b>{name}</b> and <b>{link}</b> where you want them.</label>
       <textarea id="invm" rows="9" maxlength="700"></textarea>
       <p class="invp" id="invp"></p>
@@ -3449,7 +3449,7 @@ document.addEventListener("click", async e => {
   }
   if (act === "invsend" || act === "invundo") { const id = b.dataset.id, p = P.find(x => x.id === id), inv = {...(S.inv || {})}; if (!p) return;
     if (act === "invsend") inv[id] = Date.now(); else delete inv[id]; await setState({inv}); render(); if (act === "invsend" && !phGet()[id]) toast(`No number saved for ${p.name}, so pick them in your texts`); return; }
-  if (act === "invcopy") { const p = P.find(x => x.id === b.dataset.id); if (!p) return; try { await navigator.clipboard.writeText(invText(p)); toast(`Copied ${p.name}'s invite`); } catch(err) { toast(invText(p)); } return; }
+  if (act === "invcopy") { const p = P.find(x => x.id === b.dataset.id); if (!p) return; try { await navigator.clipboard.writeText(linkFor(p.id)); toast(`Copied ${p.name}'s link`); } catch(err) { toast(linkFor(p.id)); } return; }
   if (act === "invreset") { if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Tap again to replace your message"; setTimeout(() => { b.dataset.sure = ""; b.textContent = "↺ Use the original message"; }, 4000); return; }
     b.dataset.sure = ""; b.textContent = "↺ Use the original message"; document.getElementById("invm").value = INVMSG; invDirty = true; renderInv(); await invSave(); return; }
   if (act === "arrive") { const id = b.dataset.id, p = P.find(x => x.id === id); if (!p) return;

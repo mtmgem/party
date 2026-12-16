@@ -745,9 +745,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515730</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515731</div>
 <script>
-(function(){const BUILD="121515730";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515731";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -2584,8 +2584,7 @@ function buildHost() {
       <div class="plist" id="hplist"></div></div>
     <div class="card" id="gcard"><h2>Questionnaire</h2><button class="btn" data-act="ftry" style="background:#2e7d32;margin:2px 0 12px">👀 Preview the questionnaire</button><p class="info" id="fstat"></p>
       <a class="btn ghost" id="mattf" href="#f-matt00" style="display:block;text-align:center;text-decoration:none">✍️ Fill out my own answers</a>
-      <button class="btn ghost" data-act="copyform">Copy a questionnaire message for the group chat</button>
-      <p class="info">For each guest's own link, use the <b>Questionnaire</b> button next to their name in Guest invites.</p>
+      <p class="info">If a guest signed up but skipped the questions, use the <b>Questionnaire</b> button next to their name in Guest invites.</p>
       <details class="tvsetup" id="optsbox"><summary>Change or delete questions</summary><p class="info">One choice per line. Set these before guests fill out the form. To drag them into a different order, tap <b>Preview the questionnaire</b> above.</p>
         ${FQ.map(f => `<div data-fq="${f.k}"><div class="fqh"><label class="qlab"${f.pick ? ` for="op-${f.k}"` : ""}>${esc(fName(f.k))}</label><button type="button" class="btn sm ghost danger" data-act="fqdel" data-k="${f.k}" aria-label="Delete ${esc(fName(f.k))}">🗑 Delete</button></div>${f.pick ? `<textarea id="op-${f.k}" rows="4" maxlength="400" placeholder="One per line"></textarea>` : `<p class="info" style="margin:0">Guests type in their own answer.</p>`}</div>`).join("")}
         <div id="fqoff"></div>

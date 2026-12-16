@@ -740,9 +740,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515650</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515651</div>
 <script>
-(function(){const BUILD="121515650";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515651";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1562,8 +1562,8 @@ function route() {
   else if (h === "tv") view = "tv";
   else if (h === "reveal-e" || h === "reveal-s") { view = "play"; revPrev = h.slice(7); pid = null; rvFor = ""; rvStage = ""; pvObj = null; welcomed = false; }
   else if (h === "win-e" || h === "win-s") { view = "tv"; winPrev = h.slice(4); }
-  else if (h === "host") view = "host";
-  else if (h.startsWith("load-")) { view = "host"; try { loadQs = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(h.slice(5).replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0)))); if (!Array.isArray(loadQs)) loadQs = null; } catch(e) { loadQs = null; toast("Those questions didn't come through. Try again from your CC."); } history.replaceState(null, "", "#host"); tryLoad(); }
+  else if (h === "host") { view = "host"; if (!loadQs && !loaded.c) loadQs = keptLoad(); }
+  else if (h.startsWith("load-")) { view = "host"; try { loadQs = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(h.slice(5).replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0)))); if (!Array.isArray(loadQs)) loadQs = null; else keepLoad(loadQs); } catch(e) { loadQs = null; toast("Those questions didn't come through. Try again from your CC."); } history.replaceState(null, "", "#host"); tryLoad(); }
   else if (h === "kids" || h === "pick") { view = "kids"; kidSel = null; kidPick = null; kidDone = ""; }
   else if (h === "play") { view = "play"; try { pid = localStorage.getItem("pid"); } catch(e) {} }
   else if (h === "menu") view = "menu";
@@ -2401,7 +2401,7 @@ function renderPlay() {
 let playHtml = "", playNode = null;
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 113: app-style questionnaire</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 114: Questions load every time</p>
   <div class="host">
     <div class="card" id="modec" style="order:-9"><div class="mseg" role="group" aria-label="Game mode"><button type="button" data-act="mode" data-v="party" id="mdP">🎉 Party Mode</button><button type="button" data-act="mode" data-v="test" id="mdT">🧪 Testing Mode</button></div><p class="info" id="modet" style="margin:10px 0 0"></p></div>
     <div class="card" id="arrc"><h2>🚪 Guest arrivals <span id="arrn"></span></h2>
@@ -2688,19 +2688,24 @@ async function ensureAuto() {
 }
 setInterval(ensureAuto, 1500);
 let loadQs = null;
+/* Matt (Dec 15 2026): the page reloads itself when there's a newer version, which used to drop questions mid-load.
+   They're now kept on this device until every one has saved, and picked up again after a reload. */
+const keepLoad = l => { try { l ? localStorage.setItem("qload", JSON.stringify({l, at: Date.now()})) : localStorage.removeItem("qload"); } catch(e) {} };
+const keptLoad = () => { try { const o = JSON.parse(localStorage.getItem("qload") || "null"); return o && Array.isArray(o.l) && Date.now() - o.at < 1800000 ? o.l : null; } catch(e) { return null; } };
 async function tryLoad() {
   if (!loadQs || !loaded.s || !loaded.c) return; const l = loadQs; loadQs = null;
-  if (gmode() === "party" && S.asked > 0) { toast("A party game is already going, so the questions were left alone"); return; }
+  if (gmode() === "party" && S.asked > 0) { keepLoad(null); toast("A party game is already going, so the questions were left alone"); return; }
   const str = (v, n) => String(v == null ? "" : v).trim().slice(0, n), arr = v => (Array.isArray(v) ? v : []).map(x => str(x, 80)).filter(Boolean), want = [], t0 = Date.now(); let ok = true, lr = null;
   l.slice(0, 60).forEach((x, i) => { const q = str(x && x.q, 200), right = arr(x && x.r), wrong = arr(x && x.w); if (!q || !right.length || !wrong.length) return;
     if (x.lr) { if (wrong.length === 3 && !(S.lr && !S.lr.done)) { const c = arr(x.c).length === 4 && arr(x.c).includes(right[0]) ? arr(x.c) : [right[0], ...wrong], old = CQ.find(y => y.lr); lr = {id: old ? old.id : "lightning", q, c, a: c.indexOf(right[0]), x: str(x.x, 200), lr: true, at: old ? old.at : t0 + 90, src: "lightning"}; } return; }
     const id = "real" + hsh(q + "|" + right.join()).toString(36), old = CQ.find(c => c.id === id), d = {q, real: true, src: "real", who: !!x.g, at: old ? old.at : t0 + i};
     if (right.length > 1) Object.assign(d, {multi: true, who: true, right, wrong}); else { const c = [right[0], ...wrong].sort((a,b) => hsh(q + a) - hsh(q + b)); Object.assign(d, {c, a: c.indexOf(right[0]), x: str(x.x, 260)}); }
     want.push({id, ...d}); });
-  if (!want.length) { toast("No questions came through. Try again from your CC."); return; }
+  if (!want.length) { keepLoad(null); toast("No questions came through. Try again from your CC."); return; }
   if (lr) { const {id, ...d} = lr; if (!(await write("cq/" + id, d))) ok = false; }
   for (const {id, ...d} of want) if (!(await write("cq/" + id, d))) ok = false;
   if (!(S.asked > 0)) for (const c of CQ.filter(c => c.src === "real" && !want.some(w => w.id === c.id))) if (!(await write("cq/" + c.id, null, "del"))) ok = false;
+  if (ok) keepLoad(null);
   toast(ok ? `Loaded ${want.length} real questions${lr ? " and the lightning round" : ""} into Party Mode` : "Some questions didn't save. Tap the button in your CC again."); render();
 }
 // Back to a fresh, not-started game. Guests, questions, settings and schedule are kept.

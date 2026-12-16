@@ -751,9 +751,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515785</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515786</div>
 <script>
-(function(){const BUILD="121515785";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515786";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1293,6 +1293,7 @@ const an = a => /^(an?|the|my)\s/i.test(a) ? a : (/^([aeiou]|8|11\b|18\b)/i.test
 const FQ = [
  {k:"xmovie", pick:true, l:"You can only choose one Christmas movie. Which one?"},
  {k:"santa", pick:true, fixed:true, l:"Have you seen the movie Bad Santa?"},
+ {k:"jingle", pick:true, fixed:true, l:"Have you seen the movie Jingle All the Way?"}, // backup for Bad Santa, see movK
  {k:"toon", pick:true, l:"Which character are you?"},
  {k:"car", l:"What was your first car?", ph:"1988 brown Ford Taurus", hint:"Can you remember the color?", t:a => `Whose first car was ${an(a)}?`},
  {k:"show", pick:true, l:"One stays, three go. Which show are you keeping?"},
@@ -1312,7 +1313,8 @@ const TOPICS = [
  {k:"meal", l:"Wrong meal", top:"The waiter brings you the wrong meal. What do you do?", d:["Eat it and say nothing","Send it back","Eat it, then complain in the car","Trade with someone at the table"]},
  {k:"power", l:"Superpower", top:"Pick a superpower", d:["Read minds","Fly","Be invisible","Pause time"]},
  {k:"scare", l:"What's scariest?", top:"Which one scares you the most?", d:["Spiders","Snakes","Heights","Public speaking"]}, // Matt, Dec 16 2026
- {k:"santa", l:"Bad Santa", top:"Have you seen the movie Bad Santa?", fixed:true, d:["Yes, I've seen it","No, never seen it"]} // Matt, Dec 16 2026. Asks about whichever group is smaller: who's seen it, or who never has
+ {k:"santa", l:"Bad Santa", top:"Have you seen the movie Bad Santa?", fixed:true, d:["Yes, I've seen it","No, never seen it"]},
+ {k:"jingle", l:"Jingle All the Way", top:"Have you seen the movie Jingle All the Way?", fixed:true, d:["Yes, I've seen it","No, never seen it"]} // Matt, Dec 16 2026. Bad Santa asks about whichever group is smaller: who's seen it, or who never has
 ];
 /* Matt, Dec 15 2026: the "which character are you most like" question replaced the celebrity lookalikes (men and women). It reuses the old "auto-lookm" record, so it keeps that spot in his saved order. */
 const autoId = k => k === "toon" ? "auto-lookm" : "auto-" + k;
@@ -1379,7 +1381,7 @@ function planG() {
   if (testing()) return {};
   const six = top6(), u = S.used || [], gs = inGame(), N = gs.length, at = new Map(gs.map((p, n) => [p.id, n])), done = new Set(six.filter(i => u.includes(i)).flatMap(i => subj(Q[i])));
   const pinned = i => !!MATCH[CQ[i - BL()].k] && !!mPin(CQ[i - BL()].k); six.filter(i => !u.includes(i) && isAbout(CQ[i - BL()]) && pinned(i)).forEach(i => subj(Q[i]).forEach(x => done.add(x)));
-  const cs6 = six.filter(i => !u.includes(i) && isAbout(CQ[i - BL()]) && !pinned(i)).map(i => CQ[i - BL()]), ms = cs6.filter(c => MATCH[c.k]).map(c => ({k: c.k, l: matchPool(c.k)})), ps = cs6.filter(c => !MATCH[c.k]).map(c => ({k: c.k, o: autoOpts(c.k)})).filter(x => x.o.length);
+  const cs6 = six.filter(i => !u.includes(i) && isAbout(CQ[i - BL()]) && !pinned(i)).map(i => CQ[i - BL()]), ms = cs6.filter(c => MATCH[c.k]).map(c => ({k: c.k, l: matchPool(c.k)})), ps = cs6.filter(c => !MATCH[c.k]).map(c => ({k: c.k, o: autoOpts(movK(c.k))})).filter(x => x.o.length);
   /* Seats in the match-ups: up to 4 guests each, all with different answers. Moves people around when that fits one more in */
   const tx = (q, g) => ((ms[q].l.find(x => x.p === g) || {}).t || "").toLowerCase();
   const place = (st, g, from, seen) => { for (let q = 0; q < ms.length; q++) { const t = tx(q, g); if (q === from || !t) continue; const same = st[q].filter(h => tx(q, h) === t), sw = l => st.map((y, n) => n === q ? l : y);
@@ -1435,8 +1437,11 @@ function matchQ(c, i) {
   const gs = m.map(x => x.p).sort((a,b) => nmOf(a).localeCompare(nmOf(b))), things = m.map(x => x.t).sort((a,b) => hsh("t" + a) - hsh("t" + b)), ids = things.flatMap(t => gs.map(g => g + ">" + t));
   return {q: m.length ? `Match these ${m.length} guests to their ${MATCH[c.k]}` : `${aLbl(c.k)}: waiting for guest answers`, multi: true, match: true, see: true, k: c.k, opt: "", top: "", opts: [], g: {}, m, gs, things, pids: m.map(x => x.p + ">" + x.t), need: m.length, ids, c: ids, a: -1};
 }
+/* Both movies are on the questionnaire (Matt, Dec 16 2026). The quiz has one movie question: Bad Santa, or Jingle All the Way if everyone gave the same answer about Bad Santa */
+const MOV = {santa: "Bad Santa", jingle: "Jingle All the Way"}, splitK = k => { const g = groupsOf(k); return optsOf(k).every(o => g[o].length); };
+const movK = k => k === "santa" && !fOff("jingle") && optsOf("santa").some(o => groupsOf("santa")[o].length) && !splitK("santa") && splitK("jingle") ? "jingle" : k;
 /* The best answer to ask about: about 3 people picked it, from both teams */
-const autoOpt = k => (GP[k] || {}).opt || (autoOpts(k)[0] || {}).o || "";
+const autoOpt = k => (GP[k === "jingle" ? "santa" : k] || {}).opt || (autoOpts(k)[0] || {}).o || "";
 function autoOpts(k) {
   if (topic(k).fixed) { const g = groupsOf(k), all = optsOf(k).flatMap(o => g[o]).length; // yes or no. If everyone gave the same answer, howQ() asks it another way
     return !optsOf(k).every(o => g[o].length) ? [] : optsOf(k).slice().reverse().sort((a,b) => g[a].length - g[b].length).slice(0, 1).map(o => ({o, sc: 0, l: g[o]})); } // always the answer the fewest guests gave; a tie asks who has NEVER seen it (Matt, Dec 16 2026)
@@ -1448,12 +1453,13 @@ function autoOpts(k) {
    asked; snap.how is a round asked the old way */
 function howQ(c, i) {
   if (!c.auto || !(topic(c.k) || {}).fixed) return null; const asked = (S.used || []).includes(i) && c.snap; if (asked && c.snap.how) return {...c.snap.how, how: true}; if (asked && !c.snap.nob) return null;
-  const g = groupsOf(c.k), [yes, no] = optsOf(c.k).map(o => g[o].length); if (!asked && (!yes === !no || !partyDay())) return null;
+  const g = groupsOf(c.k), [yes, no] = optsOf(c.k).map(o => g[o].length); if (!asked && (c.k !== "santa" || !yes === !no || !partyDay())) return null;
   const nob = asked ? c.snap.nob : yes ? "seen" : "never", right = "o:" + (nob === "seen" ? "Nobody, everyone's seen it" : "Nobody's seen it"), ids = [...everyone().slice().sort((a,b) => a.name.localeCompare(b.name)).map(p => p.id), right];
   return {q: `Which guests have ${nob === "seen" ? "NEVER seen" : "seen"} the movie Bad Santa?`, multi: true, see: true, nob, opt: "", top: "", opts: [], g: {}, pids: [right], need: 1, ids, c: ids.map(nmOf), a: -1};
 }
 function multiQ(c, i) {
   if (c.match) return matchQ(c, i);
+  if (c.auto && c.k === "santa") { const asked = (S.used || []).includes(i) && c.snap, k = asked ? c.snap.mk || "santa" : movK("santa"); if (k !== "santa") c = {...c, k}; }
   const how = howQ(c, i); if (how) return how;
   if (c.auto) { const asked = (S.used || []).includes(i) && c.snap, opt = asked ? c.snap.opt : CQ.some(x => x.multi && x.k === c.k && !x.auto && !x.sample) ? "" : autoOpt(c.k);
     if (!opt) return {q: `${aLbl(c.k)}: waiting for guest answers`, multi: true, k: c.k, opt: "", top: "", opts: [], g: {}, pids: [], need: 0, ids: [], c: [], a: -1};
@@ -1465,10 +1471,10 @@ function multiQ(c, i) {
   const pids = (g[c.opt] || []).filter(whoP), n = pids.length;
   const ids = everyone().filter(p => inTopic(c.k, p.id)).sort((a,b) => a.name.localeCompare(b.name)).map(p => p.id);
   /* One full question that makes sense on its own; what everyone was asked goes under it (Matt, Dec 16 2026) */
-  const w = n === 1 ? "Which guest" : `Which ${n} guests`, o = c.opt, saw = /^yes/i.test(c.opt || "") ? "seen" : "NEVER seen", lo = c.k === "santa" ? `${n === 1 ? "has" : "have"} ${saw}` : String(o || "").replace(/^[A-Z](?=[a-z])/, x => x.toLowerCase());
+  const w = n === 1 ? "Which guest" : `Which ${n} guests`, o = c.opt, saw = /^yes/i.test(c.opt || "") ? "seen" : "NEVER seen", lo = MOV[c.k] ? `${n === 1 ? "has" : "have"} ${saw}` : String(o || "").replace(/^[A-Z](?=[a-z])/, x => x.toLowerCase());
   const askOf = (w, o, lo) => ({xmovie: `${w} picked ${o} as their one Christmas movie?`, show: `${w} picked ${o} as the one show to keep?`, food: `${w} picked ${o} as the one food they'd eat forever?`, time: `${w} picked this for their time machine trip: “${o}”?`,
-    toon: `${w} said they're most like ${o}?`, meal: `${w} would “${lo}” if they got the wrong meal?`, power: `${w} picked “${o}” as their superpower?`, santa: `${w} ${lo} the movie Bad Santa?`, scare: `${w} ${w === "Which guest" ? "is" : "are"} most scared of ${lo}?`})[c.k] || `${w} picked “${o}”?`;
-  return {q: askOf(w, o, lo), tpl: askOf("Which [number] guests", "[answer]", "[answer]"), fill: {n, o: ["meal", "santa", "scare"].includes(c.k) ? lo : o}, multi: true, k: c.k, opt: c.opt, top: t.top, opts, g, pids, need: n, ids, c: ids.map(nmOf), a: -1};
+    toon: `${w} said they're most like ${o}?`, meal: `${w} would “${lo}” if they got the wrong meal?`, power: `${w} picked “${o}” as their superpower?`, santa: `${w} ${lo} the movie Bad Santa?`, jingle: `${w} ${lo} the movie Jingle All the Way?`, scare: `${w} ${w === "Which guest" ? "is" : "are"} most scared of ${lo}?`})[c.k] || `${w} picked “${o}”?`;
+  return {q: askOf(w, o, lo), tpl: askOf("Which [number] guests", "[answer]", "[answer]"), fill: {n, o: ["meal", "santa", "jingle", "scare"].includes(c.k) ? lo : o}, multi: true, k: c.k, opt: c.opt, top: t.top, opts, g, pids, need: n, ids, c: ids.map(nmOf), a: -1};
 }
 /* The full "who picked what" list waits until no other question on the same topic is still to come */
 const fullList = qi => !CQ.some((c, j) => c.multi && c.k === Q[qi].k && BASEQ.length + j !== qi && !(S.used || []).includes(BASEQ.length + j) && Q[BASEQ.length + j].need);
@@ -1483,7 +1489,7 @@ function reOpt(it, key) {
    Kept in the game state, so sending the questions from the CC again doesn't undo it. q0/c0/x0 hold the originals, which the pictures go by.
    Guest questions keep [number] and [answer] in their text, filled in from the questionnaires. */
 function applyEd(it, key) {
-  const e = (S.qEd || {})[key]; if (!it || !e || it.how || it.nob || (it.multi && !it.need)) return it; const n = {...it};
+  const e = (S.qEd || {})[key]; if (!it || !e || it.how || it.nob || it.k === "jingle" || (it.multi && !it.need)) return it; const n = {...it};
   if (e.q) { const f = it.fill; n.q0 = it.q; n.q = f ? e.q.replace(/(w)hich \[number\] guests/gi, (_, w) => f.n === 1 ? `${w}hich guest` : `${w}hich ${f.n} guests`).replace(/\[number\]/gi, f.n).replace(/\[answer\]/gi, () => f.o) : e.q; }
   if (e.c && !it.multi && !it.ids && Array.isArray(it.c)) { const c = it.c.map(x => typeof e.c[x] === "string" && e.c[x] ? e.c[x] : x); if (new Set(c).size === c.length) { n.c0 = Object.fromEntries(c.map((y, k) => [y, it.c[k]])); n.c = c; } }
   if (typeof e.x === "string") { n.x0 = it.x; n.x = e.x; }
@@ -2396,7 +2402,7 @@ function watchKey(id, path) { if (!db) return null; if (pics[id]) return pics[id
   try { db.doc(path).onSnapshot(d => { if (!picSet(p, d.exists ? d.data() : null)) return; render(); dispatchEvent(new Event("picchange")); }, () => { delete pics[id]; }); } catch(e) { delete pics[id]; }
   return p; }
 const picTag = (p, cls, alt) => p && p.url ? `<img class="apic${cls}" src="${p.url}" width="${p.w}" height="${p.h}" alt="${alt}">` : "";
-const qPic = i => picTag(watchPic(i, "q_"), " qp", "Question photo");
+const qPic = i => Q[i] && Q[i].k === "jingle" ? "" /* his picture there is of Bad Santa */ : picTag(watchPic(i, "q_"), " qp", "Question photo");
 /* Questions about guests: the answer photo is the guests who are the answer, so the question's own photo isn't repeated (Matt, Dec 16 2026) */
 const guestAns = i => { const c = CQ[i - BASEQ.length]; return !!c && (isAbout(c) && !(Q[i] && (Q[i].how || Q[i].nob)) || !!(Q[i] && aGuests(Q[i]).length)); };
 /* The TV leaves question photos out while a question is open (Matt, Dec 16 2026). Phones still show them. The one exception is Steve's, which the question needs */
@@ -2534,7 +2540,7 @@ const POPS = [[/Buddy.*(finds|find) his dad/i, a => `${a} hopes Buddy finds his 
 function popText(it) {
   const one = it.need === 1, w = one ? "Only one guest" : "They", o = it.opt, lo = lowA(String(o || ""));
   if (it.match) return {t: it.k === "album" ? "Their first music albums" : "Their first cars"};
-  if (o && it.k) return {t: {santa: /^yes/i.test(o) ? `${one ? "Only one guest has" : "They've"} seen Bad Santa` : `${one ? "Only one guest has" : "They've"} never seen Bad Santa`, xmovie: `${w} picked ${o} as ${one ? "the" : "their"} one Christmas movie`, show: `${w} picked ${o} as the one show to keep`,
+  if (o && it.k) return {t: {santa: /^yes/i.test(o) ? `${one ? "Only one guest has" : "They've"} seen Bad Santa` : `${one ? "Only one guest has" : "They've"} never seen Bad Santa`, jingle: `${one ? "Only one guest has" : "They've"} ${/^yes/i.test(o) ? "" : "never "}seen Jingle All the Way`, xmovie: `${w} picked ${o} as ${one ? "the" : "their"} one Christmas movie`, show: `${w} picked ${o} as the one show to keep`,
     food: `${one ? w + " would" : "They'd"} eat ${lo} for the rest of ${one ? "their life" : "their lives"}`, time: `${one ? w + " would" : "They'd"} take a time machine to ${lo}`, toon: `${one ? "Only one guest is" : "They're"} most like ${o}`, meal: `Wrong meal? ${one ? w + " would" : "They'd"} ${lo}`, power: `${w} picked the power to ${lo}`, scare: `${one ? "Only one guest is" : "They're"} most scared of ${lo}`}[it.k] || `${w} picked ${o}`};
   const a = it.how ? "" : it.num ? numF(it.n) : it.multi ? listNm(it.pids.map(nmOf)) : it.c[it.a], q = `${it.q0 || ""} ${it.q}`, p = !it.how && POPS.find(x => x[0].test(q));
   if (it.nob) return {t: it.nob === "seen" ? "Everyone has seen Bad Santa" : "Nobody has seen Bad Santa"};
@@ -3111,7 +3117,7 @@ function renderHost() {
    but picks are kept on their phone, so closing the page doesn't lose them. #form-try is Matt's preview and never saves. */
 let fdraft = {id:"", a:{}}, fstep = null, fdir = 1, fback = false, fTry = false, fMove = 0;
 const FICON = [[/christmas vacation/i,"🚙"],[/^elf$/i,"🧝"],[/die hard/i,"💥"],[/home alone/i,"🏠"],[/^friends$/i,"🛋️"],[/ted lasso/i,"⚽"],[/the office/i,"📎"],[/game of thrones/i,"🐉"],[/hank hill/i,"🔥"],[/phoebe/i,"🎸"],[/batman/i,"🦇"],[/seinfeld/i,"🎤"],[/^the dude\b/i,"🎳"],[/marge/i,"💙"],[/homer/i,"🍩"],[/griswold/i,"🎄"],[/monica/i,"🧹"],[/michael scott/i,"☕"],[/elle woods/i,"💖"],[/pizza/i,"🍕"],[/taco/i,"🌮"],[/burger/i,"🍔"],[/steak/i,"🥩"],[/sushi/i,"🍣"],[/pasta/i,"🍝"],[/wild west/i,"🤠"],[/gatsby/i,"🥂"],[/babe ruth/i,"⚾"],[/pyramid/i,"🐫"],[/^eat it and say/i,"🤐"],[/^send it back/i,"↩️"],[/complain in the car/i,"🚗"],[/^trade with/i,"🔄"],[/^read minds/i,"🧠"],[/^fly$/i,"🦸"],[/invisible/i,"👻"],[/pause time/i,"⏸️"],[/^yes, i.ve seen/i,"🍿"],[/^no, never seen/i,"🙈"],[/^spiders$/i,"🕷️"],[/^snakes$/i,"🐍"],[/^heights$/i,"🎢"],[/^public speaking$/i,"🎤"]];
-const FQI = {xmovie:"🎬", toon:"🎭", car:"🚗", show:"📺", album:"💿", time:"⏰", food:"🍽️", meal:"🤵", power:"⚡", santa:"🎅", scare:"😱"};
+const FQI = {xmovie:"🎬", toon:"🎭", car:"🚗", show:"📺", album:"💿", time:"⏰", food:"🍽️", meal:"🤵", power:"⚡", santa:"🎅", jingle:"🤖", scare:"😱"};
 const ficon = o => (FICON.find(x => x[0].test(o)) || [0, ""])[1];
 const fKey = id => "svForm-" + id;
 const fKeep = () => { if (fTry || !fdraft.id) return; try { localStorage.setItem(fKey(fdraft.id), JSON.stringify(fdraft.a)); } catch(e) {} };
@@ -3169,7 +3175,7 @@ function renderForm() {
       : `<input class="fin1" id="f-${f.k}" data-fk="${f.k}" maxlength="80" autocomplete="off" autocapitalize="words" enterkeyhint="next" aria-labelledby="fl-${f.k}" placeholder="${esc(f.ph)}" value="${esc(cur || "")}">`}</div>
     <div class="ffoot">${f.pick ? (cur ? `<button class="confirm" data-act="fnext">${fback ? "Done" : "Next"}</button>` : "") : `<button class="confirm" data-act="fnext" id="fnx"${cur ? "" : " disabled"}>${fback ? "Done" : "Next"}</button>`}${cur ? "" : `<button type="button" class="fskip" data-act="fskip">Skip this one</button>`}${fTry && f.pick ? `<button type="button" class="btn ghost" data-act="ford" data-k="${f.k}" style="margin-top:10px">☰ Change the order</button>` : ""}</div></div>`;
 }
-const FSHORT = {xmovie:"Christmas movie", toon:"TV or movie character", car:"First car", show:"The show you're keeping", album:"First album", time:"Time machine", food:"One food for life", meal:"Wrong meal", power:"Superpower", santa:"Bad Santa", scare:"What's scariest?"};
+const FSHORT = {xmovie:"Christmas movie", toon:"TV or movie character", car:"First car", show:"The show you're keeping", album:"First album", time:"Time machine", food:"One food for life", meal:"Wrong meal", power:"Superpower", santa:"Bad Santa", jingle:"Jingle All the Way", scare:"What's scariest?"};
 
 function renderIntake() {
   const box = document.getElementById("intk"); if (!box) return;
@@ -3452,7 +3458,7 @@ function openPreview(i, r, back) {
     return `<div class="qc ${!did || h ? "rok" : "rno"}">${verd ? `<div style="margin:0 0 8px;font-weight:600;font-size:24px;color:${h ? "#2e7d32" : "#a32d2d"}">${verd}</div>` : ""}${it.match ? matchRows(it, sel) : `<div style="margin-top:6px">${mine}${it.opt ? esc(it.opt) : `Correct answer${it.multi && it.need > 1 ? "s" : ""}`}: ${right}</div>${faceAns(it)}`}${picHtml(i)}${it.x ? `<div class="qx">${xLines(it.x)}</div>` : ""}${it.multi && !it.match ? pickedList(it, i) : ""}</div>`; };
   const lockN = (S.used || []).includes(i), cqD = CQ[i - BL()] || {};
   const m = modal(`<div class="qmh"><b>Preview</b><button class="btn sm" data-x style="background:#2e7d32;color:#fff;border-color:#2e7d32">Done</button></div><p class="info" style="margin:0">Try it like a guest. Nothing here counts or gets sent.</p><div class="pvtop pvb"></div>${cqD.auto && cqD.match && !(S.used || []).includes(i) ? `<div class="pvcg" style="margin:10px 0"></div>` : ""}${sim ? `<div class="pvsim">🧪 ${it.num ? "Pretending the count is 500 until you add the real one below." : "Made-up answers, so you can see how it looks. The real ones fill in as guests answer their questions."}</div>` : ""}${big("📱 On guests' phones")}<div class="pvp"></div><div class="pvf"></div>${it.num ? `${big("🔢 The real count")}<p class="info" style="margin:0 0 8px">${lockN ? "This question was already asked, so the count can't change." : Q[i].n ? "Saved. Change it here if you recount." : "Add this once the jar is filled. The question is skipped until then."} Guests don't see it until the answer.</p>${lockN ? "" : `<div class="pvnr"><input id="pvcount" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="How many?" aria-label="The real count" value="${Q[i].n || ""}"><button type="button" class="btn" data-pvcount>Save</button></div>`}` : ""}<div class="pvc"></div>`);
-  const lock = (S.used || []).includes(i), ordOk = !sim && ready && !lock && canOrd(it), edOk = ready && !it.how && !it.nob, many = it.c.length > 4;
+  const lock = (S.used || []).includes(i), ordOk = !sim && ready && !lock && canOrd(it), edOk = ready && !it.how && !it.nob && it.k !== "jingle", many = it.c.length > 4;
   const ordView = () => `<div class="qc">${tag}<div class="q">${qT(it.q)}</div></div><div class="st pvs">Drag ☰ to change the order.</div><div class="qol pvo">${it.c.map(x => `<div class="qoi" data-c="${esc(x)}"><span class="qoh" aria-label="Drag">☰</span><span class="qot">${esc(x)}</span></div>`).join("")}</div>`;
   const saveOrd = async () => { if ((S.used || []).includes(i)) { toast("This question was already asked, so its order can't change"); step = "pick"; draw(); return; }
     const ok = await setState({optOrd: {...(S.optOrd || {}), [qKey(i)]: [...m.querySelectorAll(".pvo .qoi")].map(e => (it.c0 || {})[e.dataset.c] || e.dataset.c)}}); it = Q[i]; sel = []; toast(ok === false ? "Order didn't save. Try again." : "Order saved"); };
@@ -3849,7 +3855,7 @@ async function sendNext() {
   const due = S.nextAt && Math.abs(Date.now() - S.nextAt) < 60000 ? S.nextAt : Date.now(), slot = nextSlot || due + gapMin() * 60000 + showMs(), /* the full 20 minutes to answer, then the answers on top of that (Matt, Dec 16 2026) */ ends = Math.max(Date.now() + 60000, slot - showMs());
   if (g >= 0 && Q[g].how) { const {q, c, a, x} = Q[g], sn = {how: {q, c, a, x}}; CQ[g - BL()].snap = sn; await write("cq/" + CQ[g - BL()].id, {snap: sn}, "upd"); }
   if (g >= 0 && Q[g].nob) { const sn = {nob: Q[g].nob}; CQ[g - BL()].snap = sn; await write("cq/" + CQ[g - BL()].id, {snap: sn}, "upd"); }
-  if (g >= 0 && Q[g].multi && (Q[g].match || !Q[g].see) && !CQ[g - BL()].sample) { const sn = Q[g].match ? {m: Q[g].m} : {g: Q[g].g, opts: Q[g].opts, opt: Q[g].opt}; CQ[g - BL()].snap = sn; await write("cq/" + CQ[g - BL()].id, {snap: sn}, "upd"); }
+  if (g >= 0 && Q[g].multi && (Q[g].match || !Q[g].see) && !CQ[g - BL()].sample) { const sn = Q[g].match ? {m: Q[g].m} : {g: Q[g].g, opts: Q[g].opts, opt: Q[g].opt, ...(Q[g].k === "jingle" ? {mk: "jingle"} : {})}; CQ[g - BL()].snap = sn; await write("cq/" + CQ[g - BL()].id, {snap: sn}, "upd"); }
   await setState({paused:null, phase:"question", q:n, q2:g, res:[], res2:[], c1:false, c2:false, gave:{}, used: used.concat(g >= 0 ? [n, g] : [n]), endsAt: ends, nextAt: 0, nextQ: nn, asked: (S.asked || 0) + 1, rt: {...(first ? {} : S.rt || {}), [(S.asked || 0) + 1]: Date.now()}, wasFirst: first, slotEnd: slot, buildStart: S.buildStart || Date.now()});
 }
 const hhmm = ts => { const d = new Date(ts); return `${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`; };

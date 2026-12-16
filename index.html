@@ -54,7 +54,7 @@ body.hostv{background:#111}
 @keyframes nqbg{0%{background:#fff}33.3%{background:#1db954}66.6%{background:#e3192b}}
 @keyframes nqtx{0%{color:#e3192b}33.3%{color:#fff}66.6%{color:#fff}}
 @keyframes nqpop{from{transform:scale(.94) rotate(-2deg)}to{transform:scale(1.06) rotate(2deg)}}
-.unr{font-weight:700;font-size:20px;margin:4px 0 8px}.unq{border-radius:12px;padding:10px 12px;margin:0 0 8px;font-size:18px;line-height:1.3;color:#fff}.unq[role=button]{cursor:pointer}.unq[role=button]:active{filter:brightness(1.35)}.unq i em{float:right;font-style:normal;text-transform:none;letter-spacing:0;font-size:14px;color:#fff;opacity:.85}.unq i{display:block;font-style:normal;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px;opacity:.9}.unq.qt{background:#13301a;border:2px solid #43a047}.unq.qt i{color:#9be36a}.unq.qw{background:#3a1015;border:2px solid #e53935}.unq.qw i{color:#ff8a80}
+.unr{font-weight:700;font-size:20px;margin:4px 0 8px}.unq{border-radius:12px;padding:10px 12px;margin:0 0 8px;font-size:18px;line-height:1.3;color:#fff}.unq small{display:block;margin-top:5px;font-size:15px;line-height:1.35;color:#ffd98a}.unq[role=button]{cursor:pointer}.unq[role=button]:active{filter:brightness(1.35)}.unq i em{float:right;font-style:normal;text-transform:none;letter-spacing:0;font-size:14px;color:#fff;opacity:.85}.unq i{display:block;font-style:normal;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px;opacity:.9}.unq.qt{background:#13301a;border:2px solid #43a047}.unq.qt i{color:#9be36a}.unq.qw{background:#3a1015;border:2px solid #e53935}.unq.qw i{color:#ff8a80}
 .upnav{display:flex;align-items:center;gap:10px}.upnav span{flex:1;text-align:center;font-size:15px;opacity:.8}.upnav .btn.sm{min-width:56px}
 .qmodal{position:fixed;inset:0;z-index:99990;background:rgba(0,0,0,.75);display:flex;align-items:flex-end;justify-content:center}
 .qmbox{background:#111;border:2px solid var(--gold);border-bottom:0;border-radius:18px 18px 0 0;width:100%;max-width:560px;max-height:92vh;overflow:auto;padding:16px 16px calc(24px + env(safe-area-inset-bottom));color:#fff;font-family:Fredoka,sans-serif;-webkit-overflow-scrolling:touch}
@@ -741,9 +741,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515688</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515689</div>
 <script>
-(function(){const BUILD="121515688";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515689";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -2570,7 +2570,7 @@ function renderHost() {
   /* The arrows only look ahead through the rounds (rvw = how many rounds ahead). They never change the order or send anything; Reorder does that. */
   { const pt = planT(), pw = planW(), key = rnd + gmode(); if (rvw.k !== key) rvw = {k: key, n: 0}; rvw.n = Math.max(0, Math.min(rvw.n, pt.length - 1));
     const r = rnd + 1 + rvw.n, t = pt[rvw.n], g = rvw.n < pw.length ? pw[rvw.n] : -1, wait = ordered("w").some(i => !(S.used || []).includes(i) && waitQ(i));
-    const uh = !pt.length ? `<p class="info">No trivia questions left</p>` : `<div class="unr">Round ${r}${rvw.n ? " <small>looking ahead</small>" : ""}</div><div class="unq qt" role="button" tabindex="0" data-act="qprev" data-i="${t}" data-r="${r}"><i>🎄 Trivia<em>Preview ›</em></i>${esc(Q[t].q)}</div><div class="unq qw"${g >= 0 ? ` role="button" tabindex="0" data-act="qprev" data-i="${g}" data-r="${r}"` : ""}><i>⭐ ${g >= 0 ? wLabel(g) : "Who at this party?"}${g >= 0 ? "<em>Preview ›</em>" : ""}</i>${g >= 0 ? esc(Q[g].q) : wait ? "Waiting on guest answers" : "None left"}</div>`;
+    const uh = !pt.length ? `<p class="info">No trivia questions left</p>` : `<div class="unr">Round ${r}${rvw.n ? " <small>looking ahead</small>" : ""}</div><div class="unq qt" role="button" tabindex="0" data-act="qprev" data-i="${t}" data-r="${r}"><i>🎄 Trivia<em>Preview ›</em></i>${esc(Q[t].q)}${choiceLine(t)}</div><div class="unq qw"${g >= 0 ? ` role="button" tabindex="0" data-act="qprev" data-i="${g}" data-r="${r}"` : ""}><i>⭐ ${g >= 0 ? wLabel(g) : "Who at this party?"}${g >= 0 ? "<em>Preview ›</em>" : ""}</i>${g >= 0 ? esc(Q[g].q) + choiceLine(g) : wait ? "Waiting on guest answers" : "None left"}</div>`;
     const ue = document.getElementById("upn"); if (ue.dataset.h !== uh) { ue.innerHTML = uh; ue.dataset.h = uh; }
     const pb = document.querySelector('[data-act="prevq"]'), nb = document.querySelector('[data-act="nextq"]'); pb.disabled = !rvw.n; nb.disabled = rvw.n >= pt.length - 1; }
   const act = S.phase === "question" && S.endsAt ? "answer timer" : S.nextAt ? "next-question countdown" : "";
@@ -2947,7 +2947,7 @@ function openPreview(i, r, back) {
 function openOrder(kind) {
   const used = S.used || [], list = ordered(kind), up = kind === "t" ? planT() : list.filter(i => !used.includes(i)), done = list.filter(i => used.includes(i));
   /* Answer choices under each question, so two "Which came first?" questions can be told apart */
-  const sub = i => { const c = (Q[i].multi ? Q[i].opts : Q[i].c) || []; return c.length ? `<small>${c.map(esc).join(" · ")}</small>` : ""; };
+  const sub = choiceLine;
   const m = modal(`<div class="qmh"><b>Question order</b><button class="btn sm" data-x style="background:#2e7d32;color:#fff;border-color:#2e7d32">Done</button></div>
     <div class="qtabs"><button class="${kind === "t" ? "on" : ""}" data-k="t">🎄 Trivia</button><button class="${kind === "w" ? "on" : ""}" data-k="w">⭐ Who at this party?</button></div>
     <p class="info" style="margin:6px 0 10px">Drag ☰ to change the order. Tap a question to preview it or add a photo. The one marked Next goes in the next round.${up.some(waitQ) ? " Questions marked ⏳ are skipped until enough guests answer." : ""}</p>
@@ -3165,6 +3165,8 @@ const waitQ = i => !!(Q[i].multi && !Q[i].need);
 /* What's coming, in order: planT()[0] with planW()[0] is the next round, [1] with [1] is the one after, and so on */
 const planT = () => { const u = S.used || [], f = upNext(), l = ordered("t").filter(i => !u.includes(i)); return f >= 0 && f < Q.length ? [f, ...l.filter(i => i !== f)] : l; };
 const planW = () => { const u = S.used || []; return ordered("w").filter(i => !u.includes(i) && !waitQ(i)); };
+/* Small line of answer choices under a question on the host page, so two "Which came first?" questions can be told apart */
+const choiceLine = i => { const it = Q[i], c = (!it.multi ? it.c : it.match ? it.things : it.see ? it.c : it.opts) || []; return c.length ? `<small>${c.map(esc).join(" · ")}</small>` : ""; };
 let rvw = {k: "", n: 0};
 const upNext = () => { const used = S.used || []; if (testing() && Number.isInteger(S.nextQ) && Q[S.nextQ] && !isWho(S.nextQ) && !used.includes(S.nextQ) && ordered("t").includes(S.nextQ)) return S.nextQ;
   const f = ordered("t").find(i => !used.includes(i)); return f === undefined ? Q.length : f; };

@@ -740,9 +740,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515606</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515650</div>
 <script>
-(function(){const BUILD="121515606";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515650";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1132,6 +1132,16 @@ input,select{font:inherit;font-size:16px;padding:10px;border-radius:10px;border:
 .mleft{min-height:30px}.mlock{position:sticky;bottom:8px;z-index:4;margin-top:12px}
 .fl{font-weight:600;margin:22px 0 8px;font-size:20px;line-height:1.3}.fh{font-size:16px;opacity:.85;margin:-2px 0 6px}.fopts{display:grid;gap:8px}.fopt{width:100%;text-align:left;font:inherit;font-size:19px;font-weight:600;padding:13px 16px;min-height:52px;border-radius:14px;border:3px solid rgba(201,164,92,.6);background:#1f3b63;color:#fff;cursor:pointer}.fopt.on{border-color:#4cff6a;background:#2e7d32}.fopt.on::before{content:"✓ "}
 .inote{font-size:15px;opacity:.9}.iq small{font-size:15px;opacity:.85}.iq input{width:100%}.four{display:flex;flex-wrap:wrap;gap:6px}.four span,.four button{font:inherit;font-size:16px;font-weight:600;padding:8px 12px;min-height:44px;border-radius:10px;border:2px solid var(--gold);display:inline-flex;align-items:center}.four span{background:#2e7d32;color:#fff}.four button{background:#1f3b63;color:#fff;cursor:pointer}#optsbox textarea{width:100%;font-size:17px}
+.fapp{display:flex;flex-direction:column;box-sizing:border-box;min-height:calc(100dvh - 128px);overflow:clip;padding:14px 16px 18px}
+.ftop{display:flex;align-items:center;justify-content:space-between}.fbk{width:48px;height:48px;flex:none;border:0;border-radius:50%;background:transparent;color:#fff;font:600 26px/1 Fredoka,sans-serif}button.fbk{background:#1f1f1f;cursor:pointer}.fcnt{font-size:17px;font-weight:600;color:#cfe0ff}
+.fbar{display:flex;gap:5px;margin:12px 0 4px}.fbar i{flex:1;height:8px;border-radius:8px;background:#333;transition:background .3s}.fbar i.on{background:#4cff6a}.fbar i.now{background:var(--gold)}
+.fslide{flex:1;display:flex;flex-direction:column;justify-content:center;padding:10px 0}.fbig{font-size:58px;line-height:1;text-align:center;margin:4px 0 10px}.fttl{font:600 27px/1.2 Fredoka,sans-serif;color:#fff;text-align:center;margin:0 0 8px;text-wrap:balance}.fsub{font-size:17px;line-height:1.4;text-align:center;margin:0 0 10px;color:#dbe6fb}.fsub b{display:block;font-size:22px;color:var(--gold);margin-bottom:4px}
+.fcards{display:grid;gap:11px;margin-top:8px}.fcard{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:12px 16px;border-radius:18px;border:3px solid #35558a;background:#1f3b63;color:#fff;font:600 20px/1.25 Fredoka,sans-serif;text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .12s,background .15s,border-color .15s}.fcard:active{transform:scale(.97)}.fcard .fe{font-size:32px;line-height:1;flex:none;width:38px;text-align:center}.fcard .ft{flex:1}.fcard .fck{flex:none;width:30px;height:30px;border-radius:50%;border:3px solid #6f8fc4;color:transparent;display:grid;place-items:center;font-size:17px;box-sizing:border-box}.fcard.on{background:#2e7d32;border-color:#4cff6a}.fcard.on .fck{background:#4cff6a;border-color:#4cff6a;color:#0b3d12}
+.fin1{width:100%;box-sizing:border-box;margin-top:10px;font:600 22px Fredoka,sans-serif;text-align:center;padding:18px 14px;border-radius:18px;border:3px solid #35558a;background:#000;color:#fff}.fin1::placeholder{color:#8b8b8b;font-weight:400}.fin1:focus{outline:none;border-color:var(--gold)}
+.ffoot{min-height:56px}.ffoot.stk{position:sticky;bottom:0;z-index:2;margin:0 -16px -18px;padding:12px 16px calc(30px + env(safe-area-inset-bottom));background:linear-gradient(rgba(14,14,14,0),#0e0e0e 22px)}.ffoot .confirm{padding:16px;font-size:23px}.fapp .confirm:disabled{opacity:.4}.fskip{display:block;width:100%;min-height:48px;margin-top:6px;border:0;background:transparent;color:#cfe0ff;font:500 17px Fredoka,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.frev{display:grid;gap:8px;margin-top:4px}.frev button{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:6px 14px;border:2px solid #3a3a3a;border-radius:16px;background:#1a1a1a;color:#fff;font:inherit;text-align:left;cursor:pointer}.frev .fe{font-size:26px;flex:none}.frev .ft{flex:1;min-width:0}.frev small{display:block;font-size:14px;color:#cfe0ff}.frev b{font-size:18px;font-weight:600;overflow-wrap:anywhere;line-height:1.25}.frev .no b{color:#ffcf7a}.frev .fa{font-size:26px;opacity:.6}
+@media (prefers-reduced-motion:no-preference){.fslide.fin{animation:fin .28s ease-out}.fslide.finb{animation:finb .28s ease-out}}@keyframes fin{from{transform:translateX(60px);opacity:0}}@keyframes finb{from{transform:translateX(-60px);opacity:0}}
+@media (max-height:700px){.fbig{font-size:40px;margin:0 0 6px}.fttl{font-size:23px}.fcard{min-height:58px;padding:8px 14px;font-size:18px}.fcards{gap:8px}}
 .fq label{display:block;font-weight:600;margin:12px 0 6px;font-size:20px}.fq input{width:100%;font-size:18px}.fq + .confirm{margin-top:18px}.sched label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0}
 .card>h2.fold{cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;margin:0 0 4px;-webkit-user-select:none;user-select:none;touch-action:manipulation}.card>h2.fold::after{content:"";flex:none;width:10px;height:10px;margin:-6px 6px 0 auto;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .15s}.card.shut>h2.fold{margin:0}.card.shut>h2.fold::after{transform:rotate(-45deg);margin-top:0}.card.shut>*:not(h2){display:none!important}.card.shut{padding-top:8px;padding-bottom:8px}#arrn{white-space:nowrap;font:500 15px Fredoka,sans-serif;color:#fff;opacity:.85}
 .mt{background:#1b1b1b;border:2px solid rgba(201,164,92,.55);border-radius:14px;padding:10px;margin:0 0 10px;text-align:left}.mt>b{display:block;font-size:19px;line-height:1.25;margin-bottom:8px;color:#ffe9b8;overflow-wrap:anywhere}.mtg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.mtg button{min-height:48px;border-radius:10px;border:2px solid rgba(255,255,255,.25);background:#1f3b63;color:#fff;font:600 17px Fredoka,sans-serif}.mtg button.on{background:#2e7d32;border-color:#7dff6a}.mtg button.dim{opacity:.45}.mtv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17vw),1fr));gap:.8vh 1vw;margin:.8vh 0;font-size:clamp(15px,3.2vh,56px);line-height:1.15;font-weight:600}.mtv div{border:2px solid rgba(201,164,92,.7);border-radius:12px;padding:.7vh .8vw;text-align:center;overflow-wrap:anywhere}.mtv.n div{background:#C9A45C;color:#111}.mtv.a b{display:block;color:#e3c27a}
@@ -1232,7 +1242,7 @@ const FQ = [
  {k:"food", pick:true, l:"If you could only eat one food for the rest of your life, which would it be?"}
 ];
 const TOPICS = [
- {k:"xmovie", l:"Christmas movie", top:"You can only choose one Christmas movie...", d:["Christmas Vacation","Elf","It's a Wonderful Life","Home Alone"]},
+ {k:"xmovie", l:"Christmas movie", top:"You can only choose one Christmas movie...", d:["Christmas Vacation","Elf","Die Hard","Home Alone"]},
  {k:"show", l:"TV show", top:"One stays, three go. Which show are you keeping?", d:["Friends","Ted Lasso","The Office","Game of Thrones"]},
  {k:"food", l:"One food for life", top:"If you could only eat one food for the rest of your life...", d:["Pizza","Tacos","Burgers","Sushi","Pasta"]},
  {k:"time", l:"Time machine", top:"If you had a time machine, where would you go?", d:["Walk into a real saloon in the Wild West, 1880s","Dance at Gatsby's party, 1920s","Watch Babe Ruth at Yankee Stadium, 1927","See how the pyramids were built in Ancient Egypt, 2500 BC"]},
@@ -1243,7 +1253,9 @@ const WOMEN = ["chel01","sand01","andr01","ali001","lulu01","kayt01","brit01"], 
 const topic = k => TOPICS.find(t => t.k === k);
 /* A saved copy of the first time machine list counts as "not changed", so the new list shows */
 const OLDTIME = '["The Wild West","The 1950s","The 1980s","Ancient Rome","100 years from now"]';
-const optsOf = k => { const o = (S.opts || {})[k]; return Array.isArray(o) && !(k === "time" && JSON.stringify(o) === OLDTIME) ? o : topic(k).d; };
+/* Same for the first Christmas movie list, before Die Hard took It's a Wonderful Life's place */
+const OLDMOVIE = JSON.stringify(["Christmas Vacation","Elf","It's a Wonderful Life","Home Alone"]);
+const optsOf = k => { const o = (S.opts || {})[k], j = JSON.stringify(o); return Array.isArray(o) && !(k === "time" && j === OLDTIME) && !(k === "xmovie" && j === OLDMOVIE) ? o : topic(k).d; };
 /* Which choices this guest sees on the form */
 const formOpts = (f, p) => f.k !== "look" ? optsOf(f.k) : [...new Set([...(MEN.includes(p.id) ? [] : optsOf("lookf")), ...(WOMEN.includes(p.id) ? [] : optsOf("lookm"))])];
 const formCount = () => FQ.length - (optsOf("lookm").length > 1 || optsOf("lookf").length > 1 ? 0 : 1);
@@ -1304,7 +1316,7 @@ function multiQ(c, i) {
 }
 /* The full "who picked what" list waits until no other question on the same topic is still to come */
 const fullList = qi => !CQ.some((c, j) => c.multi && c.k === Q[qi].k && BASEQ.length + j !== qi && !(S.used || []).includes(BASEQ.length + j) && Q[BASEQ.length + j].need);
-let I = [], CQ = [], formFor = null, formDone = false;
+let I = [], CQ = [], formFor = null;
 function rebuildQ() {
   Q = BASEQ.concat(CQ.map((c, j) => {
     if (c.multi) return multiQ(c, BASEQ.length + j);
@@ -1540,10 +1552,11 @@ function ini(p) {
 
 function route() {
   const h = location.hash.slice(1); winPrev = ""; revPrev = "";
-  formFor = null; xfLink = h.startsWith("t-");
+  formFor = null; fTry = false; fdraft = {id:"", a:{}}; fstep = null; fback = false; fdir = 1; xfLink = h.startsWith("t-");
   if (xfLink) { pid = h.slice(2); rvFor = ""; try { localStorage.setItem("pid", pid); } catch(e) {} view = "play"; }
   else if (h.startsWith("start-")) { pid = h.slice(6); resetPid = pid; welcomed = false; rvFor = ""; try { history.replaceState(null, "", "#p-" + pid); localStorage.setItem("pid", pid); } catch(e) {} view = "play"; }
   else if (h.startsWith("p-")) { pid = h.slice(2); try { localStorage.setItem("pid", pid); } catch(e) {} view = "play"; }
+  else if (h === "form-try") { view = "form"; fTry = true; }
   else if (h.startsWith("f-")) { pid = h.slice(2); view = "form"; }
   else if (h === "form") { view = "form"; try { pid = localStorage.getItem("pid"); } catch(e) {} }
   else if (h === "tv") view = "tv";
@@ -2388,7 +2401,7 @@ function renderPlay() {
 let playHtml = "", playNode = null;
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 112: Who at this party questions</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 113: app-style questionnaire</p>
   <div class="host">
     <div class="card" id="modec" style="order:-9"><div class="mseg" role="group" aria-label="Game mode"><button type="button" data-act="mode" data-v="party" id="mdP">🎉 Party Mode</button><button type="button" data-act="mode" data-v="test" id="mdT">🧪 Testing Mode</button></div><p class="info" id="modet" style="margin:10px 0 0"></p></div>
     <div class="card" id="arrc"><h2>🚪 Guest arrivals <span id="arrn"></span></h2>
@@ -2537,10 +2550,23 @@ function renderHost() {
     <div class="pbtns">${p.sn ? `<button class="btn sm ghost" data-act="snclear" data-id="${esc(p.id)}" title="Clear their name and character and hide their team again">Redo</button>` : ""}<a class="btn sm ghost" href="${esc(linkFor(p.id).replace("#", "?host=1#"))}">Open</a><button class="btn sm ghost px" data-act="del" data-id="${esc(p.id)}" aria-label="Remove ${esc(p.name)}">✕</button></div></div>`).join("") || `<p class="info">No guests yet.</p>`;
 }
 
-let fdraft = {id:"", a:{}};
+/* Questionnaire, one question per screen like an app. Nothing is sent until the guest taps Send on the last screen,
+   but picks are kept on their phone, so closing the page doesn't lose them. #form-try is Matt's preview and never saves. */
+let fdraft = {id:"", a:{}}, fstep = null, fdir = 1, fback = false, fTry = false, fMove = 0;
+const FICON = [[/christmas vacation/i,"🚙"],[/^elf$/i,"🧝"],[/die hard/i,"💥"],[/home alone/i,"🏠"],[/^friends$/i,"🛋️"],[/ted lasso/i,"⚽"],[/the office/i,"📎"],[/game of thrones/i,"🐉"],[/pizza/i,"🍕"],[/taco/i,"🌮"],[/burger/i,"🍔"],[/sushi/i,"🍣"],[/pasta/i,"🍝"],[/wild west/i,"🤠"],[/gatsby/i,"🥂"],[/babe ruth/i,"⚾"],[/pyramid/i,"🐫"]];
+const FQI = {xmovie:"🎬", look:"🤩", car:"🚗", show:"📺", album:"💿", time:"⏰", food:"🍽️"};
+const ficon = o => (FICON.find(x => x[0].test(o)) || [0, ""])[1];
+const fKey = id => "svForm-" + id;
+const fKeep = () => { if (fTry || !fdraft.id) return; try { localStorage.setItem(fKey(fdraft.id), JSON.stringify(fdraft.a)); } catch(e) {} };
+const fMe = () => fTry ? {id:"try", name:"Matt", sn:"Matt", av:10, team:"s"} : P.find(p => p.id === pid);
+/* Saved answers plus anything picked since, minus choices that are no longer offered */
+const fAns = me => { const a = {...((I.find(x => x.pid === me.id) || {}).a || {}), ...fdraft.a}; formQs(me).forEach(f => { if (f.pick ? !formOpts(f, me).includes(a[f.k]) : !String(a[f.k] || "").trim()) delete a[f.k]; }); return a; };
+function fGo(n) { clearTimeout(fMove); fMove = 0; const i = document.activeElement; if (i && i.blur) i.blur(); fdir = n === "done" || (fstep !== "done" && n > fstep) ? 1 : -1; fstep = n; formFor = null; render(); scrollTo(0, 0); }
+/* Next question, or back to the summary when they came from there to change one answer */
+const fNext = me => { const n = formQs(me).length; fGo(fback || fstep + 1 >= n ? n : fstep + 1); };
 function renderForm() {
-  const me = P.find(p => p.id === pid);
-  if (me && !signedUp(me)) { renderReveal(me); return; }
+  const me = fMe();
+  if (me && !fTry && !signedUp(me)) { renderReveal(me); return; }
   if (rvFor) { rvFor = ""; formFor = null; }
   if (!me) {
     formFor = null;
@@ -2548,19 +2574,38 @@ function renderForm() {
     app.innerHTML = `<div class="phone">${WIFI}<div class="big"><b>Before the party</b>Please open the personal link Matt sent you.</div></div>`;
     return;
   }
-  const key = me.id + (me.rv ? "r" : "") + (formDone ? "d" : "f") + (loaded.i ? "1" : "0") + JSON.stringify(formQs(me).map(f => f.pick ? formOpts(f, me) : f.k));
+  if (!loaded.i && !fTry) { if (formFor !== "wait") { formFor = "wait"; app.innerHTML = `<div class="phone"><div class="big"><b>Connecting...</b></div></div>`; } return; }
+  const qs = formQs(me), n = qs.length;
+  if (fdraft.id !== me.id) { fdraft = {id: me.id, a: {}}; fstep = null; fback = false; if (!fTry) try { const d = JSON.parse(localStorage.getItem(fKey(me.id)) || "{}"); if (d && typeof d === "object") fdraft.a = d; } catch(e) {} }
+  const mine = fAns(me);
+  if (fstep === null) { if (!fTry && formedIn(me)) fstep = n; else { const i = qs.findIndex(f => !mine[f.k]); fstep = i < 0 ? n : i; } }
+  if (fstep !== "done" && fstep > n) fstep = n;
+  const key = me.id + (me.rv ? "r" : "") + ":" + fstep + ":" + fback + JSON.stringify(qs.map(f => f.pick ? formOpts(f, me) : f.k));
   if (formFor === key) return;
   formFor = key;
-  if (fdraft.id !== me.id) fdraft = {id: me.id, a: {}};
-  const mine = {...((I.find(x => x.pid === me.id) || {}).a || {}), ...fdraft.a};
-  const head = `<div class="me">${charFor(me,76)}<div><div class="n">${esc(dn(me))}</div>${me.rv ? `<span class="chip" style="${me.team === "s" ? "background:#185fa5;color:#e6f1fb" : "background:#3b6d11;color:#eaf3de"}">Team ${TEAM[me.team]}</span>` : `<span class="chip" style="background:#5c0b16;color:#f5efe2">Team: ??? 🤫</span>`}</div></div>`;
-  if (formDone) { app.innerHTML = `<div class="phone">${WIFI}${head}<div class="big"><b>Thanks! 🎄</b>Your answers might show up in the party quiz. Don't tell anyone what you wrote!${me.rv ? "" : `<br><br><b style="font-size:24px;color:var(--gold)">See you on Christmas Day! ❄️</b>Your character has a secret. It will transform when you arrive at the party.`}</div><button class="btn ghost" data-act="fedit">Change my answers</button></div>`; return; }
-  app.innerHTML = `<div class="phone">${WIFI}${head}<div class="qc"><div class="q" style="font-size:22px">${formQs(me).length} quick ones for the party game. Don't tell anyone what you pick!</div></div>
-    <div class="fq">${formQs(me).map((f, n) => f.pick
-      ? `<div class="fl" id="fl-${f.k}">${n + 1}. ${esc(f.l)}</div><div class="fopts" role="group" aria-labelledby="fl-${f.k}">${formOpts(f, me).map(o => `<button type="button" class="fopt${mine[f.k] === o ? " on" : ""}" data-act="fpick" data-k="${f.k}" data-o="${esc(o)}" aria-pressed="${mine[f.k] === o}">${esc(o)}</button>`).join("")}</div>`
-      : `<label for="f-${f.k}">${n + 1}. ${esc(f.l)}</label>${f.hint ? `<div class="fh">${esc(f.hint)}</div>` : ""}<input id="f-${f.k}" data-fk="${f.k}" maxlength="80" autocomplete="off" placeholder="Example: ${esc(f.ph)}" value="${esc(mine[f.k] || "")}">`).join("")}</div>
-    <button class="confirm" data-act="fsave">Save my answers</button></div>`;
+  const mv = fdir > 0 ? "fin" : "finb";
+  if (fstep === "done") {
+    app.innerHTML = `<div class="phone fapp"><div class="fslide ${mv}"><div class="fbig">🎉</div><h1 class="fttl">You're all set, ${esc(dn(me))}!</h1><p class="fsub">Your answers might show up in the party quiz. Don't tell anyone what you picked! 🤫</p>
+      ${me.rv ? "" : `<div class="xfwait">${AV.draw(me.av).replace('<svg viewBox="0 0 120 134"', '<svg width="170" height="190" viewBox="0 0 120 134"')}</div><p class="fsub"><b>See you on Christmas Day! ❄️</b>Your character has a secret. It will transform when you arrive at the party.</p>`}</div>
+      <button class="btn ghost" data-act="fedit">Change my answers</button></div>`;
+    return;
+  }
+  const bar = `<div class="fbar" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${fstep}" aria-label="Questions done">${qs.map((f, i) => `<i class="${i < fstep ? "on" : i === fstep ? "now" : ""}"></i>`).join("")}</div>`;
+  const top = t => `<div class="ftop">${fstep > 0 && !(fback && fstep === n) ? `<button type="button" class="fbk" data-act="fprev" aria-label="Back">←</button>` : `<span class="fbk"></span>`}<span class="fcnt">${t}</span><span class="fbk"></span></div>${bar}`;
+  if (fstep === n) {
+    const left = qs.filter(f => !mine[f.k]).length, saved = !fTry && formedIn(me);
+    app.innerHTML = `<div class="phone fapp">${top("Last step")}<div class="fslide ${mv}"><h1 class="fttl">${left === n ? "Nothing picked yet" : "Look good?"}</h1><p class="fsub">Tap any answer to change it.</p>
+      <div class="frev">${qs.map((f, i) => `<button type="button" data-act="fjump" data-n="${i}"${mine[f.k] ? "" : ` class="no"`}><span class="fe">${FQI[f.k] || "⭐"}</span><span class="ft"><small>${esc(FSHORT[f.k] || f.l)}</small><b>${mine[f.k] ? esc(mine[f.k]) : "Skipped. Tap to answer"}</b></span><span class="fa">›</span></button>`).join("")}</div></div>
+      <div class="ffoot stk"><button class="confirm" data-act="fsave"${left === n ? " disabled" : ""}>${saved ? "Save my changes" : "Send my answers 🎄"}</button></div></div>`;
+    return;
+  }
+  const f = qs[fstep], cur = mine[f.k];
+  app.innerHTML = `<div class="phone fapp">${top(`${fstep + 1} of ${n}`)}<div class="fslide ${mv}"><div class="fbig">${FQI[f.k] || "⭐"}</div><h1 class="fttl" id="fl-${f.k}">${esc(f.l)}</h1>${fstep === 0 && !fback ? `<p class="fsub">Don't tell anyone what you pick! 🤫</p>` : f.hint ? `<p class="fsub">${esc(f.hint)}</p>` : ""}
+    ${f.pick ? `<div class="fcards" role="group" aria-labelledby="fl-${f.k}">${formOpts(f, me).map(o => `<button type="button" class="fcard${cur === o ? " on" : ""}" data-act="fpick" data-k="${f.k}" data-o="${esc(o)}" aria-pressed="${cur === o}">${ficon(o) ? `<span class="fe" aria-hidden="true">${ficon(o)}</span>` : ""}<span class="ft">${esc(o)}</span><span class="fck" aria-hidden="true">✓</span></button>`).join("")}</div>`
+      : `<input class="fin1" id="f-${f.k}" data-fk="${f.k}" maxlength="80" autocomplete="off" autocapitalize="words" enterkeyhint="next" aria-labelledby="fl-${f.k}" placeholder="${esc(f.ph)}" value="${esc(cur || "")}">`}</div>
+    <div class="ffoot">${f.pick ? (cur ? `<button class="confirm" data-act="fnext">${fback ? "Done" : "Next"}</button>` : "") : `<button class="confirm" data-act="fnext" id="fnx"${cur ? "" : " disabled"}>${fback ? "Done" : "Next"}</button>`}${cur ? "" : `<button type="button" class="fskip" data-act="fskip">Skip this one</button>`}</div></div>`;
 }
+const FSHORT = {xmovie:"Christmas movie", look:"Celebrity lookalike", car:"First car", show:"The show you're keeping", album:"First album", time:"Time machine", food:"One food for life"};
 
 function renderIntake() {
   const box = document.getElementById("intk"); if (!box) return;
@@ -3044,7 +3089,8 @@ setInterval(() => {
   }
 }, 250);
 
-document.addEventListener("input", e => { const k = e.target.dataset && e.target.dataset.fk; if (k) fdraft.a[k] = e.target.value; });
+document.addEventListener("input", e => { const k = e.target.dataset && e.target.dataset.fk; if (!k) return; fdraft.a[k] = e.target.value; fKeep(); const nx = document.getElementById("fnx"); if (nx) nx.disabled = !e.target.value.trim(); });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.dataset && e.target.dataset.fk) { e.preventDefault(); const nx = document.getElementById("fnx"); if (nx && !nx.disabled) nx.click(); } });
 let busy = false;
 document.addEventListener("click", async e => {
   const b = e.target.closest("[data-act]"); if (!b || busy) return;
@@ -3151,9 +3197,14 @@ document.addEventListener("click", async e => {
     const id = b.dataset.id; await write("players/" + id, {sn: "", av: null, rv: false, arr: false}, "upd"); try { await db.doc("backup/" + id).update({sn: "", av: null, rv: false, arr: false}); } catch(e) {}
     toast("Cleared. They'll pick a name and character again, and their team is secret again"); return;
   }
-  if (act === "fpick") { const k = b.dataset.k, o = b.dataset.o; fdraft.a[k] = o;
-    b.parentElement.querySelectorAll(".fopt").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); return; }
-  if (act === "fedit") { formDone = false; formFor = null; render(); return; }
+  if (act === "fpick") { const me = fMe(); if (!me || fMove) return; fdraft.a[b.dataset.k] = b.dataset.o; fKeep();
+    b.parentElement.querySelectorAll(".fcard").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
+    fMove = setTimeout(() => { fMove = 0; if (view === "form") fNext(me); }, 380); return; }
+  if (act === "fnext") { const me = fMe(); if (me) fNext(me); return; }
+  if (act === "fskip") { const me = fMe(), f = me && formQs(me)[fstep]; if (f) { fdraft.a[f.k] = ""; fKeep(); fNext(me); } return; }
+  if (act === "fprev") { const me = fMe(); if (me) fGo(fback ? formQs(me).length : Math.max(0, fstep - 1)); return; }
+  if (act === "fjump") { fback = true; fGo(Number(b.dataset.n)); return; }
+  if (act === "fedit") { const me = fMe(); if (me) { fback = true; fGo(formQs(me).length); } return; }
   if (act === "copytext" || act === "copylink" || act === "copyform" || act === "copyflink") {
     const txt = act === "copytext" ? `🎄 Quiz time! Tap to answer: ${playLink()}` : act === "copyform" ? `🎄 Before the party, answer ${formCount()} quick questions (takes a minute, don't share your answers!): ${(BASE || "") + "#form"}` : act === "copyflink" ? `🎄 Before the party, answer ${formCount()} quick questions (takes a minute, don't share your answers!): ${formLink(b.dataset.id)}` : linkFor(b.dataset.id);
     const who = act === "copylink" ? P.find(x => x.id === b.dataset.id) : null; try { await navigator.clipboard.writeText(txt); toast(who ? `Copied ${who.name}'s invite link` : "Copied"); } catch(err) { toast(txt); }
@@ -3164,14 +3215,12 @@ document.addEventListener("click", async e => {
   if (fb) { toast.last = ""; delete fb.dataset.fail; fb.classList.remove("fbok","fbno"); fb.classList.add("fbwork"); fb.disabled = true; fb.textContent = "⏳ Working..."; }
   try {
     if (act === "fsave") {
-      const me = P.find(p => p.id === pid); if (!me) return;
-      const a = {...((I.find(x => x.pid === me.id) || {}).a || {}), ...fdraft.a}, qs = formQs(me);
-      for (const f of qs) { if (f.pick) { if (a[f.k] && !formOpts(f, me).includes(a[f.k])) delete a[f.k]; } else { const v = ((document.getElementById("f-" + f.k) || {}).value || "").trim().slice(0,80); if (v) a[f.k] = v; else delete a[f.k]; } }
-      const miss = qs.filter(f => !a[f.k]);
-      if (miss.length === qs.length) { toast("Answer at least one question"); return; }
-      if (miss.length && b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = `${miss.length} left blank. Tap again to save anyway`; return; }
-      b.disabled = true; b.textContent = "Saving...";
-      if (await write("intake/" + me.id, {pid: me.id, name: me.name, a, at: Date.now()})) { formDone = true; formFor = null; render(); } else { b.disabled = false; b.textContent = "Save my answers"; }
+      const me = fMe(); if (!me) return;
+      const a = fAns(me); for (const k in a) a[k] = String(a[k]).trim().slice(0, 80);
+      if (!formQs(me).some(f => a[f.k])) { toast("Answer at least one question"); return; }
+      if (fTry) { toast("Preview only. Nothing was saved."); fGo("done"); return; }
+      const was = b.textContent; b.disabled = true; b.textContent = "Sending...";
+      if (await write("intake/" + me.id, {pid: me.id, name: me.name, a, at: Date.now()})) { try { localStorage.removeItem(fKey(me.id)); } catch(e) {} fdraft.a = {...a}; fGo("done"); } else { b.disabled = false; b.textContent = was; }
     } else if (act === "addq") {
       const [owner, k] = b.dataset.src.split(":"), x = I.find(i => i.pid === owner);
       const q = (b.closest(".iq").querySelector("input").value || "").trim();
@@ -3205,7 +3254,7 @@ document.addEventListener("click", async e => {
         ["Whose dream vacation is Japan?","Ali"],["Who can do a cartwheel?","Chelsea"],["Who has been on TV?","Steve"],["Who collects snow globes?","Lulu"],
         ["Who has a black belt?","Gary"],["Who has been to Disneyland more than 10 times?","Kaytee"],["Who has met a president?","AJ"],["Whose first concert was Britney Spears?","Brittanie"]];
       const t0 = Date.now(), have = new Set(CQ.map(c => c.id)), add = [];
-      const MS = [["xmovie","Elf",{"Christmas Vacation":["jeff01","stev01","chel01","gary01"],"Elf":["lulu01","coop01","nick01"],"It's a Wonderful Life":["sand01","andr01"],"Home Alone":["brit01","cono01","aj0001","kayt01","ali001","tomm01"]}],
+      const MS = [["xmovie","Elf",{"Christmas Vacation":["jeff01","stev01","chel01","gary01"],"Elf":["lulu01","coop01","nick01"],"Die Hard":["sand01","andr01"],"Home Alone":["brit01","cono01","aj0001","kayt01","ali001","tomm01"]}],
         ["food","Sushi",{"Pizza":["aj0001","cono01","jeff01","tomm01"],"Tacos":["kayt01","stev01","ali001"],"Burgers":["coop01","nick01"],"Sushi":["gary01","lulu01","chel01"],"Pasta":["sand01","andr01","brit01"]}]];
       for (let i = 0; i < SQ.length; i++) { const id = "sample" + (i + 1); if (!have.has(id)) { const d = {q: SQ[i][0], who: true, ans: SQ[i][1], at: t0 + i, src: "sample:" + (i + 1), sample: true}; await write("cq/" + id, d); add.push({id, ...d}); } }
       for (let i = 0; i < MS.length; i++) { const id = "samplem" + (i + 1); if (!have.has(id)) { const d = {q: "", who: true, multi: true, k: MS[i][0], opt: MS[i][1], snap: {g: MS[i][2], opts: Object.keys(MS[i][2])}, at: t0 + 50 + i, src: "sample:m" + (i + 1), sample: true}; await write("cq/" + id, d); add.push({id, ...d}); } }

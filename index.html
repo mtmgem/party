@@ -751,9 +751,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515776</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515777</div>
 <script>
-(function(){const BUILD="121515776";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515777";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -2505,8 +2505,8 @@ async function cropPhoto(f, id) {
   sv.onclick = async () => { sv.disabled = true; say("⏳ Saving..."); try { await slowNo(db.doc("backup/_face_" + id).set({img: cv.toDataURL("image/jpeg", .82), w: S0, h: S0, at: Date.now()})); end(); toast(`✅ ${nm}'s photo saved`); }
     catch(x) { sv.disabled = false; say("⚠️ The photo didn't save. Check your connection and try again."); } };
 }
-/* On the TV, each answer photo pops up big for 9 seconds when the answers come out, then stays small beside its question */
-const bigPics = {};
+/* On the TV, each answer photo pops up big (9 seconds unless Matt picks another time in Round controls) when the answers come out, then stays small beside its question */
+const bigPics = {}, popMs = () => (Number(S.popT) || 9) * 1000;
 /* A date under the big answer (Matt, Dec 16 2026): Super Bowl XXXVI, Patriots 20, Rams 17 */
 const BIGDATE = [[/Brady.*first Super Bowl/i, "February 3, 2002"]], bigDate = t => { const d = BIGDATE.find(x => x[0].test(t || "")); return d ? `<small>${d[1]}</small>` : ""; };
 function tvBigPic() {
@@ -2515,7 +2515,8 @@ function tvBigPic() {
   for (const qi of [S.q, q2ok() ? S.q2 : -1]) { const it = Q[qi], p = it && pics[picId(qi)], k = (S.asked || 0) + ":" + qi, fr = it && !(p && p.url) ? faceAns(it) : ""; if (!(p && p.url) && !fr || bigPics[k]) continue;
     bigPics[k] = 1; const e = document.createElement("div"); e.className = "tvpic";
     e.innerHTML = fr ? `<div class="tvfc">${it.opt ? `<b>${esc(it.opt)}!</b>` : ""}${fr}</div>` : `<div><img src="${p.url}" width="${p.w}" height="${p.h}" alt="Answer photo"><b>${esc(it.num ? numF(it.n) : it.multi ? listNm(it.pids.map(nmOf)) : it.c[it.a])}!</b>${it.multi || it.num ? "" : bigDate((it.c0 || {})[it.c[it.a]] || it.c[it.a])}</div>`;
-    document.body.appendChild(e); setTimeout(() => { e.classList.add("out"); setTimeout(() => { e.remove(); tvBigPic(); }, 600); }, 11500); return; }
+    document.body.appendChild(e); const t0 = Date.now(), tick = setInterval(() => { // it fades in after 2.5 seconds, then stays for the time Matt picked, also if he changes it while it's up
+      if (!e.isConnected) { clearInterval(tick); return; } if (Date.now() - t0 < 2500 + popMs()) return; clearInterval(tick); e.classList.add("out"); setTimeout(() => { e.remove(); tvBigPic(); }, 600); }, 200); return; }
 }
 /* Shrinks a phone photo to about 1200 pixels so it fits in the database and loads fast */
 async function shrinkPic(file) {
@@ -2861,7 +2862,10 @@ function buildHost() {
       <div class="row2" style="margin-top:10px"><button class="btn ghost" data-act="cdstart" id="cdstart">Start countdown</button><button class="btn" data-act="cdpause" id="cdpause" style="background:#f9a825;color:#000">⏸ Pause</button></div>
       <div class="answ"><h3 class="hsub">How long the answers show before the next round</h3>
         <div class="answr"><select id="saM" aria-label="Minutes">${Array.from({length:16}, (_, v) => `<option value="${v}">${v} min</option>`).join("")}</select><select id="saS" aria-label="Seconds">${[0,15,30,45].map(v => `<option value="${v}">${v} sec</option>`).join("")}</select></div>
-        <button class="btn sm ghost" data-act="sanow" id="sanow"></button><p class="info" id="sanote" style="margin:6px 0 0"></p></div></div>
+        <button class="btn sm ghost" data-act="sanow" id="sanow"></button><p class="info" id="sanote" style="margin:6px 0 0"></p>
+        <h3 class="hsub" style="margin-top:20px">How long each pop-up answer stays on the TV</h3>
+        <div class="answr"><select id="popT" aria-label="Seconds each pop-up answer stays on the TV">${[3,5,7,9,12,15,20,25,30,45,60,90,120].map(v => `<option value="${v}">${v < 60 ? v + " seconds" : v === 60 ? "1 minute" : v === 90 ? "1 minute 30 seconds" : "2 minutes"}</option>`).join("")}</select></div>
+        <p class="info" style="margin:0">This doesn't change when the next round starts.</p></div></div>
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next round now</button>
       <button class="btn" data-act="close">Close round and score both now</button>
       <button class="btn sm ghost" data-act="rsround" id="rsround" style="display:block;margin:0 auto 14px">↺ Restart round</button>
@@ -2937,6 +2941,7 @@ function buildHost() {
   document.getElementById("lp").addEventListener("change", e => { const v = Math.max(1, Math.min(200, Math.round(Number(e.target.value)) || 1)); setState({livePts: v}); toast(`Live challenges now worth ${v} points`); });
   document.getElementById("auto").addEventListener("change", e => setState({auto: e.target.checked}));
   document.getElementById("autoNext").addEventListener("change", e => setState({autoNext: e.target.checked}));
+  document.getElementById("popT").addEventListener("change", async e => { const v = Number(e.target.value), t = e.target.selectedOptions[0].textContent; e.target.blur(); const ok = await setState({popT: v}); toast(ok === false ? "That didn't save. Try again." : `Pop-up answers stay for ${t}`); });
   for (const id of ["saM", "saS"]) document.getElementById(id).addEventListener("change", async () => {
     let t = Number(document.getElementById("saM").value) * 60 + Number(document.getElementById("saS").value); const top = gapMin() * 60 - 60, msg = t > top ? `That's the longest that fits in a ${gapMin()}-minute round` : ""; t = Math.max(15, Math.min(top, t));
     const ms = t * 1000, o = {showAns: t / 60}; if (S.phase === "question" && !S.paused && !S.lr && S.endsAt && S.slotEnd) o.endsAt = Math.max(Date.now() + 5000, S.slotEnd - ms); // a round that's open now uses it too
@@ -3003,6 +3008,7 @@ function renderHost() {
   document.getElementById("autoNext").checked = S.autoNext !== false;
   { const rb = document.getElementById("rsround"); rb.style.display = canRestart() ? "block" : "none"; if (!rb.classList.contains("fbok")) rb.textContent = `↺ Restart round ${S.asked || ""}`; }
   const gs = document.getElementById("gap"); if (document.activeElement !== gs) gs.value = String(gapMin());
+  { const pt = document.getElementById("popT"); if (document.activeElement !== pt) pt.value = String(popMs() / 1000); }
   { const t = Math.round(showMs() / 1000), m = document.getElementById("saM"), c = document.getElementById("saS"), nb = document.getElementById("sanow"), rv = S.phase === "reveal" && !S.lr && Q[upNext()];
     if (document.activeElement !== m) m.value = String(Math.floor(t / 60)); if (document.activeElement !== c) c.value = String(Math.round(t % 60 / 15) * 15 % 60);
     nb.style.display = rv ? "" : "none"; nb.textContent = `▶ Start ${mmss(showMs())} now`;
@@ -3173,7 +3179,7 @@ async function switchMode(to) {
     if ("rv" in d || "arr" in d) try { await db.doc("backup/" + p.id).update({rv: false, arr: false}); } catch(e) {} }
   for (const a of A.slice()) if (!(await write(`answers/${a.q}-${a.pid}`, null, "del"))) ok = false;
   if (!ok) return false;
-  const keep = {}; for (const k of ["showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","mPick","qEd","lastQ","fOrd","fOff","qOff","invMsg","inv","lrMin"]) if (S[k] !== undefined) keep[k] = S[k];
+  const keep = {}; for (const k of ["showAns","popT","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","mPick","qEd","lastQ","fOrd","fOff","qOff","invMsg","inv","lrMin"]) if (S[k] !== undefined) keep[k] = S[k];
   const sq = o.sq || [], n = {...DEF, ...keep, mode: to, ordS, ordT: o.t || [], ordW: o.w || [], sq}; if (sq[0] > Date.now()) n.nextAt = sq[0];
   if (!(await write("game/state", n))) return false; S = n; A = []; rebuildQ(); return true;
 }
@@ -3221,7 +3227,7 @@ async function resetGame() {
   for (const p of P) if (p.pts || p.left) await write("players/" + p.id, {pts:0, left:false}, "upd");
   for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del");
   for (const c of CQ.filter(c => c.sample)) await write("cq/" + c.id, null, "del");
-  const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","ordT","ordW","kids","opts","optOrd","mPick","qEd","lastQ","fOrd","fOff","qOff","invMsg","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
+  const keep = {}; for (const k of ["sq","showAns","popT","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","ordT","ordW","kids","opts","optOrd","mPick","qEd","lastQ","fOrd","fOff","qOff","invMsg","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
   const s0 = (keep.sq || [])[0]; if (s0 && s0 > Date.now()) keep.nextAt = s0;
   return write("game/state", {...DEF, ...keep});
 }
@@ -4043,7 +4049,7 @@ document.addEventListener("click", async e => {
       try { const all = await db.collection("answers").get(); for (const d of all.docs) await d.ref.delete(); } catch(err) { for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del"); }
       try { const ps = await db.collection("players").get(); for (const d of ps.docs) if (d.data().pts) await d.ref.update({pts: 0}); } catch(err) {}
       A = []; pick = {q:-1, i:-1, cs:[]};
-      const keep = {}; for (const k of ["showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","mPick","qEd","fOrd","fOff","qOff","invMsg","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
+      const keep = {}; for (const k of ["showAns","popT","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","mPick","qEd","fOrd","fOff","qOff","invMsg","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
       const pool = [...Array(BASEQ.length).keys()].filter(i => i !== 0 && i !== 5), startQ = pool[Math.floor(Math.random() * pool.length)];
       S = {...DEF, ...keep, sq: [], practice: true, nextQ: startQ, ordW: ["samplem1", "samplem3", "samplem2", "sample1"]}; await write("game/state", S);
       await sendNext(); toast(`Practice started. Play as ${(P.find(p => p.id === (S.pAs || "chel01")) || {}).name || "your guest"}.`);
@@ -4063,7 +4069,7 @@ document.addEventListener("click", async e => {
       for (const c of CQ.filter(c => c.sample)) await write("cq/" + c.id, null, "del");
       for (const p of P) if (p.pts || p.left) await write("players/" + p.id, {pts:0, left:false}, "upd");
       for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del");
-      const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","mPick","qEd","fOrd","fOff","qOff","invMsg","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
+      const keep = {}; for (const k of ["sq","showAns","popT","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","mPick","qEd","fOrd","fOff","qOff","invMsg","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
       S = {...DEF, ...keep}; await write("game/state", S);
       b.dataset.sure = ""; b.textContent = "Done practicing: clear it all"; toast("Practice cleared. Scores are back to 0.");
     } else if (act === "iclr" || act === "iclrall") {

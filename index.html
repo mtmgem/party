@@ -751,9 +751,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515760</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515761</div>
 <script>
-(function(){const BUILD="121515760";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515761";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1324,9 +1324,59 @@ const xLines = x => { const out = []; let cur = ""; for (const p of String(x).tr
 const MATCH = {car: "first car", album: "first album"}, pickOne = it => `Pick one person for each ${it.k === "album" ? "album" : "car"}`;
 const AUTO = ["xmovie", "car", "show", "album", "food", "time", "toon", "meal", "power"];
 const aLbl = k => MATCH[k] ? (k === "car" ? "First car" : "First album") : (topic(k) || {}).l;
+/* Every guest in the first 6 "Who at this party?" questions (Matt, Dec 16 2026). Guest questions used to pick their people one at a time, so some guests came up
+   twice and some never. planG() picks them together: which answer each pick-one question asks about, and which 4 guests each match-up shows, so as many guests
+   as possible are in at least one of the first 6. Questions already asked are never changed. GP = {question key: {opt} or {m}}, worked out the same way on every phone */
+const TOP6 = 6; let GP = {}, gpSig = "";
+const isAbout = c => !!c.auto && (!!MATCH[c.k] || !!topic(c.k)), subj = q => q && q.multi ? (q.match ? q.gs : q.k && q.k !== "" ? q.pids : []).filter(id => P.some(p => p.id === id)) : [];
+const top6 = () => { const u = S.used || [], l = ordered("w"); return [...u.filter(i => isWho(i)), ...l.filter(i => !u.includes(i) && !(isAbout(CQ[i - BL()]) && waitQ(i)))].slice(0, TOP6); };
+function planG() {
+  if (testing()) return {};
+  const six = top6(), u = S.used || [], gs = inGame(), N = gs.length, at = new Map(gs.map((p, n) => [p.id, n])), done = new Set(six.filter(i => u.includes(i)).flatMap(i => subj(Q[i])));
+  const cs6 = six.filter(i => !u.includes(i) && isAbout(CQ[i - BL()])).map(i => CQ[i - BL()]), ms = cs6.filter(c => MATCH[c.k]).map(c => ({k: c.k, l: matchPool(c.k)})), ps = cs6.filter(c => !MATCH[c.k]).map(c => ({k: c.k, o: autoOpts(c.k)})).filter(x => x.o.length);
+  /* Seats in the match-ups: up to 4 guests each, all with different answers. Moves people around when that fits one more in */
+  const tx = (q, g) => ((ms[q].l.find(x => x.p === g) || {}).t || "").toLowerCase();
+  const place = (st, g, from, seen) => { for (let q = 0; q < ms.length; q++) { const t = tx(q, g); if (q === from || !t) continue; const same = st[q].filter(h => tx(q, h) === t), sw = l => st.map((y, n) => n === q ? l : y);
+      if (!same.length && st[q].length < 4) return sw([...st[q], g]);
+      for (const h of same.length ? same : st[q]) { const key = q + h; if (seen.has(key)) continue; seen.add(key); const r = place(sw([...st[q].filter(x => x !== h), g]), h, q, seen); if (r) return r; } } return null; };
+  const seat = need => { let seats = ms.map(() => []), n = 0; for (const g of need) { const r = place(seats, g, -1, new Set()); if (r) { seats = r; n++; } } return {n, seats}; };
+  let best = null; const go = (j, pick, cov, cost) => {
+    if (j < ps.length) { ps[j].o.forEach(o => go(j + 1, [...pick, o], new Set([...cov, ...o.l]), cost + o.sc)); return; }
+    const need = gs.map(p => p.id).filter(id => !cov.has(id)).sort((a,b) => ms.filter(m => m.l.some(x => x.p === a)).length - ms.filter(m => m.l.some(x => x.p === b)).length || hsh("g" + a) - hsh("g" + b));
+    if (best && Math.min(N, N - need.length + 4 * ms.length) * 100 - cost <= best.sc) return;
+    const r = seat(need), sc = (N - need.length + r.n) * 100 - cost; if (!best || sc > best.sc) best = {sc, pick, cov, seats: r.seats}; };
+  go(0, [], new Set([...done].filter(id => at.has(id))), 0);
+  const out = {}; ps.forEach((x, n) => out[x.k] = {opt: best.pick[n].o});
+  /* Fill the empty seats, then trade seats to get four different colors and two from each team, never losing anyone */
+  const row = (q, ids) => ids.map(id => ms[q].l.find(x => x.p === id)), ok = (q, ids) => { const l = row(q, ids); return l.every(Boolean) && new Set(l.map(x => x.t.toLowerCase())).size === l.length; };
+  const val = st => { const c = new Set(best.cov); let v = 0; st.forEach(ids => { ids.forEach(id => at.has(id) && c.add(id)); const t = ids.filter(id => (whoP(id) || {}).team === "s").length; v += ids.length * 200 + new Set(ids.map(gCol)).size * 10 - Math.abs(2 - t) * 6 - (ids.includes(MATT.id) ? 50 : 0); }); return c.size * 2000 + v; };
+  let st = best.seats.map(x => x.slice()), v = val(st);
+  for (let turn = 0; turn < 40; turn++) { let top = null; const tryIt = n => { const w = val(n); if (w > v && (!top || w > top[0])) top = [w, n]; };
+    ms.forEach((m, q) => { for (const x of m.l) { if (st[q].includes(x.p)) continue; if (st[q].length < 4) { const a = [...st[q], x.p]; if (ok(q, a)) tryIt(st.map((y, n) => n === q ? a : y)); }
+        st[q].forEach((h, k) => { const a = st[q].slice(); a[k] = x.p; if (!ok(q, a)) return; tryIt(st.map((y, n) => n === q ? a : y));
+          st.forEach((o, z) => { const w = o.indexOf(x.p); if (z === q || w < 0 || o.includes(h)) return; const b = o.slice(); b[w] = h; if (ok(z, b)) tryIt(st.map((y, n) => n === q ? a : n === z ? b : y)); }); }); } });
+    if (!top) break; [v, st] = top; }
+  ms.forEach((m, q) => { if (st[q].length === 4) out[m.k] = {m: row(q, st[q])}; });
+  return out;
+}
+/* Guests whose answer can go in a match-up, Matt last */
+function matchPool(k) { const out = [];
+  for (const p of [...inGame().sort((a,b) => hsh(k + a.id) - hsh(k + b.id)), MATT]) { const t = String(((I.find(x => x.pid === p.id) || {}).a || {})[k] || "").replace(/[>]/g, "").replace(/\s+/g, " ").trim().slice(0, 60);
+    if (t.length < 2 || /^(none|n\/?a|never|no|nothing|idk|i don'?t)\b/i.test(t) || (p !== MATT && !TEAM[p.team])) continue; out.push({p: p.id, t}); }
+  return out; }
+/* Who's in the first 6, for the note on the Question order list */
+function top6Note() {
+  if (testing() || !P.length) return "";
+  const u = S.used || [], six = [...u.filter(i => isWho(i)), ...ordered("w").filter(i => !u.includes(i))].slice(0, TOP6), ab = six.filter(i => isAbout(CQ[i - BL()])), wait = ab.filter(waitQ), inn = new Set(ab.flatMap(i => subj(Q[i]))), miss = inGame().filter(p => !inn.has(p.id)).map(p => p.name).sort((a,b) => a.localeCompare(b)), N = inGame().length;
+  const few = ab.length < 4 ? ` Only <b>${ab.length} of the first 6</b> ${ab.length === 1 ? "is" : "are"} about guests, and each one covers about 4 people. Move ${4 - ab.length} more up to fit everyone.` : "";
+  if (!miss.length) return `✅ <b>All ${N} guests</b> are in at least one of the first 6.`;
+  if (wait.length === ab.length) return few ? `👥${few}` : `👥 ${ab.length} of the first 6 are about guests. Once the questionnaires are in, the game picks people so everyone is in at least one.`;
+  return `👥 <b>${N - miss.length} of ${N} guests</b> are in the first 6 so far. Not in yet: ${esc(miss.join(", "))}.${few}`;
+}
 function matchQ(c, i) {
   const sn = c.snap && c.snap.m && (c.sample || (S.used || []).includes(i)) ? c.snap.m : null; let m = [];
   if (sn) m = sn.filter(x => whoP(x.p));
+  else if (c.auto && GP[c.k] && GP[c.k].m) m = GP[c.k].m;
   else { const seen = new Set(), by = {s: [], e: []}, mt = []; // Matt only fills an empty 4th spot
     for (const p of [...inGame().sort((a,b) => hsh(c.k + a.id) - hsh(c.k + b.id)), MATT]) { const t = String(((I.find(x => x.pid === p.id) || {}).a || {})[c.k] || "").replace(/[>]/g, "").replace(/\s+/g, " ").trim().slice(0, 60), low = t.toLowerCase();
       if (t.length < 2 || /^(none|n\/?a|never|no|nothing|idk|i don'?t)\b/i.test(t) || seen.has(low) || (p !== MATT && !by[p.team])) continue; seen.add(low); (p === MATT ? mt : by[p.team]).push({p: p.id, t}); }
@@ -1335,9 +1385,10 @@ function matchQ(c, i) {
   return {q: m.length ? `Match these ${m.length} guests to their ${MATCH[c.k]}` : `${aLbl(c.k)}: waiting for guest answers`, multi: true, match: true, see: true, k: c.k, opt: "", top: "", opts: [], g: {}, m, gs, things, pids: m.map(x => x.p + ">" + x.t), need: m.length, ids, c: ids, a: -1};
 }
 /* The best answer to ask about: about 3 people picked it, from both teams */
-function autoOpt(k) {
+const autoOpt = k => (GP[k] || {}).opt || (autoOpts(k)[0] || {}).o || "";
+function autoOpts(k) {
   const g = groupsOf(k), sc = o => { const l = g[o], n = l.length, tm = new Set(l.map(id => (P.find(p => p.id === id) || {}).team).filter(Boolean)).size; return (n < 2 ? 50 : 0) + (n > 5 ? 20 : 0) + Math.abs(n - 3) * 2 + (tm < 2 ? 5 : 0); };
-  return optsOf(k).filter(o => g[o].length > 1 && g[o].length < 7).sort((a,b) => sc(a) - sc(b))[0] || "";
+  return optsOf(k).filter(o => g[o].length > 1 && g[o].length < 7).sort((a,b) => sc(a) - sc(b)).map(o => ({o, sc: sc(o), l: g[o]}));
 }
 function multiQ(c, i) {
   if (c.match) return matchQ(c, i);
@@ -1366,6 +1417,11 @@ function reOpt(it, key) {
   let o = (S.optOrd || {})[key]; if (Array.isArray(o)) o = o.filter(x => it.c.includes(x)); /* a removed choice doesn't lose his order */ if (!Array.isArray(o) || !canOrd(it) || o.length !== it.c.length || !it.c.every(x => o.includes(x))) return it;
   const at = o.map(x => it.c.indexOf(x)), n = {...it, c: o.slice(), a: it.multi ? it.a : at.indexOf(it.a)}; if (it.ids) n.ids = at.map(k => it.ids[k]); return n; }
 function rebuildQ() {
+  const sig = JSON.stringify([I, S.used, S.ordW, S.qOff, S.fOff, S.opts, S.fOrd, gmode(), CQ, P.map(p => [p.id, p.team, p.left])]);
+  if (sig !== gpSig) { gpSig = sig; GP = {}; buildQ(); try { GP = planG(); } catch (e) { GP = {}; console.warn(e); } }
+  buildQ();
+}
+function buildQ() {
   Q = BASEQ.concat(CQ.map((c, j) => {
     if (c.num) return {q: c.q, num: true, see: true, win: 6, n: Number(c.n) || 0, c: [], a: -1, x: c.x || ""};
     if (c.multi) return multiQ(c, BASEQ.length + j);
@@ -3264,7 +3320,7 @@ function openOrder(kind) {
   const sub = choiceLine;
   const m = modal(`<div class="qmh"><b>Question order</b><button class="btn sm" data-x style="background:#2e7d32;color:#fff;border-color:#2e7d32">Done</button></div>
     <div class="qtabs"><button class="${kind === "t" ? "on" : ""}" data-k="t">🎄 Trivia</button><button class="${kind === "w" ? "on" : ""}" data-k="w">⭐ Who at this party?</button></div>
-    <p class="info" style="margin:6px 0 10px">Drag ☰ to change the order. Tap a question to preview it or add a photo. Tap 🗑 to delete one. The top one goes in the next round.${up.some(waitQ) ? " ⏳ means it's still waiting on something." : ""}</p>
+    <p class="info" style="margin:6px 0 10px">Drag ☰ to change the order. Tap a question to preview it or add a photo. Tap 🗑 to delete one. The top one goes in the next round.${up.some(waitQ) ? " ⏳ means it's still waiting on something." : ""}</p>${kind === "w" ? `<p class="info" id="top6n" style="margin:0 0 10px;padding:10px 12px;border-radius:12px;background:#1f3b63;color:#fff" ${top6Note() ? "" : "hidden"}>${top6Note()}</p>` : ""}
     <div class="qol" id="qol">${up.map((i, k) => `<div class="qoi${waitQ(i) ? " wt" : ""}" data-k="${esc(qKey(i))}"><span class="qoh" aria-label="Drag">☰</span><span class="qon"></span><span class="qot">${esc(waitQ(i) ? waitName(i) : Q[i].q)}${waitQ(i) ? `<small>⏳ ${waitNote(i)}</small>` : ""}${CQ[i - BL()] && CQ[i - BL()].src === "host" ? ' <em>(yours)</em>' : ""}${sub(i)}</span><button type="button" class="qdel" data-qdel aria-label="Delete this question">🗑</button></div>`).join("") || '<p class="info">None left</p>'}</div>
     ${gone.length ? `<div class="qgone"><b>Deleted</b>${gone.map(i => `<div><span>${esc(waitQ(i) ? waitName(i) : Q[i].q)}${sub(i)}</span><button type="button" class="btn sm ghost" data-qback="${esc(qKey(i))}">↩ Put back</button></div>`).join("")}</div>` : ""}
     ${done.length ? `<div class="qodone"><b>Already asked</b>${done.map(i => `<div>${esc(Q[i].q)}${sub(i)}</div>`).join("")}</div>` : ""}`);
@@ -3274,7 +3330,7 @@ function openOrder(kind) {
   num();
   ol.querySelectorAll(".qot").forEach(e => e.onclick = () => { const q = qIdx(e.closest(".qoi").dataset.k), n = (kind === "t" ? planT() : planW()).indexOf(q); if (q >= 0) openPreview(q, (S.asked || 0) + 1 + Math.max(0, n), kind); });
   const save = async () => { const keys = [...ol.querySelectorAll(".qoi")].map(e => e.dataset.k); const rest = ordered(kind).filter(i => used.includes(i)).map(qKey);
-    await setState(kind === "t" ? {ordT: [...keys, ...rest], nextQ: null} : {ordW: [...keys, ...rest]}); toast("Order saved"); };
+    await setState(kind === "t" ? {ordT: [...keys, ...rest], nextQ: null} : {ordW: [...keys, ...rest]}); toast("Order saved"); const n6 = m.querySelector("#top6n"); if (n6) n6.innerHTML = top6Note(); };
   dragRows(ol, m.querySelector(".qmbox"), tagRows, save);
   /* Delete (two taps) and Put back */
   const redo = async (qOff, msg) => { const y = m.querySelector(".qmbox").scrollTop, ok = await setState({qOff}); render(); if (!document.body.contains(m)) return; openOrder(kind); const b = document.querySelector(".qmbox"); if (b) b.scrollTop = y; toast(ok === false ? "That didn't save. Try again." : msg); };
@@ -3336,7 +3392,7 @@ async function tvCheck() { const el = document.getElementById("tvstat"); if (!el
     if (age < 45000) { el.className = "tvstat ok"; el.innerHTML = t.snd ? "✅ TV is connected and sound is on" : "✅ TV is connected<br><small>🔇 Sound is off until someone clicks the TV screen once</small>"; }
     else { el.className = "tvstat bad"; el.innerHTML = "⚠️ The TV isn't connected<br><small>Check the TV computer, or tap Reload TV screen</small>"; }
   } catch(e) { el.className = "tvstat"; el.textContent = "Couldn't check the TV"; } }
-const setState = o => { S = {...DEF, ...S, ...o}; if (o.used || o.opts || o.optOrd || o.fOrd) rebuildQ(); return write("game/state", S); };
+const setState = o => { S = {...DEF, ...S, ...o}; if (o.used || o.opts || o.optOrd || o.fOrd || o.ordW || o.qOff || o.fOff) rebuildQ(); return write("game/state", S); };
 
 function winner(adj) {
   for (const t of ["s","e"]) if (tot(t) + (adj?.[t]||0) >= GOAL) return t;

@@ -751,9 +751,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515759</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515760</div>
 <script>
-(function(){const BUILD="121515759";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515760";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1363,7 +1363,7 @@ let I = [], CQ = [], formFor = null;
    choice. Ignored if the choices were edited since. Kept in the game state so reloading the questions doesn't undo it */
 const canOrd = it => !!it && Array.isArray(it.c) && it.c.length > 1 && (!it.multi || (it.see && !it.match)) && new Set(it.c).size === it.c.length;
 function reOpt(it, key) {
-  const o = (S.optOrd || {})[key]; if (!Array.isArray(o) || !canOrd(it) || o.length !== it.c.length || !it.c.every(x => o.includes(x))) return it;
+  let o = (S.optOrd || {})[key]; if (Array.isArray(o)) o = o.filter(x => it.c.includes(x)); /* a removed choice doesn't lose his order */ if (!Array.isArray(o) || !canOrd(it) || o.length !== it.c.length || !it.c.every(x => o.includes(x))) return it;
   const at = o.map(x => it.c.indexOf(x)), n = {...it, c: o.slice(), a: it.multi ? it.a : at.indexOf(it.a)}; if (it.ids) n.ids = at.map(k => it.ids[k]); return n; }
 function rebuildQ() {
   Q = BASEQ.concat(CQ.map((c, j) => {
@@ -2234,6 +2234,7 @@ const fixQ = q => { if (q.k === "lookm" || q.k === "lookf") q.k = "toon";
   if (typeof q.q === "string") q.q = q.q.replace("tells Buddy he hopes he finds his dad", "tells Buddy they hope he finds his dad").replace(/^Who is younger than Cowboy Steve/i, "Who is YOUNGER than Cowboy Steve").replace("When you picked up your necklace, three", "When you picked up your team necklace earlier, three"); // "he" gave away that it isn't Mrs. Claus
   if (typeof q.x === "string") q.x = q.x.replace(/Nintendo Sept 1889(?! \()/, "Nintendo Sept 1889 (started out making playing cards in Japan)"); // Matt, Dec 16 2026
   if (Array.isArray(q.c)) q.c = q.c.map(x => x === "Light yellow" ? "Yellow" : /farthest north/i.test(q.q || "") && STATES[x] || /came first/i.test(q.q || "") && FIRST[x] || /color tie/i.test(q.q || "") && TIE[x] || x); 
+  if (Array.isArray(q.c) && /envelope your necklace/i.test(q.q || "")) { const right = q.c[q.a]; if (!/purple|orange/i.test(right)) { q.c = q.c.filter(x => !/^(purple|orange)$/i.test(x)); q.a = q.c.indexOf(right); } } // Matt, Dec 16 2026: four colors
   /* Answer orders Matt picked himself; the right answer moves with them */
   const o = Array.isArray(q.c) && !q.multi && ORDERS.find(l => l.length === q.c.length && l.every(x => q.c.includes(x))); if (o) { const right = q.c[q.a]; q.c = o.slice(); q.a = o.indexOf(right); }
   if (Array.isArray(q.c) && !q.multi) for (const [qr, cr, to] of SPOTS) { const from = qr.test(q.q || "") ? q.c.findIndex(x => cr.test(x)) : -1; if (from < 0 || from === to || to >= q.c.length) continue;

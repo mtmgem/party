@@ -741,9 +741,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515687</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515688</div>
 <script>
-(function(){const BUILD="121515687";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515688";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -2899,7 +2899,7 @@ function openAddQ() {
 function openPreview(i, r, back) {
   const it = Q[i]; if (!it) return;
   const who = isWho(i), ready = !it.multi || it.need > 0, big = h => `<div class="pvh">${h}</div>`, thing = x => x.slice(x.indexOf(">") + 1);
-  let sel = [], step = "pick"; // pick, locked, answer
+  let sel = [], step = "pick"; // pick or answer. No "waiting for players" screen here: locking in goes straight to the answer (Matt, Dec 15 2026)
   const tag = `<div class="tag">★ ${who ? wLabel(i) : `Question ${r || (S.asked || 0) + 1}`}</div>`, small = `<div class="q" style="font-size:19px">${esc(it.q)}</div>`;
   const choice = (v, x, st, dim) => { const on = sel.includes(v); return `<button type="button" class="ans ${on ? "sel" : dim ? "dim" : ""}" style="${st}" data-pv="${esc(v)}" aria-pressed="${on}">${on && it.multi ? "✓ " : ""}${esc(x)}</button>`; };
   const pickView = () => { const left = it.need - sel.length;
@@ -2907,15 +2907,14 @@ function openPreview(i, r, back) {
       : it.match ? `<div class="st pvs">Pick the right guest for each one.</div>` + it.things.map(t => `<div class="mt"><b>${esc(t)}</b><div class="mtg">${it.gs.map(g => { const v = g + ">" + t, on = sel.includes(v), gone = !on && sel.some(x => x.split(">")[0] === g || thing(x) === t); return `<button type="button" class="${on ? "on" : gone ? "dim" : ""}" data-pv="${esc(v)}" aria-pressed="${on}">${on ? "✓ " : ""}${esc(nmOf(g))}</button>`; }).join("")}</div></div>`).join("")
       : it.multi ? `<div class="st pvs">Choose ${tapWhat(it, it.need)}.</div><div class="ngrid">${it.ids.map((id, k) => choice(id, nmOf(id), csG(k), !left)).join("")}</div>`
       : `<div class="${it.c.length > 4 ? "ngrid" : ""}">${it.c.map((x, k) => choice(String(k), x, cs(k, it), sel.length)).join("")}</div>`)
-      + (!ready ? "" : it.multi ? (left ? `<div class="st mleft">${sel.length ? `${left} more to pick` : "&nbsp;"}</div>` : `<button type="button" class="confirm lockin mlock" data-pvgo="locked">${it.match ? "Lock in my matches" : `Lock in: ${esc(sel.map(nmOf).join(", "))}`}</button><div class="st" style="font-size:14px">${it.match ? "Tap a different name to change one" : "Tap one again to take it off"}</div>`)
-        : !sel.length ? `<div class="st">Tap your answer</div>` : `<button type="button" class="confirm lockin" data-pvgo="locked">Lock in: ${esc(it.c[sel[0]])}</button><div class="st" style="font-size:14px">Tap a different one to change it</div>`); };
-  const lockView = () => `<div class="st" style="margin:0 0 10px">🔒 Locked in! Waiting for all players to answer...</div><div class="qc">${small}<div style="margin-top:6px;font-weight:600">🔒 Locked in</div></div>`;
+      + (!ready ? "" : it.multi ? (left ? `<div class="st mleft">${sel.length ? `${left} more to pick` : "&nbsp;"}</div>` : `<button type="button" class="confirm lockin mlock" data-pvgo="answer" data-pvlk>${it.match ? "Lock in my matches" : `Lock in: ${esc(sel.map(nmOf).join(", "))}`}</button><div class="st" style="font-size:14px">${it.match ? "Tap a different name to change one" : "Tap one again to take it off"}</div>`)
+        : !sel.length ? `<div class="st">Tap your answer</div>` : `<button type="button" class="confirm lockin" data-pvgo="answer" data-pvlk>Lock in: ${esc(it.c[sel[0]])}</button><div class="st" style="font-size:14px">Tap a different one to change it</div>`); };
   const ansView = () => { const h = sel.filter(x => it.multi ? it.pids.includes(x) : Number(x) === it.a).length, did = sel.length > 0, verd = !did ? "" : it.multi ? (h ? `${h} of ${it.need} right! 🎉` : "None right this time") : h ? "Correct! 🎉" : "Wrong", br = it.match ? "<br>" : "";
     const mine = !did ? "" : it.multi ? `You picked: ${br}${sel.map(x => `<b>${esc(nmOf(x))} ${it.pids.includes(x) ? "✅" : "❌"}</b>`).join(it.match ? "<br>" : ", ")}<br>` : `Your answer: <b>${esc(it.c[sel[0]])}</b><br>`;
     const right = it.match ? it.pids.map(x => `<b>${esc(nmOf(x))}</b>`).join("<br>") : it.multi ? `<b>${esc(listNm(it.pids.map(nmOf)))}</b>` : `<b>${esc(it.c[it.a])}</b>`;
     return `<div class="qc ${!did || h ? "rok" : "rno"}">${it.multi ? topLn(it) : ""}${small}<div style="margin-top:6px">${mine}${it.match && did ? `<div style="margin-top:8px"></div>` : ""}Correct answer${it.multi && it.need > 1 ? "s" : ""}: ${br}${right}</div>${picHtml(i)}${it.x ? `<div class="qx">${esc(it.x)}</div>` : ""}${verd ? `<div style="margin-top:4px;font-weight:600;font-size:22px;color:${h ? "#2e7d32" : "#a32d2d"}">${verd}</div>` : ""}${it.multi && !it.match ? pickedList(it, i) : ""}</div>`; };
   const m = modal(`<div class="qmh"><b>Preview</b><button class="btn sm" data-x style="background:#2e7d32;color:#fff;border-color:#2e7d32">Done</button></div><p class="info" style="margin:0">Try it like a guest. Nothing here counts or gets sent.</p>${big("📱 On guests' phones")}<div class="pvp"></div><div class="pvf"></div><div class="pvc"></div>`);
-  const draw = () => { m.querySelector(".pvp").innerHTML = step === "pick" ? pickView() : step === "locked" ? lockView() : ansView();
+  const draw = () => { m.querySelector(".pvp").innerHTML = step === "pick" ? pickView() : ansView();
     m.querySelector(".pvf").innerHTML = !ready ? "" : step === "answer" ? `<button type="button" class="btn ghost" data-pvgo="pick">↺ Try it again</button>` : `<button type="button" class="btn ghost" data-pvgo="answer">Show the answer</button>`; };
   /* Photo that shows with the answer */
   const pid0 = picId(i), say = t => { const e = m.querySelector(".pvst"); if (e) e.textContent = t; };

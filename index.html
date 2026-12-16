@@ -751,9 +751,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515784</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515785</div>
 <script>
-(function(){const BUILD="121515784";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515785";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1439,16 +1439,18 @@ function matchQ(c, i) {
 const autoOpt = k => (GP[k] || {}).opt || (autoOpts(k)[0] || {}).o || "";
 function autoOpts(k) {
   if (topic(k).fixed) { const g = groupsOf(k), all = optsOf(k).flatMap(o => g[o]).length; // yes or no. If everyone gave the same answer, howQ() asks it another way
-    return !optsOf(k).every(o => g[o].length) ? [] : optsOf(k).slice().sort((a,b) => g[a].length - g[b].length).slice(0, 1).map(o => ({o, sc: 0, l: g[o]})); } // always the answer the fewest guests gave (Matt, Dec 16 2026)
+    return !optsOf(k).every(o => g[o].length) ? [] : optsOf(k).slice().reverse().sort((a,b) => g[a].length - g[b].length).slice(0, 1).map(o => ({o, sc: 0, l: g[o]})); } // always the answer the fewest guests gave; a tie asks who has NEVER seen it (Matt, Dec 16 2026)
   const g = groupsOf(k), sc = o => { const l = g[o], n = l.length, tm = new Set(l.map(id => (P.find(p => p.id === id) || {}).team).filter(Boolean)).size; return (n < 2 ? 50 : 0) + (n > 5 ? 20 : 0) + Math.abs(n - 3) * 2 + (tm < 2 ? 5 : 0); };
   return optsOf(k).filter(o => g[o].length > 1 && g[o].length < 7).sort((a,b) => sc(a) - sc(b)).map(o => ({o, sc: sc(o), l: g[o]}));
 }
-/* Never skip Bad Santa (Matt, Dec 16 2026). When every answer is the same there are no names to pick, so it becomes "How many guests have NEVER seen it?" with
-   four choices, worth a normal answer. Frozen (snap.how) when it's asked, like the others */
+/* Bad Santa always asks for names, never "How many guests" (Matt, Dec 16 2026). It's never skipped either: if everyone's answer turns out to be the same on party
+   day, "Nobody" is one of the choices and the right one. Before party day it uses made-up answers until there's at least one of each. snap.nob freezes it when it's
+   asked; snap.how is a round asked the old way */
 function howQ(c, i) {
-  if (!c.auto || !(topic(c.k) || {}).fixed) return null; if ((S.used || []).includes(i) && c.snap) return c.snap.how ? {...c.snap.how, how: true} : null;
-  const g = groupsOf(c.k), [yes, no] = optsOf(c.k).map(o => g[o].length); if (!yes === !no) return null;
-  return {q: `How many guests have ${yes ? "NEVER seen" : "seen"} the movie Bad Santa?`, c: ["Nobody", "2 guests", "4 guests", "7 guests"], a: 0, x: `Everyone who answered ${yes ? "has seen it!" : "has never seen it!"}`, how: true};
+  if (!c.auto || !(topic(c.k) || {}).fixed) return null; const asked = (S.used || []).includes(i) && c.snap; if (asked && c.snap.how) return {...c.snap.how, how: true}; if (asked && !c.snap.nob) return null;
+  const g = groupsOf(c.k), [yes, no] = optsOf(c.k).map(o => g[o].length); if (!asked && (!yes === !no || !partyDay())) return null;
+  const nob = asked ? c.snap.nob : yes ? "seen" : "never", right = "o:" + (nob === "seen" ? "Nobody, everyone's seen it" : "Nobody's seen it"), ids = [...everyone().slice().sort((a,b) => a.name.localeCompare(b.name)).map(p => p.id), right];
+  return {q: `Which guests have ${nob === "seen" ? "NEVER seen" : "seen"} the movie Bad Santa?`, multi: true, see: true, nob, opt: "", top: "", opts: [], g: {}, pids: [right], need: 1, ids, c: ids.map(nmOf), a: -1};
 }
 function multiQ(c, i) {
   if (c.match) return matchQ(c, i);
@@ -1481,7 +1483,7 @@ function reOpt(it, key) {
    Kept in the game state, so sending the questions from the CC again doesn't undo it. q0/c0/x0 hold the originals, which the pictures go by.
    Guest questions keep [number] and [answer] in their text, filled in from the questionnaires. */
 function applyEd(it, key) {
-  const e = (S.qEd || {})[key]; if (!it || !e || it.how || (it.multi && !it.need)) return it; const n = {...it};
+  const e = (S.qEd || {})[key]; if (!it || !e || it.how || it.nob || (it.multi && !it.need)) return it; const n = {...it};
   if (e.q) { const f = it.fill; n.q0 = it.q; n.q = f ? e.q.replace(/(w)hich \[number\] guests/gi, (_, w) => f.n === 1 ? `${w}hich guest` : `${w}hich ${f.n} guests`).replace(/\[number\]/gi, f.n).replace(/\[answer\]/gi, () => f.o) : e.q; }
   if (e.c && !it.multi && !it.ids && Array.isArray(it.c)) { const c = it.c.map(x => typeof e.c[x] === "string" && e.c[x] ? e.c[x] : x); if (new Set(c).size === c.length) { n.c0 = Object.fromEntries(c.map((y, k) => [y, it.c[k]])); n.c = c; } }
   if (typeof e.x === "string") { n.x0 = it.x; n.x = e.x; }
@@ -2346,7 +2348,7 @@ function teamCard(t) {
 const q2ok = () => Number.isInteger(S.q2) && S.q2 >= 0 && !!Q[S.q2];
 /* No "Who at this party?" line above guest questions on the phones, TV and preview (Matt, Dec 16 2026). The host lists still use the name */
 const tagH = (l, a) => l === "Who at this party?" ? (a ? `<div class="tag">★ Answer</div>` : "") : `<div class="tag">★ ${l}${a ? " · Answer" : ""}</div>`;
-const isWhoQ = i => i >= BASEQ.length, wLabel = i => Q[i] && Q[i].see && !Q[i].match ? "Did you notice?" : isWhoQ(i) ? "Who at this party?" : "Bonus trivia";
+const isWhoQ = i => i >= BASEQ.length, wLabel = i => Q[i] && Q[i].see && !Q[i].match && !Q[i].nob ? "Did you notice?" : isWhoQ(i) ? "Who at this party?" : "Bonus trivia";
 const topLn = (it, cls) => it.top ? `<div class="qask ${cls || ""}"><div class="qtop">Everyone was asked: <b>${esc(it.top)}</b></div>${optRow(it, cls)}</div>` : optRow(it, cls), tapWhat = (it, n) => it.see ? `${n}` : `${n} ${n === 1 ? "name" : "names"}`;
 function tvBox(qi, k) {
   const item = Q[qi], closed = k === 1 ? !!S.c1 : !!S.c2, list = (k === 1 ? S.res : S.res2) || [];
@@ -2356,7 +2358,7 @@ function tvBox(qi, k) {
     const here = A.filter(a => a.q === qi);
     const c = t => here.filter(a => (inGame().find(p => p.id === a.pid)||{}).team === t).length, n = t => tsize(t);
     return `<div class="qbox">${tvPic(qi)}${tagH(label)}${qh}${matchTop(item)}
-      ${item.num ? `<div class="whoask">Type your guess on your phone 📱 The ${item.win} closest win points!</div>` : item.multi ? `<div class="whoask">${item.match ? "Match them" : "Choose " + tapWhat(item, item.need)} on your phone 📱 Points for each one you get right!</div>${item.match ? `<div class="mtv">${item.things.map(t => `<div>${esc(t)}</div>`).join("")}</div>` : tvGuests(item)}` : many ? `<div class="whoask">Answer on your phone 📱</div>` : `<div class="ch">${item.c.map((x,i) => `<div style="${cs(i,item)}">${withFace(item, x, esc(x))}</div>`).join("")}</div>`}
+      ${item.num ? `<div class="whoask">Type your guess on your phone 📱 The ${item.win} closest win points!</div>` : item.nob ? `<div class="whoask">Pick a guest on your phone 📱 or “${esc(nmOf(item.pids[0]))}”</div>${tvGuests(item)}` : item.multi ? `<div class="whoask">${item.match ? "Match them" : "Choose " + tapWhat(item, item.need)} on your phone 📱 Points for each one you get right!</div>${item.match ? `<div class="mtv">${item.things.map(t => `<div>${esc(t)}</div>`).join("")}</div>` : tvGuests(item)}` : many ? `<div class="whoask">Answer on your phone 📱</div>` : `<div class="ch">${item.c.map((x,i) => `<div style="${cs(i,item)}">${withFace(item, x, esc(x))}</div>`).join("")}</div>`}
       <div class="cnt"><span>${MINI("s")} ${c("s")} of ${n("s")} answered</span><span>${MINI("e")} ${c("e")} of ${n("e")} answered</span></div></div>`;
   }
   const right = list.map(id => P.find(p => p.id === id)).filter(Boolean), v = S.won || qpts();
@@ -2396,7 +2398,7 @@ function watchKey(id, path) { if (!db) return null; if (pics[id]) return pics[id
 const picTag = (p, cls, alt) => p && p.url ? `<img class="apic${cls}" src="${p.url}" width="${p.w}" height="${p.h}" alt="${alt}">` : "";
 const qPic = i => picTag(watchPic(i, "q_"), " qp", "Question photo");
 /* Questions about guests: the answer photo is the guests who are the answer, so the question's own photo isn't repeated (Matt, Dec 16 2026) */
-const guestAns = i => { const c = CQ[i - BASEQ.length]; return !!c && (isAbout(c) && !(Q[i] && Q[i].how) || !!(Q[i] && aGuests(Q[i]).length)); };
+const guestAns = i => { const c = CQ[i - BASEQ.length]; return !!c && (isAbout(c) && !(Q[i] && (Q[i].how || Q[i].nob)) || !!(Q[i] && aGuests(Q[i]).length)); };
 /* The TV leaves question photos out while a question is open (Matt, Dec 16 2026). Phones still show them. The one exception is Steve's, which the question needs */
 const tvPic = i => /younger than Cowboy Steve/i.test(`${Q[i].q0 || ""} ${Q[i].q}`) ? qPic(i) : "";
 const picHtml = i => picTag(watchPic(i), "", "Answer photo") || (guestAns(i) ? "" : qPic(i)); // with the answer: the answer photo, or the question's own photo if there isn't one
@@ -2535,6 +2537,7 @@ function popText(it) {
   if (o && it.k) return {t: {santa: /^yes/i.test(o) ? `${one ? "Only one guest has" : "They've"} seen Bad Santa` : `${one ? "Only one guest has" : "They've"} never seen Bad Santa`, xmovie: `${w} picked ${o} as ${one ? "the" : "their"} one Christmas movie`, show: `${w} picked ${o} as the one show to keep`,
     food: `${one ? w + " would" : "They'd"} eat ${lo} for the rest of ${one ? "their life" : "their lives"}`, time: `${one ? w + " would" : "They'd"} take a time machine to ${lo}`, toon: `${one ? "Only one guest is" : "They're"} most like ${o}`, meal: `Wrong meal? ${one ? w + " would" : "They'd"} ${lo}`, power: `${w} picked the power to ${lo}`, scare: `${one ? "Only one guest is" : "They're"} most scared of ${lo}`}[it.k] || `${w} picked ${o}`};
   const a = it.how ? "" : it.num ? numF(it.n) : it.multi ? listNm(it.pids.map(nmOf)) : it.c[it.a], q = `${it.q0 || ""} ${it.q}`, p = !it.how && POPS.find(x => x[0].test(q));
+  if (it.nob) return {t: it.nob === "seen" ? "Everyone has seen Bad Santa" : "Nobody has seen Bad Santa"};
   if (it.how) return {t: String(it.x || "").replace(/ it!?$/, " Bad Santa")};
   return p ? {t: p[1](a)} : {t: a, q: it.q}; }
 /* Long sentences get smaller letters so they stay on one or two lines */
@@ -3449,7 +3452,7 @@ function openPreview(i, r, back) {
     return `<div class="qc ${!did || h ? "rok" : "rno"}">${verd ? `<div style="margin:0 0 8px;font-weight:600;font-size:24px;color:${h ? "#2e7d32" : "#a32d2d"}">${verd}</div>` : ""}${it.match ? matchRows(it, sel) : `<div style="margin-top:6px">${mine}${it.opt ? esc(it.opt) : `Correct answer${it.multi && it.need > 1 ? "s" : ""}`}: ${right}</div>${faceAns(it)}`}${picHtml(i)}${it.x ? `<div class="qx">${xLines(it.x)}</div>` : ""}${it.multi && !it.match ? pickedList(it, i) : ""}</div>`; };
   const lockN = (S.used || []).includes(i), cqD = CQ[i - BL()] || {};
   const m = modal(`<div class="qmh"><b>Preview</b><button class="btn sm" data-x style="background:#2e7d32;color:#fff;border-color:#2e7d32">Done</button></div><p class="info" style="margin:0">Try it like a guest. Nothing here counts or gets sent.</p><div class="pvtop pvb"></div>${cqD.auto && cqD.match && !(S.used || []).includes(i) ? `<div class="pvcg" style="margin:10px 0"></div>` : ""}${sim ? `<div class="pvsim">🧪 ${it.num ? "Pretending the count is 500 until you add the real one below." : "Made-up answers, so you can see how it looks. The real ones fill in as guests answer their questions."}</div>` : ""}${big("📱 On guests' phones")}<div class="pvp"></div><div class="pvf"></div>${it.num ? `${big("🔢 The real count")}<p class="info" style="margin:0 0 8px">${lockN ? "This question was already asked, so the count can't change." : Q[i].n ? "Saved. Change it here if you recount." : "Add this once the jar is filled. The question is skipped until then."} Guests don't see it until the answer.</p>${lockN ? "" : `<div class="pvnr"><input id="pvcount" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="How many?" aria-label="The real count" value="${Q[i].n || ""}"><button type="button" class="btn" data-pvcount>Save</button></div>`}` : ""}<div class="pvc"></div>`);
-  const lock = (S.used || []).includes(i), ordOk = !sim && ready && !lock && canOrd(it), edOk = ready && !it.how, many = it.c.length > 4;
+  const lock = (S.used || []).includes(i), ordOk = !sim && ready && !lock && canOrd(it), edOk = ready && !it.how && !it.nob, many = it.c.length > 4;
   const ordView = () => `<div class="qc">${tag}<div class="q">${qT(it.q)}</div></div><div class="st pvs">Drag ☰ to change the order.</div><div class="qol pvo">${it.c.map(x => `<div class="qoi" data-c="${esc(x)}"><span class="qoh" aria-label="Drag">☰</span><span class="qot">${esc(x)}</span></div>`).join("")}</div>`;
   const saveOrd = async () => { if ((S.used || []).includes(i)) { toast("This question was already asked, so its order can't change"); step = "pick"; draw(); return; }
     const ok = await setState({optOrd: {...(S.optOrd || {}), [qKey(i)]: [...m.querySelectorAll(".pvo .qoi")].map(e => (it.c0 || {})[e.dataset.c] || e.dataset.c)}}); it = Q[i]; sel = []; toast(ok === false ? "Order didn't save. Try again." : "Order saved"); };
@@ -3845,6 +3848,7 @@ async function sendNext() {
   const sql = S.sq || [], k = S.asked || 0, nextSlot = sql[k + 1] && sql[k + 1] > Date.now() + 60000 ? sql[k + 1] : 0;
   const due = S.nextAt && Math.abs(Date.now() - S.nextAt) < 60000 ? S.nextAt : Date.now(), slot = nextSlot || due + gapMin() * 60000 + showMs(), /* the full 20 minutes to answer, then the answers on top of that (Matt, Dec 16 2026) */ ends = Math.max(Date.now() + 60000, slot - showMs());
   if (g >= 0 && Q[g].how) { const {q, c, a, x} = Q[g], sn = {how: {q, c, a, x}}; CQ[g - BL()].snap = sn; await write("cq/" + CQ[g - BL()].id, {snap: sn}, "upd"); }
+  if (g >= 0 && Q[g].nob) { const sn = {nob: Q[g].nob}; CQ[g - BL()].snap = sn; await write("cq/" + CQ[g - BL()].id, {snap: sn}, "upd"); }
   if (g >= 0 && Q[g].multi && (Q[g].match || !Q[g].see) && !CQ[g - BL()].sample) { const sn = Q[g].match ? {m: Q[g].m} : {g: Q[g].g, opts: Q[g].opts, opt: Q[g].opt}; CQ[g - BL()].snap = sn; await write("cq/" + CQ[g - BL()].id, {snap: sn}, "upd"); }
   await setState({paused:null, phase:"question", q:n, q2:g, res:[], res2:[], c1:false, c2:false, gave:{}, used: used.concat(g >= 0 ? [n, g] : [n]), endsAt: ends, nextAt: 0, nextQ: nn, asked: (S.asked || 0) + 1, rt: {...(first ? {} : S.rt || {}), [(S.asked || 0) + 1]: Date.now()}, wasFirst: first, slotEnd: slot, buildStart: S.buildStart || Date.now()});
 }

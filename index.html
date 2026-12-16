@@ -65,7 +65,7 @@ body.hostv{background:#111}
 .aqnx{display:flex;align-items:center;gap:10px;margin:14px 0;font-size:17px}.aqnx input{width:22px;height:22px;accent-color:#4cff6a}
 .qol{display:flex;flex-direction:column;gap:6px}.qoi{display:flex;align-items:center;gap:10px;background:#1c1c1c;border:2px solid #333;border-radius:12px;padding:8px 10px;font-size:16px;line-height:1.25}
 .qoi.first{border-color:#4caf50;background:#13260f}.qoi.drag{border-color:var(--gold);background:#3a2e12;box-shadow:0 6px 20px rgba(0,0,0,.6);transform:scale(1.02);position:relative;z-index:2}
-.qoh{font-size:24px;padding:6px 8px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;color:var(--gold)}.qon{min-width:38px;font-weight:700;font-size:14px;opacity:.85}.qoi.first .qon{color:#7dff6a}.qot{flex:1}.qot em{opacity:.6;font-size:13px}
+.qol.dragging{user-select:none;-webkit-user-select:none;cursor:grabbing}.qol.dragging .qoi:not(.drag){transition:transform .15s}.qoh{font-size:26px;padding:12px 16px;margin:-8px 0 -8px -10px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;color:var(--gold)}.qon{min-width:38px;font-weight:700;font-size:14px;opacity:.85}.qoi.first .qon{color:#7dff6a}.qot{flex:1}.qot em{opacity:.6;font-size:13px}.qot small,.qodone small{display:block;margin-top:3px;font-size:13.5px;line-height:1.3;color:var(--gold);opacity:.9}
 .qodone{margin-top:16px;opacity:.5;font-size:14px}.qodone b{display:block;margin-bottom:4px}.qodone div{padding:3px 0;border-top:1px solid #333}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--r);color:#fff;padding:10px 16px;border-radius:12px;border:2px solid var(--gold);display:none;z-index:9}
 </style>
@@ -740,9 +740,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515669</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515670</div>
 <script>
-(function(){const BUILD="121515669";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515670";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -2853,25 +2853,51 @@ function openAddQ() {
 }
 function openOrder(kind) {
   const used = S.used || [], list = ordered(kind), up = list.filter(i => !used.includes(i)), done = list.filter(i => used.includes(i));
+  /* Answer choices under each question, so two "Which came first?" questions can be told apart */
+  const sub = i => { const c = (Q[i].multi ? Q[i].opts : Q[i].c) || []; return c.length ? `<small>${c.map(esc).join(" · ")}</small>` : ""; };
   const m = modal(`<div class="qmh"><b>Question order</b><button class="btn sm" data-x style="background:#2e7d32;color:#fff;border-color:#2e7d32">Done</button></div>
     <div class="qtabs"><button class="${kind === "t" ? "on" : ""}" data-k="t">🎄 Trivia</button><button class="${kind === "w" ? "on" : ""}" data-k="w">⭐ Who at this party?</button></div>
     <p class="info" style="margin:6px 0 10px">Drag ☰ to change the order. The top one goes in the next round.</p>
-    <div class="qol" id="qol">${up.map((i, k) => `<div class="qoi" data-k="${esc(qKey(i))}"><span class="qoh" aria-label="Drag">☰</span><span class="qon"></span><span class="qot">${esc(Q[i].q)}${CQ[i - BL()] && CQ[i - BL()].src === "host" ? ' <em>(yours)</em>' : ""}</span></div>`).join("") || '<p class="info">None left</p>'}</div>
-    ${done.length ? `<div class="qodone"><b>Already asked</b>${done.map(i => `<div>${esc(Q[i].q)}</div>`).join("")}</div>` : ""}`);
+    <div class="qol" id="qol">${up.map((i, k) => `<div class="qoi" data-k="${esc(qKey(i))}"><span class="qoh" aria-label="Drag">☰</span><span class="qon"></span><span class="qot">${esc(Q[i].q)}${CQ[i - BL()] && CQ[i - BL()].src === "host" ? ' <em>(yours)</em>' : ""}${sub(i)}</span></div>`).join("") || '<p class="info">None left</p>'}</div>
+    ${done.length ? `<div class="qodone"><b>Already asked</b>${done.map(i => `<div>${esc(Q[i].q)}${sub(i)}</div>`).join("")}</div>` : ""}`);
   m.querySelector("[data-x]").onclick = closeModal;
   m.querySelectorAll(".qtabs button").forEach(b => b.onclick = () => openOrder(b.dataset.k));
   const ol = m.querySelector("#qol"), num = () => ol.querySelectorAll(".qoi").forEach((e, k) => { e.querySelector(".qon").textContent = k === 0 ? "Next" : k + 1; e.classList.toggle("first", k === 0); });
   num();
   const save = async () => { const keys = [...ol.querySelectorAll(".qoi")].map(e => e.dataset.k); const rest = ordered(kind).filter(i => used.includes(i)).map(qKey);
     await setState(kind === "t" ? {ordT: [...keys, ...rest], nextQ: null} : {ordW: [...keys, ...rest]}); toast("Order saved"); };
-  ol.querySelectorAll(".qoh").forEach(h => {
-    h.addEventListener("pointerdown", e => { e.preventDefault(); const it = h.closest(".qoi"); it.classList.add("drag"); h.setPointerCapture(e.pointerId); let moved = false;
-      const mv = ev => { const y = ev.clientY, sib = [...ol.querySelectorAll(".qoi:not(.drag)")]; let before = null; for (const sEl of sib) { const r = sEl.getBoundingClientRect(); if (y < r.top + r.height / 2) { before = sEl; break; } }
-        if (before !== it.nextElementSibling || (!before && it !== ol.lastElementChild)) { ol.insertBefore(it, before); moved = true; num(); }
-        const box = m.querySelector(".qmbox"), br = box.getBoundingClientRect(); if (y < br.top + 60) box.scrollTop -= 12; else if (y > br.bottom - 60) box.scrollTop += 12; };
-      const upf = () => { it.classList.remove("drag"); h.removeEventListener("pointermove", mv); h.removeEventListener("pointerup", upf); h.removeEventListener("pointercancel", upf); if (moved) save(); };
-      h.addEventListener("pointermove", mv); h.addEventListener("pointerup", upf); h.addEventListener("pointercancel", upf); });
-  });
+  // The card floats with the pointer; the list itself is only rearranged on release. (Moving the card in the page mid-drag makes browsers drop the grab.)
+  ol.querySelectorAll(".qoh").forEach(h => h.addEventListener("pointerdown", e => {
+    if (e.button || ol.querySelector(".drag")) return;
+    e.preventDefault();
+    const it = h.closest(".qoi"), box = m.querySelector(".qmbox"), items = [...ol.querySelectorAll(".qoi")], from = items.indexOf(it), pid = e.pointerId;
+    const s0 = box.scrollTop, pos = items.map(el => { const r = el.getBoundingClientRect(); return {top: r.top + s0, h: r.height}; });
+    const me = pos[from], last = pos[pos.length - 1], gap = pos.length > 1 ? pos[1].top - pos[0].top - pos[0].h : 0, startY = e.clientY + s0;
+    let y = e.clientY, to = from, raf = 0, over = false;
+    it.classList.add("drag"); ol.classList.add("dragging");
+    try { h.setPointerCapture(pid); } catch(x) {}
+    const place = () => {
+      const top = Math.max(pos[0].top, Math.min(last.top + last.h - me.h, me.top + y + box.scrollTop - startY));
+      it.style.transform = `translateY(${top - me.top}px) scale(1.02)`;
+      to = from;
+      for (let k = from + 1; k < pos.length; k++) if (top + me.h > pos[k].top + pos[k].h / 2) to = k;
+      for (let k = from - 1; k >= 0; k--) if (top < pos[k].top + pos[k].h / 2) to = k;
+      items.forEach((el, k) => { const d = k > from && k <= to ? -1 : k < from && k >= to ? 1 : 0, n = k === from ? to : k + d;
+        if (k !== from) el.style.transform = d ? `translateY(${d * (me.h + gap)}px)` : "";
+        el.querySelector(".qon").textContent = n === 0 ? "Next" : n + 1; el.classList.toggle("first", n === 0); });
+    };
+    const tick = () => { const r = box.getBoundingClientRect(), t = Math.max(r.top, 0) + 70, b = Math.min(r.bottom, innerHeight) - 70, v = y < t ? (y - t) / 5 : y > b ? (y - b) / 5 : 0;
+      if (v) { const was = box.scrollTop; box.scrollTop += Math.max(-14, Math.min(14, v)); if (box.scrollTop !== was) place(); }
+      raf = requestAnimationFrame(tick); };
+    const mv = ev => { if (ev.pointerId !== pid) return; if (ev.pointerType === "mouse" && !ev.buttons) { end(ev); return; } y = ev.clientY; place(); };
+    const end = ev => { if (over || ev.pointerId !== pid) return; over = true; cancelAnimationFrame(raf);
+      removeEventListener("pointermove", mv); removeEventListener("pointerup", end); removeEventListener("pointercancel", end);
+      const keep = box.scrollTop; ol.classList.remove("dragging"); it.classList.remove("drag"); items.forEach(el => el.style.transform = "");
+      if (to !== from) { const o = items.filter(el => el !== it); ol.insertBefore(it, o[to] || null); }
+      num(); box.scrollTop = keep; if (to !== from) save(); };
+    addEventListener("pointermove", mv); addEventListener("pointerup", end); addEventListener("pointercancel", end);
+    raf = requestAnimationFrame(tick);
+  }));
 }
 async function tvCheck() { const el = document.getElementById("tvstat"); if (!el || !db) return;
   try { const d = await db.doc("backup/_tv").get(), t = d.exists ? d.data() : null, age = t ? Date.now() - t.at : Infinity;

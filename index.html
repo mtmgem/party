@@ -58,7 +58,7 @@ body.hostv{background:#111}
 .upnav{display:flex;align-items:center;gap:10px}.upnav span{flex:1;text-align:center;font-size:15px;opacity:.8}.upnav .btn.sm{min-width:56px}
 .qmodal{position:fixed;inset:0;z-index:99990;background:rgba(0,0,0,.75);display:flex;align-items:flex-end;justify-content:center}
 .qmbox{background:#111;border:2px solid var(--gold);border-bottom:0;border-radius:18px 18px 0 0;width:100%;max-width:560px;max-height:92vh;overflow:auto;padding:16px 16px calc(24px + env(safe-area-inset-bottom));color:#fff;font-family:Fredoka,sans-serif;-webkit-overflow-scrolling:touch}
-.pvh{font-weight:700;font-size:18px;color:var(--gold);margin:14px 0 8px}.pvp .ans{border-radius:14px;cursor:pointer;font-family:inherit}.pvp .confirm{font-family:inherit}.pvf{margin-top:14px}.pvf .btn{width:100%}.pvs{text-align:center;margin:0 0 10px;font-size:16px}
+.pvh{font-weight:700;font-size:18px;color:var(--gold);margin:14px 0 8px}.pvp .ans{border-radius:14px;cursor:pointer;font-family:inherit}.pvp .confirm{font-family:inherit}.qot{cursor:pointer}.apic{display:block;width:auto;height:auto;max-width:100%;max-height:52vh;border-radius:14px;margin:10px auto;border:3px solid #C9A45C;box-sizing:border-box}.qbox,.stage{display:flow-root}.qbox .apic,.stage>.apic{float:right;height:30vh;max-height:none;max-width:36%;object-fit:contain;margin:0 0 1vh 1.6vw;border:0}.pvc .apic{max-height:30vh}.pvb .btn{border-radius:14px}.tvpic{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.82);animation:tvpin .5s 2.5s both;transition:opacity .6s}.tvpic.out{opacity:0!important;animation:none}.tvpic>div{text-align:center;animation:tvpop .7s 2.6s cubic-bezier(.2,1.5,.4,1) both}.tvpic img{display:block;margin:0 auto;width:auto;height:auto;max-width:88vw;max-height:76vh;min-height:60vh;object-fit:contain;border:8px solid #C9A45C;border-radius:24px;box-shadow:0 0 70px rgba(255,200,90,.6)}.tvpic b{display:block;margin-top:2vh;font:700 9vh/1.1 Fredoka,sans-serif;color:#ffd666;text-shadow:0 4px 0 #000}@keyframes tvpin{from{opacity:0}to{opacity:1}}@keyframes tvpop{from{transform:scale(.2)}to{transform:scale(1)}}.pvb{display:flex;gap:10px}.pvb .btn{flex:1;text-align:center;cursor:pointer;display:flex;align-items:center;justify-content:center}.pvf{margin-top:14px}.pvf .btn{width:100%}.pvs{text-align:center;margin:0 0 10px;font-size:16px}
 .qmh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.qmh b{font-size:24px;color:var(--gold)}
 .qtabs{display:flex;gap:6px;margin-bottom:10px}.qtabs button{flex:1;padding:10px;border-radius:10px;border:2px solid #555;background:#1a1a1a;color:#fff;font:600 16px Fredoka,sans-serif}.qtabs button.on{border-color:var(--gold);background:#3a2e12}
 .qlab{display:block;font-size:15px;opacity:.85;margin:10px 0 4px}.qmbox textarea,.qmbox input[type=text],.qmbox select{width:100%;box-sizing:border-box;font:17px Fredoka,sans-serif;padding:10px;border-radius:10px;border:2px solid #555;background:#000;color:#fff}
@@ -741,9 +741,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515682</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515683</div>
 <script>
-(function(){const BUILD="121515682";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515683";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -2136,7 +2136,7 @@ function tvBox(qi, k) {
   const item = Q[qi], closed = k === 1 ? !!S.c1 : !!S.c2, list = (k === 1 ? S.res : S.res2) || [];
   const label = k === 1 ? qLabel() : wLabel(qi);
   const many = item.c.length > 4 ? " many" : "", qh = item.multi ? `${topLn(item)}${optRow(item)}<div class="q">${esc(item.q)}</div>` : `<div class="q">${esc(item.q)}</div>`;
-  if (!closed) {
+  if (!closed) { watchPic(qi);
     const here = A.filter(a => a.q === qi);
     const c = t => here.filter(a => (inGame().find(p => p.id === a.pid)||{}).team === t).length, n = t => tsize(t);
     return `<div class="qbox"><div class="tag">★ ${label}</div>${qh}
@@ -2144,10 +2144,42 @@ function tvBox(qi, k) {
       <div class="cnt"><span>${MINI("s")} ${c("s")} of ${n("s")} answered</span><span>${MINI("e")} ${c("e")} of ${n("e")} answered</span></div></div>`;
   }
   const right = list.map(id => P.find(p => p.id === id)).filter(Boolean), v = S.won || qpts();
-  return `<div class="qbox"><div class="tag">★ ${label} · Answer</div>${item.multi && !item.see ? topLn(item) : qh}
+  return `<div class="qbox">${picHtml(qi)}<div class="tag">★ ${label} · Answer</div>${item.multi && !item.see ? topLn(item) : qh}
     ${item.match ? `<div class="mtv a">${item.pids.map(x => `<div><b>${esc(nmOf(x.split(">")[0]))}</b>${esc(x.slice(x.indexOf(">") + 1))}</div>`).join("")}</div>` : item.multi ? `<div class="whoans">${item.opt ? esc(item.opt) + ": " : ""}<b>${esc(listNm(item.pids.map(nmOf)))}</b>! 🎉</div>${pickedList(item, qi)}` : many ? `<div class="whoans">It's <b>${esc(item.c[item.a])}</b>! 🎉</div>` : `<div class="ch">${item.c.map((x,i) => `<div class="${i===item.a?"yes":"no"}" style="${cs(i,item)}">${esc(x)}</div>`).join("")}</div>`}
     <div class="cnt"><span>${MINI("s")} +${ptsIn(qi, right, "s")}</span><span>${MINI("e")} +${ptsIn(qi, right, "e")}</span><span class="got">Correct: ${right.slice().sort((a,b) => hitOf(qi, b.id) - hitOf(qi, a.id)).map(p => esc(dn(p)) + (item.multi && hitOf(qi, p.id) > 1 ? ` (${hitOf(qi, p.id)})` : "")).join(", ") || "nobody"}</span></div></div>`;
 }
+/* Answer photos (Matt, Dec 15 2026: him in the light blue tie). One per question, saved as backup/_pic_<question id>, so game resets and
+   reloading the questions keep them. Phones only fetch it once the answer is out; the TV fetches early so it's ready. */
+/* Wording fixes for questions already saved in the database or re-sent from the CC. Matt, Dec 15 2026: the envelope answer is just "Yellow", and the city question names the states */
+const STATES = {Fargo: "Fargo, North Dakota", Seattle: "Seattle, Washington", Minneapolis: "Minneapolis, Minnesota"}; // the city question shows every state, like Portland, Maine
+const fixQ = q => { if (Array.isArray(q.c)) q.c = q.c.map(x => x === "Light yellow" ? "Yellow" : /farthest north/i.test(q.q || "") && STATES[x] || x); return q; };
+const pics = {}, picId = i => (CQ[i - BASEQ.length] || {}).id || "";
+function picSet(p, d) { const img = d && d.img, ok = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(img || ""); if ((ok ? d.at : 0) === p.at) return false;
+  if (p.url) URL.revokeObjectURL(p.url); p.url = ""; p.at = ok ? d.at : 0;
+  if (ok) { const b = Uint8Array.from(atob(img.split(",")[1]), c => c.charCodeAt(0)); p.url = URL.createObjectURL(new Blob([b], {type: "image/jpeg"})); p.w = Number(d.w) || 3; p.h = Number(d.h) || 4; }
+  return true; }
+function watchPic(i) { const id = picId(i); if (!id || !db) return null; if (pics[id]) return pics[id]; const p = pics[id] = {url: "", at: 0};
+  try { db.doc("backup/_pic_" + id).onSnapshot(d => { if (!picSet(p, d.exists ? d.data() : null)) return; render(); dispatchEvent(new Event("picchange")); }, () => { delete pics[id]; }); } catch(e) { delete pics[id]; }
+  return p; }
+const picHtml = i => { const p = watchPic(i); return p && p.url ? `<img class="apic" src="${p.url}" width="${p.w}" height="${p.h}" alt="Answer photo">` : ""; };
+/* On the TV, each answer photo pops up big for 9 seconds when the answers come out, then stays small beside its question */
+const bigPics = {};
+function tvBigPic() {
+  if (view !== "tv" || S.phase !== "reveal" || lrOn()) { document.querySelectorAll(".tvpic").forEach(e => e.remove()); return; }
+  if (document.querySelector(".tvpic")) return;
+  for (const qi of [S.q, q2ok() ? S.q2 : -1]) { const it = Q[qi], p = it && pics[picId(qi)], k = (S.asked || 0) + ":" + qi; if (!p || !p.url || bigPics[k]) continue;
+    bigPics[k] = 1; const e = document.createElement("div"); e.className = "tvpic";
+    e.innerHTML = `<div><img src="${p.url}" width="${p.w}" height="${p.h}" alt="Answer photo"><b>${esc(it.multi ? listNm(it.pids.map(nmOf)) : it.c[it.a])}!</b></div>`;
+    document.body.appendChild(e); setTimeout(() => { e.classList.add("out"); setTimeout(() => { e.remove(); tvBigPic(); }, 600); }, 11500); return; }
+}
+/* Shrinks a phone photo to about 1200 pixels so it fits in the database and loads fast */
+async function shrinkPic(file) {
+  const u = URL.createObjectURL(file);
+  try { const im = new Image(); await new Promise((ok, no) => { im.onload = ok; im.onerror = () => no(new Error("read")); im.src = u; });
+    for (const [max, q] of [[1200, .82], [1200, .65], [900, .65], [700, .55]]) { const k = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas"); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+      const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); const img = c.toDataURL("image/jpeg", q); if (img.length < 700000) return {img, w: c.width, h: c.height}; }
+    throw new Error("big");
+  } finally { URL.revokeObjectURL(u); } }
 function tvStage() {
   if (lrOn()) { if (S.lr.done) document.querySelectorAll(".nqflash").forEach(e => e.remove()); return lrTV(); }
   if (S.phase !== "win" && S.phase !== "idle" && Q[S.q] && q2ok())
@@ -2165,7 +2197,7 @@ function tvStage() {
       <div class="cnt"><span>${MINI("s")} Snowmen: ${c("s")} of ${n("s")} answered</span><span>${MINI("e")} Elves: ${c("e")} of ${n("e")} answered</span></div></div>`;
   }
   const right = (S.res||[]).map(id => P.find(p => p.id === id)).filter(Boolean);
-  return `<div class="stage"><div class="tag">★ ${num} · Answer</div><div class="q">${esc(item.q)}</div>
+  return `<div class="stage">${picHtml(S.q)}<div class="tag">★ ${num} · Answer</div><div class="q">${esc(item.q)}</div>
     <div class="ch${item.c.length > 4 ? " many" : ""}">${item.c.map((x,i) => `<div class="${i===item.a?"yes":"no"}" style="${cs(i,item)}">${esc(x)}</div>`).join("")}</div>
     <div class="cnt rv"><span>${MINI("s")} +${right.filter(p=>p.team==="s").length*tpts("s")} Snowmen</span><span>${MINI("e")} +${right.filter(p=>p.team==="e").length*tpts("e")} Elves</span><span class="got">Correct: ${right.map(p => esc(dn(p))).join(", ") || "nobody"}</span></div><div class="nxt"></div></div>`;
 }
@@ -2371,10 +2403,10 @@ function renderPlay() {
     const result = k => { const qi = k === 1 ? S.q : S.q2, it = Q[qi], closed = S.phase === "reveal" || (k === 1 ? S.c1 : S.c2), mine = A.find(a => a.q === qi && a.pid === me.id), ok = ((k === 1 ? S.res : S.res2) || []).includes(me.id);
       if (it.multi) { const h = nHit(mine);
         return `<div class="qc${closed ? (ok ? " rok" : " rno") : ""}">${topLn(it)}<div class="q" style="font-size:19px">${esc(it.q)}</div>` + (closed
-          ? `<div style="margin-top:6px">${mine ? `You picked: ${it.match ? "<br>" : ""}${(mine.cs || []).map(id => `<b style="${it.match ? "" : "white-space:nowrap"}">${esc(nmOf(id))} ${it.pids.includes(id) ? "✅" : "❌"}</b>`).join(it.match ? "<br>" : ", ")}<br>` : ""}${it.match ? `<div style="margin-top:8px">Correct answers:<br>${it.pids.map(x => `<b>${esc(nmOf(x))}</b>`).join("<br>")}</div>` : `Correct answer: <b>${esc(listNm(it.pids.map(nmOf)))}</b>`}</div><div style="margin-top:4px;font-weight:600;font-size:22px;color:${ok ? "#2e7d32" : "#a32d2d"}">${ok ? `${h} of ${it.need} right! 🎉 +${h * v} for the ${TEAM[me.team]}` : (mine ? "None right this time" : "You missed this one")}</div>${pickedList(it, qi)}`
+          ? `<div style="margin-top:6px">${mine ? `You picked: ${it.match ? "<br>" : ""}${(mine.cs || []).map(id => `<b style="${it.match ? "" : "white-space:nowrap"}">${esc(nmOf(id))} ${it.pids.includes(id) ? "✅" : "❌"}</b>`).join(it.match ? "<br>" : ", ")}<br>` : ""}${it.match ? `<div style="margin-top:8px">Correct answers:<br>${it.pids.map(x => `<b>${esc(nmOf(x))}</b>`).join("<br>")}</div>` : `Correct answer: <b>${esc(listNm(it.pids.map(nmOf)))}</b>`}</div><div style="margin-top:4px;font-weight:600;font-size:22px;color:${ok ? "#2e7d32" : "#a32d2d"}">${ok ? `${h} of ${it.need} right! 🎉 +${h * v} for the ${TEAM[me.team]}` : (mine ? "None right this time" : "You missed this one")}</div>${picHtml(qi)}${pickedList(it, qi)}`
           : `<div style="margin-top:6px;font-weight:600">${mine ? "🔒 Locked in" : "⏰ No answer"}</div>`) + `</div>`; }
       return `<div class="qc${closed ? (ok ? " rok" : " rno") : ""}"><div class="q" style="font-size:19px">${esc(it.q)}</div>` + (closed
-        ? `<div style="margin-top:6px">${mine ? `Your answer: <b>${esc(it.c[mine.c] ?? "")}</b><br>` : ""}Correct answer: <b>${esc(it.c[it.a])}</b></div>${it.x ? `<div class="qx">${esc(it.x)}</div>` : ""}<div style="margin-top:4px;font-weight:600;font-size:22px;color:${ok ? "#2e7d32" : "#a32d2d"}">${ok ? `Correct! 🎉 +${v} for the ${TEAM[me.team]}` : (mine ? "Wrong" : "You missed this one")}</div>`
+        ? `<div style="margin-top:6px">${mine ? `Your answer: <b>${esc(it.c[mine.c] ?? "")}</b><br>` : ""}Correct answer: <b>${esc(it.c[it.a])}</b></div>${picHtml(qi)}${it.x ? `<div class="qx">${esc(it.x)}</div>` : ""}<div style="margin-top:4px;font-weight:600;font-size:22px;color:${ok ? "#2e7d32" : "#a32d2d"}">${ok ? `Correct! 🎉 +${v} for the ${TEAM[me.team]}` : (mine ? "Wrong" : "You missed this one")}</div>`
         : `<div style="margin-top:6px;font-weight:600">${mine ? "🔒 Locked in" : "⏰ No answer"}</div>`) + `</div>`; };
     const cur = S.phase === "question" ? curTarget() : -1;
     if (cur >= 0) {
@@ -2409,7 +2441,7 @@ function renderPlay() {
   } else if (S.phase === "reveal" && item) {
     const mine = A.find(a => a.q === S.q && a.pid === me.id);
     const ok = (S.res||[]).includes(me.id);
-    body = `<div class="qc ${ok ? "rok" : "rno"}"><div class="q">${esc(item.q)}</div><div style="margin-top:8px">${mine ? `Your answer: <b>${esc(item.c[mine.c] ?? "")}</b><br>` : ""}Correct answer: <b>${esc(item.c[item.a])}</b></div>${item.x ? `<div class="qx">${esc(item.x)}</div>` : ""}</div>
+    body = `<div class="qc ${ok ? "rok" : "rno"}"><div class="q">${esc(item.q)}</div><div style="margin-top:8px">${mine ? `Your answer: <b>${esc(item.c[mine.c] ?? "")}</b><br>` : ""}Correct answer: <b>${esc(item.c[item.a])}</b></div>${picHtml(S.q)}${item.x ? `<div class="qx">${esc(item.x)}</div>` : ""}</div>
       <div class="big"><b style="${ok ? "font-size:48px;color:#7dff6a" : ""}">${ok ? "Correct! 🎉" : (mine ? "Wrong" : "You missed this one")}</b>${ok ? `+${tpts(me.team)} points for the ${TEAM[me.team]}` : ""}</div>${S.phase === "reveal" ? `<div class="pnxt"></div>` : ""}${S.phase === "reveal" && S.practice && me.id === (S.pAs || "chel01") ? `<button class="confirm lockin" data-act="pnext">Next question ➜</button>` : ""}${psb()}`;
   } else body = `<div class="big"><b>You're in!</b>Hang tight. When it's quiz time, the question will show up right here.</div>`;
   const ph = `<div class="phone">${WIFI}<div class="me">${charFor(me,76)}<div><div class="n">${esc(dn(me))}</div><span class="chip" style="${chip}">Team ${TEAM[me.team]}</span></div></div><div class="mini"><span class="s">⛄ Snowmen <b>${tot("s")}</b></span><span class="e">🧝 Elves <b>${tot("e")}</b></span></div>${body}</div>`;
@@ -2781,6 +2813,7 @@ function render() {
     <a href="#tv">TV scoreboard</a><a href="#host">Host controls</a><a href="#play">Play (guest)</a><a href="#form">Guest form (before the party)</a></div>`;
   winOverlay();
   { let tb = document.getElementById("testTag"); if (!tb) { tb = document.createElement("div"); tb.id = "testTag"; tb.textContent = "🧪 TESTING MODE"; tb.style.cssText = "position:fixed;left:50%;bottom:6px;transform:translateX(-50%);z-index:40;background:#f9a825;color:#000;font:600 16px Fredoka,sans-serif;padding:4px 14px;border-radius:99px;pointer-events:none"; document.body.appendChild(tb); } tb.style.display = view === "tv" && loaded.s && testing() ? "block" : "none"; }
+  tvBigPic();
   if (view === "tv") startActors();
   const key = S.phase + S.q;
   if (key !== lastPhaseKey) { if (S.phase === "question" && lastPhaseKey) { if (view === "tv") flashNew(); else chime(); } lastPhaseKey = key; }
@@ -2860,7 +2893,7 @@ function openAddQ() {
 }
 /* Tap a question under "Up next": try it the way guests will on their phones (pick, lock in, see the answer).
    Practice only: picks live in this box. It never touches pick, A, S or the database, so nothing is sent or scored. */
-function openPreview(i, r) {
+function openPreview(i, r, back) {
   const it = Q[i]; if (!it) return;
   const who = isWho(i), ready = !it.multi || it.need > 0, big = h => `<div class="pvh">${h}</div>`, thing = x => x.slice(x.indexOf(">") + 1);
   let sel = [], step = "pick"; // pick, locked, answer
@@ -2877,13 +2910,26 @@ function openPreview(i, r) {
   const ansView = () => { const h = sel.filter(x => it.multi ? it.pids.includes(x) : Number(x) === it.a).length, did = sel.length > 0, verd = !did ? "" : it.multi ? (h ? `${h} of ${it.need} right! 🎉` : "None right this time") : h ? "Correct! 🎉" : "Wrong", br = it.match ? "<br>" : "";
     const mine = !did ? "" : it.multi ? `You picked: ${br}${sel.map(x => `<b>${esc(nmOf(x))} ${it.pids.includes(x) ? "✅" : "❌"}</b>`).join(it.match ? "<br>" : ", ")}<br>` : `Your answer: <b>${esc(it.c[sel[0]])}</b><br>`;
     const right = it.match ? it.pids.map(x => `<b>${esc(nmOf(x))}</b>`).join("<br>") : it.multi ? `<b>${esc(listNm(it.pids.map(nmOf)))}</b>` : `<b>${esc(it.c[it.a])}</b>`;
-    return `<div class="qc ${!did || h ? "rok" : "rno"}">${it.multi ? topLn(it) : ""}${small}<div style="margin-top:6px">${mine}${it.match && did ? `<div style="margin-top:8px"></div>` : ""}Correct answer${it.multi && it.need > 1 ? "s" : ""}: ${br}${right}</div>${it.x ? `<div class="qx">${esc(it.x)}</div>` : ""}${verd ? `<div style="margin-top:4px;font-weight:600;font-size:22px;color:${h ? "#2e7d32" : "#a32d2d"}">${verd}</div>` : ""}${it.multi && !it.match ? pickedList(it, i) : ""}</div>`; };
-  const m = modal(`<div class="qmh"><b>Preview</b><button class="btn sm" data-x style="background:#2e7d32;color:#fff;border-color:#2e7d32">Done</button></div><p class="info" style="margin:0">Try it like a guest. Nothing here counts or gets sent.</p>${big("📱 On guests' phones")}<div class="pvp"></div><div class="pvf"></div>`);
+    return `<div class="qc ${!did || h ? "rok" : "rno"}">${it.multi ? topLn(it) : ""}${small}<div style="margin-top:6px">${mine}${it.match && did ? `<div style="margin-top:8px"></div>` : ""}Correct answer${it.multi && it.need > 1 ? "s" : ""}: ${br}${right}</div>${picHtml(i)}${it.x ? `<div class="qx">${esc(it.x)}</div>` : ""}${verd ? `<div style="margin-top:4px;font-weight:600;font-size:22px;color:${h ? "#2e7d32" : "#a32d2d"}">${verd}</div>` : ""}${it.multi && !it.match ? pickedList(it, i) : ""}</div>`; };
+  const m = modal(`<div class="qmh"><b>Preview</b><button class="btn sm" data-x style="background:#2e7d32;color:#fff;border-color:#2e7d32">Done</button></div><p class="info" style="margin:0">Try it like a guest. Nothing here counts or gets sent.</p>${big("📱 On guests' phones")}<div class="pvp"></div><div class="pvf"></div><div class="pvc"></div>`);
   const draw = () => { m.querySelector(".pvp").innerHTML = step === "pick" ? pickView() : step === "locked" ? lockView() : ansView();
     m.querySelector(".pvf").innerHTML = !ready ? "" : step === "answer" ? `<button type="button" class="btn ghost" data-pvgo="pick">↺ Try it again</button>` : `<button type="button" class="btn ghost" data-pvgo="answer">Show the answer</button>`; };
-  draw();
-  m.querySelector("[data-x]").onclick = closeModal;
-  m.addEventListener("click", e => { if (e.target === m) return closeModal();
+  /* Photo that shows with the answer */
+  const pid0 = picId(i), say = t => { const e = m.querySelector(".pvst"); if (e) e.textContent = t; };
+  const drawPic = () => { const p = watchPic(i), c = m.querySelector(".pvc"); if (!pid0) return;
+    c.innerHTML = `${big("📷 Answer photo")}${p && p.url ? `<img class="apic" src="${p.url}" width="${p.w}" height="${p.h}" alt="Answer photo">` : ""}<p class="info pvst" style="margin:0 0 8px" aria-live="polite">${p && p.url ? "Shows on the TV and on phones with the answer." : "Add a photo to show on the TV and on phones with the answer."}</p>
+      <div class="pvb"><label class="btn${p && p.url ? " ghost" : ""}">${p && p.url ? "Change photo" : "＋ Add a photo"}<input type="file" accept="image/*" hidden></label>${p && p.url ? `<button type="button" class="btn ghost" data-pvrm>Remove</button>` : ""}</div>`; };
+  const onPic = () => { if (!document.body.contains(m)) return removeEventListener("picchange", onPic); drawPic(); if (step === "answer") draw(); };
+  addEventListener("picchange", onPic);
+  const inTime = pr => Promise.race([pr, new Promise((_, no) => setTimeout(() => no(new Error("slow")), 25000))]);
+  m.addEventListener("change", async e => { const f = e.target.type === "file" && e.target.files[0]; if (!f) return; m.querySelector(".pvb").style.display = "none"; say("⏳ Saving your photo...");
+    try { const d = await shrinkPic(f); await inTime(db.doc("backup/_pic_" + pid0).set({...d, at: Date.now()})); drawPic(); say("✅ Saved. It shows on the TV and on phones with the answer."); }
+    catch(x) { drawPic(); say(x.message === "read" ? "⚠️ That photo couldn't be opened. Try a different one." : "⚠️ The photo didn't save. Check your connection and try again."); } });
+  draw(); drawPic();
+  const shut = () => back ? openOrder(back) : closeModal();
+  m.querySelector("[data-x]").onclick = shut;
+  m.addEventListener("click", async e => { if (e.target === m) return shut();
+    const rm = e.target.closest("[data-pvrm]"); if (rm) { if (!rm.dataset.sure) { rm.dataset.sure = "1"; rm.textContent = "Tap again to remove"; return; } rm.disabled = true; try { await inTime(db.doc("backup/_pic_" + pid0).delete()); drawPic(); } catch(x) { drawPic(); say("⚠️ That didn't work. Try again."); } return; }
     const go = e.target.closest("[data-pvgo]"), b = e.target.closest("[data-pv]");
     if (go) { step = go.dataset.pvgo; if (step === "pick") sel = []; draw(); m.querySelector(".qmbox").scrollTop = 0; return; }
     if (!b) return;
@@ -2902,13 +2948,14 @@ function openOrder(kind) {
   const sub = i => { const c = (Q[i].multi ? Q[i].opts : Q[i].c) || []; return c.length ? `<small>${c.map(esc).join(" · ")}</small>` : ""; };
   const m = modal(`<div class="qmh"><b>Question order</b><button class="btn sm" data-x style="background:#2e7d32;color:#fff;border-color:#2e7d32">Done</button></div>
     <div class="qtabs"><button class="${kind === "t" ? "on" : ""}" data-k="t">🎄 Trivia</button><button class="${kind === "w" ? "on" : ""}" data-k="w">⭐ Who at this party?</button></div>
-    <p class="info" style="margin:6px 0 10px">Drag ☰ to change the order. The one marked Next goes in the next round.${up.some(waitQ) ? " Questions marked ⏳ are skipped until enough guests answer." : ""}</p>
+    <p class="info" style="margin:6px 0 10px">Drag ☰ to change the order. Tap a question to preview it or add a photo. The one marked Next goes in the next round.${up.some(waitQ) ? " Questions marked ⏳ are skipped until enough guests answer." : ""}</p>
     <div class="qol" id="qol">${up.map((i, k) => `<div class="qoi${waitQ(i) ? " wt" : ""}" data-k="${esc(qKey(i))}"><span class="qoh" aria-label="Drag">☰</span><span class="qon"></span><span class="qot">${esc(waitQ(i) ? Q[i].q.replace(/: waiting for guest answers$/, "") : Q[i].q)}${waitQ(i) ? "<small>Waiting on guests</small>" : ""}${CQ[i - BL()] && CQ[i - BL()].src === "host" ? ' <em>(yours)</em>' : ""}${sub(i)}</span></div>`).join("") || '<p class="info">None left</p>'}</div>
     ${done.length ? `<div class="qodone"><b>Already asked</b>${done.map(i => `<div>${esc(Q[i].q)}${sub(i)}</div>`).join("")}</div>` : ""}`);
   m.querySelector("[data-x]").onclick = closeModal;
   m.querySelectorAll(".qtabs button").forEach(b => b.onclick = () => openOrder(b.dataset.k));
   const ol = m.querySelector("#qol"), tagRows = els => { let r = 0; els.forEach(e => { const w = e.classList.contains("wt"), n = w ? -1 : r++; e.querySelector(".qon").textContent = w ? "⏳" : n === 0 ? "Next" : n + 1; e.classList.toggle("first", n === 0); }); }, num = () => tagRows([...ol.querySelectorAll(".qoi")]);
   num();
+  ol.querySelectorAll(".qot").forEach(e => e.onclick = () => { const q = qIdx(e.closest(".qoi").dataset.k), n = (kind === "t" ? planT() : planW()).indexOf(q); if (q >= 0) openPreview(q, (S.asked || 0) + 1 + Math.max(0, n), kind); });
   const save = async () => { const keys = [...ol.querySelectorAll(".qoi")].map(e => e.dataset.k); const rest = ordered(kind).filter(i => used.includes(i)).map(qKey);
     await setState(kind === "t" ? {ordT: [...keys, ...rest], nextQ: null} : {ordW: [...keys, ...rest]}); toast("Order saved"); };
   // The card floats with the pointer; the list itself is only rearranged on release. (Moving the card in the page mid-drag makes browsers drop the grab.)
@@ -3510,7 +3557,7 @@ addEventListener("dblclick", () => { if (view !== "tv") return; try { if (docume
   setInterval(() => { if (view === "tv") db.doc("backup/_tv").set({at: Date.now(), snd: !!(chime.ac && chime.ac.state === "running")}).catch(() => {}); }, 15000);
   if (view === "tv") setTimeout(() => db.doc("backup/_tv").set({at: Date.now(), snd: !!(chime.ac && chime.ac.state === "running")}).catch(() => {}), 3000);
   setInterval(() => { if (view === "host") tvCheck(); }, 10000); setTimeout(() => { if (view === "host") tvCheck(); }, 1500);
-  db.collection("cq").onSnapshot(s => { CQ = s.docs.map(d => ({...d.data(), id: d.id})).sort((a,b) => (a.at||0) - (b.at||0)); rebuildQ(); loaded.c = true; render(); tryLoad(); ensureAuto(); });
+  db.collection("cq").onSnapshot(s => { CQ = s.docs.map(d => fixQ({...d.data(), id: d.id})).sort((a,b) => (a.at||0) - (b.at||0)); rebuildQ(); loaded.c = true; render(); tryLoad(); ensureAuto(); });
   route();
 })();
 }

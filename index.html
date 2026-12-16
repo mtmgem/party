@@ -741,9 +741,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515700</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515701</div>
 <script>
-(function(){const BUILD="121515700";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515701";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -2157,12 +2157,16 @@ function tvBox(qi, k) {
 const STATES = {Fargo: "Fargo, North Dakota", Seattle: "Seattle, Washington", Minneapolis: "Minneapolis, Minnesota"}; // the city question shows every state, like Portland, Maine
 const FIRST = {Apple: "Apple Inc.", "Fenway Park (Red Sox stadium)": "Fenway Park built"};
 const TIE = {"Light blue": "Blue", Navy: "Black", Grey: "Green", Gray: "Green"};
+/* One choice moved to a set spot: [question, choice, position from 0]. The others keep their order around it */
+const SPOTS = [[/Christmas Vacation.*bonus/i, /jelly/i, 2], [/envelope your necklace/i, /^yellow$/i, 0]];
 const ORDERS = [["Fenway Park built", "Apple Inc.", "Nintendo Co.", "The sinking of the Titanic"]];
 const fixQ = q => { if (q.k === "lookm" || q.k === "lookf") q.k = "toon";
   if (typeof q.q === "string") q.q = q.q.replace("tells Buddy he hopes he finds his dad", "tells Buddy they hope he finds his dad").replace("When you picked up your necklace, three", "When you picked up your team necklace earlier, three"); // "he" gave away that it isn't Mrs. Claus
   if (Array.isArray(q.c)) q.c = q.c.map(x => x === "Light yellow" ? "Yellow" : /farthest north/i.test(q.q || "") && STATES[x] || /came first/i.test(q.q || "") && FIRST[x] || /color tie/i.test(q.q || "") && TIE[x] || x); 
   /* Answer orders Matt picked himself; the right answer moves with them */
   const o = Array.isArray(q.c) && !q.multi && ORDERS.find(l => l.length === q.c.length && l.every(x => q.c.includes(x))); if (o) { const right = q.c[q.a]; q.c = o.slice(); q.a = o.indexOf(right); }
+  if (Array.isArray(q.c) && !q.multi) for (const [qr, cr, to] of SPOTS) { const from = qr.test(q.q || "") ? q.c.findIndex(x => cr.test(x)) : -1; if (from < 0 || from === to || to >= q.c.length) continue;
+    const right = q.c[q.a], c = q.c.slice(); c.splice(to, 0, c.splice(from, 1)[0]); q.c = c; q.a = c.indexOf(right); }
   return q; };
 const pics = {}, picId = i => (CQ[i - BASEQ.length] || {}).id || "";
 function picSet(p, d) { const img = d && d.img, ok = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(img || ""); if ((ok ? d.at : 0) === p.at) return false;

@@ -741,9 +741,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515686</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515687</div>
 <script>
-(function(){const BUILD="121515686";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515687";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -2564,7 +2564,8 @@ function renderHost() {
   st.innerHTML = lrOn() ? `<div class="rt">⚡ Lightning round ${S.lr.done ? "is scored" : "is live"}</div><div class="rq"><span>See the Lightning round section</span></div>` : S.phase === "question" ? `<div class="rt">🟢 Round ${rnd} is live <span class="tmr"></span></div>${line("🎄", "Trivia", S.q, S.c1)}${q2ok() ? line("⭐", "Who", S.q2, S.c2) : ""}`
     : S.phase === "reveal" ? `<div class="rt">✅ Round ${rnd} is scored</div><div class="rq"><span>Answers are showing on the TV</span></div>`
     : S.phase === "win" ? `<div class="rt">🏆 ${TEAM[S.win]} won!</div><div class="rq"><span>Reset the game to play again</span></div>`
-    : `<div class="rt">${rnd ? `Waiting for round ${rnd + 1}` : "Ready for round 1"}</div>`;
+    : "";
+  st.style.display = st.innerHTML ? "" : "none"; // Matt, Dec 15 2026: no box between rounds, only while a round is live, scored or won
   document.getElementById("hnext").textContent = n >= Q.length ? "No more rounds" : `Send round ${rnd + 1} now`;
   /* The arrows only look ahead through the rounds (rvw = how many rounds ahead). They never change the order or send anything; Reorder does that. */
   { const pt = planT(), pw = planW(), key = rnd + gmode(); if (rvw.k !== key) rvw = {k: key, n: 0}; rvw.n = Math.max(0, Math.min(rvw.n, pt.length - 1));

@@ -751,9 +751,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515737</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515738</div>
 <script>
-(function(){const BUILD="121515737";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515738";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -2917,7 +2917,7 @@ async function switchMode(to) {
     if ("rv" in d || "arr" in d) try { await db.doc("backup/" + p.id).update({rv: false, arr: false}); } catch(e) {} }
   for (const a of A.slice()) if (!(await write(`answers/${a.q}-${a.pid}`, null, "del"))) ok = false;
   if (!ok) return false;
-  const keep = {}; for (const k of ["showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","fOrd","fOff","invMsg","inv","lrMin"]) if (S[k] !== undefined) keep[k] = S[k];
+  const keep = {}; for (const k of ["showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","lastQ","fOrd","fOff","invMsg","inv","lrMin"]) if (S[k] !== undefined) keep[k] = S[k];
   const sq = o.sq || [], n = {...DEF, ...keep, mode: to, ordS, ordT: o.t || [], ordW: o.w || [], sq}; if (sq[0] > Date.now()) n.nextAt = sq[0];
   if (!(await write("game/state", n))) return false; S = n; A = []; rebuildQ(); return true;
 }
@@ -2940,16 +2940,19 @@ const keptLoad = () => { try { const o = JSON.parse(localStorage.getItem("qload"
 async function tryLoad() {
   if (!loadQs || !loaded.s || !loaded.c) return; const l = loadQs; loadQs = null;
   if (gmode() === "party" && S.asked > 0) { keepLoad(null); toast("A party game is already going, so the questions were left alone"); return; }
-  const str = (v, n) => String(v == null ? "" : v).trim().slice(0, n), arr = v => (Array.isArray(v) ? v : []).map(x => str(x, 80)).filter(Boolean), want = [], t0 = Date.now(); let ok = true, lr = null;
+  const str = (v, n) => String(v == null ? "" : v).trim().slice(0, n), arr = v => (Array.isArray(v) ? v : []).map(x => str(x, 80)).filter(Boolean), want = [], last = [], t0 = Date.now(); let ok = true, lr = null;
   l.slice(0, 60).forEach((x, i) => { const q = str(x && x.q, 200), right = arr(x && x.r), wrong = arr(x && x.w); if (!q || !right.length || !wrong.length) return;
     if (x.lr) { if (wrong.length === 3 && !(S.lr && !S.lr.done)) { const c = arr(x.c).length === 4 && arr(x.c).includes(right[0]) ? arr(x.c) : [right[0], ...wrong], old = CQ.find(y => y.lr); lr = {id: old ? old.id : "lightning", q, c, a: c.indexOf(right[0]), x: str(x.x, 200), lr: true, at: old ? old.at : t0 + 90, src: "lightning"}; } return; }
     const id = "real" + hsh(q + "|" + right.join()).toString(36), old = CQ.find(c => c.id === id), d = {q, real: true, src: "real", who: !!x.g, at: old ? old.at : t0 + i};
     if (right.length > 1) Object.assign(d, {multi: true, who: true, right, wrong}); else { const c = [right[0], ...wrong].sort((a,b) => hsh(q + a) - hsh(q + b)); Object.assign(d, {c, a: c.indexOf(right[0]), x: str(x.x, 260)}); }
-    want.push({id, ...d}); });
+    want.push({id, ...d}); if (x.l && !d.who && !d.multi) last.push(id); });
   if (!want.length) { keepLoad(null); toast("No questions came through. Try again from your CC."); return; }
   if (lr) { const {id, ...d} = lr; if (!(await write("cq/" + id, d))) ok = false; }
   for (const {id, ...d} of want) if (!(await write("cq/" + id, d))) ok = false;
   if (!(S.asked > 0)) for (const c of CQ.filter(c => c.src === "real" && !want.some(w => w.id === c.id))) if (!(await write("cq/" + c.id, null, "del"))) ok = false;
+  /* Trivia he put at the end of his CC list (Matt, Dec 16 2026) goes to the end here too. Only once per choice, so his own Reorder sticks after that. */
+  if (ok && last.length && gmode() === "party" && S.lastQ !== last.join()) { const tr = want.filter(w => !w.who && !w.multi).map(w => w.id), now = ordered("t").map(qKey).filter(k => k && (tr.includes(k) || (CQ.find(c => c.id === k) || {}).src !== "real"));
+    ok = await setState({ordT: [...now, ...tr.filter(k => !now.includes(k))].filter(k => !last.includes(k)).concat(last), lastQ: last.join(), nextQ: null}); }
   if (ok) keepLoad(null);
   toast(ok ? `Loaded ${want.length} real questions${lr ? " and the lightning round" : ""} into Party Mode` : "Some questions didn't save. Tap the button in your CC again."); render();
 }
@@ -2958,7 +2961,7 @@ async function resetGame() {
   for (const p of P) if (p.pts || p.left) await write("players/" + p.id, {pts:0, left:false}, "upd");
   for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del");
   for (const c of CQ.filter(c => c.sample)) await write("cq/" + c.id, null, "del");
-  const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","ordT","ordW","kids","opts","optOrd","fOrd","fOff","invMsg","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
+  const keep = {}; for (const k of ["sq","showAns","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","ordT","ordW","kids","opts","optOrd","lastQ","fOrd","fOff","invMsg","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
   const s0 = (keep.sq || [])[0]; if (s0 && s0 > Date.now()) keep.nextAt = s0;
   return write("game/state", {...DEF, ...keep});
 }

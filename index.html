@@ -740,9 +740,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515652</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515653</div>
 <script>
-(function(){const BUILD="121515652";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515653";let busy=0;async function chk(){if(busy)return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -2401,7 +2401,7 @@ function renderPlay() {
 let playHtml = "", playNode = null;
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 115: Real questions always come first</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 116: Real questions always come first</p>
   <div class="host">
     <div class="card" id="modec" style="order:-9"><div class="mseg" role="group" aria-label="Game mode"><button type="button" data-act="mode" data-v="party" id="mdP">🎉 Party Mode</button><button type="button" data-act="mode" data-v="test" id="mdT">🧪 Testing Mode</button></div><p class="info" id="modet" style="margin:10px 0 0"></p></div>
     <div class="card" id="arrc"><h2>🚪 Guest arrivals <span id="arrn"></span></h2>
@@ -3324,10 +3324,12 @@ document.addEventListener("click", async e => {
     } else if (act === "qadd") { busy = false; openAddQ(); return;
     } else if (act === "qorder") { busy = false; openOrder("t"); return;
     } else if (act === "prevq" || act === "nextq") {
-      const used = S.used || [], cur = upNext(), ord = ordered("t"), un = ord.filter(i => !used.includes(i) && i !== cur), keys = ord.map(qKey);
+      const used = S.used || [], cur = upNext(), ord = ordered("t"), keys = ord.map(qKey); let un = ord.filter(i => !used.includes(i) && i !== cur);
+      /* Party Mode: the arrows only flip through the real questions while there are any, and never drop one below the built-in trivia */
+      const real = !testing() && un.some(i => i >= BL()), isB = k => /^b\d+$/.test(k); if (real) un = un.filter(i => i >= BL());
       if (!un.length) toast("No other trivia questions left");
       else { const pick = act === "nextq" ? un[0] : un[un.length - 1], ck = qKey(cur), pk = qKey(pick), nk = keys.filter(k => k !== pk && k !== ck);
-        const out = act === "nextq" ? [pk, ...nk.filter(k => qIdx(k) >= 0), ck] : [pk, ck, ...nk]; await setState({ordT: out, nextQ: null}); }
+        const ok = nk.filter(k => qIdx(k) >= 0), out = act !== "nextq" ? [pk, ck, ...nk] : real ? [pk, ...ok.filter(k => !isB(k)), ck, ...ok.filter(isB)] : [pk, ...ok, ck]; await setState({ordT: out, nextQ: null}); }
     } else if (act === "adj") {
       const v = Number(b.dataset.v) * 1000;
       if (S.paused) { const pz = {...S.paused}; if (pz.e) pz.e = Math.max(5000, pz.e + v); else pz.n = Math.max(5000, pz.n + v); await setState({paused: pz}); }

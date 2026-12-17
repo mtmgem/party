@@ -853,9 +853,9 @@ V.push(
 window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?{...o,snow:1}:team==="e"?{...o,elf:1}:{...o});}};
 })();
 </script>
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515804</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515805</div>
 <script>
-(function(){const BUILD="121515804";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515805";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -994,7 +994,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 .gfc{flex:none;display:inline-flex}.gfc .fc{width:46px;height:46px;min-height:0;font-size:20px;margin:0;border-color:#888;border-style:solid}.gfc.s .fc{border-color:#378add}.gfc.e .fc{border-color:#97c459}
 .ghead{display:flex;align-items:center;gap:14px;margin:0 0 12px}.ghead>div{flex:1;min-width:0}.ghead .gfc .fc{width:84px;height:84px;font-size:34px;border-width:4px}.gl1{font-size:19px;font-weight:600}.gl2{font-size:16px;line-height:1.4;overflow-wrap:anywhere}.gbs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gbs .btn{margin:0;width:auto;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;border-radius:14px;font-size:16px;line-height:1.2;padding:10px 8px;min-height:50px}.gbs a.btn:not(.ghost){background:#2e7d32}.gbs .btn:only-child{grid-column:1/-1}#gnum{text-align:left;font-size:20px}
 @media (max-width:600px){body.hostv .hclock{white-space:normal;font-size:clamp(22px,7vw,40px);line-height:1.2}}
-.q{white-space:pre-line}
+.q{white-space:pre-line}.qbl{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:10px;font-size:17px;line-height:1.4;font-weight:500}.qbl span{white-space:nowrap}.qbox .qbl{font-size:clamp(15px,3vh,54px);gap:0 1.6vw;margin:.3vh 0}
 .pvnav{position:sticky;top:-16px;z-index:6;display:flex;align-items:center;gap:10px;background:#0d1b12;margin:0 -6px 8px;padding:8px 6px}.mtest .pvnav{background:#180f2a}.pvnav .btn{flex:none;width:72px;margin:0;padding:8px 0;min-height:48px;font-size:22px;background:var(--gold);color:#000;border-color:var(--gold)}.pvnav span{flex:1;text-align:center;line-height:1.25;min-width:0}.pvnav b{display:block;font-size:18px}.pvnav small{font-size:14px;color:#cfe0ff}
 .chg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.chb{position:relative;background:radial-gradient(circle at 50% 40%,#3a3226,#1a1712);border:3px solid #5a4a30;border-radius:14px;padding:4px;min-width:0;cursor:grab;user-select:none;-webkit-user-select:none;font:inherit;color:#fff}.chb svg{width:100%;height:auto;display:block;pointer-events:none}.chb small{display:block;text-align:center;font-size:13px;font-weight:600;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chh,.chd{position:absolute;top:0;z-index:1;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:22px;border-radius:12px;background:rgba(0,0,0,.55)}.chh{left:0;color:var(--gold);touch-action:none;cursor:grab}.chd{right:0;border:0;padding:0;min-height:0;color:#ff9a9a;font-weight:700;cursor:pointer}.chg.dragging .chb:not(.drag){transition:transform .15s}.chb.drag{z-index:5;border-color:#4cff6a;box-shadow:0 10px 24px rgba(0,0,0,.7);cursor:grabbing}.chg.off .chb{opacity:.55;cursor:pointer}
 .m-morph .sg-status{visibility:hidden}
@@ -1477,9 +1477,12 @@ const listNm = a => a.length < 2 ? (a[0] || "") : a.slice(0, -1).join(", ") + " 
    the pick-one topics become "3 people picked Elf. Which 3?", first car and first album become a match-up (4 guests, 4 cars). They keep
    updating as guests answer, and freeze (snap) when they're asked. */
 /* Notes that come with the answer: a list like "Fax machine 1843, Telephone 1876, ..." gets one line each (Matt, Dec 16 2026). Anything else stays a sentence. */
-const qT = q => esc(q).replace(/\b(YOUNGER|NEVER)\b/g, "<u>$&</u>"); // underlined (Matt, Dec 16 2026)
+const qT = it => { const h = esc(qCut(it.q)[0]).replace(/\b(YOUNGER|NEVER)\b/g, "<u>$&</u>"), o = it.k === "show" && it.opt ? esc(it.opt) : ""; return o ? h.replace(o, () => `<u>${o}</u>`) : h; }; // underlined (Matt, Dec 16 2026)
 /* Questions and notes keep the lines Matt typed (Dec 16 2026); only extra spaces and long gaps go */
 const tidyL = v => String(v || "").replace(/\r/g, "").split("\n").map(l => l.replace(/\s+/g, " ").trim()).join("\n").replace(/\n{3,}/g, "\n\n").trim();
+/* Choices he typed after a • in a question come off the question and go under its photo in small print (Matt, Dec 16 2026) */
+const qCut = q => { const [a, ...b] = String(q || "").split(/[•●]/); return [a.trim() || String(q || ""), a.trim() ? b.map(x => x.trim().replace(/Game of Throwns?/i, "Game of Thrones")).filter(Boolean) : []]; };
+const qBul = it => { const l = qCut(it.q)[1]; return l.length ? `<div class="qbl">${l.map(x => `<span>• ${esc(x)}</span>`).join("")}</div>` : ""; };
 const xLines = x => { if (/\n/.test(x)) return `<ul class="qxl">${String(x).split(/\n+/).map(l => l.trim()).filter(Boolean).map(l => `<li>${esc(l)}</li>`).join("")}</ul>`; const out = []; let cur = ""; for (const p of String(x).trim().replace(/\.$/, "").split(/,\s+(?![^(]*\))/)) { cur += (cur ? ", " : "") + p; if (/\d/.test(p)) { out.push(cur); cur = ""; } }
   return cur || out.length < 3 || out.some(l => l.length > 70) ? esc(x) : `<ul class="qxl">${out.map(l => `<li>${esc(l[0].toUpperCase() + l.slice(1))}</li>`).join("")}</ul>`; };
 const MATCH = {car: "first car", album: "first music album"}, pickOne = it => `Pick one person for each ${it.k === "album" ? "album" : "car"}`;
@@ -2521,16 +2524,16 @@ const tapWhat = (it, n) => it.see ? `${n}` : `${n} ${n === 1 ? "name" : "names"}
 function tvBox(qi, k) {
   const item = Q[qi], closed = k === 1 ? !!S.c1 : !!S.c2, list = (k === 1 ? S.res : S.res2) || [];
   const label = k === 1 ? qLabel() : wLabel(qi);
-  const many = item.c.length > 4 ? " many" : "", qh = item.multi ? `<div class="q">${qT(item.q)}</div>` : `<div class="q">${qT(item.q)}</div>`;
+  const many = item.c.length > 4 ? " many" : "", qh = item.multi ? `<div class="q">${qT(item)}</div>` : `<div class="q">${qT(item)}</div>`;
   if (!closed) { watchPic(qi);
     const here = A.filter(a => a.q === qi);
     const c = t => here.filter(a => (inGame().find(p => p.id === a.pid)||{}).team === t).length, n = t => tsize(t);
-    return `<div class="qbox">${tvPic(qi)}${tagH(label)}${qh}${matchTop(item)}
+    return `<div class="qbox">${tvPic(qi)}${tagH(label)}${qh}${qBul(item)}${matchTop(item)}
       ${item.num ? `<div class="whoask">Type your guess on your phone 📱 The ${item.win} closest win points!</div>` : item.nob ? `<div class="whoask">Pick a guest on your phone 📱 or “${esc(nmOf(item.pids[0]))}”</div>${tvGuests(item)}` : item.multi ? `<div class="whoask">${item.match ? "Match them" : "Choose " + tapWhat(item, item.need)} on your phone 📱 Points for each one you get right!</div>${item.match ? `<div class="mtv">${item.things.map(t => `<div>${esc(t)}</div>`).join("")}</div>` : tvGuests(item)}` : many ? `<div class="whoask">Answer on your phone 📱</div>` : `<div class="ch">${item.c.map((x,i) => `<div style="${cs(i,item)}">${withFace(item, x, esc(x))}</div>`).join("")}</div>`}
       <div class="cnt"><span>${MINI("s")} ${c("s")} of ${n("s")} answered</span><span>${MINI("e")} ${c("e")} of ${n("e")} answered</span></div></div>`;
   }
   const right = list.map(id => P.find(p => p.id === id)).filter(Boolean), v = S.won || qpts();
-  return `<div class="qbox">${picHtml(qi)}${tagH(label, true)}${item.multi && !item.see ? `<div class="q">${qT(item.q)}</div>` : qh}
+  return `<div class="qbox">${picHtml(qi)}${tagH(label, true)}${item.multi && !item.see ? `<div class="q">${qT(item)}</div>` : qh}
     ${item.num ? `<div class="whoans">It's <b>${numF(item.n)}</b>! 🎉</div>${gRow(closest(qi))}` : item.match ? `<div class="mtv a">${item.pids.map(x => `<div style="${gSt(x)}">${qGuests(item).some(hasFace) ? faceImg(gidOf(x)) : ""}<b>${esc(nmOf(x.split(">")[0]))}</b>${esc(x.slice(x.indexOf(">") + 1))}</div>`).join("")}</div>` : item.multi ? `<div class="whoans">${item.opt ? esc(item.opt) + ": " : ""}<b>${gList(item.pids)}</b> 🎉</div>${faceRow(aGuests(item), "an")}${pickedList(item, qi)}` : many ? `<div class="whoans">It's <b>${esc(item.c[item.a])}</b>! 🎉</div>` : `<div class="ch">${item.c.map((x,i) => `<div class="${i===item.a?"yes":"no"}" style="${cs(i,item)}">${withFace(item, x, esc(x))}</div>`).join("")}</div>`}
     <div class="cnt"><span>${MINI("s")} +${ptsIn(qi, right, "s")}</span><span>${MINI("e")} +${ptsIn(qi, right, "e")}</span>${item.num ? "" : `<span class="got">Correct: ${right.slice().sort((a,b) => hitOf(qi, b.id) - hitOf(qi, a.id)).map(p => esc(dn(p)) + (item.multi && hitOf(qi, p.id) > 1 ? ` (${hitOf(qi, p.id)})` : "")).join(", ") || "nobody"}</span>`}</div></div>`;
 }
@@ -2723,12 +2726,12 @@ function tvStage() {
   if (S.phase === "question") {
     const c = t => here.filter(a => (inGame().find(p => p.id === a.pid)||{}).team === t).length;
     const n = t => tsize(t);
-    return `<div class="stage"><span class="tmr big"></span>${tagH(num)}<div class="q">${qT(item.q)}</div>
+    return `<div class="stage"><span class="tmr big"></span>${tagH(num)}<div class="q">${qT(item)}</div>
       <div class="ch${item.c.length > 4 ? " many" : ""}">${item.c.map((x,i) => `<div style="${cs(i,item)}">${esc(x)}</div>`).join("")}</div>
       <div class="cnt"><span>${MINI("s")} Snowmen: ${c("s")} of ${n("s")} answered</span><span>${MINI("e")} Elves: ${c("e")} of ${n("e")} answered</span></div></div>`;
   }
   const right = (S.res||[]).map(id => P.find(p => p.id === id)).filter(Boolean);
-  return `<div class="stage">${picHtml(S.q)}${tagH(num, true)}<div class="q">${qT(item.q)}</div>
+  return `<div class="stage">${picHtml(S.q)}${tagH(num, true)}<div class="q">${qT(item)}</div>
     <div class="ch${item.c.length > 4 ? " many" : ""}">${item.c.map((x,i) => `<div class="${i===item.a?"yes":"no"}" style="${cs(i,item)}">${esc(x)}</div>`).join("")}</div>
     <div class="cnt rv"><span>${MINI("s")} +${right.filter(p=>p.team==="s").length*tpts("s")} Snowmen</span><span>${MINI("e")} +${right.filter(p=>p.team==="e").length*tpts("e")} Elves</span><span class="got">Correct: ${right.map(p => esc(dn(p))).join(", ") || "nobody"}</span></div><div class="nxt"></div></div>`;
 }
@@ -2972,29 +2975,29 @@ function renderPlay() {
   else if ((S.phase === "question" || S.phase === "reveal") && item && q2ok()) {
     const v = tpts(me.team);
     const result = k => { const qi = k === 1 ? S.q : S.q2, it = Q[qi], closed = S.phase === "reveal" || (k === 1 ? S.c1 : S.c2), mine = A.find(a => a.q === qi && a.pid === me.id), ok = ((k === 1 ? S.res : S.res2) || []).includes(me.id);
-      if (it.num) return `<div class="qc${closed ? (ok ? " rok" : " rno") : ""}">${closed ? "" : `<div class="q" style="font-size:19px">${qT(it.q)}</div>`}` + (closed
+      if (it.num) return `<div class="qc${closed ? (ok ? " rok" : " rno") : ""}">${closed ? "" : `<div class="q" style="font-size:19px">${qT(it)}</div>`}` + (closed
         ? `<div style="margin:0 0 8px;font-weight:600;font-size:24px;color:${ok ? "#2e7d32" : "#a32d2d"}">${ok ? `One of the closest! 🎉 +${v} for the ${TEAM[me.team]}` : mine ? "❌ Not close enough this time" : "You missed this one"}</div><div style="margin-top:6px">${mine ? `Your guess: <b>${numF(mine.g)}</b><br>` : ""}The real count: <b>${numF(it.n)}</b></div><div style="margin-top:8px">Closest guesses:</div>${gRow(closest(qi))}${picHtml(qi)}`
         : `<div style="margin-top:6px;font-weight:600">${mine ? `🔒 Locked in: ${numF(mine.g)}` : "⏰ No answer"}</div>`) + `</div>`;
       if (it.multi) { const h = nHit(mine);
         const vd = closed ? `<div style="margin:0 0 8px;font-weight:600;font-size:24px;color:${ok ? "#2e7d32" : "#a32d2d"}">${ok ? `${h} of ${it.need} right! 🎉 +${h * v} for the ${TEAM[me.team]}` : (mine ? "❌ None right this time" : "You missed this one")}</div>` : ""; // the result goes first (Matt, Dec 16 2026)
-        return `<div class="qc${closed ? (ok ? " rok" : " rno") : ""}">${vd}${closed ? "" : `<div class="q" style="font-size:19px">${qT(it.q)}</div>`}` + (closed
+        return `<div class="qc${closed ? (ok ? " rok" : " rno") : ""}">${vd}${closed ? "" : `<div class="q" style="font-size:19px">${qT(it)}</div>`}` + (closed
           ? it.match ? matchRows(it, mine && mine.cs) + picHtml(qi) : `<div style="margin-top:6px">${mine ? `You picked: ${(mine.cs || []).map(id => `<b style="white-space:nowrap">${gChip(id)} ${it.pids.includes(id) ? "✅" : "❌"}</b>`).join(", ")}<br>` : ""}${`${it.opt ? esc(it.opt) : "Correct answer"}: <b>${gList(it.pids)}</b>`}</div>${faceAns(it)}${picHtml(qi)}${pickedList(it, qi)}`
           : `<div style="margin-top:6px;font-weight:600">${mine ? "🔒 Locked in" : "⏰ No answer"}</div>`) + `</div>`; }
-      return `<div class="qc${closed ? (ok ? " rok" : " rno") : ""}">${closed ? "" : `<div class="q" style="font-size:19px">${qT(it.q)}</div>`}` + (closed
+      return `<div class="qc${closed ? (ok ? " rok" : " rno") : ""}">${closed ? "" : `<div class="q" style="font-size:19px">${qT(it)}</div>`}` + (closed
         ? `<div style="margin:0 0 8px;font-weight:600;font-size:24px;color:${ok ? "#2e7d32" : "#a32d2d"}">${ok ? `Correct! 🎉 +${v} for the ${TEAM[me.team]}` : (mine ? "❌ Wrong" : "You missed this one")}</div><div style="margin-top:6px">${mine ? `Your answer: <b>${cChip(it, it.c[mine.c] ?? "")}</b><br>` : ""}Correct answer: <b>${cChip(it, it.c[it.a])}</b></div>${faceAns(it)}${picHtml(qi)}${it.x ? `<div class="qx">${xLines(it.x)}</div>` : ""}`
         : `<div style="margin-top:6px;font-weight:600">${mine ? "🔒 Locked in" : "⏰ No answer"}</div>`) + `</div>`; };
     const cur = S.phase === "question" ? curTarget() : -1;
     if (cur >= 0) {
       const it = Q[cur], two = cur === S.q2, label = two ? wLabel(cur) : qLabel();
       const chosen = pick.q === cur ? pick.i : -1, tup = timeLeft() === 0;
-      if (it.num) body = `${two ? `<div class="st" style="margin:-4px 0 8px">✓ Trivia locked in. One more!</div>` : ""}<div class="qc">${tagH(label)}<div class="q">${qT(it.q)}</div>${qPic(cur)}</div><div class="tmr ph"></div>
+      if (it.num) body = `${two ? `<div class="st" style="margin:-4px 0 8px">✓ Trivia locked in. One more!</div>` : ""}<div class="qc">${tagH(label)}<div class="q">${qT(it)}</div>${qPic(cur)}${qBul(it)}</div><div class="tmr ph"></div>
         ${tup ? `<div class="st">⏰ Time's up! Watch the TV for the answer.</div>` : `<div class="st" style="margin:0 0 8px">Type your best guess. The ${it.win} closest win!</div>${numIn("gnum")}<button class="confirm lockin" data-act="confirm">Lock in my guess</button>`}`;
       else if (it.multi) { const sel = pick.q === cur ? pick.cs : [], left = it.need - sel.length;
-        body = `${two ? `<div class="st" style="margin:-4px 0 8px">✓ Trivia locked in. One more!</div>` : ""}<div class="qc">${tagH(label)}<div class="q">${qT(it.q)}</div>${matchTop(it)}${qPic(cur)}</div><div class="tmr ph"></div>
+        body = `${two ? `<div class="st" style="margin:-4px 0 8px">✓ Trivia locked in. One more!</div>` : ""}<div class="qc">${tagH(label)}<div class="q">${qT(it)}</div>${matchTop(it)}${qPic(cur)}${qBul(it)}</div><div class="tmr ph"></div>
         <div class="st" style="margin:0 0 8px">${tup ? "⏰ Time's up! Watch the TV for the answer." : `${it.match ? pickOne(it) : "Choose " + tapWhat(it, it.need)}.`}</div>
         ${it.match ? it.things.map(t => `<div class="mt"><b>${esc(t)}</b><div class="mtg">${it.gs.map((g, k) => { const id = g + ">" + t, on = sel.includes(id), gone = !on && sel.some(x => x.split(">")[0] === g || x.slice(x.indexOf(">") + 1) === t); return `<button class="${on ? "on" : gone ? "dim" : ""}" style="${gSt(g)}" data-act="ans" data-id="${esc(id)}" aria-pressed="${on}" ${tup ? "disabled" : ""}>${withFace(it, g, (on ? "✓ " : "") + esc(nmOf(g)))}</button>`; }).join("")}</div></div>`).join("") : `<div class="ngrid">${it.ids.map((id, k) => `<button class="ans ${sel.includes(id) ? "sel" : left ? "" : "dim"}" style="${gSt(id) || csG(k)}" data-act="ans" data-id="${esc(id)}" aria-pressed="${sel.includes(id)}" ${tup ? "disabled" : ""}>${withFace(it, id, (sel.includes(id) ? "✓ " : "") + esc(nmOf(id)))}</button>`).join("")}</div>`}
         ${tup ? "" : left ? `<div class="st mleft">${sel.length ? `${left} more to pick` : "&nbsp;"}</div>` : `<button class="confirm lockin mlock" data-act="confirm">${it.match ? "Lock in my matches" : `Lock in: ${esc(sel.map(nmOf).join(", "))}`}</button><div class="st" style="font-size:14px">${it.match ? "Tap a different name to change one" : "Tap one again to take it off"}</div>`}`;
-      } else body = `${two ? `<div class="st" style="margin:-4px 0 8px">✓ Trivia locked in. One more!</div>` : ""}<div class="qc">${tagH(label)}<div class="q">${qT(it.q)}</div>${qPic(cur)}</div><div class="tmr ph"></div>
+      } else body = `${two ? `<div class="st" style="margin:-4px 0 8px">✓ Trivia locked in. One more!</div>` : ""}<div class="qc">${tagH(label)}<div class="q">${qT(it)}</div>${qPic(cur)}${qBul(it)}</div><div class="tmr ph"></div>
         <div class="${it.c.length > 4 ? "ngrid" : ""}">${it.c.map((x,i) => `<button class="ans ${chosen < 0 ? "" : (chosen===i?"sel":"dim")}" style="${cs(i,it)}" data-act="ans" data-i="${i}" ${tup ? "disabled" : ""}>${withFace(it, x, esc(x))}</button>`).join("")}</div>
         ${tup ? `<div class="st">⏰ Time's up! Watch the TV for the answer.</div>`
           : chosen < 0 ? `<div class="st">Tap your answer</div>`
@@ -3009,7 +3012,7 @@ function renderPlay() {
     const num = qLabel();
     const chosen = mine ? mine.c : (pick.q === S.q ? pick.i : -1);
     const tup = timeLeft() === 0;
-    body = `<div class="qc">${tagH(num)}<div class="q">${qT(item.q)}</div>${qPic(S.q)}</div><div class="tmr ph"></div>
+    body = `<div class="qc">${tagH(num)}<div class="q">${qT(item)}</div>${qPic(S.q)}${qBul(item)}</div><div class="tmr ph"></div>
       <div class="${item.c.length > 4 ? "ngrid" : ""}">${item.c.map((x,i) => `<button class="ans ${chosen < 0 ? "" : (chosen===i?"sel":"dim")}" style="${cs(i,item)}" data-act="ans" data-i="${i}" ${mine || tup ? "disabled" : ""}>${withFace(item, x, esc(x))}</button>`).join("")}</div>
       ${mine ? `<div class="st">🔒 Locked in! Waiting for all players to answer...</div>${psb()}`
         : tup ? `<div class="st">⏰ Time's up! Watch the TV for the answer.</div>`
@@ -3657,8 +3660,8 @@ function openPreview(i, r, back) {
   const choice = (v, x, st, dim) => { const on = sel.includes(v); return `<button type="button" class="ans ${on ? "sel" : dim ? "dim" : ""}" style="${st}" data-pv="${esc(v)}" aria-pressed="${on}">${withFace(it, it.multi ? v : x, (on && it.multi ? "✓ " : "") + esc(x))}</button>`; };
   const fakeG = () => P.filter(p => p.id !== "matt00").map(p => ({pid: p.id, g: Math.round(it.n * (0.5 + (hsh("jar" + p.id) % 1000) / 900))}));
   const pickView = () => { const left = it.need - sel.length;
-    if (it.num) return `<div class="qc">${tag}<div class="q">${qT(it.q)}</div>${qPic(i)}</div><div class="st pvs">Type your best guess. The ${it.win} closest win!</div>${numIn("pvnum")}<button type="button" class="confirm lockin" data-pvnum>Lock in my guess</button>`;
-    return `<div class="qc">${tag}<div class="q">${qT(it.q)}</div>${matchTop(it)}${qPic(i)}</div>` + (!ready ? `<p class="info">This one fills in by itself as guests answer their questions.</p>`
+    if (it.num) return `<div class="qc">${tag}<div class="q">${qT(it)}</div>${qPic(i)}${qBul(it)}</div><div class="st pvs">Type your best guess. The ${it.win} closest win!</div>${numIn("pvnum")}<button type="button" class="confirm lockin" data-pvnum>Lock in my guess</button>`;
+    return `<div class="qc">${tag}<div class="q">${qT(it)}</div>${matchTop(it)}${qPic(i)}${qBul(it)}</div>` + (!ready ? `<p class="info">This one fills in by itself as guests answer their questions.</p>`
       : it.match ? `<div class="st pvs">${pickOne(it)}.</div>` + it.things.map(t => `<div class="mt"><b>${esc(t)}</b><div class="mtg">${it.gs.map((g, k) => { const v = g + ">" + t, on = sel.includes(v), gone = !on && sel.some(x => x.split(">")[0] === g || thing(x) === t); return `<button type="button" class="${on ? "on" : gone ? "dim" : ""}" style="${gSt(g)}" data-pv="${esc(v)}" aria-pressed="${on}">${withFace(it, g, (on ? "✓ " : "") + esc(nmOf(g)))}</button>`; }).join("")}</div></div>`).join("")
       : it.multi ? `<div class="st pvs">Choose ${tapWhat(it, it.need)}.</div><div class="ngrid">${it.ids.map((id, k) => choice(id, nmOf(id), gSt(id) || csG(k), !left)).join("")}</div>`
       : `<div class="${it.c.length > 4 ? "ngrid" : ""}">${it.c.map((x, k) => choice(String(k), x, cs(k, it), sel.length)).join("")}</div>`)
@@ -3676,7 +3679,7 @@ function openPreview(i, r, back) {
   const lockN = (S.used || []).includes(i), cqD = CQ[i - BL()] || {};
   const m = modal(`<div class="qmh"><b>Preview</b><button class="btn sm" data-x style="background:#2e7d32;color:#fff;border-color:#2e7d32">Done</button></div>${nav}<p class="info" style="margin:0">Try it like a guest. Nothing here counts or gets sent.</p><div class="pvtop pvb"></div>${cqD.auto && cqD.match && !(S.used || []).includes(i) ? `<div class="pvcg" style="margin:10px 0"></div>` : ""}${sim ? `<div class="pvsim">🧪 ${it.num ? "Pretending the count is 500 until you add the real one below." : "Made-up answers, so you can see how it looks. The real ones fill in as guests answer their questions."}</div>` : ""}${big("📱 On guests' phones")}<div class="pvp"></div><div class="pvf"></div>${it.num ? `${big("🔢 The real count")}<p class="info" style="margin:0 0 8px">${lockN ? "This question was already asked, so the count can't change." : Q[i].n ? "Saved. Change it here if you recount." : "Add this once the jar is filled. The question is skipped until then."} Guests don't see it until the answer.</p>${lockN ? "" : `<div class="pvnr"><input id="pvcount" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="How many?" aria-label="The real count" value="${Q[i].n || ""}"><button type="button" class="btn" data-pvcount>Save</button></div>`}` : ""}<div class="pvc"></div>`);
   const lock = (S.used || []).includes(i), ordOk = !sim && ready && !lock && canOrd(it), edOk = ready && !it.how && !it.nob && it.k !== "jingle", many = it.c.length > 4;
-  const ordView = () => `<div class="qc">${tag}<div class="q">${qT(it.q)}</div></div><div class="st pvs">Drag ☰ to change the order.</div><div class="qol pvo">${it.c.map(x => `<div class="qoi" data-c="${esc(x)}"><span class="qoh" aria-label="Drag">☰</span><span class="qot">${esc(x)}</span></div>`).join("")}</div>`;
+  const ordView = () => `<div class="qc">${tag}<div class="q">${qT(it)}</div></div><div class="st pvs">Drag ☰ to change the order.</div><div class="qol pvo">${it.c.map(x => `<div class="qoi" data-c="${esc(x)}"><span class="qoh" aria-label="Drag">☰</span><span class="qot">${esc(x)}</span></div>`).join("")}</div>`;
   const saveOrd = async () => { if ((S.used || []).includes(i)) { toast("This question was already asked, so its order can't change"); step = "pick"; draw(); return; }
     const ok = await setState({optOrd: {...(S.optOrd || {}), [qKey(i)]: [...m.querySelectorAll(".pvo .qoi")].map(e => (it.c0 || {})[e.dataset.c] || e.dataset.c)}}); it = Q[i]; sel = []; toast(ok === false ? "Order didn't save. Try again." : "Order saved"); };
   const edView = () => `<div class="pved">${it.fill ? `<p class="info" style="margin:0 0 10px">Keep <b>[number]</b> and <b>[answer]</b> where you want them. They fill in by themselves from the questionnaires.</p>` : ""}<label>Question<textarea id="edq" rows="5" maxlength="400">${esc(it.fill ? ((S.qEd || {})[key] || {}).q || it.tpl : it.q)}</textarea></label>
@@ -3990,20 +3993,20 @@ async function lrUndo() {
 }
 function lrTV() {
   const it = Q[S.q], L = S.lr, cnt = t => lrPl(t).filter(p => A.some(a => a.q === S.q && a.pid === p.id)).length;
-  if (!L.done) return `<div class="stage duo lrs"><span class="tmr big"></span><div class="qbox"><div class="tag">⚡ LIGHTNING ROUND · Last question!</div><div class="q">${qT(it.q)}</div>
+  if (!L.done) return `<div class="stage duo lrs"><span class="tmr big"></span><div class="qbox"><div class="tag">⚡ LIGHTNING ROUND · Last question!</div><div class="q">${qT(it)}</div>
     <div class="ch">${it.c.map((x,i) => `<div style="${cs(i,it)}">${withFace(it, x, esc(x))}</div>`).join("")}</div>
     <div class="lrb">All or nothing: your WHOLE team has to get it right for <b>+${lrBonus()}</b></div><div class="lrk">${esc(lrStakes())}</div>
     <div class="cnt"><span>${MINI("s")} ${cnt("s")} of ${lrPl("s").length} answered</span><span>${MINI("e")} ${cnt("e")} of ${lrPl("e").length} answered</span></div></div></div>`;
-  return `<div class="stage duo lrs"><div class="qbox">${qPic(S.q)}<div class="tag">⚡ LIGHTNING ROUND · Answer</div><div class="q">${qT(it.q)}</div>
+  return `<div class="stage duo lrs"><div class="qbox">${qPic(S.q)}<div class="tag">⚡ LIGHTNING ROUND · Answer</div><div class="q">${qT(it)}</div>
     <div class="ch">${it.c.map((x,i) => `<div class="${i === it.a ? "yes" : "no"}" style="${cs(i,it)}">${withFace(it, x, esc(x))}</div>`).join("")}</div>
     <div class="lrt">${["s","e"].map(t => `<div class="${L.give[t] ? "hit" : ""}">${MINI(t)}<span><b>${L.n[t][0]} of ${L.n[t][1]} right</b>${L.give[t] ? `Everyone got it! +${L.give[t]}` : "No bonus"}</span></div>`).join("")}</div>
     <div class="lrk">${L.win ? "And the winner is... 🥁" : "Still tied! 😱"}</div></div></div>`;
 }
 function lrPhone(me) {
   const it = Q[S.q], L = S.lr, mine = A.find(a => a.q === S.q && a.pid === me.id), out = !!me.left;
-  const head = `<div class="qc"><div class="tag">⚡ Lightning round · Last question!</div><div class="q">${qT(it.q)}</div>${qPic(S.q)}</div>`;
+  const head = `<div class="qc"><div class="tag">⚡ Lightning round · Last question!</div><div class="q">${qT(it)}</div>${qPic(S.q)}</div>`;
   if (L.done) { const ok = mine && nHit(mine) > 0, g = L.give[me.team];
-    return `<div class="qc ${ok ? "rok" : "rno"}"><div class="tag">⚡ Lightning round</div><div class="q">${qT(it.q)}</div><div style="margin-top:8px">${mine ? `Your answer: <b>${cChip(it, it.c[mine.c] ?? "")}</b><br>` : ""}Correct answer: <b>${cChip(it, it.c[it.a])}</b></div>${it.x ? `<div class="qx">${xLines(it.x)}</div>` : ""}</div>
+    return `<div class="qc ${ok ? "rok" : "rno"}"><div class="tag">⚡ Lightning round</div><div class="q">${qT(it)}</div><div style="margin-top:8px">${mine ? `Your answer: <b>${cChip(it, it.c[mine.c] ?? "")}</b><br>` : ""}Correct answer: <b>${cChip(it, it.c[it.a])}</b></div>${it.x ? `<div class="qx">${xLines(it.x)}</div>` : ""}</div>
       <div class="big"><b>${g ? `+${g} for the ${TEAM[me.team]}! 🎉` : "No bonus"}</b>${g ? "Your whole team got it right!" : `${L.n[me.team][0]} of ${L.n[me.team][1]} ${TEAM[me.team]} got it right. It takes everyone.`}<br>Watch the TV! 📺</div>${psb()}`; }
   if (out) return head + `<div class="st">You're sitting this one out. Cheer for the ${TEAM[me.team]}! 📺</div>`;
   const chosen = mine ? mine.c : (pick.q === S.q ? pick.i : -1), tup = timeLeft() === 0;

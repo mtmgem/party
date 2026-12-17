@@ -744,6 +744,12 @@ V.push(
  ["Block world builder",{block:1,hair:"none",skin:SK[2],shirtSvg:blockBody("#ff7a1a","#d95d05","#fff3c4"),face:pxHair("#7b3fb5","#9c62d6"),front:pxTool("#4dd0e1")+cube(5,108,"#e53935","#ff8a80","#fff")}],
  ["Block world explorer",{block:1,hair:"none",skin:SK[0],lipc:"#d6336c",shirtSvg:blockBody("#e91e8c","#b3126a","#ffe082"),face:pxLong("#f2b632","#ffd76a"),front:pxTool("#f2b632")+cube(5,108,"#43a047","#8be08f","#fff")}],
  ["Golfer",{golf:1,hair:"short",hairc:"#5a3a22",skin:SK[1],eyes:"happy",beard:"brown",mouth:"grin",shirtSvg:polo("#2e7d32"),hat:"golfcap",hc:"#e53935"}],
+ /* Baseball boy with a bat (Matt, Dec 16 2026): backwards cap, messy hair, freckles, gap tooth. New characters always go at the end */
+ ["Baseball boy",{hair:"none",skin:SK[1],eyes:"big",mouth:"grin",
+  shirtSvg:`<path d="M18 134 Q20 102 60 98 Q100 102 102 134 Z" fill="#fff" stroke="${OL}" stroke-width="3"/><path d="M18 134 Q20 104 44 100 L36 134 Z M102 134 Q100 104 76 100 L84 134 Z" fill="#e53935" stroke="${OL}" stroke-width="2.4" stroke-linejoin="round"/><path d="M47 99 Q60 109 73 99" fill="none" stroke="#e53935" stroke-width="4" stroke-linecap="round"/><text x="60" y="130" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="19" font-weight="900" fill="#e53935" stroke="${OL}" stroke-width=".8">7</text>`,
+  hatSvg:`<path d="M31 52 L25 63 L33 60 L31 70 L39 57 Z M89 52 L95 63 L87 60 L89 70 L81 57 Z" fill="#8a5a2b" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/><path d="M30 53 Q28 20 60 19 Q92 20 90 53 Q60 44 30 53 Z" fill="#e53935" stroke="${OL}" stroke-width="2.8" stroke-linejoin="round"/><path d="M45 20 Q38 32 40 48 M75 20 Q82 32 80 48" fill="none" stroke="#b71c1c" stroke-width="1.8"/><path d="M47 49 Q60 25 73 49 Q60 45 47 49 Z" fill="#8a5a2b" stroke="${OL}" stroke-width="2.2" stroke-linejoin="round"/><path d="M53 47 L55 40 M60 46 L61 37 M67 47 L66 40" stroke="#6b421c" stroke-width="1.6" stroke-linecap="round"/><path d="M30 53 Q60 44 90 53" fill="none" stroke="#fff" stroke-width="3.4"/><path d="M30 55.5 Q60 46.5 90 55.5 M30 51 Q60 42 90 51" fill="none" stroke="${OL}" stroke-width="1.6"/><circle cx="60" cy="19" r="3" fill="${OL}"/>`,
+  face:[[42,70],[46,73],[41,75],[78,70],[74,73],[79,75]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.2" fill="#b5652f"/>`).join(""),
+  front:bat+`<circle cx="18" cy="118" r="10" fill="#fff" stroke="${OL}" stroke-width="2"/><path d="M12 110 Q16 118 12 126 M24 110 Q20 118 24 126" fill="none" stroke="#e53935" stroke-width="1.6" stroke-dasharray="1.8 1.4"/>`}],
 );
 }
 
@@ -751,9 +757,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515794</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515795</div>
 <script>
-(function(){const BUILD="121515794";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515795";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1842,7 +1848,7 @@ function chime() {
 // Forts that build up piece by piece. viewBox 0 0 400 220. pieces drawn in order; progress p (0..1) shows first ceil(p*n)
 const FO = "#1b1b1b";
 /* ===== TV character antics ===== */
-const AROLE = ["artist","cowboy","cowboy","cool","cool","farmer","baseball","blonde","rich","football","golf","golf","rock","skier","grill","tennis","fisher","garden","hockey","wine","chef","runner","surfer","book","hunter","coffee","gamer","shopper","pilot","dog","baker","fire","photo","mechanic","singer","lumber","cheer","basketball","hiker","doctor","soccer","soccer","volley","swim","cycle","box","bowl","yoga","pickle","fan","coffee","coffee","coffee","shopper","fashion","fashion","fashion","travel","travel","beach","travel","chicken","farmer","farmer","bee","flower","flower","flower","garden","book","book","book","book","paraglide","paraglide","baseball","baseball","baseball","baseball","baseball","dino","unicorn","space","hero","hero","hero","beach","magic","hero","skate","cheer","slime","gamer","magic","singer","dino","dog","truck","treat","fan","build","mine","mine","build","goalie","soccer","soccer","soccer","moto","moto","moto","soccer","soccer","cowboy","cowboy","lacrosse","lacrosse","tennis","tennis","artist","artist","build","build","golf"];
+const AROLE = ["artist","cowboy","cowboy","cool","cool","farmer","baseball","blonde","rich","football","golf","golf","rock","skier","grill","tennis","fisher","garden","hockey","wine","chef","runner","surfer","book","hunter","coffee","gamer","shopper","pilot","dog","baker","fire","photo","mechanic","singer","lumber","cheer","basketball","hiker","doctor","soccer","soccer","volley","swim","cycle","box","bowl","yoga","pickle","fan","coffee","coffee","coffee","shopper","fashion","fashion","fashion","travel","travel","beach","travel","chicken","farmer","farmer","bee","flower","flower","flower","garden","book","book","book","book","paraglide","paraglide","baseball","baseball","baseball","baseball","baseball","dino","unicorn","space","hero","hero","hero","beach","magic","hero","skate","cheer","slime","gamer","magic","singer","dino","dog","truck","treat","fan","build","mine","mine","build","goalie","soccer","soccer","soccer","moto","moto","moto","soccer","soccer","cowboy","cowboy","lacrosse","lacrosse","tennis","tennis","artist","artist","build","build","golf","baseball"];
 const ACT = { busy: new Map(), layer: null, timer: null, obs: null, talk: {until: 0, g: 0}, gid: 0 };
 const asleep = ms => new Promise(r => setTimeout(r, ms));
 const arnd = (a, b) => a + Math.random() * (b - a);
@@ -2649,19 +2655,20 @@ let resetPid = "";
 let pvObj = null, pickSel = null, welcomed = false;
 /* Shown first when guests pick a character. Display order only: players save the character's number, so never reorder V itself.
    Fisherman, astronaut, superhero, pitcher, paraglider, veggie farmer, tourist, coffee lover, firefighter. Then the 12 added Dec 15 (soccer, cowboy, lacrosse, tennis, painter, block world) */
-const AV_FIRST = [6, 10, 19, 17, 16, 82, 84, 75, 73, 63, 58, 25, 31, 122, 119, 115, 113, 111, 112, 114, 116, 117, 118, 120, 121]; // 6 baseball kid with the bat, 10 golfer man, 19 wine lover, 17 gardener, 122 block world girl, 119 painter, 115 lacrosse man, 113 cowboy
+const AV_FIRST = [124, 6, 10, 19, 17, 16, 82, 84, 75, 73, 63, 58, 25, 31, 122, 119, 115, 113, 111, 112, 114, 116, 117, 118, 120, 121]; // 6 baseball kid with the bat, 10 golfer man, 19 wine lover, 17 gardener, 122 block world girl, 119 painter, 115 lacrosse man, 113 cowboy
 const AV_HIDE = [116, 123]; // lacrosse woman, golfer man in green: hidden from both pickers, still drawn for anyone who already has her
 /* Matt's own order and the ones he removed (Dec 16 2026), set in Characters on the host page. Saved as backup/_chars {o: [numbers], x: [numbers]}, so game resets never touch it.
    Removing one only takes it out of the pickers; anyone who already has it keeps it */
 let avCfg = {}, avSub = false;
 const avNums = l => Array.isArray(l) ? [...new Set(l)].filter(i => Number.isInteger(i) && i >= 0 && i < AV.n) : null;
 const avOff = () => avNums(avCfg.x) || AV_HIDE;
-const avList = () => { const o = avNums(avCfg.o), x = avOff(); return o ? [...o, ...avOrder0().filter(i => !o.includes(i))].filter(i => !x.includes(i)) : avSpread(avOrder0().filter(i => !x.includes(i))); };
+/* Characters drawn after he saved his order show first */
+const avList = () => { const o = avNums(avCfg.o), x = avOff(); return o ? [...avOrder0().filter(i => !o.includes(i)), ...o].filter(i => !x.includes(i)) : avSpread(avOrder0().filter(i => !x.includes(i))); };
 const subChars = () => { if (avSub || !db) return; avSub = true; db.doc("backup/_chars").onSnapshot(d => { avCfg = d.exists ? d.data() : {}; render(); }, () => { avSub = false; }); };
 const avOrder0 = () => [...AV_FIRST, ...Array.from({length: AV.n}, (_, i) => i).filter(i => !AV_FIRST.includes(i))];
 /* Characters that are versions of each other, like the soccer man and soccer woman, are never in the same row or the next row of the 3-wide picker (Matt, Dec 16 2026).
    Golfers, cowboys, sunglasses, farmers, baseball, racquets, coffee, soccer, paragliders, dirt bikes, block world, painters, superheroes, fashion, travelers, readers, flowers, gamers, miners, snow, beach */
-const AV_KIN = [[10,11,123],[1,2,113,114],[3,4],[5,61,62,63],[6,75,76,77,78,79],[15,48,117,118],[25,50,51,52],[40,41,104,105,106,107,111,112],[73,74],[108,109,110],[121,122],[0,119,120],[83,84],[53,54,55,56],[57,58,60],[23,69,70,71,72],[17,58,65,66,68],[26,92],[100,101,102,103],[13,38],[22,59]];
+const AV_KIN = [[10,11,123],[1,2,113,114],[3,4],[5,61,62,63],[6,75,76,77,78,79,124],[15,48,117,118],[25,50,51,52],[40,41,104,105,106,107,111,112],[73,74],[108,109,110],[121,122],[0,119,120],[83,84],[53,54,55,56],[57,58,60],[23,69,70,71,72],[17,58,65,66,68],[26,92],[100,101,102,103],[13,38],[22,59]];
 const avKin = (a, b) => AV_KIN.some(k => k.includes(a) && k.includes(b));
 const avNear = p => { const t = p - p % 3 - 3; return Array.from({length: 9}, (_, k) => t + k).filter(q => q >= 0 && q !== p); };
 function avSpread(list) {

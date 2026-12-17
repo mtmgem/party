@@ -853,9 +853,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515801</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515802</div>
 <script>
-(function(){const BUILD="121515801";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515802";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1882,11 +1882,11 @@ function drawGuest() {
   const id = esc(p.id), k = mt ? "" : gStep(p), f = formedIn(p), has = hasFace(p.id), b = (act, t, x = "") => `<button type="button" class="btn ghost${/danger/.test(x) ? " danger" : ""}" data-act="${act}" data-id="${id}" ${x.replace("danger", "")}>${t}</button>`, sec = (t, h) => h ? `<h3 class="hsub">${t}</h3><div class="gbs">${h}</div>` : "";
   const h = `<div class="ghead">${gFace(p)}<div><div class="gl1">${mt ? "You're the host. You can be an answer, but you don't play." : `<span class="dot" style="background:${p.team === "s" ? "#378add" : "#97c459"}"></span> ${TEAM[p.team]}${p.pts ? ` · ${p.pts} points` : ""}`}</div>${mt ? "" : `<div class="gl2">${gStat(p)}</div><div class="gl2">${p.sn ? `Screen name: <b>${esc(p.sn)}</b>` : "No screen name yet"}</div>`}</div>${p.sn && p.av != null && !mt ? `<span class="gav">${charFor(p, 64)}</span>` : ""}</div>
     <div class="gbs"><label class="btn ghost">${has ? "📸 Change photo" : "📸 Add a photo"}<input type="file" accept="image/*" data-gface hidden></label>${has ? `<button type="button" class="btn ghost" data-grm>Remove photo</button>` : ""}</div>`
-    + (mt ? sec("Questionnaire", `<a class="btn ghost" href="#f-matt00">${f ? "✅ Change my answers" : "✍️ Fill out my answers"}</a>${f ? b("iclr", "Clear answers", `danger data-n="Matt"`) : ""}`)
+    + (mt ? sec("Questionnaire", `<a class="btn ghost" href="#f-matt00">${f ? "✅ Change my answers" : "✍️ Fill out my answers"}</a>${b("greset", "↺ Reset Matt", `danger data-sure2="Tap again: erases your answers"`)}`)
     : `<h3 class="hsub">Cell number</h3><div class="rtset"><input type="tel" id="gnum" autocomplete="off" placeholder="No number yet" aria-label="Cell number for ${esc(p.name)}" value="${esc(phGet()[p.id] || "")}"><button type="button" class="btn" data-gnum style="background:#2e7d32">Save</button></div>`
     + sec("Invite", (k === "done" ? "" : gSend(p, "", k === "new" ? "💬 Text invite" : k === "wait" ? "💬 Send a reminder" : "💬 Text questions")) + b("invcopy", "🔗 Copy invite link") + ((S.inv || {})[p.id] && k !== "done" ? b("invundo", "Mark as not texted") : ""))
     + sec("At the party", (p.left || p.rv ? "" : gGo(p, "", arrd(p) ? "Text link again" : "🚪 Arrived")) + (p.rv ? "" : b("arrcopy", "🔗 Copy arrival link")) + (p.left ? b("left", "They're back", `data-v="0"`) : p.rv || arrd(p) ? b("left", "👋 Left early", `data-v="1"`) : ""))
-    + sec("Fix something", `<a class="btn ghost" href="${esc(linkFor(p.id).replace("#", "?host=1#"))}">👀 See their screen</a>` + (p.sn ? b("snclear", "↺ Redo name and character", `data-sure2="Tap again: they start over"`) : "") + (f ? b("iclr", "Clear answers", `danger data-n="${esc(p.name)}"`) : "") + b("del", "✕ Remove guest", `danger data-sure2="Tap again to remove ${esc(p.name)}"`)));
+    + sec("Fix something", `<a class="btn ghost" href="${esc(linkFor(p.id).replace("#", "?host=1#"))}">👀 See their screen</a>` + (p.sn ? b("snclear", "↺ Redo name and character", `data-sure2="Tap again: they start over"`) : "") + (f ? b("iclr", "Clear answers", `danger data-n="${esc(p.name)}"`) : "") + b("greset", `↺ Reset ${esc(p.name)}`, `danger data-sure2="Tap again: erases sign-up and answers"`) + b("del", "✕ Remove guest", `danger data-sure2="Tap again to remove ${esc(p.name)}"`)));
   const bd = m.querySelector(".gbody"), nu = m.querySelector("#gnum"); if (bd.dataset.h === h || (nu && document.activeElement === nu)) return; bd.innerHTML = h; bd.dataset.h = h;
 }
 function openGuest(id) {
@@ -4397,6 +4397,16 @@ document.addEventListener("click", async e => {
       const ok = await write("intake/" + b.dataset.id, null, "del"); if (ok) try { localStorage.removeItem(fKey(b.dataset.id)); } catch(e) {}
       b.disabled = false; b.textContent = "Clear answers";
       toast(ok ? `${b.dataset.n}'s answers are cleared` : "That didn't clear. Try again.");
+    } else if (act === "greset") {
+      /* One guest back to brand new (Matt, Dec 16 2026): same as Reset guest activity, for one person. Photo, number, team and points stay. */
+      const id = b.dataset.id, mt = id === MATT.id, p = whoP(id); if (!p) return; const form = I.some(x => x.pid === id), up = !mt && !!(p.sn || p.av != null || p.rv || p.arr || p.left), tx = !mt && !!(S.inv || {})[id], mq = mt || S.asked > 0 ? [] : CQ.filter(c => !c.sample && !c.real && c.apid === id);
+      if (!form && !up && !tx && !mq.length) { toast(`Nothing to reset for ${p.name}`); return; }
+      const blank = {sn: "", av: null, rv: false, arr: false, left: false}; let ok = true;
+      if (up) { if (await write("players/" + id, blank, "upd")) { try { await db.doc("backup/" + id).update(blank); } catch(e) {} } else ok = false; }
+      for (const q of mq) if (!(await write("cq/" + q.id, null, "del"))) ok = false;
+      if (form) { if (await write("intake/" + id, null, "del")) { try { localStorage.removeItem(fKey(id)); } catch(e) {} } else ok = false; }
+      if (tx) { const inv = {...(S.inv || {})}; delete inv[id]; if ((await setState({inv})) === false) ok = false; }
+      render(); toast(ok ? `✅ ${p.name} is reset` : "Some of it didn't clear. Tap Reset again.");
     } else if (act === "fresh") { busy = false; openFresh(); return;
     } else if (act === "lrq") { busy = false; openLRQ(); return;
     } else if (act === "lrstart") {

@@ -87,6 +87,7 @@ body.hostv.mtest .pvp{--gold:#fac775}body.hostv.mparty .qmbox{background:#0a1c11
 <div id="moon" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#fdf4d0"/><circle cx="34" cy="38" r="9" fill="#efe2b4"/><circle cx="62" cy="62" r="12" fill="#efe2b4"/><circle cx="64" cy="30" r="5" fill="#efe2b4"/><circle cx="36" cy="68" r="5" fill="#efe2b4"/></svg></div>
 <div id="snow" aria-hidden="true"></div>
 <div class="lights" id="lights" aria-hidden="true"></div>
+<img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
 <main id="app" class="wrap"><p style="text-align:center;margin-top:3rem">Loading the North Pole...</p></main>
 <div class="toast" id="toast" role="status"></div>
 <script>
@@ -852,10 +853,9 @@ V.push(
 window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?{...o,snow:1}:team==="e"?{...o,elf:1}:{...o});}};
 })();
 </script>
-<img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515803</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515804</div>
 <script>
-(function(){const BUILD="121515803";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515804";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -984,9 +984,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 .m-morph .sg-character .avStar{animation:avstar 1.1s ease-in forwards}
 .m-morph .sg-character .avT{animation:avin 1s .15s cubic-bezier(.2,1.6,.4,1) forwards}
 .sg-stage:not(.m-morph) .sg-next{visibility:hidden!important}.m-morph .sg-next{animation:sg-fade .6s 1.6s both!important}
-#mtmlogo{position:fixed;left:10px;bottom:6px;height:16px;width:auto;opacity:.8;z-index:80;pointer-events:none}
-.tvv #mtmlogo,body:not(.hostv) .tv~#mtmlogo{height:3vh}
-@media (min-width:900px){#mtmlogo{height:22px;left:14px;bottom:10px}}
+/* Logo sits at the top of every phone page and scrolls away with it, so it never covers a name (Matt, Dec 16 2026). The TV keeps it in the corner */
+#mtmlogo{display:block;position:relative;z-index:2;height:24px;width:auto;margin:6px auto 0;pointer-events:none}.hostv #mtmlogo{height:34px;margin:10px auto 0}
+.tvlg #mtmlogo{position:fixed;left:14px;bottom:10px;margin:0;height:3vh;opacity:.8;z-index:80}
 .avbar{bottom:30px!important}
 .frow{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid #ffffff22;cursor:pointer}.frow input{width:26px;height:26px;flex:none;margin:0;accent-color:#e24b4a}.frow b{display:block;font-size:18px}.frow small{display:block;font-size:14px;line-height:1.4;opacity:.8;margin-top:2px}
 .gtabs{display:flex;gap:6px;background:#000;border:2px solid #444;border-radius:14px;padding:4px;margin:4px 0 12px}.gtabs button{flex:1;padding:10px 6px;border:0;border-radius:10px;background:none;color:#bbb;font:600 17px Fredoka,sans-serif;cursor:pointer}.gtabs button.on{background:var(--gold);color:#000}
@@ -1956,7 +1956,7 @@ function route() {
   else if (h === "play") { view = "play"; try { pid = localStorage.getItem("pid"); } catch(e) {} }
   else if (h === "menu") view = "menu";
   else view = "home";
-  document.body.classList.toggle("hostv", view === "host");
+  document.body.classList.toggle("hostv", view === "host"); document.body.classList.toggle("tvlg", view === "tv");
   let isHost = false; try { if (view === "host" || /[?&]host=1/.test(location.search)) localStorage.setItem("svHost", "1"); isHost = localStorage.getItem("svHost") === "1"; } catch(e) { isHost = view === "host"; }
   let hb = document.getElementById("hostBack");
   if (!hb) { hb = document.createElement("a"); hb.id = "hostBack"; hb.href = "#host"; hb.textContent = "← Host"; document.body.appendChild(hb); }

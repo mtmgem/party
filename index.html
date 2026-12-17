@@ -751,9 +751,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515793</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515794</div>
 <script>
-(function(){const BUILD="121515793";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515794";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -886,6 +886,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 .tvv #mtmlogo,body:not(.hostv) .tv~#mtmlogo{height:3vh}
 @media (min-width:900px){#mtmlogo{height:22px;left:14px;bottom:10px}}
 .avbar{bottom:30px!important}
+@media (max-width:600px){body.hostv .hclock{white-space:normal;font-size:clamp(22px,7vw,40px);line-height:1.2}}
 .q{white-space:pre-line}
 .pvnav{position:sticky;top:-16px;z-index:6;display:flex;align-items:center;gap:10px;background:#0d1b12;margin:0 -6px 8px;padding:8px 6px}.mtest .pvnav{background:#180f2a}.pvnav .btn{flex:none;width:72px;margin:0;padding:8px 0;min-height:48px;font-size:22px;background:var(--gold);color:#000;border-color:var(--gold)}.pvnav span{flex:1;text-align:center;line-height:1.25;min-width:0}.pvnav b{display:block;font-size:18px}.pvnav small{font-size:14px;color:#cfe0ff}
 .chg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.chb{position:relative;background:radial-gradient(circle at 50% 40%,#3a3226,#1a1712);border:3px solid #5a4a30;border-radius:14px;padding:4px;min-width:0;cursor:grab;user-select:none;-webkit-user-select:none;font:inherit;color:#fff}.chb svg{width:100%;height:auto;display:block;pointer-events:none}.chb small{display:block;text-align:center;font-size:13px;font-weight:600;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chh,.chd{position:absolute;top:0;z-index:1;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:22px;border-radius:12px;background:rgba(0,0,0,.55)}.chh{left:0;color:var(--gold);touch-action:none;cursor:grab}.chd{right:0;border:0;padding:0;min-height:0;color:#ff9a9a;font-weight:700;cursor:pointer}.chg.dragging .chb:not(.drag){transition:transform .15s}.chb.drag{z-index:5;border-color:#4cff6a;box-shadow:0 10px 24px rgba(0,0,0,.7);cursor:grabbing}.chg.off .chb{opacity:.55;cursor:pointer}
@@ -1205,7 +1206,7 @@ input,select{font:inherit;font-size:16px;padding:10px;border-radius:10px;border:
 @media (prefers-reduced-motion:no-preference){.fslide.fin{animation:fin .28s ease-out}.fslide.finb{animation:finb .28s ease-out}}@keyframes fin{from{transform:translateX(60px);opacity:0}}@keyframes finb{from{transform:translateX(-60px);opacity:0}}
 @media (max-height:700px){.fbig{font-size:40px;margin:0 0 6px}.fttl{font-size:23px}.fcard{min-height:58px;padding:8px 14px;font-size:18px}.fcards{gap:8px}}
 .fq label{display:block;font-weight:600;margin:12px 0 6px;font-size:20px}.fq input{width:100%;font-size:18px}.fq + .confirm{margin-top:18px}.sched label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0}
-.card>h2.fold{cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;margin:0 0 4px;-webkit-user-select:none;user-select:none;touch-action:manipulation}.card>h2.fold::after{content:"";flex:none;width:10px;height:10px;margin:-6px 6px 0 auto;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .15s}.card.shut>h2.fold{margin:0}.card.shut>h2.fold::after{transform:rotate(-45deg);margin-top:0}.card.shut>*:not(h2){display:none!important}.card.shut{padding-top:8px;padding-bottom:8px}#arrn{white-space:nowrap;font:500 15px Fredoka,sans-serif;color:#fff;opacity:.85}
+.card>h2.fold{cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;margin:0 0 4px;-webkit-user-select:none;user-select:none;touch-action:manipulation}.card>h2.fold::after{content:"";flex:none;width:10px;height:10px;margin:-6px 6px 0 auto;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .15s}.card.shut>h2.fold{margin:0}.card.shut>h2.fold::after{transform:rotate(-45deg);margin-top:0}.card.shut>*:not(h2){display:none!important}.card.shut{padding-top:8px;padding-bottom:8px}#arrn,.gnow{white-space:nowrap;font:500 15px Fredoka,sans-serif;color:#fff;opacity:.85}
 .mt{background:#1b1b1b;border:2px solid rgba(201,164,92,.55);border-radius:14px;padding:10px;margin:0 0 10px;text-align:left}.mt>b{display:block;font-size:19px;line-height:1.25;margin-bottom:8px;color:#ffe9b8;overflow-wrap:anywhere}.mtg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mtg button{min-width:0;min-height:52px;padding:12px 10px;text-align:left;border-radius:14px;border:4px solid rgba(201,164,92,.55);font-family:inherit;font-size:19px;font-weight:600;overflow-wrap:anywhere}.mtg button.on{border-color:#3da9ff;transform:scale(1.02);animation:avglow 1.6s ease-in-out infinite}.mtg button.dim{opacity:.4}.mtv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17vw),1fr));gap:.8vh 1vw;margin:.8vh 0;font-size:clamp(15px,3.2vh,56px);line-height:1.15;font-weight:600}.mtv div{border:2px solid rgba(201,164,92,.7);border-radius:12px;padding:.7vh .8vw;text-align:center;overflow-wrap:anywhere}.mtv.n div{background:#C9A45C;color:#111}.mtv.a b{display:block;color:#e3c27a}
 .mseg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#000;border:2px solid #3a3a3a;border-radius:16px;padding:6px}.mseg button{min-height:54px;border:0;border-radius:11px;background:transparent;color:#bbb;font:600 18px Fredoka,sans-serif;cursor:pointer}.mseg button.on{color:#fff}.mseg button.on.p{background:#2e7d32}.mseg button.on.t{background:#7c4dff;color:#fff}
 </style>
@@ -1554,7 +1555,9 @@ function pick4(s, e, extra) { const pr = l => l.length > 1 ? l.flatMap((a, i) =>
 /* Same four colors on every question. Longer lists sit in two columns with the colors scattered (Matt, Dec 15 2026: it should not look like a pattern).
    SCAT is in reading order; no box matches the one beside, above or below it, also where the list wraps around */
 const csN = i => `background:${COL[i % 4]};color:${TXT[i % 4]}`, SCAT = [0,2, 3,1, 2,0, 1,3, 0,1, 3,2, 1,0, 2,3], csG = i => csN(SCAT[i % 16]), cs = (i, item) => gSt(gPick(item, item.c[i])) || (!item.multi && item.see && item.c.some(nameId) ? csN([0,1,2,3].filter(k => !item.c.some(x => nameId(x) && gCol(nameId(x)) === k))[item.c.slice(0, i).filter(x => !nameId(x)).length] ?? i) : 0) || (item.c.length > 4 ? csG(i) : csN(i));
-const MAIN = 99, GOAL = 550;
+const MAIN = 99;
+/* Points to win. Matt sets it in Points to win on the host page (Dec 16 2026); 550 until he does. Kept in the game state through resets */
+const GOAL = () => { const g = Math.round(Number(S.goal)); return g >= 50 && g <= 9999 ? g : 550; };
 const qpts = () => Number(S.pts) || 3, /* guests marked "Left early" keep their points but stop counting as players */ inGame = () => P.filter(p => !p.left), tsize = t => inGame().filter(p => p.team === t).length, tpts = t => { const a = tsize("s"), b = tsize("e"); return a && b ? (t === "s" ? b : a) : qpts(); }, ptsTag = () => `⛄ ${tpts("s")} · 🧝 ${tpts("e")} points each`, lpts = () => Number(S.livePts) || 15;
 const COL = ["#111111","#C9A45C","#5c0b16","#f5efe2"];
 const TXT = ["#C9A45C","#111111","#ead9b0","#14213d"];
@@ -2037,7 +2040,7 @@ const AROLEACT = {
   async mechanic(a) { await a.say("Let me fix that scoreboard 🔧", 2600); const b = teamBox(a.p.team); if (b) await a.to(b.left + 20, b.top - a.h * .85, 3000, "hop"); for (let i = 0; i < 6; i++) { afx(apick(["🔧", "⚙️", "🔩"]), a.cx() + arnd(-30, 30), a.y, "float", 1800); await asleep(450); } await a.say("Good as new!", 2000); },
   async lumber(a) { const t = afx("🌲", a.cx() + 70, a.y - 30, "big", 6000); await a.say("TIMBER! 🪓", 2400); await asleep(1800); t.classList.add("fall1"); await asleep(1500); await a.hop(2); },
   async cheer(a) { await a.to(a.x, a.y - 60, 600, "hop"); a.say(a.p.team === "s" ? "Give me an S! ❄️" : "Give me an E! 🎄", 2600); await a.hop(3); await a.wiggle(3000); a.say(a.p.team === "s" ? "GO SNOWMEN!" : "GO ELVES!", 2600); await a.hop(2); },
-  async hockey(a) { const b = teamBox(a.p.team === "s" ? "e" : "s"); await a.say("Slap shot! 🏒", 2000); await afly("⚫", a.cx(), a.y + a.h * .7, b ? b.left + 30 : innerWidth / 2, b ? b.bottom - 30 : innerHeight / 2, 1100, 20, 22, false); afx("🚨", b ? b.left + 30 : innerWidth / 2, b ? b.bottom - 90 : 100, "pop", 2000); await a.say("GOAL!", 2200); await a.hop(2); },
+  async hockey(a) { const b = teamBox(a.p.team === "s" ? "e" : "s"); await a.say("Slap shot! 🏒", 2000); await afly("⚫", a.cx(), a.y + a.h * .7, b ? b.left + 30 : innerWidth / 2, b ? b.bottom - 30 : innerHeight / 2, 1100, 20, 22, false); afx("🚨", b ? b.left + 30 : innerWidth / 2, b ? b.bottom - 90 : 100, "pop", 2000); await a.say("GOAL()!", 2200); await a.hop(2); },
   async lacrosse(a) { await a.say("Cradle, cradle... shoot! 🥍", 2200); await a.wiggle(700); for (let i = 0; i < 3; i++) { await afly("🥎", a.cx() + 20, a.y + 10, a.cx() + arnd(-260, 260), Math.max(10, a.y - arnd(120, 260)), 900, 90, 28); await asleep(250); } a.say("Top corner! 🥅", 2000); await a.hop(3); },
   async tennis(a) { const o = [...P].filter(p => p.team !== a.p.team && !ACT.busy.has(p.id)); const t = o.length ? spotOf(apick(o).id) : null; await a.say("Ace! 🎾", 2000); if (t) { const r = aR(t); await afly("🎾", a.cx(), a.y, r.left + r.width / 2, r.top, 1400, 160, 26); afx("😵", r.left + r.width / 2, r.top - 20, "pop", 1600); } },
   async hunter(a) { a.say("Shhh... 🦌", 2600); await asleep(2500); afx("🦌", arnd(innerWidth * .3, innerWidth * .7), innerHeight - 120, "run1", 3000); await a.say("He got away!", 2200); },
@@ -2351,11 +2354,11 @@ const nRight = id => { const open = new Set(); if (S.phase === "question") { if 
   return A.filter(a => a.pid === id && !open.has(a.q)).reduce((n, a) => n + nHit(a), 0); };
 function teamCard(t) {
   const list = P.filter(p => p.team === t).sort((a,b) => nRight(b.id) - nRight(a.id) || (b.pts||0) - (a.pts||0));
-  const v = tot(t), pct = Math.min(100, Math.round(v / GOAL * 100));
+  const v = tot(t), pct = Math.min(100, Math.round(v / GOAL() * 100));
   const fill = t === "s" ? "#185fa5" : "#3b6d11", trk = t === "s" ? "#b5d4f4" : "#c0dd97";
   return `<section class="team ${t}"><div class="tscene" aria-hidden="true">${TSCENE[t]}</div>
-    <div class="th">${icon(t,56)}<div class="tlogo">${LOGO(t)}</div><div class="nm">${TEAM[t]}</div><div class="sc"><b>${v}</b><span> / ${GOAL}</span></div></div>
-    <div class="bar"><div class="cc"><i style="width:${pct}%"></i></div><span class="flag">${GOAL}</span></div>
+    <div class="th">${icon(t,56)}<div class="tlogo">${LOGO(t)}</div><div class="nm">${TEAM[t]}</div><div class="sc"><b>${v}</b><span> / ${GOAL()}</span></div></div>
+    <div class="bar"><div class="cc"><i style="width:${pct}%"></i></div><span class="flag">${GOAL()}</span></div>
     <div class="pl">${list.map(p => `<div data-pid="${esc(p.id)}"${p.left ? ` style="opacity:.4"` : ""}><i class="av">${charFor(p,62)}</i><b class="${p.sn ? "snm" : ""}">${esc(p.sn || ini(p))}</b>${nRight(p.id)}</div>`).join("") || "<p>No players yet</p>"}${kidsTV().filter(k => k.team === t).map(k => `<div data-pid="${esc(k.id)}" class="kidc"><i class="av">${charFor(k,62)}</i><b class="snm">${esc(k.name)}</b>⭐</div>`).join("")}</div>
   </section>`;
 }
@@ -2632,7 +2635,7 @@ function renderTV() {
   app.classList.add("full");
   const stg = tvStage();
   app.innerHTML = `<div class="tv${stg.startsWith('<div class="stagebox">') ? " bigq" : ""}">
-    <header class="hd">${LOGO("s")}<div>${S.phase === "reveal" ? `<h1 class="ansh">ANSWERS</h1>` : `<h1>Snowmen vs Elves</h1><p class="sub">★ Race to ${GOAL} ★</p>`}<div class="hclock"></div></div>${LOGO("e")}</header>
+    <header class="hd">${LOGO("s")}<div>${S.phase === "reveal" ? `<h1 class="ansh">ANSWERS</h1>` : `<h1>Snowmen vs Elves</h1><p class="sub">★ Race to ${GOAL()} ★</p>`}<div class="hclock"></div></div>${LOGO("e")}</header>
     ${stg}
     <div class="teams">${teamCard("s")}${teamCard("e")}</div></div><div id="tvend"></div>${fairNote()}`;
   fitTV(); requestAnimationFrame(fitTV);
@@ -2915,6 +2918,9 @@ function buildHost() {
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px"><button class="btn sm ghost" data-act="phcopy">📞 Copy all numbers</button><button class="btn sm ghost" data-act="phpaste">📋 Paste numbers</button></div>
       <div id="arrl"></div>
       ${partyDay() ? "" : `<div class="testonly"><button class="btn ghost danger" data-act="fresh" style="margin-top:14px">Start everyone fresh</button><p class="info" style="margin:4px 0 0">Clears every guest's name, character, team reveal and question answers, plus the kids' characters. Use it when you're done testing, before you send invites. It only shows in Testing Mode.</p></div>`}</div>
+    <div class="card" id="goalc"><h2>🏆 Points to win <span id="gnow" class="gnow"></span></h2>
+      <p class="info">The first team to reach this wins. <b>Round times</b> shows which round will probably be the last.</p>
+      <div class="rtset"><input type="text" inputmode="numeric" id="goal" maxlength="4" autocomplete="off" aria-label="Points to win"><button class="btn" data-act="goal" style="background:#2e7d32">Save</button></div></div>
     <div class="card"><h2>Round controls</h2><div class="rstat" id="hstat"></div>
       <a class="btn" id="tvopen" href="#tv" target="_blank" rel="noopener" style="border-radius:14px;display:block;text-align:center;text-decoration:none;background:#1565c0;margin:10px 0 14px">📺 Open the TV scoreboard</a>
       <div class="cdbox"><h3 class="hsub" style="margin-top:0">Countdown</h3><div class="hclock"></div><p class="info" id="adjl" style="margin-top:8px"></p>
@@ -3013,6 +3019,8 @@ function buildHost() {
     const ms = t * 1000, o = {showAns: t / 60}; if (S.phase === "question" && !S.lr) { if (S.paused && S.paused.e) o.paused = {...S.paused, s: S.paused.e + ms}; else if (S.endsAt) o.slotEnd = S.endsAt + ms; } // a round that's open now uses it too; the time to answer stays the same
     document.activeElement && document.activeElement.blur(); const ok = await setState(o); render(); toast(ok === false ? "That didn't save. Try again." : `Set to ${mmss(ms)}`); });
   document.getElementById("rt1").addEventListener("input", e => { e.target.dataset.dirty = "1"; });
+  document.getElementById("goal").addEventListener("input", e => { e.target.dataset.dirty = "1"; });
+  document.getElementById("goal").addEventListener("keydown", e => { if (e.key === "Enter") document.querySelector('[data-act="goal"]').click(); });
   document.getElementById("gap").addEventListener("change", e => { const g = Number(e.target.value); setState(S.fa && !(S.asked > 0) ? {gap:g, ...planOf({...S, gap:g})} : S.nextAt ? {gap:g, nextAt: Date.now() + g*60000} : {gap:g}); });
   foldCards(); placeSecs();
   if (!secSub && db) { secSub = true; db.doc("backup/_secs").onSnapshot(d => { const o = d.exists && d.data().o; if (Array.isArray(o)) { secOrd = o; placeSecs(); } }, () => { secSub = false; }); }
@@ -3049,8 +3057,8 @@ function renderTimes() {
   const inp = document.getElementById("rt1"); if (document.activeElement !== inp && !inp.dataset.dirty) inp.value = S.fa ? hhmm(S.fa) : "";
   let h = "";
   /* q0 = when round "from" goes out, a0 = when its answers go up */
-  const list = (q0, from, to, a0, es, ac) => { let x = "", hit = es.seen; a0 = a0 || q0 + gap; for (let i = from; i <= to; i++) { const a = a0 + (i - from) * step, v = es[i - from], fin = !hit && v >= GOAL; if (fin) hit = true; x += rtRow(i, clk(a), clk(i === from ? q0 : a - gap), fin ? "🏁 Likely last" : "", fin ? "fin" : "", v, ac ? "" : undefined); } return x; };
-  const note = `<p class="info"><b>Est. lead</b> estimates the leading team's score after each round: about 60% of trivia and 40% of the guest picks right. First to ${GOAL} wins.</p>`;
+  const list = (q0, from, to, a0, es, ac) => { let x = "", hit = es.seen; a0 = a0 || q0 + gap; for (let i = from; i <= to; i++) { const a = a0 + (i - from) * step, v = es[i - from], fin = !hit && v >= GOAL(); if (fin) hit = true; x += rtRow(i, clk(a), clk(i === from ? q0 : a - gap), fin ? "🏁 Likely last" : "", fin ? "fin" : "", v, ac ? "" : undefined); } return x; };
+  const note = `<p class="info"><b>Est. lead</b> estimates the leading team's score after each round: about 60% of trivia and 40% of the guest picks right. First to ${GOAL()} wins.</p>`;
   const fresh = n => estAfter(estRounds(ordered("t"), ordered("w"), n), {s: 0, e: 0});
   if (!going) { const t = S.paused && S.paused.n ? now + S.paused.n : S.nextAt || 0;
     h = !t ? `<p class="info">${fa ? `First answers are set for ${clk(fa)}. Send Round 1 when you're ready.` : "Pick a time and every round fills in here."}</p>` : `<h3 class="hsub">${farOff(t) ? `Party day, ${dayOf(t)}` : "Today"}</h3>${rtHead()}${list(t, 1, Math.min(MAXR, tr), firstEnd(t), fresh(Math.min(MAXR, tr)))}${note}<p class="info">Round 1's questions go out by themselves at ${clk(t)} as long as the TV screen is open.${S.autoNext === false ? " Automatic rounds are off right now, so send each one yourself." : ""}</p>`; }
@@ -3062,7 +3070,7 @@ function renderTimes() {
     x += rtRow(k, c(ra[k] && !q ? ra[k] : q ? end : 0), c(rt[k]), S.lr ? "Done" : q ? "Live now" : S.phase === "reveal" ? "Answers up" : "Done", q || S.phase === "reveal" ? "live" : "done", es[k], q ? "" : leadTx(scNow()));
     const nx = S.lr || S.phase === "win" ? 0 : S.paused ? (S.paused.s ? now + S.paused.s : S.paused.n ? now + S.paused.n : S.paused.e ? now + S.paused.e + showMs() : 0) : q ? S.slotEnd || (end ? end + showMs() : 0) : S.nextAt;
     /* What's left is guessed from the real score, plus whatever in this round hasn't been scored yet */
-    const open = q && !S.lr ? [S.c1 ? undefined : S.q, S.c2 || !q2ok() ? undefined : S.q2] : [], ups = estAfter([open, ...estRounds(planT(), planW(), Math.max(0, left - k))], scNow()), fut = ups.slice(1); fut.seen = ups[0] >= GOAL;
+    const open = q && !S.lr ? [S.c1 ? undefined : S.q, S.c2 || !q2ok() ? undefined : S.q2] : [], ups = estAfter([open, ...estRounds(planT(), planW(), Math.max(0, left - k))], scNow()), fut = ups.slice(1); fut.seen = ups[0] >= GOAL();
     if (nx) x += list(nx, k + 1, left, 0, fut, true);
     h = `<h3 class="hsub">${S.paused ? "This game (paused, so these times keep moving back)" : "This game"}</h3><div class="rtnow">${S.phase === "win" ? "Final score" : "Score now"}: ⛄ ${tot("s")} · 🧝 ${tot("e")}</div>${rtHead(true)}${x}${note}`;
     if (fa && farOff(fa)) h = `<h3 class="hsub">Party day, ${dayOf(fa)}</h3>${rtHead()}${list(fa - R1LEAD, 1, Math.min(MAXR, tr), fa, fresh(Math.min(MAXR, tr)))}<p class="info">⚠️ A game is going now. Reset it before the party, or Round 1 won't start by itself.</p>` + h; }
@@ -3128,6 +3136,7 @@ function renderHost() {
   { const rb = document.getElementById("rsround"); rb.style.display = canRestart() ? "block" : "none"; if (!rb.classList.contains("fbok")) rb.textContent = `↺ Restart round ${S.asked || ""}`; }
   const gs = document.getElementById("gap"); if (document.activeElement !== gs) gs.value = String(gapMin());
   renderTimes();
+  { const ge = document.getElementById("goal"); if (document.activeElement !== ge && !ge.dataset.dirty) ge.value = String(GOAL()); document.getElementById("gnow").textContent = GOAL(); }
   { const pt = document.getElementById("popT"); if (document.activeElement !== pt) pt.value = String(popMs() / 1000); }
   { const t = Math.round(showMs() / 1000), m = document.getElementById("saM"), c = document.getElementById("saS"), nb = document.getElementById("sanow"), rv = S.phase === "reveal" && !S.lr && Q[upNext()];
     if (document.activeElement !== m) m.value = String(Math.floor(t / 60)); if (document.activeElement !== c) c.value = String(Math.round(t % 60 / 15) * 15 % 60);
@@ -3298,7 +3307,7 @@ async function switchMode(to) {
     if ("rv" in d || "arr" in d) try { await db.doc("backup/" + p.id).update({rv: false, arr: false}); } catch(e) {} }
   for (const a of A.slice()) if (!(await write(`answers/${a.q}-${a.pid}`, null, "del"))) ok = false;
   if (!ok) return false;
-  const keep = {}; for (const k of ["fa","showAns","popT","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","mPick","qEd","lastQ","fOrd","fOff","qOff","invMsg","inv","lrMin"]) if (S[k] !== undefined) keep[k] = S[k];
+  const keep = {}; for (const k of ["fa","goal","showAns","popT","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","mPick","qEd","lastQ","fOrd","fOff","qOff","invMsg","inv","lrMin"]) if (S[k] !== undefined) keep[k] = S[k];
   const sq = o.sq || [], n = {...DEF, ...keep, mode: to, ordS, ordT: o.t || [], ordW: o.w || [], sq}; if (sq[0] > Date.now()) n.nextAt = sq[0]; Object.assign(n, planOf(n));
   if (!(await write("game/state", n))) return false; S = n; A = []; rebuildQ(); return true;
 }
@@ -3346,7 +3355,7 @@ async function resetGame() {
   for (const p of P) if (p.pts || p.left) await write("players/" + p.id, {pts:0, left:false}, "upd");
   for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del");
   for (const c of CQ.filter(c => c.sample)) await write("cq/" + c.id, null, "del");
-  const keep = {}; for (const k of ["sq","fa","showAns","popT","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","ordT","ordW","kids","opts","optOrd","mPick","qEd","lastQ","fOrd","fOff","qOff","invMsg","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
+  const keep = {}; for (const k of ["sq","fa","goal","showAns","popT","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","ordT","ordW","kids","opts","optOrd","mPick","qEd","lastQ","fOrd","fOff","qOff","invMsg","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
   const s0 = (keep.sq || [])[0]; if (s0 && s0 > Date.now()) keep.nextAt = s0; Object.assign(keep, planOf(keep));
   return write("game/state", {...DEF, ...keep});
 }
@@ -3712,7 +3721,7 @@ async function tvCheck() { const el = document.getElementById("tvstat"); if (!el
 const setState = o => { S = {...DEF, ...S, ...o}; if (o.mPick || o.used || o.opts || o.optOrd || o.qEd || o.fOrd || o.ordW || o.qOff || o.fOff) rebuildQ(); return write("game/state", S); };
 
 function winner(adj) {
-  for (const t of ["s","e"]) if (tot(t) + (adj?.[t]||0) >= GOAL) return t;
+  for (const t of ["s","e"]) if (tot(t) + (adj?.[t]||0) >= GOAL()) return t;
   return "";
 }
 
@@ -3802,7 +3811,7 @@ const lrOn = () => !!(S.lr && (S.phase === "question" || S.phase === "reveal") &
 const lrOther = t => t === "s" ? "e" : "s", ONE = {s:"Snowman", e:"Elf"};
 const lrStakes = () => { const l = lrLead(); if (!l) return "It's tied! Only a team that's 100% right gets the bonus."; const b = lrOther(l);
   return `${TEAM[l]} lead by ${lrBonus() - LREXTRA}. ${TEAM[b]} can steal the win if every ${ONE[b]} is right and at least one ${ONE[l]} misses!`; };
-const winLine = () => S.lr && S.lr.win && !winPrev ? (S.lr.lead && S.lr.lead !== S.lr.win ? "Comeback in the lightning round! ⚡" : "Final score: " + tot(S.lr.win) + " to " + tot(lrOther(S.lr.win)) + " 🏆") : `First to ${GOAL}! 🏆`;
+const winLine = () => S.lr && S.lr.win && !winPrev ? (S.lr.lead && S.lr.lead !== S.lr.win ? "Comeback in the lightning round! ⚡" : "Final score: " + tot(S.lr.win) + " to " + tot(lrOther(S.lr.win)) + " 🏆") : `First to ${GOAL()}! 🏆`;
 async function lrStart() {
   const qi = lrIdx();
   if (qi < 0) { toast("Add the lightning question first"); return; }
@@ -4218,7 +4227,7 @@ document.addEventListener("click", async e => {
       try { const all = await db.collection("answers").get(); for (const d of all.docs) await d.ref.delete(); } catch(err) { for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del"); }
       try { const ps = await db.collection("players").get(); for (const d of ps.docs) if (d.data().pts) await d.ref.update({pts: 0}); } catch(err) {}
       A = []; pick = {q:-1, i:-1, cs:[]};
-      const keep = {}; for (const k of ["fa","showAns","popT","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","mPick","qEd","fOrd","fOff","qOff","invMsg","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
+      const keep = {}; for (const k of ["fa","goal","showAns","popT","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","mPick","qEd","fOrd","fOff","qOff","invMsg","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
       const pool = [...Array(BASEQ.length).keys()].filter(i => i !== 0 && i !== 5), startQ = pool[Math.floor(Math.random() * pool.length)];
       S = {...DEF, ...keep, sq: [], practice: true, nextQ: startQ, ordW: ["samplem1", "samplem3", "samplem2", "sample1"]}; await write("game/state", S);
       await sendNext(); toast(`Practice started. Play as ${(P.find(p => p.id === (S.pAs || "chel01")) || {}).name || "your guest"}.`);
@@ -4238,7 +4247,7 @@ document.addEventListener("click", async e => {
       for (const c of CQ.filter(c => c.sample)) await write("cq/" + c.id, null, "del");
       for (const p of P) if (p.pts || p.left) await write("players/" + p.id, {pts:0, left:false}, "upd");
       for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del");
-      const keep = {}; for (const k of ["sq","fa","showAns","popT","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","mPick","qEd","fOrd","fOff","qOff","invMsg","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
+      const keep = {}; for (const k of ["sq","fa","goal","showAns","popT","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","mPick","qEd","fOrd","fOff","qOff","invMsg","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
       S = {...DEF, ...keep, ...planOf(keep)}; await write("game/state", S);
       b.dataset.sure = ""; b.textContent = "Done practicing: clear it all"; toast("Practice cleared. Scores are back to 0.");
     } else if (act === "iclr" || act === "iclrall") {
@@ -4287,6 +4296,11 @@ document.addEventListener("click", async e => {
     } else if (act === "sanow") {
       if (S.phase !== "reveal" || S.lr) toast("This works while the answers are showing"); else { await setState({paused: null, nextAt: Date.now() + showMs()}); toast(`Next round in ${mmss(showMs())}`); }
     } else if (act === "rsround") { busy = false; openRestart(); return;
+    } else if (act === "goal") {
+      const el = document.getElementById("goal"), v = Number(el.value.replace(/[,\s]/g, "")), top = Math.max(tot("s"), tot("e"));
+      if (!Number.isInteger(v) || v < 50 || v > 9999) { toast("Type a number from 50 to 9999"); return; }
+      if (S.asked > 0 && S.phase !== "win" && v <= top) { toast(`A team already has ${top}. Pick a higher number.`); return; }
+      const ok = await setState({goal: v}); if (ok !== false) delete el.dataset.dirty; el.blur(); render(); toast(ok === false ? "That didn't save. Try again." : `First to ${v} wins`);
     } else if (act === "chars") { busy = false; openChars(); return;
     } else if (act === "secorder") { busy = false; openSecs(); return;
     } else if (act === "qorder") { busy = false; openOrder("t"); return;

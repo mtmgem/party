@@ -853,9 +853,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515799</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515800</div>
 <script>
-(function(){const BUILD="121515799";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515800";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -988,6 +988,10 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 .tvv #mtmlogo,body:not(.hostv) .tv~#mtmlogo{height:3vh}
 @media (min-width:900px){#mtmlogo{height:22px;left:14px;bottom:10px}}
 .avbar{bottom:30px!important}
+.gtabs{display:flex;gap:6px;background:#000;border:2px solid #444;border-radius:14px;padding:4px;margin:4px 0 12px}.gtabs button{flex:1;padding:10px 6px;border:0;border-radius:10px;background:none;color:#bbb;font:600 17px Fredoka,sans-serif;cursor:pointer}.gtabs button.on{background:var(--gold);color:#000}
+.grow{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid rgba(255,255,255,.14)}.gwho{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:none;border:0;padding:4px 0;color:#fff;font:inherit;text-align:left;cursor:pointer}.gtx{min-width:0}.gtx b{display:block;font-size:20px;line-height:1.2}.gtx small{display:block;font-size:14px;line-height:1.3;opacity:.95}.grow .btn.sm{flex:none;width:auto;margin:0;padding:10px 14px;font-size:16px;text-decoration:none;white-space:nowrap;border-radius:14px}.grow a.btn:not(.ghost){background:#2e7d32}.gmo{flex:none;width:34px;height:44px;border:0;background:none;color:var(--gold);font-size:28px;line-height:1;cursor:pointer}
+.gfc{flex:none;display:inline-flex}.gfc .fc{width:46px;height:46px;min-height:0;font-size:20px;margin:0;border-color:#888;border-style:solid}.gfc.s .fc{border-color:#378add}.gfc.e .fc{border-color:#97c459}
+.ghead{display:flex;align-items:center;gap:14px;margin:0 0 12px}.ghead>div{flex:1;min-width:0}.ghead .gfc .fc{width:84px;height:84px;font-size:34px;border-width:4px}.gl1{font-size:19px;font-weight:600}.gl2{font-size:16px;line-height:1.4;overflow-wrap:anywhere}.gbs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gbs .btn{margin:0;width:auto;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;border-radius:14px;font-size:16px;line-height:1.2;padding:10px 8px;min-height:50px}.gbs a.btn:not(.ghost){background:#2e7d32}.gbs .btn:only-child{grid-column:1/-1}#gnum{text-align:left;font-size:20px}
 @media (max-width:600px){body.hostv .hclock{white-space:normal;font-size:clamp(22px,7vw,40px);line-height:1.2}}
 .q{white-space:pre-line}
 .pvnav{position:sticky;top:-16px;z-index:6;display:flex;align-items:center;gap:10px;background:#0d1b12;margin:0 -6px 8px;padding:8px 6px}.mtest .pvnav{background:#180f2a}.pvnav .btn{flex:none;width:72px;margin:0;padding:8px 0;min-height:48px;font-size:22px;background:var(--gold);color:#000;border-color:var(--gold)}.pvnav span{flex:1;text-align:center;line-height:1.25;min-width:0}.pvnav b{display:block;font-size:18px}.pvnav small{font-size:14px;color:#cfe0ff}
@@ -1832,27 +1836,69 @@ const phGet = () => { try { return JSON.parse(localStorage.getItem("svPh") || "{
 const smsTo = (p, txt) => `sms:${phGet()[p.id] || ""}${/Android/i.test(navigator.userAgent) ? "?" : "&"}body=${encodeURIComponent(txt)}`, smsFor = p => smsTo(p, xfText(p));
 /* Invite texts (Matt, Dec 16 2026): one message for everyone, with each guest's name and own sign-up link filled in. S.invMsg = his wording, S.inv = {guest id: when it was opened to send} */
 const INVMSG = `Hi {name}! You're invited to Matt & Chelsea's Christmas party on Christmas Day! 🎄 We're playing a game, so tap your link to pick a screen name and character, then answer a few quick questions. Keep your answers secret! 🤫\n\n{link}`;
-let invDirty = false, invT = 0, invOpen = "";
+let invDirty = false, invT = 0;
 const invMsg = () => { const e = document.getElementById("invm"); return invDirty && e ? e.value : S.invMsg || INVMSG; };
 const invText = p => { let m = invMsg().replace(/\{name\}/gi, () => p.name); m = /\{link\}/i.test(m) ? m.replace(/\{link\}/gi, () => linkFor(p.id)) : m.trimEnd() + "\n\n" + linkFor(p.id); return m; };
 const invSave = async () => { clearTimeout(invT); if (!invDirty) return; const v = invMsg().trim(), ok = await setState({invMsg: v === INVMSG.trim() ? "" : v}); if (ok !== false && document.getElementById("invm").value.trim() === v) invDirty = false; toast(ok === false ? "Your message didn't save. Try again." : "Message saved"); };
+/* Guests (Matt, Dec 16 2026: "make them as efficient as possible"). One list instead of five sections. Each row has the one button that guest needs next; tapping
+   the guest opens their card with everything else. Invites = before the party, Arrivals = at the door (it opens on Arrivals on party day) */
+let gTab = "", gOpen = "";
+const gTabNow = () => gTab || (partyDay() ? "arr" : "inv"), byName = (a, b) => a.name.localeCompare(b.name);
+const gStep = p => formedIn(p) && signedUp(p) ? "done" : signedUp(p) ? "form" : (S.inv || {})[p.id] ? "wait" : "new";
+const gDay = p => (S.inv || {})[p.id] ? new Date(S.inv[p.id]).toLocaleDateString([], {month: "short", day: "numeric"}) : "";
+const gMsg = p => ({form: `Hi ${p.name}! You're almost set for the Christmas party. 🎄 Just ${formCount()} quick questions left, and it only takes a minute. Keep your answers secret! 🤫\n\n${formLink(p.id)}`, wait: `Hi ${p.name}! Quick reminder to get set up for our Christmas party game. 🎄 Pick a screen name and character, then answer a few quick questions.\n\n${linkFor(p.id)}`})[gStep(p)] || invText(p);
+const gSend = (p, cls, t) => `<a class="btn ${cls}" data-act="invsend" data-id="${esc(p.id)}" href="${esc(smsTo(p, gMsg(p)))}">${t}</a>`;
+const gGo = (p, cls, t) => `<a class="btn ${cls}" data-act="arrive" data-id="${esc(p.id)}" href="${esc(smsFor(p))}">${t}</a>`;
+const G_Y = t => `<span style="color:#ffd666">${t}</span>`, G_G = t => `<span style="color:#7dff6a">${t}</span>`;
+const gStat = (p, arr) => { const k = gStep(p);
+  if (p.left) return `<span style="color:#ffb3b3">Left early, points still count</span>`;
+  if (arr || p.rv || arrd(p)) return p.rv ? G_G("✓ Here") : arrd(p) ? G_Y("Hasn't tapped the link yet") : k === "done" ? "Ready to go" : k === "form" ? "Questions not done" : G_Y("Hasn't signed up");
+  return k === "done" ? G_G("✓ All set") : k === "form" ? G_Y("Questions not done") : k === "wait" ? `Texted ${gDay(p)}, hasn't signed up` : "Not texted yet"; };
+const gFace = p => `<span class="gfc ${p.team || ""}">${hasFace(p.id) ? faceImg(p.id) : `<span class="fc in">${esc(nmOf(p.id).slice(0, 1))}</span>`}</span>`;
 function renderInv() {
-  const box = document.getElementById("invl"), ta = document.getElementById("invm"); if (!box) return;
+  const box = document.getElementById("gl"), ta = document.getElementById("invm"); if (!box) return;
   if (!invDirty && document.activeElement !== ta && ta.value !== invMsg()) ta.value = invMsg();
-  const ph = phGet(), inv = S.inv || {}, l = P.slice().sort((a,b) => a.name.localeCompare(b.name));
-  /* One button per guest that knows what they need next (Matt, Dec 16 2026: "Make all this more efficient"). Everything else is under ⋯ */
-  const step = p => formedIn(p) && signedUp(p) ? "done" : signedUp(p) ? "form" : inv[p.id] ? "wait" : "new", day = p => inv[p.id] ? new Date(inv[p.id]).toLocaleDateString([], {month: "short", day: "numeric"}) : "";
-  const msg = p => ({form: `Hi ${p.name}! You're almost set for the Christmas party. 🎄 Just ${formCount()} quick questions left, and it only takes a minute. Keep your answers secret! 🤫\n\n${formLink(p.id)}`, wait: `Hi ${p.name}! Quick reminder to get set up for our Christmas party game. 🎄 Pick a screen name and character, then answer a few quick questions.\n\n${linkFor(p.id)}`})[step(p)] || invText(p);
-  const LB = {new: "💬 Text", wait: "💬 Remind", form: "💬 Text questions"}, send = (p, cls, t) => `<a class="btn ${cls}" data-act="invsend" data-id="${esc(p.id)}" href="${esc(smsTo(p, msg(p)))}">${t}</a>`;
-  const row = p => { const k = step(p), st = k === "done" ? `<span style="color:#7dff6a">✓ All set</span>` : k === "form" ? `<span style="color:#ffd666">Questions not done${day(p) ? ` · texted ${day(p)}` : ""}</span>` : k === "wait" ? `Texted ${day(p)}, hasn't signed up` : "";
-    return `<div class="arow irow"><div class="an"><b>${esc(p.name)}</b><small>${[st, ph[p.id] || k === "done" ? "" : "No number yet"].filter(Boolean).join(" · ")}</small></div>${k === "done" ? "" : send(p, `sm${k === "wait" ? " ghost" : ""}`, LB[k])}<button class="btn sm ghost imore" data-act="invmore" data-id="${esc(p.id)}" aria-expanded="${invOpen === p.id}" aria-label="More for ${esc(p.name)}">⋯</button>${invOpen === p.id ? `<div class="imr"><button class="btn sm ghost" data-act="arrph" data-id="${esc(p.id)}">📞 ${ph[p.id] ? "Change number" : "Add number"}</button><button class="btn sm ghost" data-act="invcopy" data-id="${esc(p.id)}">🔗 Copy link</button>${inv[p.id] && k !== "done" ? `<button class="btn sm ghost" data-act="invundo" data-id="${esc(p.id)}">Mark as not sent</button>` : ""}</div>` : ""}</div>`; };
-  const grp = (t, ks) => { const g = l.filter(p => ks.includes(step(p))); return g.length ? `<h3 class="igh">${t} <span>${g.length}</span></h3>${g.map(row).join("")}` : ""; };
-  const h = grp("Not texted yet", ["new"]) + grp("Waiting on them", ["form", "wait"]) + grp("All set", ["done"]) || `<p class="info">No guests yet. Add them in Guest list.</p>`;
-  if (box.dataset.h !== h) { box.innerHTML = h; box.dataset.h = h; }
-  const todo = l.filter(p => step(p) === "new"), late = l.filter(p => step(p) === "form"), nx = document.getElementById("invnx"), nh = todo.length ? send(todo[0], "inx", `💬 Text ${esc(todo[0].name)} next`) : !l.length ? "" : `<p class="info" style="margin:0 0 8px;color:#7dff6a">${l.every(p => step(p) === "done") ? "✅ Everyone's all set!" : `✅ Everyone's been texted.${late.length ? ` ${late.length} still ${late.length === 1 ? "needs" : "need"} to answer the questions.` : ""}`}</p>`;
-  if (nx.dataset.h !== nh) { nx.innerHTML = nh; nx.dataset.h = nh; }
-  document.getElementById("invn").textContent = `${l.filter(p => step(p) === "done").length} of ${l.length} all set`;
-  const x = l.find(p => !inv[p.id]) || l[0]; document.getElementById("invp").innerHTML = x ? `<b>${esc(x.name)} gets:</b><br>${esc(invText(x)).replace(/\n/g, "<br>")}` : "";
+  const arr = gTabNow() === "arr", ph = phGet(), l = P.slice().sort(byName), put = (e, h) => { if (e.dataset.h !== h) { e.innerHTML = h; e.dataset.h = h; } };
+  document.getElementById("gtI").className = arr ? "" : "on"; document.getElementById("gtA").className = arr ? "on" : "";
+  const btn = p => { const k = gStep(p); if (arr) return p.left ? `<button class="btn sm ghost" data-act="left" data-v="0" data-id="${esc(p.id)}">Undo</button>` : p.rv ? "" : arrd(p) ? gGo(p, "sm ghost", "Text again") : gGo(p, "sm", "Arrived");
+    return k === "done" ? "" : gSend(p, k === "wait" ? "sm ghost" : "sm", k === "new" ? "💬 Text" : k === "wait" ? "💬 Remind" : "💬 Text questions"); };
+  const row = p => { const st = gStat(p, arr), need = !ph[p.id] && btn(p) && !p.left; return `<div class="grow"><button type="button" class="gwho" data-act="guest" data-id="${esc(p.id)}">${gFace(p)}<span class="gtx"><b>${esc(p.name)}</b><small>${!arr && gStep(p) === "new" && !p.left ? (need ? "No number yet" : "Ready to text") : st + (need ? " · no number" : "")}</small></span></button>${btn(p)}<button type="button" class="gmo" data-act="guest" data-id="${esc(p.id)}" aria-label="More for ${esc(p.name)}">›</button></div>`; };
+  const grp = (t, f) => { const g = l.filter(f); return g.length ? `<h3 class="igh">${t} <span>${g.length}</span></h3>${g.map(row).join("")}` : ""; };
+  const me = `<h3 class="igh">You</h3><div class="grow"><button type="button" class="gwho" data-act="guest" data-id="${MATT.id}">${gFace(MATT)}<span class="gtx"><b>Matt</b><small>${I.some(x => x.pid === MATT.id) ? G_G("✓ Questions done") : G_Y("Questions not done")}</small></span></button><button type="button" class="gmo" data-act="guest" data-id="${MATT.id}" aria-label="More for Matt">›</button></div>`;
+  const here = p => !p.left && p.rv;
+  put(box, (!l.length ? `<p class="info">No guests yet. Add one below.</p>` : arr ? grp("Not here yet", p => !p.left && !p.rv && !arrd(p)) + grp("Waiting for them to tap the link", p => !p.left && !p.rv && arrd(p)) + grp("Here", here) + grp("Left early", p => p.left)
+    : grp("Not texted yet", p => gStep(p) === "new") + grp("Waiting on them", p => ["form", "wait"].includes(gStep(p))) + grp("All set", p => gStep(p) === "done")) + (arr ? "" : me));
+  const todo = l.filter(p => gStep(p) === "new"), late = l.filter(p => gStep(p) === "form").length, done = l.filter(p => gStep(p) === "done").length, say = t => `<p class="info" style="margin:0 0 8px;color:#7dff6a">${t}</p>`;
+  put(document.getElementById("gtop"), arr ? `<p class="info" style="margin:0 0 8px">${partyDay() || testing() ? "When someone walks in, tap <b>Arrived</b> and hit send. They tap the link and their character transforms." : "For party day. <b>Arrived</b> won't mark anyone before December 25 unless you're in Testing Mode."}</p>`
+    : todo.length ? gSend(todo[0], "inx", `💬 Text ${esc(todo[0].name)} next`) : !l.length ? "" : say(done === l.length ? "✅ Everyone's all set!" : `✅ Everyone's been texted.${late ? ` ${late} still ${late === 1 ? "needs" : "need"} to answer the questions.` : ""}`));
+  document.getElementById("gsn").textContent = arr ? `${l.filter(here).length} of ${l.length} here` : `${done} of ${l.length} all set`;
+  const x = l.find(p => !(S.inv || {})[p.id]) || l[0]; document.getElementById("invp").innerHTML = x ? `<b>${esc(x.name)} gets:</b><br>${esc(invText(x)).replace(/\n/g, "<br>")}` : "";
+  drawGuest();
+}
+/* One guest's card: photo, number, links, and the fixes */
+function drawGuest() {
+  const m = document.querySelector(".qmodal.gcardm"); if (!m) { gOpen = ""; return; } const mt = gOpen === MATT.id, p = mt ? MATT : P.find(x => x.id === gOpen); if (!p) { closeModal(); return; }
+  const id = esc(p.id), k = mt ? "" : gStep(p), f = formedIn(p), has = hasFace(p.id), b = (act, t, x = "") => `<button type="button" class="btn ghost${/danger/.test(x) ? " danger" : ""}" data-act="${act}" data-id="${id}" ${x.replace("danger", "")}>${t}</button>`, sec = (t, h) => h ? `<h3 class="hsub">${t}</h3><div class="gbs">${h}</div>` : "";
+  const h = `<div class="ghead">${gFace(p)}<div><div class="gl1">${mt ? "You're the host. You can be an answer, but you don't play." : `<span class="dot" style="background:${p.team === "s" ? "#378add" : "#97c459"}"></span> ${TEAM[p.team]}${p.pts ? ` · ${p.pts} points` : ""}`}</div>${mt ? "" : `<div class="gl2">${gStat(p)}</div><div class="gl2">${p.sn ? `Screen name: <b>${esc(p.sn)}</b>` : "No screen name yet"}</div>`}</div>${p.sn && p.av != null && !mt ? `<span class="gav">${charFor(p, 64)}</span>` : ""}</div>
+    <div class="gbs"><label class="btn ghost">${has ? "📸 Change photo" : "📸 Add a photo"}<input type="file" accept="image/*" data-gface hidden></label>${has ? `<button type="button" class="btn ghost" data-grm>Remove photo</button>` : ""}</div>`
+    + (mt ? sec("Questionnaire", `<a class="btn ghost" href="#f-matt00">${f ? "✅ Change my answers" : "✍️ Fill out my answers"}</a>${f ? b("iclr", "Clear answers", `danger data-n="Matt"`) : ""}`)
+    : `<h3 class="hsub">Cell number</h3><div class="rtset"><input type="tel" id="gnum" autocomplete="off" placeholder="No number yet" aria-label="Cell number for ${esc(p.name)}" value="${esc(phGet()[p.id] || "")}"><button type="button" class="btn" data-gnum style="background:#2e7d32">Save</button></div>`
+    + sec("Invite", (k === "done" ? "" : gSend(p, "", k === "new" ? "💬 Text invite" : k === "wait" ? "💬 Send a reminder" : "💬 Text questions")) + b("invcopy", "🔗 Copy invite link") + ((S.inv || {})[p.id] && k !== "done" ? b("invundo", "Mark as not texted") : ""))
+    + sec("At the party", (p.left || p.rv ? "" : gGo(p, "", arrd(p) ? "Text link again" : "🚪 Arrived")) + (p.rv ? "" : b("arrcopy", "🔗 Copy arrival link")) + (p.left ? b("left", "They're back", `data-v="0"`) : p.rv || arrd(p) ? b("left", "👋 Left early", `data-v="1"`) : ""))
+    + sec("Fix something", `<a class="btn ghost" href="${esc(linkFor(p.id).replace("#", "?host=1#"))}">👀 See their screen</a>` + (p.sn ? b("snclear", "↺ Redo name and character", `data-sure2="Tap again: they start over"`) : "") + (f ? b("iclr", "Clear answers", `danger data-n="${esc(p.name)}"`) : "") + b("del", "✕ Remove guest", `danger data-sure2="Tap again to remove ${esc(p.name)}"`)));
+  const bd = m.querySelector(".gbody"), nu = m.querySelector("#gnum"); if (bd.dataset.h === h || (nu && document.activeElement === nu)) return; bd.innerHTML = h; bd.dataset.h = h;
+}
+function openGuest(id) {
+  const p = whoP(id); if (!p) return; const m = modal(`<div class="qmh"><b>${esc(p.name)}</b><button class="btn sm" data-x style="background:#2e7d32;color:#fff;border-color:#2e7d32">Done</button></div><div class="gbody"></div>`); m.classList.add("gcardm"); gOpen = id; drawGuest();
+  const num = () => { const e = m.querySelector("#gnum"), all = phGet(), n = e.value.replace(/[^\d+]/g, ""); if (n && n.replace(/\D/g, "").length < 10) { toast("That number looks too short"); return; }
+    if (n) all[id] = n; else delete all[id]; try { localStorage.setItem("svPh", JSON.stringify(all)); } catch(x) { toast("This device wouldn't save it"); return; } e.blur(); render(); toast(n ? `${p.name}'s number is saved on this device` : "Number removed"); };
+  m.addEventListener("keydown", e => { if (e.target.id === "gnum" && e.key === "Enter") num(); });
+  m.addEventListener("focusout", e => { if (e.target.id === "gnum") setTimeout(drawGuest, 300); });
+  m.addEventListener("change", e => { if (e.target.dataset.gface !== undefined && e.target.files[0]) cropPhoto(e.target.files[0], id, () => openGuest(id)); });
+  m.addEventListener("click", async e => { if (e.target === m || e.target.closest("[data-x]")) return closeModal(); if (e.target.closest("[data-gnum]")) return num(); if (e.target.closest('a[href^="#"]')) return closeModal();
+    const rm = e.target.closest("[data-grm]"); if (rm) { if (!rm.dataset.sure) { rm.dataset.sure = "1"; rm.textContent = "Tap again to remove"; return; } rm.disabled = true; try { await slowNo(db.doc("backup/_face_" + id).delete()); toast("Photo removed"); } catch(x) { rm.disabled = false; rm.dataset.sure = ""; rm.textContent = "Remove photo"; toast("That didn't work. Try again."); } return; }
+    /* Starting a guest over or removing them takes two taps */
+    const c = e.target.closest("[data-sure2]"); if (c && c.dataset.sure !== "1") { e.stopPropagation(); const t = c.textContent; c.dataset.sure = "1"; c.textContent = c.dataset.sure2; setTimeout(() => { c.dataset.sure = ""; c.textContent = t; }, 4000); } });
 }
 
 document.getElementById("lights").innerHTML = Array.from({length:18}, (_,i) => `<i style="--c:${["#ff4d4d","#ffc233","#4da6ff","#7dff6a","#ff7ad9"][i%5]};animation-delay:${((i*7)%10)*.2}s"></i>`).join("");
@@ -2604,31 +2650,15 @@ const matchTop = it => it.match ? `<div class="facs mtop">${qGuests(it).map(id =
 const matchRows = (it, cs) => `<div class="mrs">${it.things.map(t => { const who = x => x.split(">")[0], th = x => x.slice(x.indexOf(">") + 1), r = it.pids.find(x => th(x) === t), p = (cs || []).find(x => th(x) === t), ok = p && p === r, g = who(r);
   return `<div class="mr">${it.gs.some(hasFace) ? faceImg(g) : ""}<div class="mrb"><b>${esc(t)}</b><div>${gChip(g)}</div>${p ? `<small class="${ok ? "y" : ""}">${ok ? "✅ You got it" : `❌ You picked ${esc(nmOf(who(p)))}`}</small>` : ""}</div></div>`; }).join("")}</div>`;
 const faceAns = it => { const car = id => { const t = it.match && it.pids.find(x => gidOf(x) === id); return t ? `${nmOf(id)}: ${t.slice(t.indexOf(">") + 1)}` : nmOf(id); }; return faceRow(aGuests(it), "an", car); };
-/* Host card */
-function drawFaces() {
-  const box = document.getElementById("phgrid"); if (!box) return; const l = everyone().sort((a,b) => a.name.localeCompare(b.name)), n = l.map(p => hasFace(p.id)).filter(Boolean).length;
-  document.getElementById("phn").textContent = `${n} of ${l.length}`;
-  const h = l.map(p => { const has = hasFace(p.id), n = esc(p.name); return `<div class="phr${has ? " ok" : ""}">${has ? `<button type="button" class="phv" data-act="face" data-id="${esc(p.id)}" aria-label="See ${n}'s photo">${faceImg(p.id)}</button>` : `<span class="fc in">${n.slice(0, 1)}</span>`}<b class="phn">${n}${p.sn && p.id !== MATT.id ? `<small class="phs">“${esc(p.sn)}”</small>` : ""}<span class="gct" style="${csN(gCol(p.id))}">${CNM[gCol(p.id)]}</span></b><label class="btn sm${has ? " ghost" : ""}">${has ? "Change" : "Upload photo"}<input type="file" accept="image/*" data-face="${esc(p.id)}" aria-label="Upload ${n}'s photo" hidden></label></div>`; }).join("");
-  if (box.dataset.h !== h) { box.innerHTML = h; box.dataset.h = h; }
-}
-/* One guest: look at the photo, change it or take it off */
-function openFace(id) {
-  const p = watchFace(id), has = p && p.url, m = modal(`<div class="qmh"><b>${esc(nmOf(id))}</b><button class="btn sm" data-x style="background:#2e7d32;color:#fff;border-color:#2e7d32">Done</button></div>
-    ${has ? `<img class="phbig" src="${p.url}" alt="${esc(nmOf(id))}">` : `<p class="info">No photo yet.</p>`}<div class="pvb"><label class="btn${has ? " ghost" : ""}">${has ? "Change photo" : "＋ Add a photo"}<input type="file" accept="image/*" hidden></label>${has ? `<button type="button" class="btn ghost" data-rm>Remove</button>` : ""}</div><p class="info" data-say aria-live="polite"></p>`);
-  m.querySelector("[data-x]").onclick = closeModal; m.addEventListener("click", e => { if (e.target === m) closeModal(); });
-  m.querySelector("input").onchange = e => { if (e.target.files[0]) cropPhoto(e.target.files[0], id); };
-  const rm = m.querySelector("[data-rm]"); if (rm) rm.onclick = async () => { if (!rm.dataset.sure) { rm.dataset.sure = "1"; rm.textContent = "Tap again to remove"; return; } rm.disabled = true;
-    try { await slowNo(db.doc("backup/_face_" + id).delete()); closeModal(); toast("Photo removed"); } catch(x) { rm.disabled = false; m.querySelector("[data-say]").textContent = "⚠️ That didn't work. Try again."; } };
-}
+/* Photos are added from each guest's card in Guests */
 const slowNo = pr => Promise.race([pr, new Promise((_, no) => setTimeout(() => no(new Error("slow")), 25000))]);
-/* Line the face up in the circle, then save it to that guest */
-async function cropPhoto(f, id) {
+async function cropPhoto(f, id, done) {
   const url = URL.createObjectURL(f), im = new Image(); let ok = true; await new Promise(r => { im.onload = r; im.onerror = () => { ok = false; r(); }; im.src = url; });
   const W = im.naturalWidth, H = im.naturalHeight, nm = nmOf(id); if (!ok || !W) { URL.revokeObjectURL(url); toast("That photo couldn't be opened. Try a different one."); return; }
   let z = 1, cx = W / 2, cy = H > W ? Math.max(W / 2, H * .42) : H / 2; const S0 = 480;
   const m = modal(`<div class="qmh"><b>${esc(nm)}</b><button class="btn sm ghost" data-x>Cancel</button></div><p class="info" style="margin:0 0 8px">Drag and zoom until the face fills the circle.</p><div class="crop"><canvas width="${S0}" height="${S0}" aria-label="Photo to line up"></canvas></div>
     <label class="zm"><span>Zoom</span><input type="range" min="1" max="5" step="0.02" value="1"></label><button type="button" class="btn" data-save style="background:#2e7d32;width:100%;margin-top:12px">Save ${esc(nm)}'s photo</button><p class="info" data-say aria-live="polite"></p>`);
-  const end = () => { URL.revokeObjectURL(url); closeModal(); }, say = t => m.querySelector("[data-say]").textContent = t, cv = m.querySelector("canvas"), g = cv.getContext("2d"), sv = m.querySelector("[data-save]"), rg = m.querySelector("input[type=range]");
+  const end = () => { URL.revokeObjectURL(url); closeModal(); if (done) done(); }, say = t => m.querySelector("[data-say]").textContent = t, cv = m.querySelector("canvas"), g = cv.getContext("2d"), sv = m.querySelector("[data-save]"), rg = m.querySelector("input[type=range]");
   m.querySelector("[data-x]").onclick = end;
   const paint = () => { const s = Math.min(W, H) / z; cx = Math.max(s / 2, Math.min(W - s / 2, cx)); cy = Math.max(s / 2, Math.min(H - s / 2, cy)); g.fillStyle = "#fff"; g.fillRect(0, 0, S0, S0); g.drawImage(im, cx - s / 2, cy - s / 2, s, s, 0, 0, S0, S0); };
   paint(); rg.oninput = () => { z = Number(rg.value); paint(); };
@@ -3005,21 +3035,21 @@ function buildHost() {
   app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 117: 20 minutes to answer each round, reorder sections</p>
   <div class="host">
     <div class="card" id="modec" style="order:-9"><div class="mseg" role="group" aria-label="Game mode"><button type="button" data-act="mode" data-v="party" id="mdP">🎉 Party Mode</button><button type="button" data-act="mode" data-v="test" id="mdT">🧪 Testing Mode</button></div><p class="info" id="modet" style="margin:10px 0 0"></p></div>
-    <div class="card" id="invc"><h2>💌 Invite texts <span id="invn"></span></h2>
-      <p class="info" style="margin:8px 0 10px">Tap a name's button and the text opens with their number, message and own link filled in. Just hit send.</p>
-      <div id="invnx"></div>
-      <div id="invl"></div>
+    <div class="card" id="guestc"><h2>👥 Guests <span id="gsn" class="gnow"></span></h2>
+      <div class="gtabs" role="group" aria-label="Guests view"><button type="button" data-act="gtab" data-v="inv" id="gtI">💌 Invites</button><button type="button" data-act="gtab" data-v="arr" id="gtA">🚪 Arrivals</button></div>
+      <div id="gtop"></div><div id="gl"></div>
+      <details class="tvsetup"><summary>➕ Add a guest</summary>
+        <form id="addf"><input id="nm" placeholder="Guest name" aria-label="Guest name" autocomplete="off"><select id="tm" aria-label="Team"><option value="s">Snowmen</option><option value="e">Elves</option></select><button class="btn sm" type="submit">Add</button></form></details>
+      <details class="tvsetup"><summary>🧒 Kids <span id="kidn" style="font-weight:500;opacity:.8"></span></summary><p class="info" style="margin:6px 0">They show up on the TV on their parent's team. They don't answer or score.</p>
+        <a class="btn" href="#pick" style="display:block;text-align:center;background:#2e7d32">Open character picker</a><p class="info" style="margin-top:6px">Hand them your phone. To get back, press and hold the button at the bottom for 3 seconds.</p>
+        <div class="plist" id="hkids"></div></details>
       <details class="tvsetup"><summary>✏️ Change the invite message</summary>
         <label class="qlab" for="invm">Keep <b>{name}</b> and <b>{link}</b> where you want them.</label>
         <textarea id="invm" rows="9" maxlength="700"></textarea>
         <p class="invp" id="invp"></p>
         <button class="btn sm ghost" data-act="invreset" style="margin:0 0 10px">↺ Use the original message</button></details>
-      <details class="tvsetup"><summary>📞 Copy or paste everyone's numbers</summary><p class="info" style="margin:6px 0">Numbers are saved only on this device. Guest arrivals uses the same ones.</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px"><button class="btn sm ghost" data-act="phcopy">📞 Copy all numbers</button><button class="btn sm ghost" data-act="phpaste">📋 Paste numbers</button></div></details></div>
-    <div class="card" id="arrc"><h2>🚪 Guest arrivals <span id="arrn"></span></h2>
-      <p class="info" style="margin:8px 0 10px">When someone walks in wearing their beads, tap <b>Arrived</b>. It opens a text with their link already written. Hit send, they tap it, and their character transforms. Add their number once (📞) and the text is addressed for you. <b>Copy link</b> copies just their link and opens nothing. Numbers are saved only on the device you typed them on.</p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px"><button class="btn sm ghost" data-act="phcopy">📞 Copy all numbers</button><button class="btn sm ghost" data-act="phpaste">📋 Paste numbers</button></div>
-      <div id="arrl"></div>
+      <details class="tvsetup"><summary>📞 Copy or paste everyone's numbers</summary><p class="info" style="margin:6px 0">Numbers are saved only on this device. Copy them here to move them to your phone or computer.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px"><button class="btn sm ghost" data-act="phcopy">📞 Copy all numbers</button><button class="btn sm ghost" data-act="phpaste">📋 Paste numbers</button></div></details>
       ${partyDay() ? "" : `<div class="testonly"><button class="btn ghost danger" data-act="fresh" style="margin-top:14px">Start everyone fresh</button><p class="info" style="margin:4px 0 0">Clears every guest's name, character, team reveal and question answers, plus the kids' characters. Use it when you're done testing, before you send invites. It only shows in Testing Mode.</p></div>`}</div>
     <div class="card" id="goalc"><h2>🏆 Points to win <span id="gnow" class="gnow"></span></h2>
       <p class="info">The first team to reach this wins. <b>Round times</b> shows which round will probably be the last.</p>
@@ -3072,16 +3102,9 @@ function buildHost() {
       <button class="btn ghost danger" data-act="reset" id="hreset">Reset game to 0</button></div>
     <div class="card" id="charc"><h2>🎭 Characters</h2><p class="info">The characters guests and kids choose from. Drag them into the order you want, or remove ones you don't like.</p>
       <button class="btn" data-act="chars" style="background:#2e7d32">Arrange characters</button></div>
-    <div class="card"><h2>Kids</h2><p class="info">Theo, Cohen, Walker and Hayes show up on the TV on their parent's team. They don't answer or score.</p>
-      <a class="btn" href="#pick" style="display:block;text-align:center;background:#2e7d32">Open character picker</a><p class="info" style="margin-top:6px">Hand them your phone. To get back, press and hold the button at the bottom for 3 seconds.</p>
-      <div class="plist" id="hkids"></div></div>
-    <div class="card" id="phc"><h2>📸 Guest photos <span id="phn"></span></h2><p class="info">Tap <b>Upload photo</b> next to a name. The photo goes with that guest everywhere: with their name in questions, and big with the answer when they're the answer. Their screen name shows in quotes once they pick one.</p><div id="phgrid"></div></div>
-    <div class="card"><h2>Guest list</h2>
-      <form id="addf"><input id="nm" placeholder="Guest name" aria-label="Guest name" autocomplete="off"><select id="tm" aria-label="Team"><option value="s">Snowmen</option><option value="e">Elves</option></select><button class="btn sm" type="submit">Add</button></form>
-      <div class="plist" id="hplist"></div></div>
     <div class="card" id="gcard"><h2>Questionnaire</h2><button class="btn" data-act="ftry" style="background:#2e7d32;margin:2px 0 12px">👀 Preview the questionnaire</button><p class="info" id="fstat"></p>
       <a class="btn ghost" id="mattf" href="#f-matt00" style="display:block;text-align:center;text-decoration:none">✍️ Fill out my own answers</a>
-      <p class="info">If a guest signed up but skipped the questions, tap <b>Text questions</b> next to their name in Invite texts.</p>
+      <p class="info">If a guest signed up but skipped the questions, tap <b>Text questions</b> next to their name in Guests.</p>
       <details class="tvsetup" id="optsbox"><summary>Change or delete questions</summary><p class="info">One choice per line. Set these before guests fill out the form. To drag them into a different order, tap <b>Preview the questionnaire</b> above.</p>
         ${FQ.map(f => `<div data-fq="${f.k}"><div class="fqh"><label class="qlab"${f.pick ? ` for="op-${f.k}"` : ""}>${esc(fName(f.k))}</label><button type="button" class="btn sm ghost danger" data-act="fqdel" data-k="${f.k}" aria-label="Delete ${esc(fName(f.k))}">🗑 Delete</button></div>${f.fixed ? `<p class="info" style="margin:0">Guests tap Yes or No.</p>` : ""}${f.pick ? `<textarea ${f.fixed ? "hidden " : ""}id="op-${f.k}" rows="4" maxlength="400" placeholder="One per line"></textarea>` : `<p class="info" style="margin:0">Guests type in their own answer.</p>`}</div>`).join("")}
         <div id="fqoff"></div>
@@ -3110,7 +3133,6 @@ function buildHost() {
   { const ta = document.getElementById("invm"); invDirty = false; ta.value = S.invMsg || INVMSG; ta.addEventListener("input", () => { invDirty = true; renderInv(); clearTimeout(invT); invT = setTimeout(invSave, 1500); }); }
   TOPICS.forEach(t => document.getElementById("op-" + t.k).addEventListener("input", e => { e.target.dataset.dirty = "1"; }));
   document.getElementById("pas").addEventListener("change", e => { setState({pAs: e.target.value}); const pg = document.getElementById("pasgo"); if (pg) pg.href = linkFor(e.target.value).replace("#", "?host=1#"); toast("Playing as " + e.target.selectedOptions[0].textContent); });
-  document.getElementById("phgrid").addEventListener("change", e => { const f = e.target.files && e.target.files[0], id = e.target.dataset.face; e.target.value = ""; if (f && id) cropPhoto(f, id); });
   document.getElementById("dur").addEventListener("change", e => setState({dur: Number(e.target.value)}));
   document.getElementById("qp").addEventListener("change", e => { const v = Math.max(1, Math.min(100, Math.round(Number(e.target.value)) || 1)); setState({pts: v}); toast(`Right answers now worth ${v} points`); });
   document.getElementById("lp").addEventListener("change", e => { const v = Math.max(1, Math.min(200, Math.round(Number(e.target.value)) || 1)); setState({livePts: v}); toast(`Live challenges now worth ${v} points`); });
@@ -3186,7 +3208,7 @@ setInterval(() => { if (view === "host" && loaded.s) renderTimes(); }, 5000);
 let secOrd = [], secSub = false;
 const secList = () => { const L = [...document.querySelectorAll(".host > .card")].filter(c => c.id !== "modec" && !c.hidden && c.style.display !== "none" && c.querySelector(":scope > h2"))
     .map((c, i) => ({c, i, k: c.id || c.querySelector(":scope > h2").textContent.trim(), b: Number(c.dataset.o0 ?? (c.dataset.o0 = getComputedStyle(c).order)) || 0}));
-  const at = x => { const n = secOrd.indexOf(x.k), rc = secOrd.indexOf("Round controls"); return n >= 0 ? n : x.k === "rtcard" && rc >= 0 ? rc + .5 : 999; }; // Round times starts out right under Round controls
+  const at = x => { const n = secOrd.indexOf(x.k), rc = secOrd.indexOf("Round controls"); if (n >= 0) return n; if (x.k === "guestc") { const o = ["invc", "arrc", "phc", "Guest list", "Kids"].map(k => secOrd.indexOf(k)).filter(i => i >= 0); return o.length ? Math.min(...o) : 999; } return x.k === "rtcard" && rc >= 0 ? rc + .5 : 999; }; // Round times starts out right under Round controls
   return L.sort((x, y) => at(x) - at(y) || x.b - y.b || x.i - y.i); };
 const placeSecs = () => { if (secOrd.length) secList().forEach((x, n) => { x.c.style.order = String(n + 1); }); };
 function openSecs() {
@@ -3213,7 +3235,7 @@ function foldCards() {
 
 function renderHost() {
   const st = document.getElementById("hstat"); if (!st) return buildHost(), renderHost();
-  renderLR(); drawFaces();
+  renderLR();
   const n = upNext();
   const rnd = S.asked || 0, nA = k => A.filter(x => x.q === k && inGame().some(p => p.id === x.pid)).length, NP = inGame().length;
   const line = (ic, lbl, k, done) => `<div class="rq"><span>${ic} ${lbl}</span><b>${done ? "✅ Scored" : `${nA(k)} of ${NP} answered${nA(k) >= NP && NP ? " ✓" : ""}`}</b></div>`;
@@ -3257,7 +3279,7 @@ function renderHost() {
   const pas = document.getElementById("pas"), me = S.pAs || "chel01";
   if (pas && document.activeElement !== pas) { pas.innerHTML = P.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(p => `<option value="${esc(p.id)}"${p.id === me ? " selected" : ""}>${esc(p.name)} (${p.team === "s" ? "Snowmen" : "Elves"})</option>`).join(""); }
   const pg = document.getElementById("pasgo"); if (pg) pg.href = linkFor(me).replace("#", "?host=1#");
-  const hk = document.getElementById("hkids"); if (hk) hk.innerHTML = kidAll().map(k => `<div class="prow"><div class="ptop"><span class="dot" style="background:${k.team==="s"?"#378add":k.team==="e"?"#97c459":"#888"}"></span><span class="nm">${esc(k.name)} <small>(with ${esc(k.parName)}${k.team ? ", " + TEAM[k.team] : ", parent not found"})</small></span><span class="pp">${k.av != null ? "✓ picked" : "not picked"}</span></div>${k.av != null ? `<div class="pbtns"><button class="btn sm ghost" data-act="kredo" data-k="${k.k}">Redo</button></div>` : ""}</div>`).join("");
+  const hk = document.getElementById("hkids"); if (hk) document.getElementById("kidn").textContent = `${kidAll().filter(k => k.av != null).length} of ${kidAll().length} picked`; if (hk) hk.innerHTML = kidAll().map(k => `<div class="prow"><div class="ptop"><span class="dot" style="background:${k.team==="s"?"#378add":k.team==="e"?"#97c459":"#888"}"></span><span class="nm">${esc(k.name)} <small>(with ${esc(k.parName)}${k.team ? ", " + TEAM[k.team] : ", parent not found"})</small></span><span class="pp">${k.av != null ? "✓ picked" : "not picked"}</span></div>${k.av != null ? `<div class="pbtns"><button class="btn sm ghost" data-act="kredo" data-k="${k.k}">Redo</button></div>` : ""}</div>`).join("");
   { const t = testing(), rl = CQ.filter((c, j) => c.src === "real" && !qGone(BL() + j)), rw = rl.filter(c => c.who).length, a = document.getElementById("mdP"), b = document.getElementById("mdT");
     a.className = t ? "" : "on p"; b.className = t ? "on t" : ""; a.setAttribute("aria-pressed", !t); b.setAttribute("aria-pressed", t);
     if (Date.now() > modeSure.t) { a.textContent = "🎉 Party Mode"; b.textContent = "🧪 Testing Mode"; }
@@ -3265,13 +3287,6 @@ function renderHost() {
     document.body.classList.toggle("mtest", !!t); document.body.classList.toggle("mparty", !t);
     document.querySelectorAll(".testonly").forEach(e => e.style.display = t ? "" : "none"); document.querySelectorAll(".partyonly").forEach(e => e.style.display = t ? "none" : ""); }
   renderInv();
-  { const al = document.getElementById("arrl"), ph = phGet(), st = p => p.left ? `<span style="color:#ffb3b3">👋 Left early. Points still count.</span>` : p.rv ? `<span style="color:#7dff6a">✓ Transformed</span>` : arrd(p) ? `<span style="color:#ffd666">Arrived, hasn't tapped the link yet</span>` : !signedUp(p) ? "Hasn't signed up yet" : formedIn(p) ? "Signed up, questions done" : "Signed up, questions not done";
-    if (al) { const h = P.slice().sort((a,b) => a.name.localeCompare(b.name)).map(p => `<div class="arow"><div class="an"><b>${esc(p.name)}</b><small>${st(p)}</small></div>${p.left ? `<button class="btn sm ghost" data-act="left" data-v="0" data-id="${esc(p.id)}">Undo</button>` : p.rv ? `<button class="btn sm ghost" data-act="left" data-v="1" data-id="${esc(p.id)}">Left early</button>` : `<a class="btn sm" data-act="arrive" data-id="${esc(p.id)}" href="${esc(smsFor(p))}">${arrd(p) ? "Text again" : "Arrived"}</a><button class="btn sm ghost" data-act="arrph" data-id="${esc(p.id)}" aria-label="Phone number for ${esc(p.name)}">📞${ph[p.id] ? "✓" : ""}</button><button class="btn sm ghost" data-act="arrcopy" data-id="${esc(p.id)}">🔗 Copy link</button>${arrd(p) ? `<button class="btn sm ghost" data-act="left" data-v="1" data-id="${esc(p.id)}">Left early</button>` : ""}`}</div>`).join("");
-      if (al.dataset.h !== h) { al.innerHTML = h; al.dataset.h = h; }
-      document.getElementById("arrn").textContent = `${P.filter(p => p.rv).length} of ${P.length}`; } }
-  document.getElementById("hplist").innerHTML = P.slice().sort((a,b)=>a.team.localeCompare(b.team)||a.name.localeCompare(b.name)).map(p => `<div class="prow">
-    <div class="ptop"><span class="dot" style="background:${p.team==="s"?"#378add":"#97c459"}"></span><span class="nm">${esc(p.name)}${p.sn ? ` <small>(${esc(p.sn)})</small>` : ""}</span><span class="pp">${p.pts ? p.pts + " pts" : ""}</span></div>
-    <div class="pbtns">${p.sn ? `<button class="btn sm ghost" data-act="snclear" data-id="${esc(p.id)}" title="Clear their name and character and hide their team again">Redo</button>` : ""}<a class="btn sm ghost" href="${esc(linkFor(p.id).replace("#", "?host=1#"))}">Open</a><button class="btn sm ghost px" data-act="del" data-id="${esc(p.id)}" aria-label="Remove ${esc(p.name)}">✕</button></div></div>`).join("") || `<p class="info">No guests yet.</p>`;
 }
 
 /* Questionnaire, one question per screen like an app. Nothing is sent until the guest taps Send on the last screen,
@@ -3341,14 +3356,14 @@ const FSHORT = {xmovie:"Christmas movie", toon:"TV or movie character", car:"Fir
 function renderIntake() {
   const box = document.getElementById("intk"); if (!box) return;
   const done = new Set(I.map(x => x.pid)), wait = P.filter(p => !done.has(p.id)).map(p => p.name).sort();
-  document.getElementById("fstat").textContent = `${I.filter(x => P.some(p => p.id === x.pid)).length} of ${P.length} guests filled it out.` + (wait.length && P.length ? ` Still waiting on: ${wait.join(", ")}.` : "");
+  document.getElementById("fstat").textContent = `${I.filter(x => P.some(p => p.id === x.pid)).length} of ${P.length} guests filled it out.${wait.length && P.length ? " Guests shows who's left." : ""}`;
   document.getElementById("mattf").textContent = done.has(MATT.id) ? "✅ Change my own answers" : "✍️ Fill out my own answers";
   /* Clear one guest's answers, or everyone's, without touching their sign-up */
   for (const f of FQ) { const e = document.querySelector(`[data-fq="${f.k}"]`); if (e) e.hidden = fOff(f.k); }
   const ob = document.getElementById("fqoff"), off = FQ.filter(f => fOff(f.k)), os = off.map(f => f.k).join();
   if (ob && (ob.dataset.sig || "") !== os) { ob.dataset.sig = os; ob.innerHTML = !off.length ? "" : `<h3 class="hsub">Deleted questions</h3>${off.map(f => `<div class="fqh"><span>${esc(fName(f.k))}</span><button type="button" class="btn sm ghost" data-act="fqback" data-k="${f.k}">↩ Put back</button></div>`).join("")}`; }
   const cb = document.getElementById("intclr"), in1 = I.filter(x => x.pid).map(x => ({id: x.pid, n: x.pid === MATT.id ? "Matt" : (P.find(p => p.id === x.pid) || {}).name || x.name || "?"})).sort((a,b) => a.n.localeCompare(b.n)), cs = JSON.stringify(in1) + partyDay();
-  if (cb && cb.dataset.sig !== cs) { cb.dataset.sig = cs; cb.innerHTML = !in1.length ? "" : `<h3 class="hsub">Filled out so far</h3>${in1.map(x => `<div class="iq" style="display:flex;align-items:center;justify-content:space-between"><b>${esc(x.n)}</b><button class="btn sm ghost danger" data-act="iclr" data-id="${esc(x.id)}" data-n="${esc(x.n)}">Clear answers</button></div>`).join("")}${in1.length > 1 && !partyDay() ? `<button class="btn ghost danger" data-act="iclrall">Clear everyone's answers</button>` : ""}<p class="info">Clearing only erases questionnaire answers. Their name and character stay.</p>`; }
+  if (cb && cb.dataset.sig !== cs) { cb.dataset.sig = cs; cb.innerHTML = in1.length > 1 && !partyDay() ? `<button class="btn ghost danger" data-act="iclrall">Clear everyone's answers</button><p class="info">Only erases questionnaire answers. Names and characters stay. To clear just one person, tap them in Guests.</p>` : ""; }
   if (box.contains(document.activeElement)) return;
   const sig = JSON.stringify([I, S.opts, S.fOrd, S.fOff, S.used, S.asked, S.ordW, CQ.map(c => c.src), P.map(p => p.id + p.name + p.team)]);
   if (box.dataset.sig === sig) return; box.dataset.sig = sig;
@@ -4144,7 +4159,8 @@ document.addEventListener("click", async e => {
     try { if (navigator.wakeLock && !window.__wl) window.__wl = await navigator.wakeLock.request("screen"); } catch(err) {}
     return;
   }
-  if (act === "face") { openFace(b.dataset.id); return; }
+  if (act === "guest") { openGuest(b.dataset.id); return; }
+  if (act === "gtab") { gTab = b.dataset.v; renderInv(); return; }
   if (act === "qprev") { openPreview(Number(b.dataset.i), Number(b.dataset.r)); return; }
   if (act === "prevq" || act === "nextq") { rvw.n += act === "nextq" ? 1 : -1; renderHost(); return; }
   if (act === "ksel") { kidSel = b.dataset.k; kidPick = (S.kids || {})[kidSel]; if (!Number.isInteger(kidPick)) kidPick = null; render(); window.scrollTo(0, 0); return; }
@@ -4200,7 +4216,6 @@ document.addEventListener("click", async e => {
   }
   if (act === "invsend" || act === "invundo") { const id = b.dataset.id, p = P.find(x => x.id === id), inv = {...(S.inv || {})}; if (!p) return;
     if (act === "invsend") inv[id] = Date.now(); else delete inv[id]; await setState({inv}); render(); if (act === "invsend" && !phGet()[id]) toast(`No number saved for ${p.name}, so pick them in your texts`); return; }
-  if (act === "invmore") { invOpen = invOpen === b.dataset.id ? "" : b.dataset.id; renderInv(); return; }
   if (act === "invcopy") { const p = P.find(x => x.id === b.dataset.id); if (!p) return; try { await navigator.clipboard.writeText(linkFor(p.id)); toast(`Copied ${p.name}'s link`); } catch(err) { toast(linkFor(p.id)); } return; }
   if (act === "invreset") { if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Tap again to replace your message"; setTimeout(() => { b.dataset.sure = ""; b.textContent = "↺ Use the original message"; }, 4000); return; }
     b.dataset.sure = ""; b.textContent = "↺ Use the original message"; document.getElementById("invm").value = INVMSG; invDirty = true; renderInv(); await invSave(); return; }
@@ -4227,8 +4242,6 @@ document.addEventListener("click", async e => {
       if (!n) { toast("No numbers found. Paste the list you copied."); return; }
       try { localStorage.setItem("svPh", JSON.stringify(m)); } catch(err) { toast("This device wouldn't save them"); return; }
       closeModal(); render(); toast(`Saved ${n} numbers on this device` + (bad.length ? `. Skipped: ${bad.join(", ")}` : "")); }; return; }
-  if (act === "arrph") { const id = b.dataset.id, p = P.find(x => x.id === id), m = phGet(); if (!p) return; const v = prompt(`Cell number for ${p.name} (saved on this device only)`, m[id] || ""); if (v === null) return;
-    const n = v.replace(/[^\d+]/g, ""); if (n) m[id] = n; else delete m[id]; try { localStorage.setItem("svPh", JSON.stringify(m)); } catch(err) {} render(); return; }
   if (act === "arrcopy") { const p = P.find(x => x.id === b.dataset.id); if (!p) return; try { await navigator.clipboard.writeText(xfLinkFor(p.id)); toast(`Copied ${p.name}'s link`); } catch(err) { toast(xfLinkFor(p.id)); } return; }
   if (act === "xfnow") { xfLink = true; rvFor = ""; render(); return; }
   if (act === "welgo") { welcomed = true; rvFor = ""; render(); return; }

@@ -751,9 +751,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515792</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515793</div>
 <script>
-(function(){const BUILD="121515792";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515793";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1540,7 +1540,6 @@ function botAns(it, h, p) {
   if (!it.multi) return {c: (h % 100) < 64 ? it.a : (it.a + 1 + (h >>> 8) % (it.c.length - 1)) % it.c.length};
   return {cs: it.ids.slice().sort((a,b) => (hsh(h + a) % 1000 - (it.pids.includes(a) ? 300 : 0)) - (hsh(h + b) % 1000 - (it.pids.includes(b) ? 300 : 0))).slice(0, it.need)};
 }
-const optRow = (it, cls) => !it.opts.length ? "" : `<div class="optr ${cls || ""}">${it.opts.map(o => `<span class="${o === it.opt ? "on" : ""}">${esc(o)}</span>`).join("")}</div>`;
 const pickedList = (it, qi) => it.opts.length && fullList(qi) ? `<div class="pwho">${it.opts.map(o => { const l = (it.g[o] || []).map(nmOf); return `<div class="${o === it.opt ? "on" : ""}"><b>${esc(o)}</b>${l.length ? esc(l.join(", ")) : "nobody"}</div>`; }).join("")}</div>` : "";
 /* Every guest has one color for good, in every question and answer (Matt, Dec 16 2026). 0 black, 1 gold, 2 red, 3 cream. Set up so that in the full
    two-column guest list no box matches its neighbors, and each team has some of every color. A new guest gets one from their id. */
@@ -2365,11 +2364,12 @@ const q2ok = () => Number.isInteger(S.q2) && S.q2 >= 0 && !!Q[S.q2];
 /* No "Who at this party?" line above guest questions on the phones, TV and preview (Matt, Dec 16 2026). The host lists still use the name */
 const tagH = (l, a) => l === "Who at this party?" || /^Question \d+$/.test(l) /* no question numbers (Matt, Dec 16 2026) */ ? (a ? `<div class="tag">★ Answer</div>` : "") : `<div class="tag">★ ${l}${a ? " · Answer" : ""}</div>`;
 const isWhoQ = i => i >= BASEQ.length, wLabel = i => Q[i] && Q[i].see && !Q[i].match && !Q[i].nob ? "Did you notice?" : isWhoQ(i) ? "Who at this party?" : "Bonus trivia";
-const topLn = (it, cls) => it.top ? `<div class="qask ${cls || ""}"><div class="qtop">Everyone was asked: <b>${esc(it.top)}</b></div>${optRow(it, cls)}</div>` : optRow(it, cls), tapWhat = (it, n) => it.see ? `${n}` : `${n} ${n === 1 ? "name" : "names"}`;
+/* The "Everyone was asked" line and its choices were taken off phones and the TV (Matt, Dec 16 2026) */
+const tapWhat = (it, n) => it.see ? `${n}` : `${n} ${n === 1 ? "name" : "names"}`;
 function tvBox(qi, k) {
   const item = Q[qi], closed = k === 1 ? !!S.c1 : !!S.c2, list = (k === 1 ? S.res : S.res2) || [];
   const label = k === 1 ? qLabel() : wLabel(qi);
-  const many = item.c.length > 4 ? " many" : "", qh = item.multi ? `<div class="q">${qT(item.q)}</div>${topLn(item)}` : `<div class="q">${qT(item.q)}</div>`;
+  const many = item.c.length > 4 ? " many" : "", qh = item.multi ? `<div class="q">${qT(item.q)}</div>` : `<div class="q">${qT(item.q)}</div>`;
   if (!closed) { watchPic(qi);
     const here = A.filter(a => a.q === qi);
     const c = t => here.filter(a => (inGame().find(p => p.id === a.pid)||{}).team === t).length, n = t => tsize(t);
@@ -2853,7 +2853,7 @@ function renderPlay() {
       if (it.num) body = `${two ? `<div class="st" style="margin:-4px 0 8px">✓ Trivia locked in. One more!</div>` : ""}<div class="qc">${tagH(label)}<div class="q">${qT(it.q)}</div>${qPic(cur)}</div><div class="tmr ph"></div>
         ${tup ? `<div class="st">⏰ Time's up! Watch the TV for the answer.</div>` : `<div class="st" style="margin:0 0 8px">Type your best guess. The ${it.win} closest win!</div>${numIn("gnum")}<button class="confirm lockin" data-act="confirm">Lock in my guess</button>`}`;
       else if (it.multi) { const sel = pick.q === cur ? pick.cs : [], left = it.need - sel.length;
-        body = `${two ? `<div class="st" style="margin:-4px 0 8px">✓ Trivia locked in. One more!</div>` : ""}<div class="qc">${tagH(label)}<div class="q">${qT(it.q)}</div>${topLn(it, "ph")}${matchTop(it)}${qPic(cur)}</div><div class="tmr ph"></div>
+        body = `${two ? `<div class="st" style="margin:-4px 0 8px">✓ Trivia locked in. One more!</div>` : ""}<div class="qc">${tagH(label)}<div class="q">${qT(it.q)}</div>${matchTop(it)}${qPic(cur)}</div><div class="tmr ph"></div>
         <div class="st" style="margin:0 0 8px">${tup ? "⏰ Time's up! Watch the TV for the answer." : `${it.match ? pickOne(it) : "Choose " + tapWhat(it, it.need)}.`}</div>
         ${it.match ? it.things.map(t => `<div class="mt"><b>${esc(t)}</b><div class="mtg">${it.gs.map((g, k) => { const id = g + ">" + t, on = sel.includes(id), gone = !on && sel.some(x => x.split(">")[0] === g || x.slice(x.indexOf(">") + 1) === t); return `<button class="${on ? "on" : gone ? "dim" : ""}" style="${gSt(g)}" data-act="ans" data-id="${esc(id)}" aria-pressed="${on}" ${tup ? "disabled" : ""}>${withFace(it, g, (on ? "✓ " : "") + esc(nmOf(g)))}</button>`; }).join("")}</div></div>`).join("") : `<div class="ngrid">${it.ids.map((id, k) => `<button class="ans ${sel.includes(id) ? "sel" : left ? "" : "dim"}" style="${gSt(id) || csG(k)}" data-act="ans" data-id="${esc(id)}" aria-pressed="${sel.includes(id)}" ${tup ? "disabled" : ""}>${withFace(it, id, (sel.includes(id) ? "✓ " : "") + esc(nmOf(id)))}</button>`).join("")}</div>`}
         ${tup ? "" : left ? `<div class="st mleft">${sel.length ? `${left} more to pick` : "&nbsp;"}</div>` : `<button class="confirm lockin mlock" data-act="confirm">${it.match ? "Lock in my matches" : `Lock in: ${esc(sel.map(nmOf).join(", "))}`}</button><div class="st" style="font-size:14px">${it.match ? "Tap a different name to change one" : "Tap one again to take it off"}</div>`}`;
@@ -3525,7 +3525,7 @@ function openPreview(i, r, back) {
   const fakeG = () => P.filter(p => p.id !== "matt00").map(p => ({pid: p.id, g: Math.round(it.n * (0.5 + (hsh("jar" + p.id) % 1000) / 900))}));
   const pickView = () => { const left = it.need - sel.length;
     if (it.num) return `<div class="qc">${tag}<div class="q">${qT(it.q)}</div>${qPic(i)}</div><div class="st pvs">Type your best guess. The ${it.win} closest win!</div>${numIn("pvnum")}<button type="button" class="confirm lockin" data-pvnum>Lock in my guess</button>`;
-    return `<div class="qc">${tag}<div class="q">${qT(it.q)}</div>${it.multi ? topLn(it, "ph") : ""}${matchTop(it)}${qPic(i)}</div>` + (!ready ? `<p class="info">This one fills in by itself as guests answer their questions.</p>`
+    return `<div class="qc">${tag}<div class="q">${qT(it.q)}</div>${matchTop(it)}${qPic(i)}</div>` + (!ready ? `<p class="info">This one fills in by itself as guests answer their questions.</p>`
       : it.match ? `<div class="st pvs">${pickOne(it)}.</div>` + it.things.map(t => `<div class="mt"><b>${esc(t)}</b><div class="mtg">${it.gs.map((g, k) => { const v = g + ">" + t, on = sel.includes(v), gone = !on && sel.some(x => x.split(">")[0] === g || thing(x) === t); return `<button type="button" class="${on ? "on" : gone ? "dim" : ""}" style="${gSt(g)}" data-pv="${esc(v)}" aria-pressed="${on}">${withFace(it, g, (on ? "✓ " : "") + esc(nmOf(g)))}</button>`; }).join("")}</div></div>`).join("")
       : it.multi ? `<div class="st pvs">Choose ${tapWhat(it, it.need)}.</div><div class="ngrid">${it.ids.map((id, k) => choice(id, nmOf(id), gSt(id) || csG(k), !left)).join("")}</div>`
       : `<div class="${it.c.length > 4 ? "ngrid" : ""}">${it.c.map((x, k) => choice(String(k), x, cs(k, it), sel.length)).join("")}</div>`)

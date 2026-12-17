@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515807</div>
 <script>
-(function(){const BUILD="121515807";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1217150851";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -2777,13 +2777,13 @@ if (document.fonts) { document.fonts.addEventListener("loadingdone", refit); doc
 const fairNote = () => { const a = tsize("s"), b = tsize("e"); if (!a || !b || a === b) return "";
   const big = a > b ? "s" : "e", sm = big === "s" ? "e" : "s";
   return `<div class="fairnote">⚖️ ${TEAM[big]} have ${tsize(big)} players and ${TEAM[sm]} have ${tsize(sm)}, so ${TEAM[sm]} get ${tpts(sm)} points per right answer and ${TEAM[big]} get ${tpts(big)}. ${tsize(big)} × ${tsize(sm)} = ${tsize(big) * tsize(sm)} points for both teams. Keeps it fair!</div>`; };
-function renderTV() {
-  app.classList.add("full");
-  const stg = tvStage();
-  app.innerHTML = `<div class="tv${stg.startsWith('<div class="stagebox">') ? " bigq" : ""}">
-    <header class="hd">${LOGO("s")}<div>${S.phase === "reveal" ? `<h1 class="ansh">ANSWERS</h1>` : `<h1>Snowmen vs Elves</h1><p class="sub">★ Race to ${GOAL()} ★</p>`}<div class="hclock"></div></div>${LOGO("e")}</header>
+const tvHtml = (stg, clk = "") => `<div class="tv${stg.startsWith('<div class="stagebox">') ? " bigq" : ""}">
+    <header class="hd">${LOGO("s")}<div>${S.phase === "reveal" ? `<h1 class="ansh">ANSWERS</h1>` : `<h1>Snowmen vs Elves</h1><p class="sub">★ Race to ${GOAL()} ★</p>`}<div class="hclock">${clk}</div></div>${LOGO("e")}</header>
     ${stg}
     <div class="teams">${teamCard("s")}${teamCard("e")}</div></div><div id="tvend"></div>${fairNote()}`;
+function renderTV() {
+  app.classList.add("full");
+  app.innerHTML = tvHtml(tvStage());
   fitTV(); requestAnimationFrame(fitTV);
 }
 
@@ -3687,7 +3687,7 @@ function openPreview(i, r, back) {
   const run = previewRun(), at = run.findIndex(x => x.i === i), to = d => { const x = run[(at + d + run.length) % run.length]; openPreview(x.i, x.r, back ? (isWho(x.i) ? "w" : "t") : back); };
   const nav = at < 0 || run.length < 2 ? "" : `<div class="pvnav"><button type="button" class="btn" data-pvn="-1" aria-label="Previous question">◀</button><span><b>Round ${run[at].r} · ${who ? "Guest question" : "Trivia"}</b><small>${at + 1} of ${run.length}</small></span><button type="button" class="btn" data-pvn="1" aria-label="Next question">▶</button></div>`;
   const lockN = (S.used || []).includes(i), cqD = CQ[i - BL()] || {};
-  const m = modal(`<div class="qmh"><b>Preview</b><button class="btn sm" data-x style="background:#2e7d32;color:#fff;border-color:#2e7d32">Done</button></div>${nav}<p class="info" style="margin:0">Try it like a guest. Nothing here counts or gets sent.</p><div class="pvtop pvb"></div>${cqD.auto && cqD.match && !(S.used || []).includes(i) ? `<div class="pvcg" style="margin:10px 0"></div>` : ""}${sim ? `<div class="pvsim">🧪 ${it.num ? "Pretending the count is 500 until you add the real one below." : "Made-up answers, so you can see how it looks. The real ones fill in as guests answer their questions."}</div>` : ""}${big("📱 On guests' phones")}<div class="pvp"></div><div class="pvf"></div>${it.num ? `${big("🔢 The real count")}<p class="info" style="margin:0 0 8px">${lockN ? "This question was already asked, so the count can't change." : Q[i].n ? "Saved. Change it here if you recount." : "Add this once the jar is filled. The question is skipped until then."} Guests don't see it until the answer.</p>${lockN ? "" : `<div class="pvnr"><input id="pvcount" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="How many?" aria-label="The real count" value="${Q[i].n || ""}"><button type="button" class="btn" data-pvcount>Save</button></div>`}` : ""}<div class="pvc"></div>`);
+  const m = modal(`<div class="qmh"><b>Preview</b><button class="btn sm" data-x style="background:#2e7d32;color:#fff;border-color:#2e7d32">Done</button></div>${nav}<p class="info" style="margin:0">Try it like a guest. Nothing here counts or gets sent.</p><div class="pvtop pvb"></div><div class="pvtvb"></div>${cqD.auto && cqD.match && !(S.used || []).includes(i) ? `<div class="pvcg" style="margin:10px 0"></div>` : ""}${sim ? `<div class="pvsim">🧪 ${it.num ? "Pretending the count is 500 until you add the real one below." : "Made-up answers, so you can see how it looks. The real ones fill in as guests answer their questions."}</div>` : ""}${big("📱 On guests' phones")}<div class="pvp"></div><div class="pvf"></div>${it.num ? `${big("🔢 The real count")}<p class="info" style="margin:0 0 8px">${lockN ? "This question was already asked, so the count can't change." : Q[i].n ? "Saved. Change it here if you recount." : "Add this once the jar is filled. The question is skipped until then."} Guests don't see it until the answer.</p>${lockN ? "" : `<div class="pvnr"><input id="pvcount" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="How many?" aria-label="The real count" value="${Q[i].n || ""}"><button type="button" class="btn" data-pvcount>Save</button></div>`}` : ""}<div class="pvc"></div>`);
   const lock = (S.used || []).includes(i) || isLr && !!S.lr, ordOk = !sim && ready && !lock && canOrd(it), edOk = ready && !it.how && !it.nob && it.k !== "jingle", many = it.c.length > 4;
   const ordView = () => `<div class="qc">${tag}<div class="q">${qT(it)}</div></div><div class="st pvs">Drag ☰ to change the order.</div><div class="qol pvo">${it.c.map(x => `<div class="qoi" data-c="${esc(x)}"><span class="qoh" aria-label="Drag">☰</span><span class="qot">${esc(x)}</span></div>`).join("")}</div>`;
   const saveOrd = async () => { if ((S.used || []).includes(i)) { toast("This question was already asked, so its order can't change"); step = "pick"; draw(); return; }
@@ -3710,6 +3710,7 @@ function openPreview(i, r, back) {
   const draw = () => {
     const tb = m.querySelector(".pvtop"), busyEd = step === "order" || step === "edit"; tb.style.display = busyEd || !edOk ? "none" : ""; { const nv = m.querySelector(".pvnav"); if (nv) nv.style.display = busyEd ? "none" : ""; }
     tb.innerHTML = `<button type="button" class="btn ghost" data-pvgo="edit">✏️ Edit question</button>${ordOk ? `<button type="button" class="btn ghost" data-pvgo="order">☰ Reorder answers</button>` : ""}`;
+    { const tv = m.querySelector(".pvtvb"); tv.style.display = busyEd || !ready ? "none" : ""; tv.innerHTML = `<button type="button" class="btn" data-pvtv style="width:100%;margin:8px 0 0;background:#1565c0;border-color:#1565c0;color:#fff">📺 See it on the TV</button>`; }
     const cg = m.querySelector(".pvcg"); if (cg) { const k = cqD.k, mine = !!mPin(k), n = matchPool(k).length; cg.style.display = busyEd ? "none" : ""; cg.innerHTML = `<button type="button" class="btn" data-cg style="width:100%">👥 Choose the 4 guests</button><p class="info" style="margin:6px 0 0">${mine ? `✅ You chose: <b>${esc(it.gs.map(nmOf).join(", "))}</b>` : n < 4 ? "You can choose them once guests fill out the questionnaire." : "The game picked these 4. Tap to choose your own."}</p>`; }
     if (step === "edit") { m.querySelector(".pvp").innerHTML = edView(); m.querySelector(".pvf").innerHTML = `<div class="pvb"><button type="button" class="btn" data-pved="save" style="background:#2e7d32">✓ Save</button><button type="button" class="btn ghost" data-pvgo="pick">Cancel</button></div>${(S.qEd || {})[key] ? `<button type="button" class="btn ghost" data-pved="orig">↩ Use the original wording</button>` : ""}`; return; }
     if (step === "order") { m.querySelector(".pvp").innerHTML = ordView(); m.querySelector(".pvf").innerHTML = `<button type="button" class="btn" data-pvgo="pick" style="background:#2e7d32">✓ Done with the order</button>`;
@@ -3741,6 +3742,7 @@ function openPreview(i, r, back) {
     const nv = e.target.closest("[data-pvn]"); if (nv) { removeEventListener("keydown", key2); to(Number(nv.dataset.pvn)); return; }
     const rm = e.target.closest("[data-pvrm]"); if (rm) { if (!rm.dataset.sure) { rm.dataset.sure = "1"; rm.textContent = "Tap again to remove"; return; } rm.disabled = true; const k = rm.closest("[data-pk]").dataset.pk; try { await inTime(db.doc("backup/_pic_" + k + pid0).delete()); drawPic(k); } catch(x) { drawPic(k); say(k, "⚠️ That didn't work. Try again."); } return; }
     if (e.target.closest("[data-cg]")) { openMPick(i, r, back); return; }
+    if (e.target.closest("[data-pvtv]")) { openTVLook(i, r, step === "answer" ? "reveal" : "question"); return; }
     const go = e.target.closest("[data-pvgo]"), b = e.target.closest("[data-pv]");
     const ed = e.target.closest("[data-pved]"); if (ed) { ed.disabled = true; try { if (ed.dataset.pved === "save") await saveEd(); else { const all = {...(S.qEd || {})}; delete all[key]; const ok = await setState({qEd: all}); it = fresh(); sel = []; step = "pick"; draw(); toast(ok === false ? "That didn't save. Try again." : "Back to the original"); } } finally { ed.disabled = false; } return; }
     if (e.target.closest("[data-pvnum]")) { const g = numOf(m.querySelector("#pvnum").value); if (!g) { toast("Type a number first"); return; } sel = [String(g)]; step = "answer"; draw(); m.querySelector(".qmbox").scrollTop = 0; return; }
@@ -3756,6 +3758,50 @@ function openPreview(i, r, back) {
     else if (sel.length >= it.need) { toast(`That's ${it.need} already. Tap one to take it off first.`); return; }
     else sel = [...sel, v];
     draw(); });
+}
+/* "See it on the TV" in a question's preview (Matt, Dec 17 2026): the round's two questions drawn by the TV's own code, in a 1920×1080 frame
+   shrunk to fit, with made-up answers from guests so the counts and the answer screen look real. Nothing is saved or sent */
+function tvPair(i, r) {
+  const run = previewRun(), me = run.find(x => x.i === i), rr = me ? me.r : r || (S.asked || 0) + 1;
+  if ((CQ[i - BL()] || {}).lr) return {lr: true, q: i, q2: -1, r: rr};
+  const two = me ? run.filter(x => x.r === rr).map(x => x.i) : [i], t = two.find(x => !isWho(x)), w = two.find(x => isWho(x));
+  return t !== undefined && w !== undefined ? {q: t, q2: w, r: rr} : {q: i, q2: -1, r: rr};
+}
+function tvLookHtml(pr, ph) {
+  const keepS = S, keepA = A, ids = [pr.q, pr.q2].filter(x => x >= 0), keepQ = ids.map(x => Q[x]), rev = ph === "reveal";
+  try {
+    ids.forEach(x => { const sim = waitQ(x) ? applyEd(simQ(x), edKey(x)) : null; if (sim) Q[x] = sim; });
+    S = {...S, lr: pr.lr ? {at: 1} : null};
+    const fake = []; for (const x of ids) for (const p of inGame().filter(p => p.id !== "matt00")) { const h = hsh("tvlook" + p.id + ":" + x); if (!rev && h % 100 >= 60) continue; fake.push({pid: p.id, q: x, ...botAns(Q[x], h, p)}); }
+    A = [...A.filter(a => !ids.includes(a.q)), ...fake];
+    const right = x => x < 0 ? [] : A.filter(a => a.q === x && nHit(a) > 0 && P.some(p => p.id === a.pid)).map(a => a.pid);
+    S = {...S, phase: ph, q: pr.q, q2: pr.q2, c1: rev, c2: rev, res: rev ? right(pr.q) : [], res2: rev ? right(pr.q2) : [], asked: pr.r, won: qpts(), endsAt: 0, nextAt: 0, paused: null, win: ""};
+    if (pr.lr && rev) { const give = {s: 0, e: 0}, n = {};
+      for (const t of ["s", "e"]) { const all = lrPl(t).length, ok = lrPl(t).filter(p => S.res.includes(p.id)).length; n[t] = [ok, all]; if (all && ok === all) give[t] = lrBonus(); }
+      const fs = tot("s") + give.s, fe = tot("e") + give.e; S.lr = {at: 1, done: true, give, n, win: fs > fe ? "s" : fe > fs ? "e" : ""}; }
+    return tvHtml(tvStage(), rev ? "" : `⏱ ${mmss((pr.lr ? Number(S.lrMin) || LRMIN : Number(S.gap) || 20) * 60000)} to answer`);
+  } finally { S = keepS; A = keepA; ids.forEach((x, k) => { Q[x] = keepQ[k]; }); }
+}
+function tvFrameDoc(body) {
+  const css = [...document.querySelectorAll('link[rel="stylesheet"], style')].map(e => e.outerHTML).join("");
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><base href="${esc(location.href.split("#")[0])}">${css}</head><body class="tvlg" style="overflow:hidden"><main id="app" class="wrap full">${body}</main>
+    <script>var app=document.getElementById("app");${fitBig};${fitTV};var go=function(){try{fitTV()}catch(e){}};go();requestAnimationFrame(go);if(document.fonts)document.fonts.ready.then(go);addEventListener("load",go);document.addEventListener("load",go,true);<\/script></body></html>`;
+}
+function openTVLook(i, r, ph) {
+  document.querySelectorAll(".tvlook").forEach(e => e.remove());
+  const pr = tvPair(i, r), o = document.createElement("div"); o.className = "tvlook";
+  o.style.cssText = "position:fixed;inset:0;z-index:99995;background:#050a07;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;padding:calc(10px + env(safe-area-inset-top)) 8px calc(10px + env(safe-area-inset-bottom));font-family:Fredoka,sans-serif;color:#fff";
+  o.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;gap:8px 10px;width:100%;max-width:1200px;flex-wrap:wrap"><b style="font-size:19px;color:var(--gold);flex:1 1 auto;text-align:center;white-space:nowrap">📺 On the TV${pr.lr ? " · Lightning round" : ` · Round ${pr.r}`}</b>
+    <span style="display:flex;gap:8px"><button type="button" class="btn sm" data-tvph="question" style="margin:0">Question</button><button type="button" class="btn sm" data-tvph="reveal" style="margin:0">Answers</button><button type="button" class="btn sm" data-tvx style="margin:0;background:#2e7d32;color:#fff;border-color:#2e7d32">Done</button></span></div>
+    <div class="tvlw" style="position:relative;overflow:hidden;border:2px solid var(--gold);border-radius:8px;background:#000;flex:none"><iframe title="TV preview" style="position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;transform-origin:0 0;pointer-events:none"></iframe></div>
+    <p class="info" style="margin:0;text-align:center;max-width:900px;font-size:14px">${pr.q2 >= 0 ? "Both of this round's questions go up together. " : ""}Made-up answers, so you can see how it looks. Nothing here counts or gets sent.${innerWidth < innerHeight ? " Turn your phone sideways for a bigger view." : ""}</p>`;
+  document.body.appendChild(o);
+  const w = o.querySelector(".tvlw"), f = o.querySelector("iframe");
+  const size = () => { if (!o.isConnected) return removeEventListener("resize", size); const k = Math.min((innerWidth - 20) / 1920, (innerHeight - 130) / 1080); w.style.width = Math.floor(1920 * k) + "px"; w.style.height = Math.floor(1080 * k) + "px"; f.style.transform = `scale(${k})`; };
+  const show = p => { ph = p; o.querySelectorAll("[data-tvph]").forEach(b => { const on = b.dataset.tvph === p; b.classList.toggle("ghost", !on); b.setAttribute("aria-pressed", on); }); f.srcdoc = tvFrameDoc(tvLookHtml(pr, p)); };
+  addEventListener("resize", size); size(); show(ph);
+  const onPic = () => { if (!o.isConnected) return removeEventListener("picchange", onPic); f.srcdoc = tvFrameDoc(tvLookHtml(pr, ph)); }; addEventListener("picchange", onPic);
+  o.addEventListener("click", e => { const b = e.target.closest("[data-tvph]"); if (b) { show(b.dataset.tvph); return; } if (e.target.closest("[data-tvx]") || e.target === o) o.remove(); });
 }
 function openOrder(kind) {
   const used = S.used || [], list = ordered(kind), up = kind === "t" ? planT() : list.filter(i => !used.includes(i)), done = list.filter(i => used.includes(i)), gone = ordered(kind, true);

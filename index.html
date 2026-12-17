@@ -751,9 +751,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515788</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515789</div>
 <script>
-(function(){const BUILD="121515788";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515789";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -811,7 +811,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 .ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:12px}
 .ch div{padding:12px 14px;border-radius:12px;color:#fff;font-weight:600;font-size:20px}
 .ch div.no{opacity:.35}.answ{margin:18px 0 22px;padding-top:4px}.answr{display:flex;gap:10px;margin:8px 0 10px}.answr select{flex:1;min-width:0;min-height:52px;font-size:20px;font-weight:600;text-align:center;text-align-last:center}#sanow{width:100%}
-.rtset{display:flex;gap:10px;margin:8px 0 4px}.rtset input{flex:1;min-width:0;min-height:52px;font-size:22px;font-weight:600;text-align:center}.rtset .btn{width:auto;flex:none;margin:0;padding:10px 26px}.rtr{display:flex;align-items:baseline;gap:10px;padding:10px 12px;border-radius:12px;background:#1c1c1c;margin:0 0 6px;font-size:18px}.rtr b{flex:none;width:90px;white-space:nowrap}.rtr span{font-weight:700;color:var(--gold)}.rtr small{font-size:15px;color:#cfe0ff}.rtr em{margin-left:auto;font-style:normal;font-weight:600;font-size:15px;color:#bbb}.rtr span,.rtr small{flex:none;min-width:5em}.rtr.rth{background:none;padding:2px 12px;margin:0;font-size:15px}.rtr.rth span,.rtr.rth small{font-size:15px;font-weight:600}.rtr.done{opacity:.55}.rtr.live{background:#1d4a22;border:2px solid #4caf50}.rtr.live em{color:#b9f6ca}
+.rtset{display:flex;gap:10px;margin:8px 0 4px}.rtset input{flex:1;min-width:0;min-height:52px;font-size:22px;font-weight:600;text-align:center}.rtset .btn{width:auto;flex:none;margin:0;padding:10px 26px}.rtr{display:grid;grid-template-columns:1.25fr 1.35fr 1fr;align-items:center;gap:8px;padding:9px 12px;border-radius:12px;background:#1c1c1c;margin:0 0 6px;font-size:18px;line-height:1.25}.rtr.ac{grid-template-columns:1.25fr 1.35fr .85fr 1fr}.rtr>*{min-width:0}.rtr b,.rtr span{white-space:nowrap}.rtr span{font-weight:700;color:var(--gold)}.rtr small,.rtr em{display:block;font-size:14px;font-weight:500;font-style:normal;white-space:nowrap;color:#cfe0ff}.rtr i{font-style:normal;font-weight:600;text-align:right;white-space:nowrap}.rtr i.es{color:#cfe0ff}.rtr i.at{color:#fff;font-weight:700}.rtr.rth{background:none;padding:2px 12px;margin:0}.rtr.rth>*{font-size:15px;font-weight:600}.rtr.done{opacity:.65}.rtr.live{background:#1d4a22;border:2px solid #4caf50}.rtr.live em{color:#b9f6ca}.rtr.fin{border:2px solid #C9A45C}.rtr.fin em{color:#ffd98a}.rtnow{background:#000;border:2px solid #C9A45C;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:19px;font-weight:600}
 .holdb{position:relative;overflow:hidden;background:#8a1c1c!important;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;min-height:72px;margin:14px 0 10px}.holdb i{position:absolute;left:0;top:0;bottom:0;width:0;background:#ff5252}.holdb.on i{width:100%;transition:width 3s linear}.holdb span{position:relative}
 .ch div.yes{outline:0}
 /* Right answers on the TV get a green outline that glows (Matt, Dec 16 2026). Guests pick with a blue glow, so green only ever means correct */
@@ -3006,8 +3006,21 @@ function buildHost() {
    so pauses and changes move it. S.rt = {round: when its questions went out}, S.ra = {round: when its answers went up} */
 const PDAY = () => { const d = new Date(2026, 11, 25), n = new Date(); return n >= d ? new Date(n.getFullYear(), n.getMonth(), n.getDate()) : d; };
 const clk = t => new Date(t).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"}), farOff = t => t - Date.now() > 12 * 3600000, dayOf = t => new Date(t).toLocaleDateString([], {month: "long", day: "numeric"});
-const rtHead = `<div class="rtr rth"><b></b><span>Answers</span><small>Questions</small></div>`;
-const rtRow = (n, a, b, tag, cls) => `<div class="rtr ${cls || ""}"><b>Round ${n}</b><span>${a}</span><small>${b}</small>${tag ? `<em>${tag}</em>` : ""}</div>`;
+/* Estimated score of the team in front (Matt, Dec 16 2026, for planning): guests get about 60% of trivia and 40% of guest picks right. Built from the real question order,
+   team sizes and points. The team in front runs a bit above average, so this is the expected higher score of the two, not the average team. */
+const ESTT = .6, ESTW = .4;
+const estNeed = i => { const it = Q[i], c = CQ[i - BL()] || {}; return it.num || it.how ? 1 : it.multi ? it.need || (it.match || c.match ? 4 : 3) : 1; };
+function estAfter(rounds, base) { const m = {...base}; let v = 0; return rounds.map(qs => {
+  for (const i of qs) { if (i === undefined || !Q[i]) continue; const n = estNeed(i), r = Q[i].num ? Math.min(1, (Q[i].win || 6) / Math.max(1, inGame().length)) : isWho(i) ? ESTW : ESTT;
+    for (const t of ["s","e"]) { const z = tsize(t), pt = tpts(t); m[t] += z * pt * n * r; v += z * pt * pt * n * r * (1 - r); } }
+  const d = m.s - m.e, sd = Math.sqrt(v); if (!sd) return Math.max(m.s, m.e);
+  const x = d / sd, f = Math.exp(-x * x / 2) / 2.5066, k = 1 / (1 + .2316419 * Math.abs(x)), q = f * k * (.31938153 + k * (-.356563782 + k * (1.781477937 + k * (-1.821255978 + k * 1.330274429)))), P1 = x > 0 ? 1 - q : q;
+  return m.s * P1 + m.e * (1 - P1) + sd * f; }); }
+const estRounds = (t, w, n) => Array.from({length: n}, (_, k) => [t[k], w[k]]);
+const scNow = () => ({s: tot("s"), e: tot("e")}), r5 = x => Math.round(x / 5) * 5;
+const leadTx = c => !c ? "" : c.s === c.e ? `Tied ${c.s}` : c.s > c.e ? `⛄ ${c.s}` : `🧝 ${c.e}`;
+const rtHead = ac => `<div class="rtr rth${ac ? " ac" : ""}"><b></b><span>Answers</span><i class="es">Est. lead</i>${ac ? `<i class="at">Actual</i>` : ""}</div>`;
+const rtRow = (n, a, b, tag, cls, es, at) => `<div class="rtr ${cls || ""}${at === undefined ? "" : " ac"}"><b>Round ${n}${tag ? `<em>${tag}</em>` : ""}</b><span>${a}${b ? `<small>questions ${b.replace(/ [AP]M$/i, "")}</small>` : ""}</span><i class="es">${es ? r5(es) : ""}</i>${at === undefined ? "" : `<i class="at">${at}</i>`}</div>`;
 /* 5:00 PM on party day is the plan until he saves another time */
 let planSet = false;
 function planInit() { if (planSet || !db || !loaded.s || S.fa !== undefined) return; const d = PDAY(); d.setHours(17, 0, 0, 0); if (d.getTime() < Date.now()) return; planSet = true;
@@ -3017,18 +3030,23 @@ function renderTimes() {
   const inp = document.getElementById("rt1"); if (document.activeElement !== inp && !inp.dataset.dirty) inp.value = S.fa ? hhmm(S.fa) : "";
   let h = "";
   /* q0 = when round "from" goes out, a0 = when its answers go up */
-  const list = (q0, from, to, a0) => { let x = ""; a0 = a0 || q0 + gap; for (let i = from; i <= to; i++) { const a = a0 + (i - from) * step; x += rtRow(i, clk(a), clk(i === from ? q0 : a - gap), "", ""); } return x; };
+  const list = (q0, from, to, a0, es, ac) => { let x = "", hit = es.seen; a0 = a0 || q0 + gap; for (let i = from; i <= to; i++) { const a = a0 + (i - from) * step, v = es[i - from], fin = !hit && v >= GOAL; if (fin) hit = true; x += rtRow(i, clk(a), clk(i === from ? q0 : a - gap), fin ? "🏁 Likely last" : "", fin ? "fin" : "", v, ac ? "" : undefined); } return x; };
+  const note = `<p class="info"><b>Est. lead</b> estimates the leading team's score after each round: about 60% of trivia and 40% of the guest picks right. First to ${GOAL} wins.</p>`;
+  const fresh = n => estAfter(estRounds(ordered("t"), ordered("w"), n), {s: 0, e: 0});
   if (!going) { const t = S.paused && S.paused.n ? now + S.paused.n : S.nextAt || 0;
-    h = !t ? `<p class="info">${fa ? `First answers are set for ${clk(fa)}. Send Round 1 when you're ready.` : "Pick a time and every round fills in here."}</p>` : `<h3 class="hsub">${farOff(t) ? `Party day, ${dayOf(t)}` : "Today"}</h3>${rtHead}${list(t, 1, Math.min(MAXR, tr), firstEnd(t))}<p class="info">Round 1's questions go out by themselves at ${clk(t)} as long as the TV screen is open.${S.autoNext === false ? " Automatic rounds are off right now, so send each one yourself." : ""}</p>`; }
+    h = !t ? `<p class="info">${fa ? `First answers are set for ${clk(fa)}. Send Round 1 when you're ready.` : "Pick a time and every round fills in here."}</p>` : `<h3 class="hsub">${farOff(t) ? `Party day, ${dayOf(t)}` : "Today"}</h3>${rtHead()}${list(t, 1, Math.min(MAXR, tr), firstEnd(t), fresh(Math.min(MAXR, tr)))}${note}<p class="info">Round 1's questions go out by themselves at ${clk(t)} as long as the TV screen is open.${S.autoNext === false ? " Automatic rounds are off right now, so send each one yourself." : ""}</p>`; }
   else { const k = S.asked, rt = S.rt || {}, ra = S.ra || {}, q = S.phase === "question", left = Math.min(MAXR, Math.max(k, tr)); let x = "";
     const c = t => t ? clk(t) : "";
-    for (let i = 1; i < k; i++) x += rtRow(i, c(ra[i]), c(rt[i]), "Done", "done");
+    const sc = S.sc || {}, es = S.es || {};
+    for (let i = 1; i < k; i++) x += rtRow(i, c(ra[i]), c(rt[i]), "Done", "done", es[i], leadTx(sc[i]));
     const end = S.paused && S.paused.e ? now + S.paused.e : S.endsAt;
-    x += rtRow(k, c(ra[k] && !q ? ra[k] : q ? end : 0), c(rt[k]), S.lr ? "Done" : q ? "Live now" : S.phase === "reveal" ? "Answers up" : "Done", q || S.phase === "reveal" ? "live" : "done");
+    x += rtRow(k, c(ra[k] && !q ? ra[k] : q ? end : 0), c(rt[k]), S.lr ? "Done" : q ? "Live now" : S.phase === "reveal" ? "Answers up" : "Done", q || S.phase === "reveal" ? "live" : "done", es[k], q ? "" : leadTx(scNow()));
     const nx = S.lr || S.phase === "win" ? 0 : S.paused ? (S.paused.s ? now + S.paused.s : S.paused.n ? now + S.paused.n : S.paused.e ? now + S.paused.e + showMs() : 0) : q ? S.slotEnd || (end ? end + showMs() : 0) : S.nextAt;
-    if (nx) x += list(nx, k + 1, left);
-    h = `<h3 class="hsub">${S.paused ? "This game (paused, so these times keep moving back)" : "This game"}</h3>${rtHead}${x}`;
-    if (fa && farOff(fa)) h = `<h3 class="hsub">Party day, ${dayOf(fa)}</h3>${rtHead}${list(fa - gap, 1, Math.min(MAXR, tr))}<p class="info">⚠️ A game is going now. Reset it before the party, or Round 1 won't start by itself.</p>` + h; }
+    /* What's left is guessed from the real score, plus whatever in this round hasn't been scored yet */
+    const open = q && !S.lr ? [S.c1 ? undefined : S.q, S.c2 || !q2ok() ? undefined : S.q2] : [], ups = estAfter([open, ...estRounds(planT(), planW(), Math.max(0, left - k))], scNow()), fut = ups.slice(1); fut.seen = ups[0] >= GOAL;
+    if (nx) x += list(nx, k + 1, left, 0, fut, true);
+    h = `<h3 class="hsub">${S.paused ? "This game (paused, so these times keep moving back)" : "This game"}</h3><div class="rtnow">${S.phase === "win" ? "Final score" : "Score now"}: ⛄ ${tot("s")} · 🧝 ${tot("e")}</div>${rtHead(true)}${x}${note}`;
+    if (fa && farOff(fa)) h = `<h3 class="hsub">Party day, ${dayOf(fa)}</h3>${rtHead()}${list(fa - gap, 1, Math.min(MAXR, tr), 0, fresh(Math.min(MAXR, tr)))}<p class="info">⚠️ A game is going now. Reset it before the party, or Round 1 won't start by itself.</p>` + h; }
   if (box.dataset.h !== h) { box.dataset.h = h; box.innerHTML = h; }
 }
 setInterval(() => { if (view === "host" && loaded.s) renderTimes(); }, 5000);
@@ -3668,10 +3686,10 @@ async function closeOne(k, man) {
   const adj = {s:0,e:0}, gave = {};
   const v = qpts();
   for (const id of right) { const p = P.find(x => x.id === id); adj[p.team] += tpts(p.team) * hitOf(qi, id); }
-  const w = winner(adj);
+  const w = winner(adj), sc = {...(S.sc || {}), [S.asked]: {s: tot("s") + adj.s, e: tot("e") + adj.e}};
   for (const id of right) { const p = P.find(x => x.id === id), pv = tpts(p.team) * hitOf(qi, id), inc = incr(pv); gave[id] = pv; await write("players/" + id, {pts: inc || (p.pts||0) + pv}, "upd"); p.pts = (p.pts||0) + pv; }
   const both = k === 1 ? (!q2ok() || S.c2) : S.c1, all = {...(S.gave || {})}; for (const id in gave) all[id] = (all[id] || 0) + gave[id];
-  const patch = {...(k === 1 ? {c1:true, res:right, won:v} : {c2:true, res2:right, won:v}), gave: all}; // gave = points handed out this round, so a restart can take back exactly those
+  const patch = {...(k === 1 ? {c1:true, res:right, won:v} : {c2:true, res2:right, won:v}), gave: all, sc}; // gave = points handed out this round, so a restart can take back exactly those
   if (!w && !both) { await setState(patch); return; }
   await setState({...patch, paused: null, ra: {...(S.ra || {}), [S.asked]: Date.now()}, phase: w ? "win" : "reveal", win: w, nextAt: w ? 0 : ((S.sq || [])[S.asked || 0] ? Math.max(S.sq[S.asked || 0], Date.now() + 3000) : man ? Date.now() + showMs() : slotNext())});
 }
@@ -3873,7 +3891,7 @@ async function sendNext() {
   if (g >= 0 && Q[g].how) { const {q, c, a, x} = Q[g], sn = {how: {q, c, a, x}}; CQ[g - BL()].snap = sn; await write("cq/" + CQ[g - BL()].id, {snap: sn}, "upd"); }
   if (g >= 0 && Q[g].nob) { const sn = {nob: Q[g].nob}; CQ[g - BL()].snap = sn; await write("cq/" + CQ[g - BL()].id, {snap: sn}, "upd"); }
   if (g >= 0 && Q[g].multi && (Q[g].match || !Q[g].see) && !CQ[g - BL()].sample) { const sn = Q[g].match ? {m: Q[g].m} : {g: Q[g].g, opts: Q[g].opts, opt: Q[g].opt, ...(Q[g].k === "jingle" ? {mk: "jingle"} : {})}; CQ[g - BL()].snap = sn; await write("cq/" + CQ[g - BL()].id, {snap: sn}, "upd"); }
-  await setState({paused:null, phase:"question", q:n, q2:g, res:[], res2:[], c1:false, c2:false, gave:{}, used: used.concat(g >= 0 ? [n, g] : [n]), endsAt: ends, nextAt: 0, nextQ: nn, asked: (S.asked || 0) + 1, rt: {...(first ? {} : S.rt || {}), [(S.asked || 0) + 1]: Date.now()}, wasFirst: first, ra: first ? {} : S.ra || {}, slotEnd: fe ? fe + showMs() : slot, buildStart: S.buildStart || Date.now()});
+  await setState({paused:null, phase:"question", q:n, q2:g, res:[], res2:[], c1:false, c2:false, gave:{}, used: used.concat(g >= 0 ? [n, g] : [n]), endsAt: ends, nextAt: 0, nextQ: nn, asked: (S.asked || 0) + 1, rt: {...(first ? {} : S.rt || {}), [(S.asked || 0) + 1]: Date.now()}, wasFirst: first, ra: first ? {} : S.ra || {}, sc: first ? {} : S.sc || {}, es: {...(first ? {} : S.es || {}), [(S.asked || 0) + 1]: Math.round(estAfter([[n, g >= 0 ? g : undefined]], first ? {s: 0, e: 0} : scNow())[0])}, slotEnd: fe ? fe + showMs() : slot, buildStart: S.buildStart || Date.now()});
 }
 const hhmm = ts => { const d = new Date(ts); return `${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`; };
 const pmv = ts => { const d = new Date(ts); return `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2,"0")}`; };

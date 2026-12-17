@@ -853,9 +853,9 @@ V.push(
 window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?{...o,snow:1}:team==="e"?{...o,elf:1}:{...o});}};
 })();
 </script>
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515805</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515806</div>
 <script>
-(function(){const BUILD="121515805";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515806";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1631,7 +1631,7 @@ function buildQ() {
     const ok = Array.isArray(c.four) && c.four.length === 4 && c.four.includes(ans) && c.four.every(id => P.some(p => p.id === id));
     const ids = ok ? c.four : fourFor(ans, c.id || c.q);
     return {q: c.q, ids, c: ids.map(nmOf), a: ids.indexOf(ans)};
-  })).map((it, i) => applyEd(reOpt(it, qKey(i)), qKey(i)));
+  })).map((it, i) => applyEd(reOpt(it, edKey(i)), edKey(i)));
 }
 /* How many this answer got right: 0 or 1 normally, one per correct person on "Which 3?" questions */
 /* Number guesses (the cotton ball jar, Matt, Dec 16 2026): the closest 6 each win a normal answer's points. A tie for 6th all count.
@@ -2556,7 +2556,10 @@ const fixQ = q => { if (q.k === "lookm" || q.k === "lookf") q.k = "toon";
   if (Array.isArray(q.c) && !q.multi) for (const [qr, cr, to] of SPOTS) { const from = qr.test(q.q || "") ? q.c.findIndex(x => cr.test(x)) : -1; if (from < 0 || from === to || to >= q.c.length) continue;
     const right = q.c[q.a], c = q.c.slice(); c.splice(to, 0, c.splice(from, 1)[0]); q.c = c; q.a = c.indexOf(right); }
   return q; };
-const pics = {}, picId = i => (CQ[i - BASEQ.length] || {}).id || "";
+/* Photos, wording edits and answer order are saved under the question's id. The lightning round always reuses one id, so its key also carries the question itself:
+   a different question starts clean, and going back to the old one brings its photos and edits back (Matt, Dec 17 2026) */
+const pics = {}, lrKey = c => c.id + "-" + hsh(String(c.q || "")).toString(36), picId = i => { const c = CQ[i - BASEQ.length] || {}; return c.lr ? lrKey(c) : c.id || ""; };
+const edKey = i => { const c = CQ[i - BASEQ.length]; return c && c.lr ? lrKey(c) : qKey(i); };
 function picSet(p, d) { const img = d && d.img, ok = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(img || ""); if ((ok ? d.at : 0) === p.at) return false;
   if (p.url) URL.revokeObjectURL(p.url); p.url = ""; p.at = ok ? d.at : 0;
   if (ok) { const b = Uint8Array.from(atob(img.split(",")[1]), c => c.charCodeAt(0)); p.url = URL.createObjectURL(new Blob([b], {type: "image/jpeg"})); p.w = Number(d.w) || 3; p.h = Number(d.h) || 4; }
@@ -2698,7 +2701,7 @@ function popText(it) {
 /* Long sentences get smaller letters so they stay on one or two lines */
 const popB = it => { const p = popText(it), n = p.t.length + 1; return `${p.q ? `<small class="pq">${esc(p.q)}</small>` : ""}<b class="${n > 46 || p.q ? "lg" : ""}" style="font-size:min(9vh,${((n > 46 ? 300 : 168) / Math.max(n, 12)).toFixed(2)}vw)">${esc(p.t)}!</b>`; };
 function tvBigPic() {
-  if (view !== "tv" || S.phase !== "reveal" || lrOn()) { document.querySelectorAll(".tvpic").forEach(e => e.remove()); return; }
+  if (view !== "tv" || S.phase !== "reveal") { document.querySelectorAll(".tvpic").forEach(e => e.remove()); return; }
   if (document.querySelector(".tvpic")) return;
   for (const qi of [S.q, q2ok() ? S.q2 : -1]) { const it = Q[qi], p = it && pics[picId(qi)], k = (S.asked || 0) + ":" + qi, fr = it && !(p && p.url) ? faceAns(it) : ""; if (!(p && p.url) && !fr || bigPics[k]) continue;
     bigPics[k] = 1; const e = document.createElement("div"); e.className = "tvpic";
@@ -3653,10 +3656,10 @@ function simQ(i) {
 function previewRun() { const t = planT(), w = planW(), r0 = (S.asked || 0) + 1, l = []; for (let n = 0; n < Math.max(t.length, w.length); n++) for (const i of [t[n], w[n]]) if (i !== undefined && Q[i]) l.push({i, r: r0 + n}); return l; }
 function openPreview(i, r, back) {
   let it = Q[i]; if (!it) return;
-  const key = qKey(i), fresh = () => (waitQ(i) ? applyEd(simQ(i), key) : null) || Q[i], sim = waitQ(i) ? simQ(i) : Q[i].pretend ? Q[i] : null; it = fresh();
+  const key = edKey(i), isLr = !!(CQ[i - BL()] || {}).lr, fresh = () => (waitQ(i) ? applyEd(simQ(i), key) : null) || Q[i], sim = waitQ(i) ? simQ(i) : Q[i].pretend ? Q[i] : null; it = fresh();
   const who = isWho(i), ready = !it.multi || it.need > 0, big = h => `<div class="pvh">${h}</div>`, thing = x => x.slice(x.indexOf(">") + 1);
   let sel = [], step = "pick"; // pick, answer, or order (dragging the choices). No "waiting for players" screen here: locking in goes straight to the answer (Matt, Dec 15 2026)
-  const tag = tagH(who ? wLabel(i) : `Question ${r || (S.asked || 0) + 1}`);
+  const tag = isLr ? `<div class="tag">⚡ Lightning round · Last question!</div>` : tagH(who ? wLabel(i) : `Question ${r || (S.asked || 0) + 1}`);
   const choice = (v, x, st, dim) => { const on = sel.includes(v); return `<button type="button" class="ans ${on ? "sel" : dim ? "dim" : ""}" style="${st}" data-pv="${esc(v)}" aria-pressed="${on}">${withFace(it, it.multi ? v : x, (on && it.multi ? "✓ " : "") + esc(x))}</button>`; };
   const fakeG = () => P.filter(p => p.id !== "matt00").map(p => ({pid: p.id, g: Math.round(it.n * (0.5 + (hsh("jar" + p.id) % 1000) / 900))}));
   const pickView = () => { const left = it.need - sel.length;
@@ -3678,14 +3681,15 @@ function openPreview(i, r, back) {
   const nav = at < 0 || run.length < 2 ? "" : `<div class="pvnav"><button type="button" class="btn" data-pvn="-1" aria-label="Previous question">◀</button><span><b>Round ${run[at].r} · ${who ? "Guest question" : "Trivia"}</b><small>${at + 1} of ${run.length}</small></span><button type="button" class="btn" data-pvn="1" aria-label="Next question">▶</button></div>`;
   const lockN = (S.used || []).includes(i), cqD = CQ[i - BL()] || {};
   const m = modal(`<div class="qmh"><b>Preview</b><button class="btn sm" data-x style="background:#2e7d32;color:#fff;border-color:#2e7d32">Done</button></div>${nav}<p class="info" style="margin:0">Try it like a guest. Nothing here counts or gets sent.</p><div class="pvtop pvb"></div>${cqD.auto && cqD.match && !(S.used || []).includes(i) ? `<div class="pvcg" style="margin:10px 0"></div>` : ""}${sim ? `<div class="pvsim">🧪 ${it.num ? "Pretending the count is 500 until you add the real one below." : "Made-up answers, so you can see how it looks. The real ones fill in as guests answer their questions."}</div>` : ""}${big("📱 On guests' phones")}<div class="pvp"></div><div class="pvf"></div>${it.num ? `${big("🔢 The real count")}<p class="info" style="margin:0 0 8px">${lockN ? "This question was already asked, so the count can't change." : Q[i].n ? "Saved. Change it here if you recount." : "Add this once the jar is filled. The question is skipped until then."} Guests don't see it until the answer.</p>${lockN ? "" : `<div class="pvnr"><input id="pvcount" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="How many?" aria-label="The real count" value="${Q[i].n || ""}"><button type="button" class="btn" data-pvcount>Save</button></div>`}` : ""}<div class="pvc"></div>`);
-  const lock = (S.used || []).includes(i), ordOk = !sim && ready && !lock && canOrd(it), edOk = ready && !it.how && !it.nob && it.k !== "jingle", many = it.c.length > 4;
+  const lock = (S.used || []).includes(i) || isLr && !!S.lr, ordOk = !sim && ready && !lock && canOrd(it), edOk = ready && !it.how && !it.nob && it.k !== "jingle", many = it.c.length > 4;
   const ordView = () => `<div class="qc">${tag}<div class="q">${qT(it)}</div></div><div class="st pvs">Drag ☰ to change the order.</div><div class="qol pvo">${it.c.map(x => `<div class="qoi" data-c="${esc(x)}"><span class="qoh" aria-label="Drag">☰</span><span class="qot">${esc(x)}</span></div>`).join("")}</div>`;
   const saveOrd = async () => { if ((S.used || []).includes(i)) { toast("This question was already asked, so its order can't change"); step = "pick"; draw(); return; }
-    const ok = await setState({optOrd: {...(S.optOrd || {}), [qKey(i)]: [...m.querySelectorAll(".pvo .qoi")].map(e => (it.c0 || {})[e.dataset.c] || e.dataset.c)}}); it = Q[i]; sel = []; toast(ok === false ? "Order didn't save. Try again." : "Order saved"); };
+    const ok = await setState({optOrd: {...(S.optOrd || {}), [key]: [...m.querySelectorAll(".pvo .qoi")].map(e => (it.c0 || {})[e.dataset.c] || e.dataset.c)}}); it = Q[i]; sel = []; toast(ok === false ? "Order didn't save. Try again." : "Order saved"); };
   const edView = () => `<div class="pved">${it.fill ? `<p class="info" style="margin:0 0 10px">Keep <b>[number]</b> and <b>[answer]</b> where you want them. They fill in by themselves from the questionnaires.</p>` : ""}<label>Question<textarea id="edq" rows="5" maxlength="400">${esc(it.fill ? ((S.qEd || {})[key] || {}).q || it.tpl : it.q)}</textarea></label>
     ${!it.multi && !it.ids && it.c.length ? it.c.map((x, k) => `<label>Answer ${k + 1}${k === it.a ? " <em>✓ right answer</em>" : ""}<input type="text" maxlength="80" data-edc="${esc((it.c0 || {})[x] || x)}" value="${esc(x)}"></label>`).join("") : ""}
-    ${it.x ? `<label>Note with the answer<textarea id="edx" rows="5" maxlength="400">${esc(it.x)}</textarea></label>` : ""}</div>`;
+    ${it.x || isLr ? `<label>Note with the answer${it.x ? "" : " (optional, shows on phones)"}<textarea id="edx" rows="5" maxlength="400">${esc(it.x || "")}</textarea></label>` : ""}</div>`;
   const saveEd = async () => {
+    if (isLr && S.lr) { toast("The lightning round already started, so it can't change"); return; }
     const q = tidyL(m.querySelector("#edq").value), cs = [...m.querySelectorAll("[data-edc]")].map(e => [e.dataset.edc, e.value.replace(/\s+/g, " ").trim()]), xe = m.querySelector("#edx"), e = {};
     if (!q) { toast("The question can't be blank"); return; }
     if (it.fill && !/\[answer\]/i.test(q)) { toast("Keep [answer] in the question, so guests know which pick it's about"); return; }
@@ -3977,13 +3981,15 @@ async function lrStart() {
   await setState({paused: null, phase: "question", q: qi, q2: -1, res: [], res2: [], c1: false, c2: false, nextAt: 0, endsAt: now + (Number(S.lrMin) || LRMIN) * 60000, lr: {at: now}});
   toast("Lightning round is on the TV!");
 }
+/* Winner screen: 20 seconds after the answer, or longer if an answer photo fills the TV first, so the team results still get their moment */
+const lrHold = () => { const p = watchPic(S.q); return p && p.url ? Math.max(20000, popMs() + 13000) : 20000; };
 async function lrClose() {
   const key = "lr" + S.lr.at; if (closing[key] || S.lr.done) return; closing[key] = true;
   const lead = lrLead(), bonus = lrBonus(), give = {s:0, e:0}, n = {};
   for (const t of ["s","e"]) { const all = lrPl(t).length; n[t] = [lrRight(t), all]; if (all && n[t][0] === all) give[t] = bonus; }
   const fs = tot("s") + give.s, fe = tot("e") + give.e, win = fs > fe ? "s" : fe > fs ? "e" : "", bo = {s:0, e:0, ...(S.bonus || {})};
   const ok = await setState({paused: null, phase: "reveal", c1: true, endsAt: 0, nextAt: 0, res: P.filter(p => A.some(a => a.q === S.q && a.pid === p.id && nHit(a) > 0)).map(p => p.id),
-    bonus: {s: bo.s + give.s, e: bo.e + give.e}, lr: {...S.lr, done: true, lead, bonus, give, n, win, winAt: win ? Date.now() + 20000 : 0}});
+    bonus: {s: bo.s + give.s, e: bo.e + give.e}, lr: {...S.lr, done: true, lead, bonus, give, n, win, winAt: win ? Date.now() + lrHold() : 0}});
   if (!ok) closing[key] = false;
 }
 const lrWin = () => setState({phase: "win", win: S.lr.win, nextAt: 0, paused: null});
@@ -3993,11 +3999,12 @@ async function lrUndo() {
 }
 function lrTV() {
   const it = Q[S.q], L = S.lr, cnt = t => lrPl(t).filter(p => A.some(a => a.q === S.q && a.pid === p.id)).length;
+  watchPic(S.q); watchPic(S.q, "q_"); // ready before the answer goes up
   if (!L.done) return `<div class="stage duo lrs"><span class="tmr big"></span><div class="qbox"><div class="tag">⚡ LIGHTNING ROUND · Last question!</div><div class="q">${qT(it)}</div>
     <div class="ch">${it.c.map((x,i) => `<div style="${cs(i,it)}">${withFace(it, x, esc(x))}</div>`).join("")}</div>
     <div class="lrb">All or nothing: your WHOLE team has to get it right for <b>+${lrBonus()}</b></div><div class="lrk">${esc(lrStakes())}</div>
     <div class="cnt"><span>${MINI("s")} ${cnt("s")} of ${lrPl("s").length} answered</span><span>${MINI("e")} ${cnt("e")} of ${lrPl("e").length} answered</span></div></div></div>`;
-  return `<div class="stage duo lrs"><div class="qbox">${qPic(S.q)}<div class="tag">⚡ LIGHTNING ROUND · Answer</div><div class="q">${qT(it)}</div>
+  return `<div class="stage duo lrs"><div class="qbox">${picHtml(S.q)}<div class="tag">⚡ LIGHTNING ROUND · Answer</div><div class="q">${qT(it)}</div>
     <div class="ch">${it.c.map((x,i) => `<div class="${i === it.a ? "yes" : "no"}" style="${cs(i,it)}">${withFace(it, x, esc(x))}</div>`).join("")}</div>
     <div class="lrt">${["s","e"].map(t => `<div class="${L.give[t] ? "hit" : ""}">${MINI(t)}<span><b>${L.n[t][0]} of ${L.n[t][1]} right</b>${L.give[t] ? `Everyone got it! +${L.give[t]}` : "No bonus"}</span></div>`).join("")}</div>
     <div class="lrk">${L.win ? "And the winner is... 🥁" : "Still tied! 😱"}</div></div></div>`;
@@ -4006,7 +4013,7 @@ function lrPhone(me) {
   const it = Q[S.q], L = S.lr, mine = A.find(a => a.q === S.q && a.pid === me.id), out = !!me.left;
   const head = `<div class="qc"><div class="tag">⚡ Lightning round · Last question!</div><div class="q">${qT(it)}</div>${qPic(S.q)}</div>`;
   if (L.done) { const ok = mine && nHit(mine) > 0, g = L.give[me.team];
-    return `<div class="qc ${ok ? "rok" : "rno"}"><div class="tag">⚡ Lightning round</div><div class="q">${qT(it)}</div><div style="margin-top:8px">${mine ? `Your answer: <b>${cChip(it, it.c[mine.c] ?? "")}</b><br>` : ""}Correct answer: <b>${cChip(it, it.c[it.a])}</b></div>${it.x ? `<div class="qx">${xLines(it.x)}</div>` : ""}</div>
+    return `<div class="qc ${ok ? "rok" : "rno"}"><div class="tag">⚡ Lightning round</div><div class="q">${qT(it)}</div><div style="margin-top:8px">${mine ? `Your answer: <b>${cChip(it, it.c[mine.c] ?? "")}</b><br>` : ""}Correct answer: <b>${cChip(it, it.c[it.a])}</b></div>${picHtml(S.q)}${it.x ? `<div class="qx">${xLines(it.x)}</div>` : ""}</div>
       <div class="big"><b>${g ? `+${g} for the ${TEAM[me.team]}! 🎉` : "No bonus"}</b>${g ? "Your whole team got it right!" : `${L.n[me.team][0]} of ${L.n[me.team][1]} ${TEAM[me.team]} got it right. It takes everyone.`}<br>Watch the TV! 📺</div>${psb()}`; }
   if (out) return head + `<div class="st">You're sitting this one out. Cheer for the ${TEAM[me.team]}! 📺</div>`;
   const chosen = mine ? mine.c : (pick.q === S.q ? pick.i : -1), tup = timeLeft() === 0;
@@ -4019,17 +4026,19 @@ let lrSure = 0;
 function renderLR() {
   const box = document.getElementById("lrbox"); if (!box) return;
   const j = lrQ(), c = j < 0 ? null : CQ[j], l = lrLead(), b = l ? lrOther(l) : "", L = S.lr, live = L && !L.done && S.phase === "question", done = L && L.done, sure = Date.now() - lrSure < 5000;
-  const qc = c ? `<div class="unq qt"><i>⚡ The question</i>${esc(c.q)}<small style="display:block;margin-top:4px">${c.c.map((x,i) => i === c.a ? `<b>✓ ${esc(x)}</b>` : esc(x)).join(" · ")}</small></div>` : "";
+  if (c) watchPic(lrIdx());
+  const it = c && Q[lrIdx()] || c, open0 = !L && S.phase !== "win"; // Q has his wording and order
+  const qc = c ? `<div class="unq qt"${open0 ? ` role="button" tabindex="0" data-act="lred"` : ""}><i>⚡ The question</i>${esc(it.q)}<small style="display:block;margin-top:4px">${it.c.map((x,i) => i === it.a ? `<b>✓ ${esc(x)}</b>` : esc(x)).join(" · ")}</small></div>` : "";
   let h;
   if (done) h = `<div class="rstat done"><div class="rt">⚡ ${L.win ? `${TEAM[L.win]} win it!` : "Still tied!"}</div>${["s","e"].map(t => `<div class="rq"><span>${TEAM[t]}: ${L.n[t][0]} of ${L.n[t][1]} right</span><b>${L.give[t] ? "+" + L.give[t] : "no bonus"}</b></div>`).join("")}</div>
-      ${L.win ? (S.phase === "reveal" ? `<p class="info">The TV is showing the answer. The winner screen comes up by itself after 20 seconds.</p><button class="btn" data-act="lrwin" style="background:#2e7d32">Show the winner now 🏆</button>` : "") : `<p class="info">Undo this round, change the question, then start another one to break the tie.</p>`}
+      ${L.win ? (S.phase === "reveal" ? `<p class="info">The TV is showing the answer. The winner screen comes up by itself in a few seconds.</p><button class="btn" data-act="lrwin" style="background:#2e7d32">Show the winner now 🏆</button>` : "") : `<p class="info">Undo this round, change the question, then start another one to break the tie.</p>`}
       <button class="btn ghost" data-act="lrundo">Undo the lightning round</button>`;
   else if (live) { const wait = [...lrPl("s"), ...lrPl("e")].filter(p => !A.some(a => a.q === S.q && a.pid === p.id)).map(p => p.name);
     h = `<div class="rstat live"><div class="rt">⚡ Lightning round is live <span class="tmr"></span></div><div class="rq"><span>Bonus</span><b>+${lrBonus()}</b></div><div class="rq"><span>${wait.length ? "Waiting on: " + esc(wait.join(", ")) : "Everyone answered"}</span></div></div>${qc}
       <button class="btn" data-act="close" style="background:#2e7d32">Score it now</button><button class="btn ghost" data-act="lrundo">Cancel (no points)</button>`; }
   else h = `<p class="info">Use this as the last question when time is running out. It ends the game.</p>
       <div class="rstat"><div class="rt">${l ? `${TEAM[l]} lead by ${lrBonus() - LREXTRA}` : "It's tied"}</div><div class="rq"><span>Bonus if the whole team is right</span><b>+${lrBonus()}</b></div>${l ? `<div class="rq"><span>${TEAM[b]} win only if every ${ONE[b]} is right and at least one ${ONE[l]} misses. Otherwise ${TEAM[l]} win.</span></div>` : `<div class="rq"><span>If only one team is all right, that team wins.</span></div>`}</div>
-      ${qc || `<p class="info"><b>No question yet.</b> Pick a pretty easy one.</p>`}<button class="btn ghost" data-act="lrq">${c ? "Change the question" : "＋ Add the lightning question"}</button>
+      ${qc || `<p class="info"><b>No question yet.</b> Pick a pretty easy one.</p>`}${c ? `<button class="btn" data-act="lred" style="background:#2e7d32">✏️ Edit question and photos</button>` : ""}<button class="btn ghost" data-act="lrq">${c ? "↻ Use a different question" : "＋ Add the lightning question"}</button>
       <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px">Time to answer <select id="lrmin" aria-label="Lightning round time to answer">${[1,2,3,5].map(v => `<option value="${v}"${v === (Number(S.lrMin) || LRMIN) ? " selected" : ""}>${v} minute${v > 1 ? "s" : ""}</option>`).join("")}</select></label>
       <button class="btn" data-act="lrstart" style="margin-top:10px;background:${sure ? "#c62828" : "#b26a00"}"${c ? "" : " disabled"}>${sure ? "Tap again: this is the LAST question" : "⚡ Start the lightning round"}</button>`;
   if (box.dataset.h === h || box.contains(document.activeElement) && document.activeElement.tagName === "SELECT") return;
@@ -4038,12 +4047,11 @@ function renderLR() {
 }
 function openLRQ() {
   const j = lrQ(), c = j < 0 ? null : CQ[j];
-  const m = modal(`<div class="qmh"><b>⚡ Lightning question</b><button class="btn sm ghost" data-x>✕</button></div>
+  const m = modal(`<div class="qmh"><b>⚡ ${c ? "A different question" : "Lightning question"}</b><button class="btn sm ghost" data-x>✕</button></div>${c ? `<p class="info" style="margin:0">This replaces the lightning question. To fix wording or add photos, close this and tap <b>Edit question and photos</b>.</p>` : ""}
     <label class="qlab" for="lqq">Question</label><textarea id="lqq" rows="3" maxlength="140" placeholder="Pick a pretty easy one"></textarea>
-    <label class="qlab">Answers (tap the circle next to the right one)</label>${[0,1,2,3].map(i => `<div class="aqo"><input type="radio" name="lqc" value="${i}"${i === (c ? c.a : 0) ? " checked" : ""} aria-label="Answer ${i+1} is right"><input type="text" id="lqo${i}" maxlength="40" placeholder="Answer ${i+1}"></div>`).join("")}
+    <label class="qlab">Answers (tap the circle next to the right one)</label>${[0,1,2,3].map(i => `<div class="aqo"><input type="radio" name="lqc" value="${i}"${i === 0 ? " checked" : ""} aria-label="Answer ${i+1} is right"><input type="text" id="lqo${i}" maxlength="40" placeholder="Answer ${i+1}"></div>`).join("")}
     <label class="qlab" for="lqx">Short explanation (optional, shows on phones with the answer)</label><textarea id="lqx" rows="2" maxlength="200"></textarea>
-    <button class="btn" id="lqsave" style="background:#2e7d32">Save lightning question</button>`);
-  if (c) { m.querySelector("#lqq").value = c.q; c.c.forEach((x,i) => m.querySelector("#lqo" + i).value = x); m.querySelector("#lqx").value = c.x || ""; }
+    <p class="info">You can add photos after you save.</p><button class="btn" id="lqsave" style="background:#2e7d32">Save lightning question</button>`);
   m.querySelector("[data-x]").onclick = closeModal;
   m.querySelector("#lqsave").onclick = async () => {
     const q = m.querySelector("#lqq").value.trim(), o = [0,1,2,3].map(i => m.querySelector("#lqo" + i).value.trim());
@@ -4419,6 +4427,7 @@ document.addEventListener("click", async e => {
       if (tx) { const inv = {...(S.inv || {})}; delete inv[id]; if ((await setState({inv})) === false) ok = false; }
       render(); toast(ok ? `✅ ${p.name} is reset` : "Some of it didn't clear. Tap Reset again.");
     } else if (act === "fresh") { busy = false; openFresh(); return;
+    } else if (act === "lred") { busy = false; if (lrIdx() >= 0) openPreview(lrIdx()); return;
     } else if (act === "lrq") { busy = false; openLRQ(); return;
     } else if (act === "lrstart") {
       if (Date.now() - lrSure > 5000) { lrSure = Date.now(); renderLR(); setTimeout(renderLR, 5100); }

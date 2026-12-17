@@ -853,9 +853,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515800</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515801</div>
 <script>
-(function(){const BUILD="121515800";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515801";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -988,6 +988,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 .tvv #mtmlogo,body:not(.hostv) .tv~#mtmlogo{height:3vh}
 @media (min-width:900px){#mtmlogo{height:22px;left:14px;bottom:10px}}
 .avbar{bottom:30px!important}
+.frow{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid #ffffff22;cursor:pointer}.frow input{width:26px;height:26px;flex:none;margin:0;accent-color:#e24b4a}.frow b{display:block;font-size:18px}.frow small{display:block;font-size:14px;line-height:1.4;opacity:.8;margin-top:2px}
 .gtabs{display:flex;gap:6px;background:#000;border:2px solid #444;border-radius:14px;padding:4px;margin:4px 0 12px}.gtabs button{flex:1;padding:10px 6px;border:0;border-radius:10px;background:none;color:#bbb;font:600 17px Fredoka,sans-serif;cursor:pointer}.gtabs button.on{background:var(--gold);color:#000}
 .grow{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid rgba(255,255,255,.14)}.gwho{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:none;border:0;padding:4px 0;color:#fff;font:inherit;text-align:left;cursor:pointer}.gtx{min-width:0}.gtx b{display:block;font-size:20px;line-height:1.2}.gtx small{display:block;font-size:14px;line-height:1.3;opacity:.95}.grow .btn.sm{flex:none;width:auto;margin:0;padding:10px 14px;font-size:16px;text-decoration:none;white-space:nowrap;border-radius:14px}.grow a.btn:not(.ghost){background:#2e7d32}.gmo{flex:none;width:34px;height:44px;border:0;background:none;color:var(--gold);font-size:28px;line-height:1;cursor:pointer}
 .gfc{flex:none;display:inline-flex}.gfc .fc{width:46px;height:46px;min-height:0;font-size:20px;margin:0;border-color:#888;border-style:solid}.gfc.s .fc{border-color:#378add}.gfc.e .fc{border-color:#97c459}
@@ -3050,7 +3051,7 @@ function buildHost() {
         <button class="btn sm ghost" data-act="invreset" style="margin:0 0 10px">↺ Use the original message</button></details>
       <details class="tvsetup"><summary>📞 Copy or paste everyone's numbers</summary><p class="info" style="margin:6px 0">Numbers are saved only on this device. Copy them here to move them to your phone or computer.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px"><button class="btn sm ghost" data-act="phcopy">📞 Copy all numbers</button><button class="btn sm ghost" data-act="phpaste">📋 Paste numbers</button></div></details>
-      ${partyDay() ? "" : `<div class="testonly"><button class="btn ghost danger" data-act="fresh" style="margin-top:14px">Start everyone fresh</button><p class="info" style="margin:4px 0 0">Clears every guest's name, character, team reveal and question answers, plus the kids' characters. Use it when you're done testing, before you send invites. It only shows in Testing Mode.</p></div>`}</div>
+      ${partyDay() ? "" : `<button class="btn ghost danger" data-act="fresh" style="margin-top:14px">↺ Reset guest activity</button><p class="info" style="margin:4px 0 0">Clears test sign-ups and questionnaires. You pick what to clear first.</p>`}</div>
     <div class="card" id="goalc"><h2>🏆 Points to win <span id="gnow" class="gnow"></span></h2>
       <p class="info">The first team to reach this wins. <b>Round times</b> shows which round will probably be the last.</p>
       <div class="rtset"><input type="text" inputmode="numeric" id="goal" maxlength="4" autocomplete="off" aria-label="Points to win"><button class="btn" data-act="goal" style="background:#2e7d32">Save</button></div></div>
@@ -3109,7 +3110,7 @@ function buildHost() {
         ${FQ.map(f => `<div data-fq="${f.k}"><div class="fqh"><label class="qlab"${f.pick ? ` for="op-${f.k}"` : ""}>${esc(fName(f.k))}</label><button type="button" class="btn sm ghost danger" data-act="fqdel" data-k="${f.k}" aria-label="Delete ${esc(fName(f.k))}">🗑 Delete</button></div>${f.fixed ? `<p class="info" style="margin:0">Guests tap Yes or No.</p>` : ""}${f.pick ? `<textarea ${f.fixed ? "hidden " : ""}id="op-${f.k}" rows="4" maxlength="400" placeholder="One per line"></textarea>` : `<p class="info" style="margin:0">Guests type in their own answer.</p>`}</div>`).join("")}
         <div id="fqoff"></div>
         <button class="btn" data-act="saveopts" style="background:#2e7d32;margin-top:10px">Save choices</button></details>
-      <div id="intclr"></div><div id="intk"></div></div>
+      <div id="intk"></div></div>
     <div class="card" id="setcard" style="display:none"><h2>Settings and schedule</h2>
       
       <label class="info" style="display:none">Time to answer
@@ -3358,12 +3359,9 @@ function renderIntake() {
   const done = new Set(I.map(x => x.pid)), wait = P.filter(p => !done.has(p.id)).map(p => p.name).sort();
   document.getElementById("fstat").textContent = `${I.filter(x => P.some(p => p.id === x.pid)).length} of ${P.length} guests filled it out.${wait.length && P.length ? " Guests shows who's left." : ""}`;
   document.getElementById("mattf").textContent = done.has(MATT.id) ? "✅ Change my own answers" : "✍️ Fill out my own answers";
-  /* Clear one guest's answers, or everyone's, without touching their sign-up */
   for (const f of FQ) { const e = document.querySelector(`[data-fq="${f.k}"]`); if (e) e.hidden = fOff(f.k); }
   const ob = document.getElementById("fqoff"), off = FQ.filter(f => fOff(f.k)), os = off.map(f => f.k).join();
   if (ob && (ob.dataset.sig || "") !== os) { ob.dataset.sig = os; ob.innerHTML = !off.length ? "" : `<h3 class="hsub">Deleted questions</h3>${off.map(f => `<div class="fqh"><span>${esc(fName(f.k))}</span><button type="button" class="btn sm ghost" data-act="fqback" data-k="${f.k}">↩ Put back</button></div>`).join("")}`; }
-  const cb = document.getElementById("intclr"), in1 = I.filter(x => x.pid).map(x => ({id: x.pid, n: x.pid === MATT.id ? "Matt" : (P.find(p => p.id === x.pid) || {}).name || x.name || "?"})).sort((a,b) => a.n.localeCompare(b.n)), cs = JSON.stringify(in1) + partyDay();
-  if (cb && cb.dataset.sig !== cs) { cb.dataset.sig = cs; cb.innerHTML = in1.length > 1 && !partyDay() ? `<button class="btn ghost danger" data-act="iclrall">Clear everyone's answers</button><p class="info">Only erases questionnaire answers. Names and characters stay. To clear just one person, tap them in Guests.</p>` : ""; }
   if (box.contains(document.activeElement)) return;
   const sig = JSON.stringify([I, S.opts, S.fOrd, S.fOff, S.used, S.asked, S.ordW, CQ.map(c => c.src), P.map(p => p.id + p.name + p.team)]);
   if (box.dataset.sig === sig) return; box.dataset.sig = sig;
@@ -3897,6 +3895,33 @@ async function restartRound() {
 let seenRs; function freshRound() { if (seenRs === undefined) seenRs = S.rs || 0; if ((S.rs || 0) === seenRs) return; seenRs = S.rs || 0;
   for (const o of [closing, allIn_t, bigPics]) for (const k in o) delete o[k]; pick = {q:-1, i:-1, cs:[]}; }
 /* Asks twice, and the second one has to be held for 3 seconds */
+/* Reset guest activity (Matt, Dec 16 2026): clears test sign-ups and questionnaires in one go. He sees whose they are and picks what goes. Photos, numbers, the guest
+   list, real questions and settings are never touched. His own answers and the kids have their own boxes; his start off unticked. */
+function openFresh() {
+  if (partyDay()) { toast("Not on party day!"); return; }
+  const nm = l => l.map(p => p.name).sort((a,b) => a.localeCompare(b)).join(", "), su = P.filter(p => p.sn || p.av != null || p.rv || p.arr || p.left), inv = Object.keys(S.inv || {}).length,
+    fo = I.filter(x => x.pid && x.pid !== MATT.id), mine = I.some(x => x.pid === MATT.id), kd = Object.keys(S.kids || {}).length,
+    made = () => S.asked > 0 ? [] : CQ.filter(c => !c.sample && !c.real && (c.apid ? c.apid !== MATT.id : /^m:/.test(c.src || ""))), mq = made().length, c = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+  const row = (k, on, t, d) => `<label class="frow"><input type="checkbox" data-fr="${k}"${on ? " checked" : ""}><span><b>${t}</b><small>${d}</small></span></label>`;
+  const rows = (su.length || inv ? row("su", 1, `Sign-ups (${su.length})`, `${su.length ? esc(nm(su)) + ". " : ""}Clears screen names, characters and arrivals${inv ? `, and the "texted" mark on ${c(inv, "guest")}` : ""}.`) : "")
+    + (fo.length || mq ? row("fo", 1, `Questionnaires (${fo.length})`, `${fo.length ? esc(nm(fo.map(x => ({name: (P.find(p => p.id === x.pid) || {}).name || x.name || "?"})))) + "." : ""}${mq ? ` Also removes ${c(mq, "quiz question")} made from their answers.` : ""}`) : "")
+    + (kd ? row("kd", 1, `Kids' characters (${kd})`, "They can pick again.") : "") + (mine ? row("me", 0, "My own questionnaire", "Leave this off to keep your answers.") : "");
+  const m = modal(`<div class="qmh"><b>Reset guest activity</b></div>${rows ? `<p class="info" style="margin:0 0 6px">Ticked items are erased for good.</p>${rows}<p class="info">Guest list, photos, cell numbers, your questions and settings all stay.${S.asked > 0 ? " A game is going now. To clear its scores, use <b>Reset game to 0</b>." : ""}</p>
+    <div class="row2" style="margin-top:14px"><button class="btn ghost" data-x>Cancel</button><button class="btn" data-go style="background:#a32d2d">Reset</button></div>` : `<p class="info" style="font-size:18px">Nothing to reset. No one has signed up or answered anything.</p><button class="btn ghost" data-x>Done</button>`}`);
+  let going = false; m.querySelector("[data-x]").onclick = () => { if (!going) closeModal(); }; m.addEventListener("click", e => { if (e.target === m && !going) closeModal(); });
+  const go = m.querySelector("[data-go]"); if (!go) return; const bx = [...m.querySelectorAll("[data-fr]")], on = k => bx.some(x => x.dataset.fr === k && x.checked);
+  const chk = () => { go.disabled = !bx.some(y => y.checked); go.style.opacity = go.disabled ? .4 : 1; }; bx.forEach(x => { x.onchange = chk; }); chk();
+  go.onclick = async () => {
+    const d = {}; for (const k of ["su","fo","kd","me"]) d[k] = on(k); going = true; go.disabled = true; go.textContent = "Resetting..."; bx.forEach(x => { x.disabled = true; }); let ok = true;
+    const blank = {sn: "", av: null, rv: false, arr: false, left: false}, del = async id => { if (await write("intake/" + id, null, "del")) { try { localStorage.removeItem(fKey(id)); } catch(e) {} } else ok = false; };
+    try {
+      if (d.su) for (const p of P.slice()) { if (!(await write("players/" + p.id, blank, "upd"))) ok = false; try { await db.doc("backup/" + p.id).update(blank); } catch(e) {} }
+      if (d.fo) { for (const q of made()) if (!(await write("cq/" + q.id, null, "del"))) ok = false; for (const x of I.slice()) if (x.pid && x.pid !== MATT.id) await del(x.pid); for (const p of P) try { localStorage.removeItem(fKey(p.id)); } catch(e) {} }
+      if (d.me) await del(MATT.id);
+      const st = {}; if (d.su && Object.keys(S.inv || {}).length) st.inv = {}; if (d.kd) st.kids = {}; if (Object.keys(st).length && (await setState(st)) === false) ok = false;
+    } catch(e) { ok = false; }
+    closeModal(); render(); toast(ok ? "✅ Reset. Ready for your real guests." : "Some didn't clear. Check your connection and tap Reset again."); };
+}
 function openRestart() {
   if (!canRestart()) { toast("There's no round to restart"); return; }
   const n = S.asked, two = q2ok() ? "Both questions open again" : "The question opens again", pts = S.phase !== "question" || S.c1 || S.c2;
@@ -4366,24 +4391,13 @@ document.addEventListener("click", async e => {
       const keep = {}; for (const k of ["sq","fa","goal","showAns","popT","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","mPick","qEd","fOrd","fOff","qOff","invMsg","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
       S = {...DEF, ...keep, ...planOf(keep)}; await write("game/state", S);
       b.dataset.sure = ""; b.textContent = "Done practicing: clear it all"; toast("Practice cleared. Scores are back to 0.");
-    } else if (act === "iclr" || act === "iclrall") {
-      const all = act === "iclrall", ids = all ? I.map(x => x.pid).filter(Boolean) : [b.dataset.id], lbl = all ? "Clear everyone's answers" : "Clear answers";
-      if (all && partyDay()) { toast("Not on party day!"); return; }
-      if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = all ? `Tap again: clears ${ids.length} people's answers` : "Tap again to clear"; clearTimeout(b.sureT); b.sureT = setTimeout(() => { b.dataset.sure = ""; b.textContent = lbl; }, 6000); return; }
+    } else if (act === "iclr") {
+      if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Tap again to clear"; clearTimeout(b.sureT); b.sureT = setTimeout(() => { b.dataset.sure = ""; b.textContent = "Clear answers"; }, 6000); return; }
       clearTimeout(b.sureT); b.dataset.sure = ""; b.disabled = true; b.textContent = "Clearing...";
-      let ok = true; for (const id of ids) { if (await write("intake/" + id, null, "del")) { try { localStorage.removeItem(fKey(id)); } catch(e) {} } else ok = false; }
-      b.disabled = false; b.textContent = lbl;
-      toast(!ok ? "That didn't all clear. Try again." : all ? "Everyone's answers are cleared" : `${b.dataset.n}'s answers are cleared`);
-    } else if (act === "fresh") {
-      if (partyDay()) { toast("Not on party day!"); return; }
-      if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = `Tap again: clears ${P.filter(signedUp).length} sign-ups`; busy = false; clearTimeout(b.sureT); b.sureT = setTimeout(() => { b.dataset.sure = ""; b.textContent = "Start everyone fresh"; }, 6000); return; }
-      clearTimeout(b.sureT); b.dataset.sure = ""; b.disabled = true; b.textContent = "Clearing...";
-      let ok = true; const blank = {sn: "", av: null, rv: false, arr: false, left: false};
-      for (const p of P.slice()) { if (!(await write("players/" + p.id, blank, "upd"))) ok = false; try { await db.doc("backup/" + p.id).update(blank); } catch(e) {} }
-      for (const x of I.slice()) if (x.pid && !(await write("intake/" + x.pid, null, "del"))) ok = false;
-      if ((Object.keys(S.kids || {}).length || Object.keys(S.inv || {}).length) && !(await setState({kids: {}, inv: {}}))) ok = false;
-      b.disabled = false; b.textContent = "Start everyone fresh"; render();
-      toast(ok ? "Done. Everyone is back to not signed up." : "Some didn't clear. Check your connection and tap it again.");
+      const ok = await write("intake/" + b.dataset.id, null, "del"); if (ok) try { localStorage.removeItem(fKey(b.dataset.id)); } catch(e) {}
+      b.disabled = false; b.textContent = "Clear answers";
+      toast(ok ? `${b.dataset.n}'s answers are cleared` : "That didn't clear. Try again.");
+    } else if (act === "fresh") { busy = false; openFresh(); return;
     } else if (act === "lrq") { busy = false; openLRQ(); return;
     } else if (act === "lrstart") {
       if (Date.now() - lrSure > 5000) { lrSure = Date.now(); renderLR(); setTimeout(renderLR, 5100); }

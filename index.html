@@ -751,9 +751,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515786</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515787</div>
 <script>
-(function(){const BUILD="121515786";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515787";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -811,7 +811,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 .ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:12px}
 .ch div{padding:12px 14px;border-radius:12px;color:#fff;font-weight:600;font-size:20px}
 .ch div.no{opacity:.35}.answ{margin:18px 0 22px;padding-top:4px}.answr{display:flex;gap:10px;margin:8px 0 10px}.answr select{flex:1;min-width:0;min-height:52px;font-size:20px;font-weight:600;text-align:center;text-align-last:center}#sanow{width:100%}
-.rtset{display:flex;gap:10px;margin:8px 0 4px}.rtset input{flex:1;min-width:0;min-height:52px;font-size:22px;font-weight:600;text-align:center}.rtset .btn{width:auto;flex:none;margin:0;padding:10px 26px}.rtr{display:flex;align-items:baseline;gap:10px;padding:10px 12px;border-radius:12px;background:#1c1c1c;margin:0 0 6px;font-size:18px}.rtr b{flex:none;min-width:5em}.rtr span{font-weight:700;color:var(--gold)}.rtr small{font-size:15px;color:#cfe0ff}.rtr em{margin-left:auto;font-style:normal;font-weight:600;font-size:15px;color:#bbb}.rtr.done{opacity:.55}.rtr.live{background:#1d4a22;border:2px solid #4caf50}.rtr.live em{color:#b9f6ca}
+.rtset{display:flex;gap:10px;margin:8px 0 4px}.rtset input{flex:1;min-width:0;min-height:52px;font-size:22px;font-weight:600;text-align:center}.rtset .btn{width:auto;flex:none;margin:0;padding:10px 26px}.rtr{display:flex;align-items:baseline;gap:10px;padding:10px 12px;border-radius:12px;background:#1c1c1c;margin:0 0 6px;font-size:18px}.rtr b{flex:none;width:90px;white-space:nowrap}.rtr span{font-weight:700;color:var(--gold)}.rtr small{font-size:15px;color:#cfe0ff}.rtr em{margin-left:auto;font-style:normal;font-weight:600;font-size:15px;color:#bbb}.rtr span,.rtr small{flex:none;min-width:5em}.rtr.rth{background:none;padding:2px 12px;margin:0;font-size:15px}.rtr.rth span,.rtr.rth small{font-size:15px;font-weight:600}.rtr.done{opacity:.55}.rtr.live{background:#1d4a22;border:2px solid #4caf50}.rtr.live em{color:#b9f6ca}
 .holdb{position:relative;overflow:hidden;background:#8a1c1c!important;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;min-height:72px;margin:14px 0 10px}.holdb i{position:absolute;left:0;top:0;bottom:0;width:0;background:#ff5252}.holdb.on i{width:100%;transition:width 3s linear}.holdb span{position:relative}
 .ch div.yes{outline:0}
 /* Right answers on the TV get a green outline that glows (Matt, Dec 16 2026). Guests pick with a blue glow, so green only ever means correct */
@@ -2971,9 +2971,9 @@ function buildHost() {
       <button class="btn ghost" data-act="fillsched">Fill the empty ones every <span class="fgap">20</span> minutes</button>
       <div class="row2"><button class="btn" data-act="sched">Save schedule</button><button class="btn ghost" data-act="unsched">Clear schedule</button></div></div>
     <div class="card" id="rtcard"><h2>🕒 Round times</h2>
-      <h3 class="hsub" style="margin-top:0">Round 1 starts at</h3>
-      <div class="rtset"><input type="time" id="rt1" aria-label="Round 1 start time"><button class="btn" data-act="rtset" style="background:#2e7d32">Save</button></div>
-      <div id="rtl"></div></div>
+      <h3 class="hsub" style="margin-top:0">First answers revealed at</h3>
+      <div class="rtset"><input type="time" id="rt1" aria-label="Time the first answers are revealed"><button class="btn" data-act="rtset" style="background:#2e7d32">Save</button></div>
+      <p class="info" style="margin:6px 0 0">Every round is counted from this. Show answers early and the rounds after it move up too.</p><div id="rtl"></div></div>
     <div class="card" id="lrcard"><h2>⚡ Lightning round</h2><div id="lrbox"></div></div>
   </div><button class="btn ghost" data-act="secorder" style="margin-top:16px">☰ Reorder sections</button>`;
   document.getElementById("addf").addEventListener("submit", addPlayer);
@@ -2992,31 +2992,38 @@ function buildHost() {
     const ms = t * 1000, o = {showAns: t / 60}; if (S.phase === "question" && !S.lr) { if (S.paused && S.paused.e) o.paused = {...S.paused, s: S.paused.e + ms}; else if (S.endsAt) o.slotEnd = S.endsAt + ms; } // a round that's open now uses it too; the time to answer stays the same
     document.activeElement && document.activeElement.blur(); const ok = await setState(o); render(); toast(ok === false ? "That didn't save. Try again." : `Set to ${mmss(ms)}`); });
   document.getElementById("rt1").addEventListener("input", e => { e.target.dataset.dirty = "1"; });
-  document.getElementById("gap").addEventListener("change", e => { const g = Number(e.target.value); setState(S.nextAt ? {gap:g, nextAt: Date.now() + g*60000} : {gap:g}); });
+  document.getElementById("gap").addEventListener("change", e => { const g = Number(e.target.value); setState(S.fa && !(S.asked > 0) ? {gap:g, ...planOf({...S, gap:g})} : S.nextAt ? {gap:g, nextAt: Date.now() + g*60000} : {gap:g}); });
   foldCards(); placeSecs();
   if (!secSub && db) { secSub = true; db.doc("backup/_secs").onSnapshot(d => { const o = d.exists && d.data().o; if (Array.isArray(o)) { secOrd = o; placeSecs(); } }, () => { secSub = false; }); }
 }
 
-/* Round times (Matt, Dec 16 2026): when every round starts. Round 1's time for the party is S.sq[0]; it starts by itself if the TV is open. Each later round comes
-   after the time to answer plus the time the answers show. While a game is going, the list follows the real clock, so pauses and changes move it. S.rt = {round: when it really started} */
+/* Round times (Matt, Dec 16 2026): when each round's answers go up, counted from S.fa (first answers). While a game is going, the list follows the real clock,
+   so pauses and changes move it. S.rt = {round: when its questions went out}, S.ra = {round: when its answers went up} */
 const PDAY = () => { const d = new Date(2026, 11, 25), n = new Date(); return n >= d ? new Date(n.getFullYear(), n.getMonth(), n.getDate()) : d; };
 const clk = t => new Date(t).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"}), farOff = t => t - Date.now() > 12 * 3600000, dayOf = t => new Date(t).toLocaleDateString([], {month: "long", day: "numeric"});
+const rtHead = `<div class="rtr rth"><b></b><span>Answers</span><small>Questions</small></div>`;
 const rtRow = (n, a, b, tag, cls) => `<div class="rtr ${cls || ""}"><b>Round ${n}</b><span>${a}</span><small>${b}</small>${tag ? `<em>${tag}</em>` : ""}</div>`;
+/* 5:00 PM on party day is the plan until he saves another time */
+let planSet = false;
+function planInit() { if (planSet || !db || !loaded.s || S.fa !== undefined) return; const d = PDAY(); d.setHours(17, 0, 0, 0); if (d.getTime() < Date.now()) return; planSet = true;
+  const fa = d.getTime(), t = fa - gapMin() * 60000; setState({fa, ...(S.practice ? {} : {sq: [t]}), ...(!(S.asked > 0) && S.phase === "idle" && !S.paused && !S.practice && t > Date.now() ? {nextAt: t} : {})}); }
 function renderTimes() {
-  const box = document.getElementById("rtl"); if (!box) return; const now = Date.now(), gap = gapMin() * 60000, step = gap + showMs(), tr = ordered("t").length, plan = (S.sq || [])[0] || 0, going = S.asked > 0, MAXR = 10;
-  const inp = document.getElementById("rt1"); if (document.activeElement !== inp && !inp.dataset.dirty) inp.value = plan ? hhmm(plan) : "";
+  const box = document.getElementById("rtl"); if (!box) return; planInit(); const now = Date.now(), gap = gapMin() * 60000, step = gap + showMs(), tr = ordered("t").length, fa = S.fa > now ? S.fa : 0, going = S.asked > 0, MAXR = 10;
+  const inp = document.getElementById("rt1"); if (document.activeElement !== inp && !inp.dataset.dirty) inp.value = S.fa ? hhmm(S.fa) : "";
   let h = "";
-  const list = (t0, from, to) => { let x = ""; for (let i = from; i <= to; i++) { const t = t0 + (i - from) * step; x += rtRow(i, clk(t), `answers ${clk(t + gap)}`, "", ""); } return x; };
-  if (!going) { const t = S.paused && S.paused.n ? now + S.paused.n : S.nextAt || (plan > now ? plan : 0);
-    h = !t ? `<p class="info">Pick a time and every round fills in here.</p>` : `<h3 class="hsub">${farOff(t) ? `Party day, ${dayOf(t)}` : "Today"}</h3>${list(t, 1, Math.min(MAXR, tr))}<p class="info">Round 1 starts by itself at ${clk(t)} as long as the TV screen is open.${S.autoNext === false ? " Automatic rounds are off right now, so send each one yourself." : ""}</p>`; }
-  else { const k = S.asked, rt = S.rt || {}, q = S.phase === "question", left = Math.min(MAXR, Math.max(k, tr)); let x = "";
-    for (let i = 1; i < k; i++) x += rtRow(i, rt[i] ? clk(rt[i]) : "", "", "Done", "done");
-    const end = S.paused && S.paused.e ? now + S.paused.e : S.endsAt, s0 = rt[k] || (S.slotEnd ? S.slotEnd - step : 0);
-    x += rtRow(k, s0 ? clk(s0) : "", q && end ? `answers ${clk(end)}` : "", S.lr ? "Done" : q ? "Live now" : S.phase === "reveal" ? "Answers up" : "Done", q || S.phase === "reveal" ? "live" : "done");
+  /* q0 = when round "from" goes out, a0 = when its answers go up */
+  const list = (q0, from, to, a0) => { let x = ""; a0 = a0 || q0 + gap; for (let i = from; i <= to; i++) { const a = a0 + (i - from) * step; x += rtRow(i, clk(a), clk(i === from ? q0 : a - gap), "", ""); } return x; };
+  if (!going) { const t = S.paused && S.paused.n ? now + S.paused.n : S.nextAt || 0;
+    h = !t ? `<p class="info">${fa ? `First answers are set for ${clk(fa)}. Send Round 1 when you're ready.` : "Pick a time and every round fills in here."}</p>` : `<h3 class="hsub">${farOff(t) ? `Party day, ${dayOf(t)}` : "Today"}</h3>${rtHead}${list(t, 1, Math.min(MAXR, tr), firstEnd(t))}<p class="info">Round 1's questions go out by themselves at ${clk(t)} as long as the TV screen is open.${S.autoNext === false ? " Automatic rounds are off right now, so send each one yourself." : ""}</p>`; }
+  else { const k = S.asked, rt = S.rt || {}, ra = S.ra || {}, q = S.phase === "question", left = Math.min(MAXR, Math.max(k, tr)); let x = "";
+    const c = t => t ? clk(t) : "";
+    for (let i = 1; i < k; i++) x += rtRow(i, c(ra[i]), c(rt[i]), "Done", "done");
+    const end = S.paused && S.paused.e ? now + S.paused.e : S.endsAt;
+    x += rtRow(k, c(ra[k] && !q ? ra[k] : q ? end : 0), c(rt[k]), S.lr ? "Done" : q ? "Live now" : S.phase === "reveal" ? "Answers up" : "Done", q || S.phase === "reveal" ? "live" : "done");
     const nx = S.lr || S.phase === "win" ? 0 : S.paused ? (S.paused.s ? now + S.paused.s : S.paused.n ? now + S.paused.n : S.paused.e ? now + S.paused.e + showMs() : 0) : q ? S.slotEnd || (end ? end + showMs() : 0) : S.nextAt;
     if (nx) x += list(nx, k + 1, left);
-    h = `<h3 class="hsub">${S.paused ? "This game (paused, so these times keep moving back)" : "This game"}</h3>${x}`;
-    if (plan > now) h = `<h3 class="hsub">Party day, ${dayOf(plan)}</h3>${list(plan, 1, Math.min(MAXR, tr))}<p class="info">⚠️ A game is going now. Reset it before the party, or Round 1 won't start by itself.</p>` + h; }
+    h = `<h3 class="hsub">${S.paused ? "This game (paused, so these times keep moving back)" : "This game"}</h3>${rtHead}${x}`;
+    if (fa && farOff(fa)) h = `<h3 class="hsub">Party day, ${dayOf(fa)}</h3>${rtHead}${list(fa - gap, 1, Math.min(MAXR, tr))}<p class="info">⚠️ A game is going now. Reset it before the party, or Round 1 won't start by itself.</p>` + h; }
   if (box.dataset.h !== h) { box.dataset.h = h; box.innerHTML = h; }
 }
 setInterval(() => { if (view === "host" && loaded.s) renderTimes(); }, 5000);
@@ -3249,8 +3256,8 @@ async function switchMode(to) {
     if ("rv" in d || "arr" in d) try { await db.doc("backup/" + p.id).update({rv: false, arr: false}); } catch(e) {} }
   for (const a of A.slice()) if (!(await write(`answers/${a.q}-${a.pid}`, null, "del"))) ok = false;
   if (!ok) return false;
-  const keep = {}; for (const k of ["showAns","popT","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","mPick","qEd","lastQ","fOrd","fOff","qOff","invMsg","inv","lrMin"]) if (S[k] !== undefined) keep[k] = S[k];
-  const sq = o.sq || [], n = {...DEF, ...keep, mode: to, ordS, ordT: o.t || [], ordW: o.w || [], sq}; if (sq[0] > Date.now()) n.nextAt = sq[0];
+  const keep = {}; for (const k of ["fa","showAns","popT","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","mPick","qEd","lastQ","fOrd","fOff","qOff","invMsg","inv","lrMin"]) if (S[k] !== undefined) keep[k] = S[k];
+  const sq = o.sq || [], n = {...DEF, ...keep, mode: to, ordS, ordT: o.t || [], ordW: o.w || [], sq}; if (sq[0] > Date.now()) n.nextAt = sq[0]; Object.assign(n, planOf(n));
   if (!(await write("game/state", n))) return false; S = n; A = []; rebuildQ(); return true;
 }
 /* Left in Testing Mode on Christmas Day: clean up once, from the host screen or the TV */
@@ -3297,8 +3304,8 @@ async function resetGame() {
   for (const p of P) if (p.pts || p.left) await write("players/" + p.id, {pts:0, left:false}, "upd");
   for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del");
   for (const c of CQ.filter(c => c.sample)) await write("cq/" + c.id, null, "del");
-  const keep = {}; for (const k of ["sq","showAns","popT","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","ordT","ordW","kids","opts","optOrd","mPick","qEd","lastQ","fOrd","fOff","qOff","invMsg","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
-  const s0 = (keep.sq || [])[0]; if (s0 && s0 > Date.now()) keep.nextAt = s0;
+  const keep = {}; for (const k of ["sq","fa","showAns","popT","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","ordT","ordW","kids","opts","optOrd","mPick","qEd","lastQ","fOrd","fOff","qOff","invMsg","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
+  const s0 = (keep.sq || [])[0]; if (s0 && s0 > Date.now()) keep.nextAt = s0; Object.assign(keep, planOf(keep));
   return write("game/state", {...DEF, ...keep});
 }
 let winKey = "", winShut = "";
@@ -3647,8 +3654,8 @@ function curTarget() {
   if (q2ok() && !S.c2 && !A.some(a => a.q === S.q2 && a.pid === pid)) return S.q2;
   return -1;
 }
-async function closeRound() { if (S.lr) { if (S.phase === "question") await lrClose(); return; } await closeOne(1); if (q2ok()) await closeOne(2); }
-async function closeOne(k) {
+async function closeRound(man) { if (S.lr) { if (S.phase === "question") await lrClose(); return; } await closeOne(1, man); if (q2ok()) await closeOne(2, man); }
+async function closeOne(k, man) {
   const qi = k === 1 ? S.q : S.q2, key = `${S.asked}-${qi}-${k}`;
   if (S.phase !== "question" || !Q[qi] || (k === 1 ? S.c1 : S.c2) || closing[key]) return;
   closing[key] = true;
@@ -3661,7 +3668,7 @@ async function closeOne(k) {
   const both = k === 1 ? (!q2ok() || S.c2) : S.c1, all = {...(S.gave || {})}; for (const id in gave) all[id] = (all[id] || 0) + gave[id];
   const patch = {...(k === 1 ? {c1:true, res:right, won:v} : {c2:true, res2:right, won:v}), gave: all}; // gave = points handed out this round, so a restart can take back exactly those
   if (!w && !both) { await setState(patch); return; }
-  await setState({...patch, paused: null, phase: w ? "win" : "reveal", win: w, nextAt: w ? 0 : ((S.sq || [])[S.asked || 0] ? Math.max(S.sq[S.asked || 0], Date.now() + 3000) : slotNext())});
+  await setState({...patch, paused: null, ra: {...(S.ra || {}), [S.asked]: Date.now()}, phase: w ? "win" : "reveal", win: w, nextAt: w ? 0 : ((S.sq || [])[S.asked || 0] ? Math.max(S.sq[S.asked || 0], Date.now() + 3000) : man ? Date.now() + showMs() : slotNext())});
 }
 /* Restart the round (Matt, Dec 16 2026): the same two questions again with a fresh timer. Everyone's answers to them are erased and the points they earned in
    this round are taken back. S.rs counts restarts, so the TV and phones forget what they'd already done for this round */
@@ -3674,7 +3681,7 @@ async function restartRound() {
     if ((await write("players/" + id, {pts: incr(-n) || Math.max(0, (p.pts || 0) - n)}, "upd")) === false) { await setState({gave: left}); toast("That didn't go through. Try again."); return false; } delete left[id]; p.pts = Math.max(0, (p.pts || 0) - n); }
   for (const a of A.filter(a => qs.includes(a.q))) await write(`answers/${a.q}-${a.pid}`, null, "del");
   A = A.filter(a => !qs.includes(a.q));
-  const at = (S.sq || [])[S.asked], slot = at > Date.now() + 60000 ? at : Date.now() + gapMin() * 60000 + showMs();
+  const fe = S.asked === 1 ? firstEnd(Date.now()) : 0, at = fe ? fe + showMs() : (S.sq || [])[S.asked], slot = at > Date.now() + 60000 ? at : Date.now() + gapMin() * 60000 + showMs();
   const ok = await setState({paused: null, phase: "question", win: "", res: [], res2: [], c1: false, c2: false, gave: {}, nextAt: 0, slotEnd: slot, endsAt: Math.max(Date.now() + 60000, slot - showMs()), rs: (S.rs || 0) + 1, rt: {...(S.rt || {}), [S.asked]: Date.now()}});
   if (ok === false) { toast("That didn't go through. Try again."); return false; }
   freshRound(); return true;
@@ -3806,6 +3813,11 @@ const gapMin = () => Number(S.gap) || 20;
 const showMs = () => (Number(S.showAns) || 2) * 60000;
 /* Matt, Dec 16 2026: a new round starts every gapMin() minutes (20), start to start. Answer time is what's left after the answers' time
    (18 + 2). If everyone answers early the answers go up right away and simply stay up until the round's slot ends. */
+/* Matt, Dec 16 2026: the plan is built from when the FIRST ANSWERS go up (S.fa, 5:00 PM on party day unless he changes it). Round 1's questions go out gapMin() before
+   that; every later round is counted from when the answers really go up. If he shows answers early himself, the rounds after it move up too. */
+const planOf = o => { if (!o.fa) return {}; const t = o.fa - (Number(o.gap) || 20) * 60000; return t > Date.now() ? {sq: [t], nextAt: t} : {sq: []}; };
+/* Round 1 sent early (up to 3 hours) still shows its answers at the planned time. 0 = no plan to follow, so it gets the normal time to answer */
+const firstEnd = t => S.fa && !S.practice && S.fa - t >= 5 * 60000 && S.fa - t < 3 * 3600000 ? S.fa : 0;
 const slotNext = () => { const now = Date.now(), e = S.paused && S.paused.s ? now + S.paused.s : S.slotEnd || 0; return !S.practice && e > now + 30000 ? e : now + showMs(); };
 const BL = () => BASEQ.length;
 const isWho = i => i >= BL() && !!(CQ[i - BL()] || {}).who;
@@ -3852,11 +3864,11 @@ async function sendNext() {
   const first = !(S.asked > 0);
   const untilNext = true;
   const sql = S.sq || [], k = S.asked || 0, nextSlot = sql[k + 1] && sql[k + 1] > Date.now() + 60000 ? sql[k + 1] : 0;
-  const due = S.nextAt && Math.abs(Date.now() - S.nextAt) < 60000 ? S.nextAt : Date.now(), slot = nextSlot || due + gapMin() * 60000 + showMs(), /* the full 20 minutes to answer, then the answers on top of that (Matt, Dec 16 2026) */ ends = Math.max(Date.now() + 60000, slot - showMs());
+  const due = S.nextAt && Math.abs(Date.now() - S.nextAt) < 60000 ? S.nextAt : Date.now(), slot = nextSlot || due + gapMin() * 60000 + showMs(), /* the full 20 minutes to answer, then the answers on top of that (Matt, Dec 16 2026) */ fe = first ? firstEnd(Date.now()) : 0, ends = fe || Math.max(Date.now() + 60000, slot - showMs());
   if (g >= 0 && Q[g].how) { const {q, c, a, x} = Q[g], sn = {how: {q, c, a, x}}; CQ[g - BL()].snap = sn; await write("cq/" + CQ[g - BL()].id, {snap: sn}, "upd"); }
   if (g >= 0 && Q[g].nob) { const sn = {nob: Q[g].nob}; CQ[g - BL()].snap = sn; await write("cq/" + CQ[g - BL()].id, {snap: sn}, "upd"); }
   if (g >= 0 && Q[g].multi && (Q[g].match || !Q[g].see) && !CQ[g - BL()].sample) { const sn = Q[g].match ? {m: Q[g].m} : {g: Q[g].g, opts: Q[g].opts, opt: Q[g].opt, ...(Q[g].k === "jingle" ? {mk: "jingle"} : {})}; CQ[g - BL()].snap = sn; await write("cq/" + CQ[g - BL()].id, {snap: sn}, "upd"); }
-  await setState({paused:null, phase:"question", q:n, q2:g, res:[], res2:[], c1:false, c2:false, gave:{}, used: used.concat(g >= 0 ? [n, g] : [n]), endsAt: ends, nextAt: 0, nextQ: nn, asked: (S.asked || 0) + 1, rt: {...(first ? {} : S.rt || {}), [(S.asked || 0) + 1]: Date.now()}, wasFirst: first, slotEnd: slot, buildStart: S.buildStart || Date.now()});
+  await setState({paused:null, phase:"question", q:n, q2:g, res:[], res2:[], c1:false, c2:false, gave:{}, used: used.concat(g >= 0 ? [n, g] : [n]), endsAt: ends, nextAt: 0, nextQ: nn, asked: (S.asked || 0) + 1, rt: {...(first ? {} : S.rt || {}), [(S.asked || 0) + 1]: Date.now()}, wasFirst: first, ra: first ? {} : S.ra || {}, slotEnd: fe ? fe + showMs() : slot, buildStart: S.buildStart || Date.now()});
 }
 const hhmm = ts => { const d = new Date(ts); return `${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`; };
 const pmv = ts => { const d = new Date(ts); return `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2,"0")}`; };
@@ -4121,7 +4133,7 @@ document.addEventListener("click", async e => {
       try { const all = await db.collection("answers").get(); for (const d of all.docs) await d.ref.delete(); } catch(err) { for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del"); }
       try { const ps = await db.collection("players").get(); for (const d of ps.docs) if (d.data().pts) await d.ref.update({pts: 0}); } catch(err) {}
       A = []; pick = {q:-1, i:-1, cs:[]};
-      const keep = {}; for (const k of ["showAns","popT","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","mPick","qEd","fOrd","fOff","qOff","invMsg","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
+      const keep = {}; for (const k of ["fa","showAns","popT","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","mPick","qEd","fOrd","fOff","qOff","invMsg","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
       const pool = [...Array(BASEQ.length).keys()].filter(i => i !== 0 && i !== 5), startQ = pool[Math.floor(Math.random() * pool.length)];
       S = {...DEF, ...keep, sq: [], practice: true, nextQ: startQ, ordW: ["samplem1", "samplem3", "samplem2", "sample1"]}; await write("game/state", S);
       await sendNext(); toast(`Practice started. Play as ${(P.find(p => p.id === (S.pAs || "chel01")) || {}).name || "your guest"}.`);
@@ -4141,8 +4153,8 @@ document.addEventListener("click", async e => {
       for (const c of CQ.filter(c => c.sample)) await write("cq/" + c.id, null, "del");
       for (const p of P) if (p.pts || p.left) await write("players/" + p.id, {pts:0, left:false}, "upd");
       for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del");
-      const keep = {}; for (const k of ["sq","showAns","popT","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","mPick","qEd","fOrd","fOff","qOff","invMsg","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
-      S = {...DEF, ...keep}; await write("game/state", S);
+      const keep = {}; for (const k of ["sq","fa","showAns","popT","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","mPick","qEd","fOrd","fOff","qOff","invMsg","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
+      S = {...DEF, ...keep, ...planOf(keep)}; await write("game/state", S);
       b.dataset.sure = ""; b.textContent = "Done practicing: clear it all"; toast("Practice cleared. Scores are back to 0.");
     } else if (act === "iclr" || act === "iclrall") {
       const all = act === "iclrall", ids = all ? I.map(x => x.pid).filter(Boolean) : [b.dataset.id], lbl = all ? "Clear everyone's answers" : "Clear answers";
@@ -4180,8 +4192,13 @@ document.addEventListener("click", async e => {
     } else if (act === "qadd") { busy = false; openAddQ(); return;
     } else if (act === "rtset") {
       const el = document.getElementById("rt1"), m = /^(\d\d):(\d\d)/.exec(el.value); if (!m) { toast("Pick a time first"); return; }
-      const d = PDAY(); d.setHours(+m[1], +m[2], 0, 0); const t = d.getTime(); if (t < Date.now()) { toast("That time already passed today"); return; }
-      delete el.dataset.dirty; el.blur(); const idle = !(S.asked > 0) && S.phase === "idle", ok = await setState({sq: [t], ...(idle ? {nextAt: t, paused: null, autoNext: true} : {})}); render(); toast(ok === false ? "That didn't save. Try again." : `Round 1 starts at ${clk(t)} on ${dayOf(t)}`);
+      const d = PDAY(); d.setHours(+m[1], +m[2], 0, 0); const t = d.getTime(), now = Date.now(), live1 = S.asked === 1 && S.phase === "question" && !S.lr && !S.practice && !farOff(t), idle = !(S.asked > 0) && S.phase === "idle";
+      if (t < now + 60000) { toast("That time already passed today"); return; }
+      if (S.asked > 0 && !live1 && !farOff(t)) { toast("The first answers already went up. Use the timer buttons in Round controls."); return; }
+      if (idle && t < now + 5 * 60000) { toast("Pick a time at least 5 minutes from now"); return; }
+      delete el.dataset.dirty; el.blur(); const st = Math.max(t - gapMin() * 60000, now + 5000);
+      const ok = await setState({fa: t, sq: [st], ...(idle ? {nextAt: st, paused: null, autoNext: true} : live1 ? (S.paused ? {paused: {...S.paused, e: t - now, s: t - now + showMs()}} : {endsAt: t, slotEnd: t + showMs()}) : {})}); render();
+      toast(ok === false ? "That didn't save. Try again." : `First answers at ${clk(t)}${farOff(t) ? ` on ${dayOf(t)}` : ""}. Every round moved with it.`);
     } else if (act === "sanow") {
       if (S.phase !== "reveal" || S.lr) toast("This works while the answers are showing"); else { await setState({paused: null, nextAt: Date.now() + showMs()}); toast(`Next round in ${mmss(showMs())}`); }
     } else if (act === "rsround") { busy = false; openRestart(); return;
@@ -4191,7 +4208,7 @@ document.addEventListener("click", async e => {
       const v = Number(b.dataset.v) * 1000;
       if (S.paused) { const pz = {...S.paused}; if (pz.e) { const e2 = Math.max(5000, pz.e + v); if (pz.s) pz.s += e2 - pz.e; pz.e = e2; } else pz.n = Math.max(5000, pz.n + v); await setState({paused: pz}); }
       else if (S.phase === "question" && S.endsAt) { const e2 = Math.max(Date.now() + 5000, S.endsAt + v); await setState({endsAt: e2, ...(S.slotEnd ? {slotEnd: S.slotEnd + e2 - S.endsAt} : {})}); }
-      else if (S.nextAt) await setState({nextAt: Math.max(Date.now() + 5000, S.nextAt + v)});
+      else if (S.nextAt) { const n2 = Math.max(Date.now() + 5000, S.nextAt + v); await setState({nextAt: n2, ...(S.fa && !(S.asked > 0) ? {fa: n2 + gapMin() * 60000, sq: [n2]} : {})}); }
       else toast("No timer is running");
     } else if (act === "sched") {
       const sq = []; let prev = 0;
@@ -4214,7 +4231,7 @@ document.addEventListener("click", async e => {
         else { await setState({paused: {e, n, s: e && S.slotEnd > now ? S.slotEnd - now : 0}, endsAt: e ? 0 : S.endsAt, nextAt: n ? 0 : S.nextAt}); toast("Countdown paused"); } }
     } else if (act === "close") {
       if (S.phase !== "question") { toast("No question is open"); }
-      else await closeRound();
+      else await closeRound(true);
     } else if (act === "live" || act === "undo") {
       const t = b.dataset.t, bo = {s:0, e:0, ...(S.bonus||{})};
       bo[t] = Math.max(0, bo[t] + (act === "live" ? lpts() : -lpts()));

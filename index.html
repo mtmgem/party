@@ -751,9 +751,9 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 })();
 </script>
 <img id="mtmlogo" src="logo.png" alt="MTM" aria-hidden="true">
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515789</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v121515790</div>
 <script>
-(function(){const BUILD="121515789";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="121515790";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -886,6 +886,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 .tvv #mtmlogo,body:not(.hostv) .tv~#mtmlogo{height:3vh}
 @media (min-width:900px){#mtmlogo{height:22px;left:14px;bottom:10px}}
 .avbar{bottom:30px!important}
+.chg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.chb{position:relative;background:radial-gradient(circle at 50% 40%,#3a3226,#1a1712);border:3px solid #5a4a30;border-radius:14px;padding:4px;min-width:0;cursor:grab;user-select:none;-webkit-user-select:none;font:inherit;color:#fff}.chb svg{width:100%;height:auto;display:block;pointer-events:none}.chb small{display:block;text-align:center;font-size:13px;font-weight:600;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chh,.chd{position:absolute;top:0;z-index:1;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:22px;border-radius:12px;background:rgba(0,0,0,.55)}.chh{left:0;color:var(--gold);touch-action:none;cursor:grab}.chd{right:0;border:0;padding:0;min-height:0;color:#ff9a9a;font-weight:700;cursor:pointer}.chg.dragging .chb:not(.drag){transition:transform .15s}.chb.drag{z-index:5;border-color:#4cff6a;box-shadow:0 10px 24px rgba(0,0,0,.7);cursor:grabbing}.chg.off .chb{opacity:.55;cursor:pointer}
 .m-morph .sg-status{visibility:hidden}
 /* MUTATING...: big, gold and pulsing, above the globe and never over it (Matt, Dec 16 2026) */
 .m-word .sg-status,.m-shake .sg-status{position:relative;z-index:9;display:flex;align-items:center;justify-content:center;white-space:nowrap;letter-spacing:1px;font:900 min(44px,10.4vw)/1 Fredoka,system-ui,sans-serif;color:#ffd666;text-shadow:0 0 14px rgba(255,190,70,.95),0 0 34px rgba(255,150,40,.8),0 4px 0 #000,0 0 4px #000;animation:tfpulse .45s ease-in-out infinite alternate}
@@ -2643,7 +2644,14 @@ let pvObj = null, pickSel = null, welcomed = false;
    Fisherman, astronaut, superhero, pitcher, paraglider, veggie farmer, tourist, coffee lover, firefighter. Then the 12 added Dec 15 (soccer, cowboy, lacrosse, tennis, painter, block world) */
 const AV_FIRST = [6, 10, 19, 17, 16, 82, 84, 75, 73, 63, 58, 25, 31, 122, 119, 115, 113, 111, 112, 114, 116, 117, 118, 120, 121]; // 6 baseball kid with the bat, 10 golfer man, 19 wine lover, 17 gardener, 122 block world girl, 119 painter, 115 lacrosse man, 113 cowboy
 const AV_HIDE = [116, 123]; // lacrosse woman, golfer man in green: hidden from both pickers, still drawn for anyone who already has her
-const avOrder = () => [...AV_FIRST, ...Array.from({length: AV.n}, (_, i) => i).filter(i => !AV_FIRST.includes(i))].filter(i => !AV_HIDE.includes(i));
+/* Matt's own order and the ones he removed (Dec 16 2026), set in Characters on the host page. Saved as backup/_chars {o: [numbers], x: [numbers]}, so game resets never touch it.
+   Removing one only takes it out of the pickers; anyone who already has it keeps it */
+let avCfg = {}, avSub = false;
+const avNums = l => Array.isArray(l) ? [...new Set(l)].filter(i => Number.isInteger(i) && i >= 0 && i < AV.n) : null;
+const avOff = () => avNums(avCfg.x) || AV_HIDE;
+const avList = () => { const o = avNums(avCfg.o), x = avOff(); return o ? [...o, ...avOrder0().filter(i => !o.includes(i))].filter(i => !x.includes(i)) : avSpread(avOrder0().filter(i => !x.includes(i))); };
+const subChars = () => { if (avSub || !db) return; avSub = true; db.doc("backup/_chars").onSnapshot(d => { avCfg = d.exists ? d.data() : {}; render(); }, () => { avSub = false; }); };
+const avOrder0 = () => [...AV_FIRST, ...Array.from({length: AV.n}, (_, i) => i).filter(i => !AV_FIRST.includes(i))];
 /* Characters that are versions of each other, like the soccer man and soccer woman, are never in the same row or the next row of the 3-wide picker (Matt, Dec 16 2026).
    Golfers, cowboys, sunglasses, farmers, baseball, racquets, coffee, soccer, paragliders, dirt bikes, block world, painters, superheroes, fashion, travelers, readers, flowers, gamers, miners, snow, beach */
 const AV_KIN = [[10,11,123],[1,2,113,114],[3,4],[5,61,62,63],[6,75,76,77,78,79],[15,48,117,118],[25,50,51,52],[40,41,104,105,106,107,111,112],[73,74],[108,109,110],[121,122],[0,119,120],[83,84],[53,54,55,56],[57,58,60],[23,69,70,71,72],[17,58,65,66,68],[26,92],[100,101,102,103],[13,38],[22,59]];
@@ -2655,6 +2663,8 @@ function avSpread(list) {
   /* Any still touching at the very end trade places with the closest one that fits */
   for (let p = out.length - 1; p >= 0; p--) if (bad(p)) for (let q = out.length - 1; q >= 0; q--) { if (q === p) continue; const t = out[p]; out[p] = out[q]; out[q] = t; if (!bad(p) && !bad(q)) break; out[q] = out[p]; out[p] = t; }
   return out; }
+/* What a picker shows: without his own order, look-alikes are still kept apart as characters get taken */
+const avPick = tk => { const l = avList().filter(i => !tk.has(i)); return avNums(avCfg.o) ? l : avSpread(l); };
 const takenAv = (meId, kidK) => { const t = new Set(); P.forEach(p => { if (p.id !== meId && Number.isInteger(p.av)) t.add(p.av); }); Object.entries(S.kids || {}).forEach(([k, v]) => { if (k !== kidK && Number.isInteger(v)) t.add(v); }); return t; };
 const signedUp = p => !!p && !!p.sn && p.av != null;
 const onboarding = p => !!p && (!signedUp(p) || !p.rv);
@@ -2662,7 +2672,7 @@ function renderReveal(me) {
   const ob = revPrev ? (pvObj && pvObj.id === me.id ? pvObj : (pvObj = {...me, sn: "", av: null, rv: false})) : me;
   const stage = !ob.sn ? (welcomed ? "name" : "welcome") : ob.av == null ? "pick" : revPrev || unlocked(ob) ? "reveal" : "wait";
   let hostPh = false; try { hostPh = localStorage.getItem("svHost") === "1"; } catch(e) {}
-  const k = ob.id + ":" + stage + (stage === "wait" ? `:${loaded.i}:${formedIn(ob)}:${ob.sn}:${ob.av}` : "");
+  const k = ob.id + ":" + stage + (stage === "wait" ? `:${loaded.i}:${formedIn(ob)}:${ob.sn}:${ob.av}` : stage === "pick" ? ":" + (avCfg.at || 0) : "");
   if (rvFor === k) return;
   rvFor = k; formFor = null;
   if (stage === "welcome") {
@@ -2688,7 +2698,7 @@ function renderReveal(me) {
   if (stage === "pick") {
     const tk = takenAv(ob.id); if (pickSel != null && tk.has(pickSel)) pickSel = null;
     app.innerHTML = `<div class="phone">${WIFI}<div class="big" style="padding-bottom:4px"><b style="font-size:30px">Pick your character</b>Hi ${esc(ob.sn)}! Tap the one that's most you.</div>
-      <div class="avgrid">${avSpread(avOrder().filter(i => !tk.has(i))).map(i => `<button class="avb${pickSel === i ? " sel" : ""}" data-act="avpick" data-i="${i}" aria-label="Character ${i+1}">${AV.draw(i)}</button>`).join("")}</div>
+      <div class="avgrid">${avPick(tk).map(i => `<button class="avb${pickSel === i ? " sel" : ""}" data-act="avpick" data-i="${i}" aria-label="Character ${i+1}">${AV.draw(i)}</button>`).join("")}</div>
       <div class="avbar"><button class="confirm" data-act="avsave" id="avgo"${pickSel == null ? " disabled" : ""}>This is me!</button></div></div>`;
     return;
   }
@@ -2783,7 +2793,7 @@ function renderKids() {
   const k = ks.find(x => x.k === kidSel);
   if (kidDone) h = `<div class="phone kidsv"><div class="big"><b style="font-size:40px">All set, ${esc(kidDone)}! 🎉</b>Look for yourself on the TV! 📺</div></div>`;
   else if (k) h = `<div class="phone kidsv"><button class="btn ghost sm" data-act="kback">← Back</button><div class="big" style="padding-bottom:4px"><b style="font-size:34px">Hi ${esc(k.name)}!</b>Tap the one that's most you.</div>
-      <div class="avgrid">${(tkK => avSpread(avOrder().filter(i => !tkK.has(i))))(takenAv("", kidSel)).map(i => `<button class="avb${kidPick === i ? " sel" : ""}" data-act="kpick" data-i="${i}" aria-label="Character ${i+1}">${AV.draw(i)}</button>`).join("")}</div>
+      <div class="avgrid">${avPick(takenAv("", kidSel)).map(i => `<button class="avb${kidPick === i ? " sel" : ""}" data-act="kpick" data-i="${i}" aria-label="Character ${i+1}">${AV.draw(i)}</button>`).join("")}</div>
       <div class="avbar"><button class="confirm" data-act="ksave" id="kgo"${kidPick == null ? " disabled" : ""}>This is me!</button></div></div>`;
   else h = `<div class="phone kidsv"><div class="big"><b style="font-size:38px">Pick your character! ⭐</b>Tap your name</div>
       <div class="kidlist">${ks.map(x => `<button class="kidb ${x.av != null ? x.team : ""}" data-act="ksel" data-k="${x.k}"${x.team ? "" : " disabled"}><i>${x.av != null ? charFor(x, 64) : "❔"}</i><span>${esc(x.name)}<small>${!x.team ? "Team not set" : x.av != null ? "Team " + TEAM[x.team] + " · ✓ done" : "Tap to start"}</small></span></button>`).join("")}</div>
@@ -2947,6 +2957,8 @@ function buildHost() {
       <div class="pasrow"><label class="info" for="pas">Play as</label><select id="pas" aria-label="Play as"></select><a class="btn sm" id="pasgo" href="#">Play</a></div>
       <button class="btn" data-act="pstart" style="background:#2e7d32">Start a fresh practice game</button><p class="info" style="margin:-4px 0 10px">Scores reset to 0. As soon as a question goes up, everyone else answers it, and you answer last. When you're done, tap <b>Reset game to 0</b> below to clear it all.</p></div>
       <button class="btn ghost danger" data-act="reset" id="hreset">Reset game to 0</button></div>
+    <div class="card" id="charc"><h2>🎭 Characters</h2><p class="info">The characters guests and kids choose from. Drag them into the order you want, or remove ones you don't like.</p>
+      <button class="btn" data-act="chars" style="background:#2e7d32">Arrange characters</button></div>
     <div class="card"><h2>Kids</h2><p class="info">Theo, Cohen, Walker and Hayes show up on the TV on their parent's team. They don't answer or score.</p>
       <a class="btn" href="#pick" style="display:block;text-align:center;background:#2e7d32">Open character picker</a><p class="info" style="margin-top:6px">Hand them your phone. To get back, press and hold the button at the bottom for 3 seconds.</p>
       <div class="plist" id="hkids"></div></div>
@@ -3022,9 +3034,12 @@ const leadTx = c => !c ? "" : c.s === c.e ? `Tied ${c.s}` : c.s > c.e ? `⛄ ${c
 const rtHead = ac => `<div class="rtr rth${ac ? " ac" : ""}"><b></b><span>Answers</span><i class="es">Est. lead</i>${ac ? `<i class="at">Actual</i>` : ""}</div>`;
 const rtRow = (n, a, b, tag, cls, es, at) => `<div class="rtr ${cls || ""}${at === undefined ? "" : " ac"}"><b>Round ${n}${tag ? `<em>${tag}</em>` : ""}</b><span>${a}${b ? `<small>questions ${b.replace(/ [AP]M$/i, "")}</small>` : ""}</span><i class="es">${es ? r5(es) : ""}</i>${at === undefined ? "" : `<i class="at">${at}</i>`}</div>`;
 /* 5:00 PM on party day is the plan until he saves another time */
-let planSet = false;
-function planInit() { if (planSet || !db || !loaded.s || S.fa !== undefined) return; const d = PDAY(); d.setHours(17, 0, 0, 0); if (d.getTime() < Date.now()) return; planSet = true;
-  const fa = d.getTime(), t = fa - gapMin() * 60000; setState({fa, ...(S.practice ? {} : {sq: [t]}), ...(!(S.asked > 0) && S.phase === "idle" && !S.paused && !S.practice && t > Date.now() ? {nextAt: t} : {})}); }
+let planSet = false, planUp = false;
+function planInit() { if (!db || !loaded.s) return;
+  if (S.fa !== undefined) { if (planUp) return; const w = planOf(S); // a plan saved when Round 1 was only 20 minutes
+    if (w.nextAt && !(S.asked > 0) && S.phase === "idle" && !S.paused && !S.practice && farOff(S.fa) && (S.nextAt !== w.nextAt || (S.sq || [])[0] !== w.sq[0])) { planUp = true; setState(w); } return; }
+  if (planSet) return; const d = PDAY(); d.setHours(17, 0, 0, 0); if (d.getTime() < Date.now()) return; planSet = true;
+  const fa = d.getTime(), t = fa - R1LEAD; setState({fa, ...(S.practice ? {} : {sq: [t]}), ...(!(S.asked > 0) && S.phase === "idle" && !S.paused && !S.practice && t > Date.now() ? {nextAt: t} : {})}); }
 function renderTimes() {
   const box = document.getElementById("rtl"); if (!box) return; planInit(); const now = Date.now(), gap = gapMin() * 60000, step = gap + showMs(), tr = ordered("t").length, fa = S.fa > now ? S.fa : 0, going = S.asked > 0, MAXR = 10;
   const inp = document.getElementById("rt1"); if (document.activeElement !== inp && !inp.dataset.dirty) inp.value = S.fa ? hhmm(S.fa) : "";
@@ -3046,7 +3061,7 @@ function renderTimes() {
     const open = q && !S.lr ? [S.c1 ? undefined : S.q, S.c2 || !q2ok() ? undefined : S.q2] : [], ups = estAfter([open, ...estRounds(planT(), planW(), Math.max(0, left - k))], scNow()), fut = ups.slice(1); fut.seen = ups[0] >= GOAL;
     if (nx) x += list(nx, k + 1, left, 0, fut, true);
     h = `<h3 class="hsub">${S.paused ? "This game (paused, so these times keep moving back)" : "This game"}</h3><div class="rtnow">${S.phase === "win" ? "Final score" : "Score now"}: ⛄ ${tot("s")} · 🧝 ${tot("e")}</div>${rtHead(true)}${x}${note}`;
-    if (fa && farOff(fa)) h = `<h3 class="hsub">Party day, ${dayOf(fa)}</h3>${rtHead()}${list(fa - gap, 1, Math.min(MAXR, tr), 0, fresh(Math.min(MAXR, tr)))}<p class="info">⚠️ A game is going now. Reset it before the party, or Round 1 won't start by itself.</p>` + h; }
+    if (fa && farOff(fa)) h = `<h3 class="hsub">Party day, ${dayOf(fa)}</h3>${rtHead()}${list(fa - R1LEAD, 1, Math.min(MAXR, tr), fa, fresh(Math.min(MAXR, tr)))}<p class="info">⚠️ A game is going now. Reset it before the party, or Round 1 won't start by itself.</p>` + h; }
   if (box.dataset.h !== h) { box.dataset.h = h; box.innerHTML = h; }
 }
 setInterval(() => { if (view === "host" && loaded.s) renderTimes(); }, 5000);
@@ -3427,6 +3442,37 @@ async function playSanta() {
 function flashNew() { xmasJingle(); setTimeout(S.lr ? () => sayAloud("Lightning round! This is the last question. Your whole team has to get it right!") : playSanta, 9000); document.querySelectorAll(".nqflash").forEach(e => e.remove());
   const f = document.createElement("div"); f.className = "nqflash"; f.innerHTML = `<div class="nqin"><b>${S.lr ? "LIGHTNING" : "GET READY!"}</b><span>${S.lr ? "ROUND! ⚡" : "New questions!"}</span></div>`;
   document.body.appendChild(f); setTimeout(() => f.classList.add("out"), 9200); setTimeout(() => f.remove(), 10000); }
+/* Characters (Matt, Dec 16 2026): the same 3-wide grid guests see. Drag to reorder, ✕ to remove, tap a removed one to put it back */
+function openChars() {
+  const m = modal(`<div class="qmh"><b>Characters</b><button class="btn sm" data-x style="background:#2e7d32;color:#fff;border-color:#2e7d32">Done</button></div>
+    <p class="info" style="margin:6px 0 4px">Drag ☰ to move one. Tap ✕ to remove it. This is the order guests see.</p><p class="info" id="chn" style="margin:0 0 10px"></p>
+    <div class="chg" id="chg"></div><div id="chx"></div>`), g = m.querySelector("#chg"), box = m.querySelector(".qmbox");
+  let on = avList(), off = avOff().slice(); const who = i => { const p = P.find(p => p.av === i); if (p) return p.name; const k = kidAll().find(k => k.av === i); return k ? k.name : ""; };
+  const save = async t => { try { await db.doc("backup/_chars").set({o: on, x: off, at: Date.now()}); avCfg = {o: on.slice(), x: off.slice()}; toast(t); } catch(e) { toast("⚠️ That didn't save. Check your connection and try again."); } };
+  const draw = () => { const y = box.scrollTop;
+    g.innerHTML = on.map(i => `<div class="chb" data-i="${i}"><span class="chh" aria-label="Drag">☰</span><button type="button" class="chd" data-rm="${i}" aria-label="Remove this character">✕</button>${AV.draw(i)}${who(i) ? `<small>${esc(who(i))}</small>` : ""}</div>`).join("");
+    m.querySelector("#chn").innerHTML = `<b>${on.length}</b> characters${off.length ? `, ${off.length} removed` : ""}`;
+    m.querySelector("#chx").innerHTML = off.length ? `<h3 class="hsub">Removed</h3><p class="info" style="margin:0 0 8px">Tap one to put it back at the top.</p><div class="chg off">${off.map(i => `<button type="button" class="chb" data-bk="${i}" aria-label="Put this character back">${AV.draw(i)}</button>`).join("")}</div>` : "";
+    box.scrollTop = y; };
+  draw(); m.querySelector("[data-x]").onclick = closeModal;
+  m.addEventListener("click", e => { const r = e.target.closest("[data-rm]"), b = e.target.closest("[data-bk]");
+    if (r) { const i = Number(r.dataset.rm), need = P.length + KIDS.length; if (on.length <= need) { toast(`Keep at least ${need}, so everyone gets their own`); return; }
+      on = on.filter(x => x !== i); off = [i, ...off]; draw(); save(who(i) ? `Removed. ${who(i)} keeps it.` : "Removed"); }
+    else if (b) { const i = Number(b.dataset.bk); off = off.filter(x => x !== i); on = [i, ...on]; draw(); save("Put back at the top"); } });
+  /* The card floats with the pointer and the others slide over; the list changes on release. With a mouse the whole card drags, on a phone only ☰, so it still scrolls */
+  g.addEventListener("pointerdown", e => { const it = e.target.closest(".chb"); if (!it || e.button || e.target.closest("[data-rm]") || g.querySelector(".drag") || (e.pointerType !== "mouse" && !e.target.closest(".chh"))) return;
+    e.preventDefault(); const items = [...g.children], from = items.indexOf(it), pid = e.pointerId, s0 = box.scrollTop, pos = items.map(el => { const r = el.getBoundingClientRect(); return {x: r.left, y: r.top + s0, w: r.width, h: r.height}; });
+    const sx = e.clientX, sy = e.clientY + s0; let x = sx, y = e.clientY, to = from, raf = 0, over = false; it.classList.add("drag"); g.classList.add("dragging"); try { e.target.setPointerCapture(pid); } catch(_) {}
+    const place = () => { const dx = x - sx, dy = y + box.scrollTop - sy, cx = pos[from].x + pos[from].w / 2 + dx, cy = pos[from].y + pos[from].h / 2 + dy; it.style.transform = `translate(${dx}px,${dy}px) scale(1.08)`;
+      let best = Infinity; pos.forEach((r, k) => { const d = Math.hypot(r.x + r.w / 2 - cx, r.y + r.h / 2 - cy); if (d < best) { best = d; to = k; } });
+      items.forEach((el, k) => { if (k === from) return; const n = k > from && k <= to ? k - 1 : k < from && k >= to ? k + 1 : k; el.style.transform = n === k ? "" : `translate(${pos[n].x - pos[k].x}px,${pos[n].y - pos[k].y}px)`; }); };
+    const tick = () => { const r = box.getBoundingClientRect(), t = Math.max(r.top, 0) + 80, b = Math.min(r.bottom, innerHeight) - 80, v = y < t ? (y - t) / 4 : y > b ? (y - b) / 4 : 0;
+      if (v) { const was = box.scrollTop; box.scrollTop += Math.max(-20, Math.min(20, v)); if (box.scrollTop !== was) place(); } raf = requestAnimationFrame(tick); };
+    const mv = ev => { if (ev.pointerId !== pid) return; if (ev.pointerType === "mouse" && !ev.buttons) return end(ev); x = ev.clientX; y = ev.clientY; place(); };
+    const end = ev => { if (over || ev.pointerId !== pid) return; over = true; cancelAnimationFrame(raf); removeEventListener("pointermove", mv); removeEventListener("pointerup", end); removeEventListener("pointercancel", end);
+      g.classList.remove("dragging"); if (to !== from) { const i = on[from]; on = on.filter(z => z !== i); on.splice(to, 0, i); } draw(); if (to !== from) save("Order saved"); };
+    addEventListener("pointermove", mv); addEventListener("pointerup", end); addEventListener("pointercancel", end); raf = requestAnimationFrame(tick); });
+}
 function modal(html) { closeModal(); const m = document.createElement("div"); m.className = "qmodal"; m.innerHTML = `<div class="qmbox">${html}</div>`; document.body.appendChild(m); document.body.style.overflow = "hidden"; return m; }
 function closeModal() { document.querySelectorAll(".qmodal").forEach(e => e.remove()); document.body.style.overflow = ""; }
 function openAddQ() {
@@ -3836,9 +3882,13 @@ const gapMin = () => Number(S.gap) || 20;
 const showMs = () => (Number(S.showAns) || 2) * 60000;
 /* Matt, Dec 16 2026: a new round starts every gapMin() minutes (20), start to start. Answer time is what's left after the answers' time
    (18 + 2). If everyone answers early the answers go up right away and simply stay up until the round's slot ends. */
-/* Matt, Dec 16 2026: the plan is built from when the FIRST ANSWERS go up (S.fa, 5:00 PM on party day unless he changes it). Round 1's questions go out gapMin() before
+/* Matt, Dec 16 2026: the plan is built from when the FIRST ANSWERS go up (S.fa, 5:00 PM on party day unless he changes it). Round 1's questions go out R1LEAD before
    that; every later round is counted from when the answers really go up. If he shows answers early himself, the rounds after it move up too. */
-const planOf = o => { if (!o.fa) return {}; const t = o.fa - (Number(o.gap) || 20) * 60000; return t > Date.now() ? {sq: [t], nextAt: t} : {sq: []}; };
+/* Round 1 is open longer than the others, so guests can answer as they arrive: questions go out 90 minutes before its answers, 3:30 for 5:00 (Matt, Dec 16 2026) */
+const R1LEAD = 90 * 60000;
+/* Round 1's answers wait for their time even if everyone has answered. He can still close it himself */
+const r1Hold = () => S.asked === 1 && !S.lr && !S.practice && S.fa > Date.now() && S.fa - Date.now() < 3 * 3600000;
+const planOf = o => { if (!o.fa) return {}; const t = o.fa - R1LEAD; return t > Date.now() ? {sq: [t], nextAt: t} : {sq: []}; };
 /* Round 1 sent early (up to 3 hours) still shows its answers at the planned time. 0 = no plan to follow, so it gets the normal time to answer */
 const firstEnd = t => S.fa && !S.practice && S.fa - t >= 5 * 60000 && S.fa - t < 3 * 3600000 ? S.fa : 0;
 const slotNext = () => { const now = Date.now(), e = S.paused && S.paused.s ? now + S.paused.s : S.slotEnd || 0; return !S.practice && e > now + 30000 ? e : now + showMs(); };
@@ -3944,10 +3994,10 @@ setInterval(() => {
   if (S.lr && S.lr.done && S.lr.win && S.phase === "reveal" && view === "tv" && Date.now() >= S.lr.winAt && !sentFor["lr" + S.lr.at]) { sentFor["lr" + S.lr.at] = true; lrWin(); }
   if (S.lr && !S.lr.done && S.phase === "question" && (view === "tv" || pMe) && S.auto !== false && Q[S.q] && !allIn_t["lr" + S.lr.at] && [...lrPl("s"), ...lrPl("e")].every(p => A.some(a => a.q === S.q && a.pid === p.id))) { const at = S.lr.at; allIn_t["lr" + at] = true;
     setTimeout(() => { allIn_t["lr" + at] = false; if (S.lr && S.lr.at === at && [...lrPl("s"), ...lrPl("e")].every(p => A.some(a => a.q === S.q && a.pid === p.id))) lrClose(); }, 2000); }
-  if (S.phase === "question" && !S.lr && (S.practice ? pMe : view === "tv") && S.auto !== false && inGame().length > 0) for (const k of [1, 2]) {
+  if (S.phase === "question" && !S.lr && (S.practice ? pMe : view === "tv") && S.auto !== false && inGame().length > 0 && !r1Hold()) for (const k of [1, 2]) {
     const qi = k === 1 ? S.q : S.q2, key = `${S.asked}-${qi}-${k}`;
     if (!Q[qi] || (k === 1 ? S.c1 : S.c2) || allIn_t[key]) continue;
-    if (inGame().every(p => A.some(a => a.q === qi && a.pid === p.id))) { allIn_t[key] = true; const rs = S.rs; setTimeout(() => { if (S.rs === rs) closeOne(k); }, 2000); }
+    if (inGame().every(p => A.some(a => a.q === qi && a.pid === p.id))) { allIn_t[key] = true; const rs = S.rs, rn = S.asked; setTimeout(() => { if (S.rs === rs && S.asked === rn) closeOne(k); }, 2000); }
   }
 }, 250);
 
@@ -4219,19 +4269,20 @@ document.addEventListener("click", async e => {
       if (t < now + 60000) { toast("That time already passed today"); return; }
       if (S.asked > 0 && !live1 && !farOff(t)) { toast("The first answers already went up. Use the timer buttons in Round controls."); return; }
       if (idle && t < now + 5 * 60000) { toast("Pick a time at least 5 minutes from now"); return; }
-      delete el.dataset.dirty; el.blur(); const st = Math.max(t - gapMin() * 60000, now + 5000);
+      delete el.dataset.dirty; el.blur(); const st = Math.max(t - R1LEAD, now + 5000);
       const ok = await setState({fa: t, sq: [st], ...(idle ? {nextAt: st, paused: null, autoNext: true} : live1 ? (S.paused ? {paused: {...S.paused, e: t - now, s: t - now + showMs()}} : {endsAt: t, slotEnd: t + showMs()}) : {})}); render();
       toast(ok === false ? "That didn't save. Try again." : `First answers at ${clk(t)}${farOff(t) ? ` on ${dayOf(t)}` : ""}. Every round moved with it.`);
     } else if (act === "sanow") {
       if (S.phase !== "reveal" || S.lr) toast("This works while the answers are showing"); else { await setState({paused: null, nextAt: Date.now() + showMs()}); toast(`Next round in ${mmss(showMs())}`); }
     } else if (act === "rsround") { busy = false; openRestart(); return;
+    } else if (act === "chars") { busy = false; openChars(); return;
     } else if (act === "secorder") { busy = false; openSecs(); return;
     } else if (act === "qorder") { busy = false; openOrder("t"); return;
     } else if (act === "adj") {
       const v = Number(b.dataset.v) * 1000;
       if (S.paused) { const pz = {...S.paused}; if (pz.e) { const e2 = Math.max(5000, pz.e + v); if (pz.s) pz.s += e2 - pz.e; pz.e = e2; } else pz.n = Math.max(5000, pz.n + v); await setState({paused: pz}); }
       else if (S.phase === "question" && S.endsAt) { const e2 = Math.max(Date.now() + 5000, S.endsAt + v); await setState({endsAt: e2, ...(S.slotEnd ? {slotEnd: S.slotEnd + e2 - S.endsAt} : {})}); }
-      else if (S.nextAt) { const n2 = Math.max(Date.now() + 5000, S.nextAt + v); await setState({nextAt: n2, ...(S.fa && !(S.asked > 0) ? {fa: n2 + gapMin() * 60000, sq: [n2]} : {})}); }
+      else if (S.nextAt) { const n2 = Math.max(Date.now() + 5000, S.nextAt + v); await setState({nextAt: n2, ...(S.fa && !(S.asked > 0) ? {fa: n2 + R1LEAD, sq: [n2]} : {})}); }
       else toast("No timer is running");
     } else if (act === "sched") {
       const sq = []; let prev = 0;
@@ -4319,7 +4370,7 @@ addEventListener("dblclick", () => { if (view !== "tv") return; try { if (docume
   if (view === "tv") setTimeout(() => db.doc("backup/_tv").set({at: Date.now(), snd: !!(chime.ac && chime.ac.state === "running")}).catch(() => {}), 3000);
   setInterval(() => { if (view === "host") tvCheck(); }, 10000); setTimeout(() => { if (view === "host") tvCheck(); }, 1500);
   db.collection("cq").onSnapshot(s => { CQ = s.docs.filter(d => d.id !== "auto-lookf").map(d => fixQ({...d.data(), id: d.id})).sort((a,b) => (a.at||0) - (b.at||0)); rebuildQ(); loaded.c = true; render(); tryLoad(); ensureAuto(); });
-  route();
+  subChars(); route();
 })();
 }
 </script>

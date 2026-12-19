@@ -853,9 +853,9 @@ V.push(
 window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?{...o,snow:1}:team==="e"?{...o,elf:1}:{...o});}};
 })();
 </script>
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1219110800</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1219111500</div>
 <script>
-(function(){const BUILD="1219110800";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1219111500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -885,6 +885,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 .tscene{display:none}.tv .team{position:relative;overflow:hidden}.tv .tscene{display:block;position:absolute;inset:0;opacity:.32;pointer-events:none;z-index:0}.tv .tscene svg{width:100%;height:100%;display:block}.tv .team.s .tscene{opacity:.5}.tv .team>*:not(.tscene){position:relative;z-index:1}
 .team.s{background:var(--sl);color:#0c447c}.team.e{background:var(--el);color:#27500a}
 .th{display:flex;align-items:center;gap:12px}
+.aatab{display:flex;gap:8px;margin:6px 0 12px}.aaq{border:1px solid #333;border-radius:10px;padding:10px 12px;margin:0 0 10px;background:#141414}.aaq h3{margin:0 0 4px;font-size:17px}.aar{padding:6px 0;border-top:1px solid #262626}.aar:first-of-type{border-top:0}.aan{display:inline-block;min-width:22px;text-align:center;background:#C9A45C;color:#111;border-radius:10px;font-size:12px;font-weight:700;margin-left:4px}
 .fwar{position:relative;margin:4px 2px 6px;padding:22px 16px 16px;border:2px solid #8a6d2f;border-radius:6px;outline:1px solid #5a4620;outline-offset:4px;background:radial-gradient(ellipse at 50% 110%,rgba(170,60,20,.28),transparent 60%),linear-gradient(180deg,#1b1a1d,#0d0c0e 70%);box-shadow:inset 0 0 30px rgba(0,0,0,.9),0 0 18px rgba(201,164,92,.12);text-align:center}
 .fwar p{font-family:Cinzel,serif;font-weight:600;color:#e9dcc0;font-size:16px;line-height:1.55;margin:0 0 14px;letter-spacing:.3px;text-shadow:0 1px 3px #000}
 .fwar .fgl{font-family:Cinzel,serif;font-weight:800;color:#d9b45f;font-size:26px;letter-spacing:4px;text-transform:uppercase;margin:6px 0 4px;text-shadow:0 0 12px rgba(217,180,95,.35),0 2px 3px #000}
@@ -3128,6 +3129,7 @@ function buildHost() {
     <div class="card" id="charc"><h2>🎭 Characters</h2><p class="info">The characters guests and kids choose from. Drag them into the order you want, or remove ones you don't like.</p>
       <button class="btn" data-act="chars" style="background:#2e7d32">Arrange characters</button></div>
     <div class="card" id="gcard"><h2>Questionnaire</h2><button class="btn" data-act="ftry" style="background:#2e7d32;margin:2px 0 12px">👀 Preview the questionnaire</button><p class="info" id="fstat"></p>
+      <button class="btn" data-act="allans" style="margin:0 0 10px">📋 See everyone's answers</button>
       <a class="btn ghost" id="mattf" href="#f-matt00" style="display:block;text-align:center;text-decoration:none">✍️ Fill out my own answers</a>
       <button class="btn ghost" data-act="flock" id="flockb" style="margin-top:8px"></button><p class="info" id="flocki" style="margin-top:4px"></p>
       <p class="info">If a guest signed up but skipped the questions, tap <b>Text questions</b> next to their name in Guests.</p>
@@ -3395,6 +3397,24 @@ function flockUI() { const b = document.getElementById("flockb"), t = document.g
   const past = Date.now() >= FLOCK_AT;
   b.textContent = S.fUnl ? "🔓 Unlocked. Tap to lock answers" : past ? "🔒 Locked. Tap to unlock answers" : "🔓 Keep answers open past 3:30";
   t.textContent = S.fUnl ? `Guests can change their answers${past ? "" : ", even after Christmas Day 3:30 PM"}.` : past ? "Guests can't change their answers." : "Guests' answers lock Christmas Day at 3:30 PM."; }
+/* All answers viewer (Matt, Dec 19 2026): every guest's answers in one place, by question or by guest */
+let allView = "q";
+function allAns() {
+  const who = [...P, ...(I.some(x => x.pid === MATT.id) ? [MATT] : [])], qs = FQ.filter(f => !fOff(f.k)), A = id => ((I.find(x => x.pid === id) || {}).a) || {}, none = who.filter(p => !formedIn(p));
+  const byQ = qs.map(f => { const got = who.filter(p => String(A(p.id)[f.k] || "").trim()), miss = who.filter(p => formedIn(p) && !String(A(p.id)[f.k] || "").trim());
+      let body;
+      if (f.pick) { const g = {}; for (const p of got) (g[A(p.id)[f.k]] = g[A(p.id)[f.k]] || []).push(p.name);
+        body = Object.entries(g).sort((a, b) => b[1].length - a[1].length).map(([o, l]) => `<div class="aar"><b>${esc(o)}</b> <span class="aan">${l.length}</span><div>${esc(l.sort().join(", "))}</div></div>`).join(""); }
+      else body = got.sort((a, b) => a.name.localeCompare(b.name)).map(p => `<div class="aar"><b>${esc(p.name)}</b><div>${esc(A(p.id)[f.k])}</div></div>`).join("");
+      return `<div class="aaq"><h3>${esc(fName(f.k))}</h3><p class="info" style="margin:0 0 6px">${esc(f.l)}</p>${body || `<p class="info">No answers yet.</p>`}${miss.length ? `<p class="info" style="margin-top:6px">Skipped: ${esc(miss.map(p => p.name).sort().join(", "))}</p>` : ""}</div>`; }).join("");
+  const byG = who.filter(p => formedIn(p)).sort((a, b) => a.name.localeCompare(b.name)).map(p => `<div class="aaq"><h3>${esc(p.name)}${p.team ? ` <small style="opacity:.7">${esc(TEAM[p.team])}</small>` : ""}</h3>${qs.map(f => `<div class="aar"><span class="info">${esc(fName(f.k))}</span><div>${String(A(p.id)[f.k] || "").trim() ? `<b>${esc(A(p.id)[f.k])}</b>` : `<i style="opacity:.6">skipped</i>`}</div></div>`).join("")}</div>`).join("");
+  const m = modal(`<div class="qmh"><b>📋 Everyone's answers</b><button class="btn sm ghost" data-x>✕</button></div>
+    <p class="info">${who.length - none.length} of ${who.length} filled it out.${none.length ? ` Still waiting on: ${esc(none.map(p => p.name).sort().join(", "))}.` : ""}</p>
+    <div class="aatab"><button type="button" class="btn sm${allView === "q" ? "" : " ghost"}" data-v="q">By question</button><button type="button" class="btn sm${allView === "g" ? "" : " ghost"}" data-v="g">By guest</button></div>
+    ${allView === "q" ? byQ : byG || `<p class="info">No answers yet.</p>`}`);
+  m.querySelector("[data-x]").onclick = closeModal;
+  m.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { allView = b.dataset.v; allAns(); });
+}
 function renderIntake() {
   const box = document.getElementById("intk"); if (!box) return;
   const done = new Set(I.map(x => x.pid)), wait = P.filter(p => !done.has(p.id)).map(p => p.name).sort();
@@ -4372,6 +4392,7 @@ document.addEventListener("click", async e => {
       closeModal(); render(); toast(`Saved ${n} numbers on this device` + (bad.length ? `. Skipped: ${bad.join(", ")}` : "")); }; return; }
   if (act === "arrcopy") { const p = P.find(x => x.id === b.dataset.id); if (!p) return; try { await navigator.clipboard.writeText(xfLinkFor(p.id)); toast(`Copied ${p.name}'s link`); } catch(err) { toast(xfLinkFor(p.id)); } return; }
   if (act === "xfnow") { xfLink = true; rvFor = ""; render(); return; }
+  if (act === "allans") { allAns(); return; }
   if (act === "flock") { await setState({fUnl: !S.fUnl}); flockUI(); toast(S.fUnl ? "Answers unlocked" : (Date.now() >= FLOCK_AT ? "Answers locked" : "Answers will lock Christmas Day at 3:30 PM")); return; }
   if (act === "welgo") { const me = P.find(p => p.id === pid); if (!revPrev && me && loaded.i && !formedIn(me) && !fLocked(me)) { location.hash = "#f-" + me.id; return; } welcomed = true; rvFor = ""; render(); return; }
   if (act === "avpick") {

@@ -853,9 +853,9 @@ V.push(
 window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?{...o,snow:1}:team==="e"?{...o,elf:1}:{...o});}};
 })();
 </script>
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1219084700</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1219084800</div>
 <script>
-(function(){const BUILD="1219084700";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1219084800";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -3361,7 +3361,7 @@ function renderForm() {
   if (fstep === "done") {
     /* End screen (Matt, Dec 19 2026): epic team tease with both team logos, before they've arrived */
     app.innerHTML = `<div class="phone fapp"><div class="fslide ${mv}">${me.rv && me.id !== MATT.id ? `<div class="fbig">🎉</div><h1 class="fttl">You're all set, ${esc(dn(me))}!</h1><p class="fsub">Your answers might show up in the party quiz. Don't tell anyone what you picked! 🤫</p>`
-      : `<h1 class="fttl">You're all set, ${esc(dn(me))}!</h1><div class="fvs"><span>${LOGO("s")}</span><i>vs</i><span>${LOGO("e")}</span></div><p class="fsub fepic">Your answers are sealed. Don't tell anyone what you picked! 🤫<br><br>For ages, the Snowmen and the Elves have waged war. This Christmas, the battle returns.<br><br>Destiny has called you to one side, and on Christmas Day your allegiance will be revealed.<br><br><b>Good luck.</b></p>`}</div></div>`;
+      : `<h1 class="fttl">You're all set, ${esc(dn(me))}!</h1><p class="fsub fepic">Your answers are sealed. Don't tell anyone what you picked! 🤫<br><br>For ages, the Snowmen and the Elves have waged war. This Christmas, the battle returns.<br><br>Destiny has called you to one side, and on Christmas Day your allegiance will be revealed.<br><br><b>Good luck.</b></p><div class="fvs"><span>${LOGO("s")}</span><i>vs</i><span>${LOGO("e")}</span></div>`}</div></div>`;
     return;
   }
   const bar = `<div class="fbar" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${fstep}" aria-label="Questions done">${qs.map((f, i) => `<i class="${i < fstep ? "on" : i === fstep ? "now" : ""}"></i>`).join("")}</div>`;

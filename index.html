@@ -853,9 +853,9 @@ V.push(
 window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?{...o,snow:1}:team==="e"?{...o,elf:1}:{...o});}};
 })();
 </script>
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1219085600</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1219091500</div>
 <script>
-(function(){const BUILD="1219085600";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1219091500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -2829,7 +2829,7 @@ const signedUp = p => !!p && !!p.sn && p.av != null;
 const onboarding = p => !!p && (!signedUp(p) || !p.rv);
 function renderReveal(me) {
   const ob = revPrev ? (pvObj && pvObj.id === me.id ? pvObj : (pvObj = {...me, sn: "", av: null, rv: false})) : me;
-  const stage = !ob.sn ? (welcomed ? "name" : "welcome") : ob.av == null ? "pick" : revPrev || unlocked(ob) ? "reveal" : "wait";
+  const stage = !ob.sn ? (welcomed || (!revPrev && formedIn(ob)) ? "name" : "welcome") : ob.av == null ? "pick" : revPrev || unlocked(ob) ? "reveal" : "wait";
   let hostPh = false; try { hostPh = localStorage.getItem("svHost") === "1"; } catch(e) {}
   const k = ob.id + ":" + stage + (stage === "wait" ? `:${loaded.i}:${formedIn(ob)}:${ob.sn}:${ob.av}` : stage === "pick" ? ":" + (avCfg.at || 0) : "");
   if (rvFor === k) return;
@@ -2838,9 +2838,8 @@ function renderReveal(me) {
     app.innerHTML = `<div class="phone">${WIFI}<div class="welc">
       <div class="wk">HI ${esc(ob.name.toUpperCase())}!</div>
       <h1>Welcome to Matt &amp; Chelsea's 2026 Christmas Party! 🎄</h1>
-      <div class="wvs wlg"><span class="wl">${LOGO("s")}</span><i>vs</i><span class="wl">${LOGO("e")}</span></div>
-      <p>This Christmas, everyone at the party is on a team. Answer questions on your phone, win points for your team, and winners receive prizes! 🎁</p>
-      <p class="wsteps">First, let's get you set up:<br>1. Pick a screen name<br>2. Pick your character<br>3. Answer a few quick questions<br>Your team stays a secret until the party! 🎄 <svg class="ehat" viewBox="0 0 40 34" aria-hidden="true"><path d="M5 26 Q8 4 26 3 L37 12 L28 13 Q33 19 33 26 Z" fill="#43a047" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"/><circle cx="37" cy="12" r="3.5" fill="#f2b632" stroke="#1b1b1b" stroke-width="1.5"/><rect x="3" y="24" width="32" height="7" rx="3" fill="#e24b4a" stroke="#1b1b1b" stroke-width="1.8"/></svg></p>
+      <p>This Christmas, we're playing a game, and winners receive prizes! 🎁</p>
+      <p class="wsteps">First, let's get you set up:<br>1. Answer a few quick questions<br>2. Pick a screen name and character</p>
       <button class="confirm" data-act="welgo">Let's go!</button></div></div>`;
     return;
   }
@@ -2862,12 +2861,11 @@ function renderReveal(me) {
     return;
   }
   if (stage === "wait") {
-    const done = formedIn(ob);
-    app.innerHTML = `<div class="phone">${WIFI}<div class="big" style="padding-bottom:0"><b style="font-size:32px">${done ? "You're all set" : "Looking good"}, ${esc(ob.sn)}! 🎄</b></div>
+    const done = formedIn(ob), hb = hostPh ? `<button class="btn sm ghost" data-act="xfnow" data-id="${esc(ob.id)}" style="display:block;margin:22px auto 0;opacity:.7">Host only: play the transformation now</button>` : "";
+    app.innerHTML = done ? `<div class="phone fapp"><div class="fslide fin">${EPIC(ob)}<a class="btn ghost" href="#f-${esc(ob.id)}" style="display:block;text-align:center;text-decoration:none;margin-top:14px">Change my answers</a>${hb}</div></div>`
+      : `<div class="phone">${WIFI}<div class="big" style="padding-bottom:0"><b style="font-size:32px">Looking good, ${esc(ob.sn)}! 🎄</b></div>
       <div class="xfwait">${AV.draw(ob.av).replace('<svg viewBox="0 0 120 134"', '<svg width="210" height="234" viewBox="0 0 120 134"')}</div>
-      <div class="big" style="padding-top:0"><b style="font-size:24px;color:var(--gold)">Your character has a secret... ❄️</b>When you arrive at the party on Christmas Day, you will be assigned a team!</div>
-      ${!loaded.i ? "" : done ? `<a class="btn ghost" href="#f-${esc(ob.id)}" style="display:block;text-align:center;text-decoration:none">Change my answers</a>` : `<a class="confirm" href="#f-${esc(ob.id)}" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box">Last step: answer ${formQs(ob).length} quick questions</a>`}
-      ${hostPh ? `<button class="btn sm ghost" data-act="xfnow" data-id="${esc(ob.id)}" style="display:block;margin:22px auto 0;opacity:.7">Host only: play the transformation now</button>` : ""}</div>`;
+      ${!loaded.i ? "" : `<a class="confirm" href="#f-${esc(ob.id)}" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box">Last step: answer ${formQs(ob).length} quick questions</a>`}${hb}</div>`;
     return;
   }
   sgReveal(ob, async () => {
@@ -3338,9 +3336,11 @@ const fAns = me => { const a = {...((I.find(x => x.pid === me.id) || {}).a || {}
 function fGo(n) { clearTimeout(fMove); fMove = 0; const i = document.activeElement; if (i && i.blur) i.blur(); fdir = n === "done" || (fstep !== "done" && n > fstep) ? 1 : -1; fstep = n; formFor = null; render(); scrollTo(0, 0); }
 /* Next question, or back to the summary when they came from there to change one answer */
 const fNext = me => { const n = formQs(me).length; fGo(fback || fstep + 1 >= n ? n : fstep + 1); };
+/* The Snowmen vs Elves reveal (Matt, Dec 19 2026): the very last screen, after questions and character. Teams are never mentioned before it */
+const EPIC = me => `<h1 class="fttl">You're all set, ${esc(dn(me))}!</h1>${me.av != null ? `<div class="xfwait">${AV.draw(me.av).replace('<svg viewBox="0 0 120 134"', '<svg width="140" height="156" viewBox="0 0 120 134"')}</div>` : ""}<p class="fsub fepic">Your answers are sealed. Don't tell anyone what you picked! 🤫<br><br>For ages, the Snowmen and the Elves have waged war. This Christmas, the battle returns.<br><br>Destiny has called you to one side, and on Christmas Day your allegiance will be revealed.<br><br><b>Good luck.</b></p><div class="fvs"><span>${LOGO("s")}</span><i>vs</i><span>${LOGO("e")}</span></div>`;
 function renderForm() {
   const me = fMe();
-  if (me && !fTry && !signedUp(me)) { renderReveal(me); return; }
+  if (me && !fTry && !signedUp(me) && (formedIn(me) || !loaded.i || fstep === "done")) { renderReveal(me); return; }
   if (rvFor) { rvFor = ""; formFor = null; }
   if (!me) {
     formFor = null;
@@ -3361,7 +3361,7 @@ function renderForm() {
   if (fstep === "done") {
     /* End screen (Matt, Dec 19 2026): epic team tease with both team logos, before they've arrived */
     app.innerHTML = `<div class="phone fapp"><div class="fslide ${mv}">${me.rv && me.id !== MATT.id ? `<div class="fbig">🎉</div><h1 class="fttl">You're all set, ${esc(dn(me))}!</h1><p class="fsub">Your answers might show up in the party quiz. Don't tell anyone what you picked! 🤫</p>`
-      : `<h1 class="fttl">You're all set, ${esc(dn(me))}!</h1>${me.av != null ? `<div class="xfwait">${AV.draw(me.av).replace('<svg viewBox="0 0 120 134"', '<svg width="140" height="156" viewBox="0 0 120 134"')}</div>` : ""}<p class="fsub fepic">Your answers are sealed. Don't tell anyone what you picked! 🤫<br><br>For ages, the Snowmen and the Elves have waged war. This Christmas, the battle returns.<br><br>Destiny has called you to one side, and on Christmas Day your allegiance will be revealed.<br><br><b>Good luck.</b></p><div class="fvs"><span>${LOGO("s")}</span><i>vs</i><span>${LOGO("e")}</span></div>`}</div></div>`;
+      : EPIC(me)}</div></div>`;
     return;
   }
   const bar = `<div class="fbar" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${fstep}" aria-label="Questions done">${qs.map((f, i) => `<i class="${i < fstep ? "on" : i === fstep ? "now" : ""}"></i>`).join("")}</div>`;
@@ -4357,7 +4357,7 @@ document.addEventListener("click", async e => {
       closeModal(); render(); toast(`Saved ${n} numbers on this device` + (bad.length ? `. Skipped: ${bad.join(", ")}` : "")); }; return; }
   if (act === "arrcopy") { const p = P.find(x => x.id === b.dataset.id); if (!p) return; try { await navigator.clipboard.writeText(xfLinkFor(p.id)); toast(`Copied ${p.name}'s link`); } catch(err) { toast(xfLinkFor(p.id)); } return; }
   if (act === "xfnow") { xfLink = true; rvFor = ""; render(); return; }
-  if (act === "welgo") { welcomed = true; rvFor = ""; render(); return; }
+  if (act === "welgo") { const me = P.find(p => p.id === pid); if (!revPrev && me && loaded.i && !formedIn(me)) { location.hash = "#f-" + me.id; return; } welcomed = true; rvFor = ""; render(); return; }
   if (act === "avpick") {
     pickSel = Number(b.dataset.i);
     document.querySelectorAll(".avb").forEach(x => x.classList.toggle("sel", x === b));
@@ -4403,7 +4403,7 @@ document.addEventListener("click", async e => {
       if (!formQs(me).some(f => a[f.k])) { toast("Answer at least one question"); return; }
       if (fTry) { fGo("done"); return; }
       const was = b.textContent; b.disabled = true; b.textContent = "Sending...";
-      if (await write("intake/" + me.id, {pid: me.id, name: me.name, a, at: Date.now()})) { try { localStorage.removeItem(fKey(me.id)); } catch(e) {} fdraft.a = {...a}; fGo("done"); } else { b.disabled = false; b.textContent = was; }
+      if (await write("intake/" + me.id, {pid: me.id, name: me.name, a, at: Date.now()})) { try { localStorage.removeItem(fKey(me.id)); } catch(e) {} fdraft.a = {...a}; welcomed = true; fGo("done"); } else { b.disabled = false; b.textContent = was; }
     } else if (act === "addq") {
       const [owner, k] = b.dataset.src.split(":"), x = I.find(i => i.pid === owner);
       const q = (b.closest(".iq").querySelector("input").value || "").trim();

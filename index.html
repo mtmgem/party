@@ -853,9 +853,9 @@ V.push(
 window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?{...o,snow:1}:team==="e"?{...o,elf:1}:{...o});}};
 })();
 </script>
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1219092600</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1219110800</div>
 <script>
-(function(){const BUILD="1219092600";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1219110800";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1841,6 +1841,9 @@ const gmode = () => partyDay() ? "party" : S.mode === "party" ? "party" : "test"
 const testing = () => gmode() === "test", arrd = p => partyDay() ? p.arr === true : testing() && !!p.arr;
 const unlocked = p => xfLink || (testing() && arrd(p)) || (partyDay() && (arrd(p) || (!S.practice && ["question", "reveal", "win"].includes(S.phase))));
 const formedIn = p => I.some(x => x.pid === p.id);
+/* Questionnaire lock (Matt, Dec 19 2026): guests can't change or send answers from Christmas Day 3:30 PM on; Matt can unlock from host controls. Matt's own answers never lock */
+const FLOCK_AT = new Date(2026, 11, 25, 15, 30).getTime();
+const fLocked = p => !(p && p.id === MATT.id) && !S.fUnl && Date.now() >= FLOCK_AT;
 const xfText = p => `Welcome to the party, ${p.name}! 🎄 Your transformation awaits. Tap here: ${xfLinkFor(p.id)}`;
 const phGet = () => { try { return JSON.parse(localStorage.getItem("svPh") || "{}") || {}; } catch(e) { return {}; } };
 const smsTo = (p, txt) => `sms:${phGet()[p.id] || ""}${/Android/i.test(navigator.userAgent) ? "?" : "&"}body=${encodeURIComponent(txt)}`, smsFor = p => smsTo(p, xfText(p));
@@ -2834,7 +2837,7 @@ const signedUp = p => !!p && !!p.sn && p.av != null;
 const onboarding = p => !!p && (!signedUp(p) || !p.rv);
 function renderReveal(me) {
   const ob = revPrev ? (pvObj && pvObj.id === me.id ? pvObj : (pvObj = {...me, sn: "", av: null, rv: false})) : me;
-  const stage = !ob.sn ? (welcomed || (!revPrev && formedIn(ob)) ? "name" : "welcome") : ob.av == null ? "pick" : revPrev || unlocked(ob) ? "reveal" : "wait";
+  const stage = !ob.sn ? (welcomed || (!revPrev && (formedIn(ob) || fLocked(ob))) ? "name" : "welcome") : ob.av == null ? "pick" : revPrev || unlocked(ob) ? "reveal" : "wait";
   let hostPh = false; try { hostPh = localStorage.getItem("svHost") === "1"; } catch(e) {}
   const k = ob.id + ":" + stage + (stage === "wait" ? `:${loaded.i}:${formedIn(ob)}:${ob.sn}:${ob.av}` : stage === "pick" ? ":" + (avCfg.at || 0) : "");
   if (rvFor === k) return;
@@ -2867,10 +2870,10 @@ function renderReveal(me) {
   }
   if (stage === "wait") {
     const done = formedIn(ob), hb = hostPh ? `<button class="btn sm ghost" data-act="xfnow" data-id="${esc(ob.id)}" style="display:block;margin:22px auto 0;opacity:.7">Host only: play the transformation now</button>` : "";
-    app.innerHTML = done ? `<div class="phone fapp"><div class="fslide fin">${EPIC(ob)}<a class="btn ghost" href="#f-${esc(ob.id)}" style="display:block;text-align:center;text-decoration:none;margin-top:14px">Change my answers</a>${hb}</div></div>`
+    app.innerHTML = done ? `<div class="phone fapp"><div class="fslide fin">${EPIC(ob)}${fLocked(ob) ? "" : `<a class="btn ghost" href="#f-${esc(ob.id)}" style="display:block;text-align:center;text-decoration:none;margin-top:14px">Change my answers</a>`}${hb}</div></div>`
       : `<div class="phone">${WIFI}<div class="big" style="padding-bottom:0"><b style="font-size:32px">Looking good, ${esc(ob.sn)}! 🎄</b></div>
       <div class="xfwait">${AV.draw(ob.av).replace('<svg viewBox="0 0 120 134"', '<svg width="210" height="234" viewBox="0 0 120 134"')}</div>
-      ${!loaded.i ? "" : `<a class="confirm" href="#f-${esc(ob.id)}" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box">Last step: answer ${formQs(ob).length} quick questions</a>`}${hb}</div>`;
+      ${!loaded.i || fLocked(ob) ? "" : `<a class="confirm" href="#f-${esc(ob.id)}" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box">Last step: answer ${formQs(ob).length} quick questions</a>`}${hb}</div>`;
     return;
   }
   sgReveal(ob, async () => {
@@ -3126,6 +3129,7 @@ function buildHost() {
       <button class="btn" data-act="chars" style="background:#2e7d32">Arrange characters</button></div>
     <div class="card" id="gcard"><h2>Questionnaire</h2><button class="btn" data-act="ftry" style="background:#2e7d32;margin:2px 0 12px">👀 Preview the questionnaire</button><p class="info" id="fstat"></p>
       <a class="btn ghost" id="mattf" href="#f-matt00" style="display:block;text-align:center;text-decoration:none">✍️ Fill out my own answers</a>
+      <button class="btn ghost" data-act="flock" id="flockb" style="margin-top:8px"></button><p class="info" id="flocki" style="margin-top:4px"></p>
       <p class="info">If a guest signed up but skipped the questions, tap <b>Text questions</b> next to their name in Guests.</p>
       <details class="tvsetup" id="optsbox"><summary>Change or delete questions</summary><p class="info">One choice per line. Set these before guests fill out the form. To drag them into a different order, tap <b>Preview the questionnaire</b> above.</p>
         ${FQ.map(f => `<div data-fq="${f.k}"><div class="fqh"><label class="qlab"${f.pick ? ` for="op-${f.k}"` : ""}>${esc(fName(f.k))}</label><button type="button" class="btn sm ghost danger" data-act="fqdel" data-k="${f.k}" aria-label="Delete ${esc(fName(f.k))}">🗑 Delete</button></div>${f.fixed ? `<p class="info" style="margin:0">Guests tap Yes or No.</p>` : ""}${f.pick ? `<textarea ${f.fixed ? "hidden " : ""}id="op-${f.k}" rows="4" maxlength="400" placeholder="One per line"></textarea>` : `<p class="info" style="margin:0">Guests type in their own answer.</p>`}</div>`).join("")}
@@ -3345,7 +3349,7 @@ const fNext = me => { const n = formQs(me).length; fGo(fback || fstep + 1 >= n ?
 const EPIC = me => `<h1 class="fttl">You're all set, ${esc(dn(me))}!</h1>${me.av != null ? `<div class="xfwait">${AV.draw(me.av).replace('<svg viewBox="0 0 120 134"', '<svg width="140" height="156" viewBox="0 0 120 134"')}</div>` : ""}<p class="fsub fepic">Your answers are sealed. Don't tell anyone what you picked! 🤫</p><div class="fdiv" aria-hidden="true"><i></i><span>✦🎄✦</span><i></i></div><div class="fwar"><p>For ages, the Snowmen and the Elves have waged war. This Christmas, the battle returns.</p><p>Destiny has called you to one side, and on Christmas Day your allegiance will be revealed.</p><div class="fgl">Good luck.</div><div class="fvs"><span>${LOGO("s")}</span><i>⚔</i><span>${LOGO("e")}</span></div></div>`;
 function renderForm() {
   const me = fMe();
-  if (me && !fTry && !signedUp(me) && (formedIn(me) || !loaded.i || fstep === "done")) { renderReveal(me); return; }
+  if (me && !fTry && !signedUp(me) && (formedIn(me) || !loaded.i || fstep === "done" || fLocked(me))) { renderReveal(me); return; }
   if (rvFor) { rvFor = ""; formFor = null; }
   if (!me) {
     formFor = null;
@@ -3354,6 +3358,7 @@ function renderForm() {
     return;
   }
   if (!loaded.i && !fTry) { if (formFor !== "wait") { formFor = "wait"; app.innerHTML = `<div class="phone"><div class="big"><b>Connecting...</b></div></div>`; } return; }
+  if (!fTry && fstep !== "done" && fLocked(me)) { if (formFor !== "lock") { formFor = "lock"; app.innerHTML = `<div class="phone fapp"><div class="fslide fin"><div class="fbig">🔒</div><h1 class="fttl">Answers are locked</h1><p class="fsub">The game is underway, so answers can't be changed anymore. See you at the party! 🎄</p><a class="btn ghost" href="#p-${esc(me.id)}" style="display:block;text-align:center;text-decoration:none;margin-top:14px">Back</a></div></div>`; } return; }
   const qs = formQs(me), n = qs.length;
   if (fdraft.id !== me.id) { fdraft = {id: me.id, a: {}}; fstep = null; fback = false; if (!fTry) try { const d = JSON.parse(localStorage.getItem(fKey(me.id)) || "{}"); if (d && typeof d === "object") fdraft.a = d; } catch(e) {} }
   const mine = fAns(me);
@@ -3386,10 +3391,15 @@ function renderForm() {
 }
 const FSHORT = {xmovie:"Christmas movie", toon:"TV or movie character", car:"First car", show:"The show you're keeping", album:"First album", time:"Time machine", food:"One food for life", meal:"Wrong meal", power:"Superpower", santa:"Bad Santa", jingle:"Jingle All the Way", scare:"What's scariest?"};
 
+function flockUI() { const b = document.getElementById("flockb"), t = document.getElementById("flocki"); if (!b || !t) return;
+  const past = Date.now() >= FLOCK_AT;
+  b.textContent = S.fUnl ? "🔓 Unlocked. Tap to lock answers" : past ? "🔒 Locked. Tap to unlock answers" : "🔓 Keep answers open past 3:30";
+  t.textContent = S.fUnl ? `Guests can change their answers${past ? "" : ", even after Christmas Day 3:30 PM"}.` : past ? "Guests can't change their answers." : "Guests' answers lock Christmas Day at 3:30 PM."; }
 function renderIntake() {
   const box = document.getElementById("intk"); if (!box) return;
   const done = new Set(I.map(x => x.pid)), wait = P.filter(p => !done.has(p.id)).map(p => p.name).sort();
   document.getElementById("fstat").textContent = `${I.filter(x => P.some(p => p.id === x.pid)).length} of ${P.length} guests filled it out.${wait.length && P.length ? " Guests shows who's left." : ""}`;
+  flockUI();
   document.getElementById("mattf").textContent = done.has(MATT.id) ? "✅ Change my own answers" : "✍️ Fill out my own answers";
   for (const f of FQ) { const e = document.querySelector(`[data-fq="${f.k}"]`); if (e) e.hidden = fOff(f.k); }
   const ob = document.getElementById("fqoff"), off = FQ.filter(f => fOff(f.k)), os = off.map(f => f.k).join();
@@ -4362,7 +4372,8 @@ document.addEventListener("click", async e => {
       closeModal(); render(); toast(`Saved ${n} numbers on this device` + (bad.length ? `. Skipped: ${bad.join(", ")}` : "")); }; return; }
   if (act === "arrcopy") { const p = P.find(x => x.id === b.dataset.id); if (!p) return; try { await navigator.clipboard.writeText(xfLinkFor(p.id)); toast(`Copied ${p.name}'s link`); } catch(err) { toast(xfLinkFor(p.id)); } return; }
   if (act === "xfnow") { xfLink = true; rvFor = ""; render(); return; }
-  if (act === "welgo") { const me = P.find(p => p.id === pid); if (!revPrev && me && loaded.i && !formedIn(me)) { location.hash = "#f-" + me.id; return; } welcomed = true; rvFor = ""; render(); return; }
+  if (act === "flock") { await setState({fUnl: !S.fUnl}); flockUI(); toast(S.fUnl ? "Answers unlocked" : (Date.now() >= FLOCK_AT ? "Answers locked" : "Answers will lock Christmas Day at 3:30 PM")); return; }
+  if (act === "welgo") { const me = P.find(p => p.id === pid); if (!revPrev && me && loaded.i && !formedIn(me) && !fLocked(me)) { location.hash = "#f-" + me.id; return; } welcomed = true; rvFor = ""; render(); return; }
   if (act === "avpick") {
     pickSel = Number(b.dataset.i);
     document.querySelectorAll(".avb").forEach(x => x.classList.toggle("sel", x === b));
@@ -4407,6 +4418,7 @@ document.addEventListener("click", async e => {
       const a = fAns(me); for (const k in a) a[k] = String(a[k]).trim().slice(0, 80);
       if (!formQs(me).some(f => a[f.k])) { toast("Answer at least one question"); return; }
       if (fTry) { fGo("done"); return; }
+      if (fLocked(me)) { toast("Answers are locked now"); formFor = null; render(); return; }
       const was = b.textContent; b.disabled = true; b.textContent = "Sending...";
       if (await write("intake/" + me.id, {pid: me.id, name: me.name, a, at: Date.now()})) { try { localStorage.removeItem(fKey(me.id)); } catch(e) {} fdraft.a = {...a}; welcomed = true; fGo("done"); } else { b.disabled = false; b.textContent = was; }
     } else if (act === "addq") {

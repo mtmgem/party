@@ -853,9 +853,9 @@ V.push(
 window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?{...o,snow:1}:team==="e"?{...o,elf:1}:{...o});}};
 })();
 </script>
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1219091100</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1219091500</div>
 <script>
-(function(){const BUILD="1219091100";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1219091500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -885,6 +885,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 .tscene{display:none}.tv .team{position:relative;overflow:hidden}.tv .tscene{display:block;position:absolute;inset:0;opacity:.32;pointer-events:none;z-index:0}.tv .tscene svg{width:100%;height:100%;display:block}.tv .team.s .tscene{opacity:.5}.tv .team>*:not(.tscene){position:relative;z-index:1}
 .team.s{background:var(--sl);color:#0c447c}.team.e{background:var(--el);color:#27500a}
 .th{display:flex;align-items:center;gap:12px}
+.fdiv{display:flex;align-items:center;gap:10px;margin:14px 18px}.fdiv i{flex:1;height:2px;background:linear-gradient(90deg,transparent,#C9A45C)}.fdiv i:last-child{background:linear-gradient(90deg,#C9A45C,transparent)}.fdiv span{color:#C9A45C;font-size:18px;letter-spacing:6px;white-space:nowrap}
 .fvs{display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0 16px}.fvs span{line-height:0;display:block}.fvs svg{height:150px;width:auto;display:block}.fvs i{color:#C9A45C;font-style:normal;font-weight:800;font-size:26px}.fepic{font-size:17px;line-height:1.45}
 .tlogo{display:none}
 .th .nm{flex:1;font-size:26px;font-weight:600}
@@ -3337,7 +3338,7 @@ function fGo(n) { clearTimeout(fMove); fMove = 0; const i = document.activeEleme
 /* Next question, or back to the summary when they came from there to change one answer */
 const fNext = me => { const n = formQs(me).length; fGo(fback || fstep + 1 >= n ? n : fstep + 1); };
 /* The Snowmen vs Elves reveal (Matt, Dec 19 2026): the very last screen, after questions and character. Teams are never mentioned before it */
-const EPIC = me => `<h1 class="fttl">You're all set, ${esc(dn(me))}!</h1>${me.av != null ? `<div class="xfwait">${AV.draw(me.av).replace('<svg viewBox="0 0 120 134"', '<svg width="140" height="156" viewBox="0 0 120 134"')}</div>` : ""}<p class="fsub fepic">Your answers are sealed. Don't tell anyone what you picked! 🤫<br><br>For ages, the Snowmen and the Elves have waged war. This Christmas, the battle returns.<br><br>Destiny has called you to one side, and on Christmas Day your allegiance will be revealed.<br><br><b>Good luck.</b></p><div class="fvs"><span>${LOGO("s")}</span><i>vs</i><span>${LOGO("e")}</span></div>`;
+const EPIC = me => `<h1 class="fttl">You're all set, ${esc(dn(me))}!</h1>${me.av != null ? `<div class="xfwait">${AV.draw(me.av).replace('<svg viewBox="0 0 120 134"', '<svg width="140" height="156" viewBox="0 0 120 134"')}</div>` : ""}<p class="fsub fepic">Your answers are sealed. Don't tell anyone what you picked! 🤫</p><div class="fdiv" aria-hidden="true"><i></i><span>✦ ❄ ✦</span><i></i></div><p class="fsub fepic">For ages, the Snowmen and the Elves have waged war. This Christmas, the battle returns.<br><br>Destiny has called you to one side, and on Christmas Day your allegiance will be revealed.<br><br><b>Good luck.</b></p><div class="fvs"><span>${LOGO("s")}</span><i>vs</i><span>${LOGO("e")}</span></div>`;
 function renderForm() {
   const me = fMe();
   if (me && !fTry && !signedUp(me) && (formedIn(me) || !loaded.i || fstep === "done")) { renderReveal(me); return; }

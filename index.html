@@ -853,9 +853,9 @@ V.push(
 window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?{...o,snow:1}:team==="e"?{...o,elf:1}:{...o});}};
 })();
 </script>
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1219081800</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1219082200</div>
 <script>
-(function(){const BUILD="1219081800";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1219082200";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1853,7 +1853,7 @@ const gDay = p => (S.inv || {})[p.id] ? new Date(S.inv[p.id]).toLocaleDateString
 const gMsg = p => ({form: `Hi ${p.name}! You're almost set for the Christmas party. 🎄 Just ${formCount()} quick questions left, and it only takes a minute. Keep your answers secret! 🤫\n\n${formLink(p.id)}`, wait: `Hi ${p.name}! Quick reminder to get set up for our Christmas party game. 🎄 Pick a screen name and character, then answer a few quick questions.\n\n${linkFor(p.id)}`})[gStep(p)] || invText(p);
 const gSend = (p, cls, t) => `<a class="btn ${cls}" data-act="invsend" data-id="${esc(p.id)}" href="${esc(smsTo(p, gMsg(p)))}">${t}</a>`;
 /* Text yourself (Matt, Dec 19 2026): same invite wording guests get, with your own questions link, sent to your cell */
-const mattText = () => { let m = invMsg().replace(/\{name\}/gi, () => "Matt"), l = formLink(MATT.id); m = /\{link\}/i.test(m) ? m.replace(/\{link\}/gi, () => l) : m.trimEnd() + "\n\n" + l; return m; };
+const mattText = () => "Hi Matt! You're invited to Matt & Chelsea's Christmas party on Christmas Day! 🎄 Tap your link to pick a screen name and character, then answer a few quick questions. Keep your answers secret! 🤫\n\n" + formLink(MATT.id);
 const gMe = (cls, t) => `<a class="btn ${cls}" href="${esc(`sms:${phGet()[MATT.id] || "4255018363"}${/Android/i.test(navigator.userAgent) ? "?" : "&"}body=${encodeURIComponent(mattText())}`)}">${t}</a>`;
 const gGo = (p, cls, t) => `<a class="btn ${cls}" data-act="arrive" data-id="${esc(p.id)}" href="${esc(smsFor(p))}">${t}</a>`;
 const G_Y = t => `<span style="color:#ffd666">${t}</span>`, G_G = t => `<span style="color:#7dff6a">${t}</span>`;

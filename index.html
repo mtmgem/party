@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1219111500</div>
 <script>
-(function(){const BUILD="1219221500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1219222000";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -3060,7 +3060,7 @@ const numIn = id => `<input class="numin" id="${id}" type="text" inputmode="nume
 document.addEventListener("input", e => { if (e.target.id !== "gnum") return; const v = e.target.value.replace(/\D/g, ""); if (v !== e.target.value) e.target.value = v; pick = {q: curTarget(), i: -1, cs: [], g: v}; });
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 133: no Lock in button, tapping an answer counts</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 134: a round every 45 minutes, 3 rounds</p>
   <div class="host">
     <div class="card" id="modec" style="order:-9"><div class="mseg" role="group" aria-label="Game mode"><button type="button" data-act="mode" data-v="party" id="mdP">🎉 Party Mode</button><button type="button" data-act="mode" data-v="test" id="mdT">🧪 Testing Mode</button></div><p class="info" id="modet" style="margin:10px 0 0"></p></div>
     <div class="card" id="guestc"><h2>👥 Guests <span id="gsn" class="gnow"></span></h2>
@@ -3148,7 +3148,7 @@ function buildHost() {
       <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><input type="checkbox" id="auto" style="min-height:0;width:22px;height:22px"> Score automatically when time runs out</label>
       
       <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px">Time to answer
-        <select id="gap" aria-label="Minutes between questions">${[5,10,15,20,25,30].map(v=>`<option value="${v}">${v} minutes</option>`).join("")}</select></label>
+        <select id="gap" aria-label="Minutes between questions">${[5,10,15,20,25,30,35,40,45].map(v=>`<option value="${v}">${v} minutes</option>`).join("")}</select></label>
       <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><input type="checkbox" id="autoNext" style="min-height:0;width:22px;height:22px"> Send the next question automatically when the countdown ends</label>
       <h2 style="margin-top:14px">Party schedule</h2><p class="info">Set a time for up to 10 question sets. Each one stays open until the next one goes up.</p>
       <div class="sched">${Array.from({length:10},(_,i)=>`<label class="info">Question Set ${i+1} <span class="pmw"><input type="text" inputmode="numeric" placeholder="3:45" maxlength="5" autocomplete="off" id="sq${i}"><span>PM</span></span></label>`).join("")}</div>
@@ -3537,12 +3537,12 @@ async function ensurePractice() {
   if (keys.every(k => CQ.some(c => c.id === "samplex-" + k)) && !CQ.some(c => c.sample && (!/^samplex-/.test(c.id) || c.pv !== PV))) return;
   pracBusy = true; try { await seedPractice(false); } catch (e) { console.warn(e); } setTimeout(() => { pracBusy = false; }, 4000); }
 setInterval(ensurePractice, 1500);
-/* Matt (Dec 19 2026): 7 rounds, ending at 6:45. Answers first revealed 5:00, then 15 minutes to answer + 2½ minutes of answers per round, so Round 7's
-   answers come out at 6:45. Points to win raised to 900 to fit 7 rounds. Applied once (marked in backup/_set1219), so his own later changes stick */
+/* Matt (Dec 19 2026, 10 pm): 3 rounds, a round (trivia + guest question) every 45 minutes: answers at 5:00, 5:45 and 6:30. 40 minutes to answer +
+   5 minutes of answers. Points to win 375 so a team most likely wins in Round 3 (replaces the 7 rounds / 6:45 / 900 plan). Applied once (backup/_set1219b) */
 let setOnce = false;
 setInterval(async () => { if (setOnce || view !== "host" || !loaded.s || !db) return; setOnce = true;
-  try { const d = await db.doc("backup/_set1219").get(); if (d.exists) return;
-    const o = {gap: 15, showAns: 2.5, goal: 900}; if (await setState(S.fa && !(S.asked > 0) ? {...o, ...planOf({...S, ...o})} : o) !== false) await db.doc("backup/_set1219").set({at: Date.now()});
+  try { const d = await db.doc("backup/_set1219b").get(); if (d.exists) return;
+    const o = {gap: 40, showAns: 5, goal: 375}; if (await setState(S.fa && !(S.asked > 0) ? {...o, ...planOf({...S, ...o})} : o) !== false) { await db.doc("backup/_set1219b").set({at: Date.now()}); await db.doc("backup/_set1219").set({at: Date.now()}); }
   } catch (e) { setOnce = false; } }, 2000);
 let autoBusy = false;
 async function ensureAuto() {

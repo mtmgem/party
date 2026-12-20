@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1219111500</div>
 <script>
-(function(){const BUILD="1220112500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1220113500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1662,7 +1662,7 @@ const ptsIn = (qi, right, t) => right.filter(p => p.team === t).reduce((n, p) =>
 /* Made-up answer for practice guests */
 function botAns(it, h, p) {
   /* Practice lightning round: the team behind always gets it right, and the leaders miss one about two times out of three */
-  if (S.lr && it.lr) { const t = lrLead(), m = S.lr.at % 3 ? lrPl(t).find(x => x.id !== (S.pAs || "chel01")) : null; return {c: m && p && m.id === p.id ? (it.a + 1) % it.c.length : it.a}; }
+  if (S.lr && it.lr) { const t = lrLead(), m = S.lr.at % 3 ? lrPl(t).find(x => x.id !== (S.pAs || TSTC)) : null; return {c: m && p && m.id === p.id ? (it.a + 1) % it.c.length : it.a}; }
   if (it.match) { const gs = it.gs.slice().sort((a,b) => hsh(h + a) - hsh(h + b)), ok = it.pids.filter(x => hsh(h + x) % 100 < 45), left = gs.filter(g => !ok.some(x => x.split(">")[0] === g)), th = it.things.filter(t => !ok.some(x => x.slice(x.indexOf(">") + 1) === t)); return {cs: [...ok, ...th.map((t, n) => left[n] + ">" + t)]}; }
   if (it.num) return {g: Math.max(1, Math.round((it.n || 400) * (0.5 + (h % 1000) / 900)))};
   if (!it.multi) return {c: (h % 100) < 64 ? it.a : (it.a + 1 + (h >>> 8) % (it.c.length - 1)) % it.c.length};
@@ -1853,9 +1853,12 @@ let xfLink = false;
    Switching always sets the scores to 0. Christmas Day is always Party Mode. Test arrivals are marked arr:"test", which never counts on the real day. */
 const gmode = () => partyDay() ? "party" : S.mode === "party" ? "party" : "test";
 /* Matt (Dec 19 2026): "Matt (practice)" is a guest that only exists in Testing Mode, so Matt can practice the arrival link and play. Never in Party Mode */
-const TSTID = "mtst01", visP = () => PR.filter(p => !p.tst || gmode() === "test");
+const TSTID = "mtst01", TSTC = "ctst01", visP = () => PR.filter(p => !p.tst || gmode() === "test");
 const testing = () => gmode() === "test", arrd = p => partyDay() ? p.arr === true : testing() && !!p.arr;
-const unlocked = p => xfLink || (testing() && arrd(p)) || (partyDay() && (arrd(p) || (!S.practice && ["question", "reveal", "win"].includes(S.phase))));
+/* Matt (Dec 20 2026): NO real guest sees their team before they arrive at the party on Christmas Day, in any mode. Only the practice guests
+   (Matt (practice), Chelsea (practice)) can be revealed in Testing Mode */
+const realLocked = p => !!p && !p.tst && !partyDay();
+const unlocked = p => realLocked(p) ? false : p && p.tst ? xfLink || (testing() && arrd(p)) : xfLink || (partyDay() && (arrd(p) || (!S.practice && ["question", "reveal", "win"].includes(S.phase))));
 const formedIn = p => I.some(x => x.pid === p.id);
 /* Questionnaire lock (Matt, Dec 19 2026): guests can't change or send answers from Christmas Day 3:30 PM on; Matt can unlock from host controls. Matt's own answers never lock */
 const FLOCK_AT = new Date(2026, 11, 25, 15, 30).getTime();
@@ -1880,7 +1883,7 @@ const gSend = (p, cls, t) => `<a class="btn ${cls}" data-act="invsend" data-id="
 /* Text yourself (Matt, Dec 19 2026): same invite wording guests get, with your own questions link, sent to your cell */
 const mattText = () => { let m = invMsg().replace(/\{name\}/gi, () => "Matt"), l = formLink(MATT.id); return /\{link\}/i.test(m) ? m.replace(/\{link\}/gi, () => l) : m.trimEnd() + "\n\n" + l; };
 const gMe = (cls, t) => `<a class="btn ${cls}" href="${esc(`sms:${phGet()[MATT.id] || "4255018363"}${/Android/i.test(navigator.userAgent) ? "?" : "&"}body=${encodeURIComponent(mattText())}`)}">${t}</a>`;
-const gGo = (p, cls, t) => `<a class="btn ${cls}" data-act="arrive" data-id="${esc(p.id)}" href="${esc(smsFor(p))}">${t}</a>`;
+const gGo = (p, cls, t) => realLocked(p) ? `<button class="btn ${cls}" disabled title="Team reveals only happen on Christmas Day">🔒 Christmas Day</button>` : `<a class="btn ${cls}" data-act="arrive" data-id="${esc(p.id)}" href="${esc(smsFor(p))}">${t}</a>`;
 const G_Y = t => `<span style="color:#ffd666">${t}</span>`, G_G = t => `<span style="color:#7dff6a">${t}</span>`;
 const gStat = (p, arr) => { const k = gStep(p);
   if (p.left) return `<span style="color:#ffb3b3">Left early, points still count</span>`;
@@ -2872,7 +2875,7 @@ const signedUp = p => !!p && !!p.sn && p.av != null;
 const onboarding = p => !!p && (!signedUp(p) || !p.rv);
 function renderReveal(me) {
   const ob = revPrev ? (pvObj && pvObj.id === me.id ? pvObj : (pvObj = {...me, sn: "", av: null, rv: false})) : me;
-  const stage = !ob.sn ? (welcomed || (!revPrev && (formedIn(ob) || fLocked(ob))) ? "name" : "welcome") : ob.av == null ? "pick" : revPrev || unlocked(ob) ? "reveal" : "wait";
+  const stage = !ob.sn ? (welcomed || (!revPrev && (formedIn(ob) || fLocked(ob))) ? "name" : "welcome") : ob.av == null ? "pick" : revPrev || (unlocked(ob) && !realLocked(me)) ? "reveal" : "wait";
   let hostPh = false; try { hostPh = localStorage.getItem("svHost") === "1"; } catch(e) {}
   const k = ob.id + ":" + stage + (stage === "wait" ? `:${loaded.i}:${formedIn(ob)}:${ob.sn}:${ob.av}` : stage === "pick" ? ":" + (avCfg.at || 0) : "");
   if (rvFor === k) return;
@@ -3059,7 +3062,7 @@ function renderPlay() {
           : chosen < 0 ? `<div class="st">Tap your answer</div>` : `<div class="st">✓ Got it!</div>`}`;
     } else {
       const open = S.phase === "question" && slots().some(k => !CK(k));
-      body = `${open ? `${rDots(-1)}<div class="st" style="margin-bottom:10px">✓ Answered! The answers come out when time is up.</div>` : ""}${slots().map(result).join("")}${S.phase === "reveal" ? `<div class="pnxt"></div>` : ""}${S.phase === "reveal" && S.practice && me.id === (S.pAs || "chel01") ? `<button class="confirm lockin" data-act="pnext">Next question ➜</button>` : ""}${psb()}`;
+      body = `${open ? `${rDots(-1)}<div class="st" style="margin-bottom:10px">✓ Answered! The answers come out when time is up.</div>` : ""}${slots().map(result).join("")}${S.phase === "reveal" ? `<div class="pnxt"></div>` : ""}${S.phase === "reveal" && S.practice && me.id === (S.pAs || TSTC) ? `<button class="confirm lockin" data-act="pnext">Next question ➜</button>` : ""}${psb()}`;
     }
   }
   else if (S.phase === "question" && item) {
@@ -3077,7 +3080,7 @@ function renderPlay() {
     const mine = A.find(a => a.q === S.q && a.pid === me.id);
     const ok = (S.res||[]).includes(me.id);
     body = `<div class="qc ${ok ? "rok" : "rno"}"><div style="margin:0 0 8px;font-weight:600;font-size:24px;color:${ok ? "#2e7d32" : "#a32d2d"}">${ok ? `Correct! 🎉 +${tpts(me.team)} for the ${TEAM[me.team]}` : (mine ? "❌ Wrong" : "You missed this one")}</div><div>${mine ? `Your answer: <b>${cChip(item, item.c[mine.c] ?? "")}</b><br>` : ""}Correct answer: <b>${cChip(item, item.c[item.a])}</b></div>${picHtml(S.q)}${item.x ? `<div class="qx">${xLines(item.x)}</div>` : ""}</div>
-      ${S.phase === "reveal" ? `<div class="pnxt"></div>` : ""}${S.phase === "reveal" && S.practice && me.id === (S.pAs || "chel01") ? `<button class="confirm lockin" data-act="pnext">Next question ➜</button>` : ""}${psb()}`;
+      ${S.phase === "reveal" ? `<div class="pnxt"></div>` : ""}${S.phase === "reveal" && S.practice && me.id === (S.pAs || TSTC) ? `<button class="confirm lockin" data-act="pnext">Next question ➜</button>` : ""}${psb()}`;
   } else body = `<div class="big"><b>You're in!</b>Hang tight. When it's quiz time, the question will show up right here.</div>`;
   const ph = `<div class="phone">${WIFI}<div class="me">${charFor(me,76)}<div><div class="n">${esc(dn(me))}</div><span class="chip" style="${chip}">Team ${TEAM[me.team]}</span></div></div><div class="mini"><span class="s">⛄ Snowmen <b>${tot("s")}</b></span><span class="e">🧝 Elves <b>${tot("e")}</b></span></div>${scoreNote() ? `<div class="scorep">📊 ${scoreNote()}</div>` : ""}${closeNote() ? `<div class="closep">${closeNote()}</div>` : ""}${body}</div>`;
   /* Only redraw when something on this guest's screen actually changed, so other guests' answers don't make it jump */
@@ -3091,7 +3094,7 @@ const numIn = id => `<input class="numin" id="${id}" type="text" inputmode="nume
 document.addEventListener("input", e => { if (e.target.id !== "gnum") return; const v = e.target.value.replace(/\D/g, ""); if (v !== e.target.value) e.target.value = v; pick = {q: curTarget(), i: -1, cs: [], g: v}; });
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 150: Best dressed vote question</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 151: no team reveals before Christmas Day, Chelsea (practice)</p>
   <div class="host">
     <div class="card" id="modec" style="order:-9"><div class="mseg" role="group" aria-label="Game mode"><button type="button" data-act="mode" data-v="party" id="mdP">🎉 Party Mode</button><button type="button" data-act="mode" data-v="test" id="mdT">🧪 Testing Mode</button></div><p class="info" id="modet" style="margin:10px 0 0"></p></div>
     <div class="card" id="guestc"><h2>👥 Guests <span id="gsn" class="gnow"></span></h2>
@@ -3349,7 +3352,7 @@ function renderHost() {
   document.getElementById("hsndb").textContent = on ? "Turn chime off" : "Turn chime on";
   document.getElementById("hscore").textContent = `Score: Snowmen ${tot("s")}, Elves ${tot("e")}`;
   renderIntake();
-  const pas = document.getElementById("pas"), me = S.pAs || "chel01";
+  const pas = document.getElementById("pas"), me = S.pAs || TSTC;
   if (pas && document.activeElement !== pas) { pas.innerHTML = P.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(p => `<option value="${esc(p.id)}"${p.id === me ? " selected" : ""}>${esc(p.name)} (${p.team === "s" ? "Snowmen" : "Elves"})</option>`).join(""); }
   const pg = document.getElementById("pasgo"); if (pg) pg.href = linkFor(me).replace("#", "?host=1#");
   /* Party Mode "View as guest" (Matt, Dec 20 2026): look-only link (peek=1), doesn't touch practice's Play as */
@@ -3566,6 +3569,12 @@ async function seedPractice(fresh) {
 let pracBusy = false;
 async function ensurePractice() {
   /* Matt (practice) counts as already signed up (screen name Matt, Matt's character), since Matt filled out his own form, so the arrival link goes straight to the transformation */
+  { const cp = PR.find(p => p.id === TSTC), ch0 = PR.find(p => p.id === "chel01");
+    if (!pracBusy && view === "host" && loaded.s && loaded.p && gmode() === "test" && ch0 && (!cp || !signedUp(cp))) { pracBusy = true;
+      await write("players/" + TSTC, cp ? {sn: cp.sn || "Chelsea", av: cp.av != null ? cp.av : (ch0.av != null ? ch0.av : 1)} : {name: "Chelsea (practice)", sn: "Chelsea", av: ch0.av != null ? ch0.av : 1, team: ch0.team || "s", tst: true, pts: 0, look: 1}, cp ? "upd" : undefined); setTimeout(() => { pracBusy = false; }, 4000); return; }
+    /* real guests marked Arrived during earlier tests (before this rule): clear it so nobody's team shows */
+    const leak = PR.filter(p => !p.tst && !partyDay() && (p.arr || p.rv));
+    if (!pracBusy && view === "host" && loaded.p && leak.length) { pracBusy = true; for (const p of leak) await write("players/" + p.id, {arr: null, rv: false}, "upd"); setTimeout(() => { pracBusy = false; }, 4000); return; } }
   { const tp = PR.find(p => p.id === TSTID);
   if (!pracBusy && (view === "host" || (view === "play" && pid === TSTID && tp)) && loaded.s && loaded.p && gmode() === "test" && (!tp || !signedUp(tp))) { pracBusy = true; const ch = PR.find(p => p.id === "chel01");
     await write("players/" + TSTID, tp ? {sn: tp.sn || "Matt", av: tp.av != null ? tp.av : MATT.av} : {name: "Matt (practice)", sn: "Matt", av: MATT.av, team: ch && ch.team === "s" ? "e" : "s", tst: true, pts: 0, look: 1}, tp ? "upd" : undefined); setTimeout(() => { pracBusy = false; }, 4000); return; } }
@@ -3899,7 +3908,7 @@ function openPreview(i, r, back) {
     catch(x) { saving[k] = false; drawPic(k); say(k, x.message === "read" ? "⚠️ That photo couldn't be opened. Try a different one." : "⚠️ The photo didn't save. Check your connection and try again."); } });
   /* "See it as a guest" (Matt, Dec 17 2026): the same question full screen, inside the guest page's own frame, with none of his controls. Still tappable; ◀ ▶ stay in this view */
   const gv = on => { pvG = on; m.classList.toggle("gview", on); const box = m.querySelector(".qmbox"), pp = m.querySelector(".pvp"), pf = m.querySelector(".pvf");
-    if (on) { if (!m.querySelector(".gvh")) { const gp = P.find(p => p.id === (S.pAs || "chel01")) || P.find(p => p.id !== "matt00"), h = document.createElement("div"); h.className = "gvh";
+    if (on) { if (!m.querySelector(".gvh")) { const gp = P.find(p => p.id === (S.pAs || TSTC)) || P.find(p => p.id !== "matt00"), h = document.createElement("div"); h.className = "gvh";
         h.innerHTML = `<div class="lights">${(document.getElementById("lights") || {}).innerHTML || ""}</div><img src="logo.png" alt="" class="gvlogo"><div class="phone gvp">${WIFI}${gp ? `<div class="me">${charFor(gp, 76)}<div><div class="n">${esc(dn(gp))}</div><span class="chip" style="${gp.team === "s" ? "background:#185fa5;color:#e6f1fb" : "background:#3b6d11;color:#eaf3de"}">Team ${TEAM[gp.team] || ""}</span></div></div>` : ""}<div class="mini"><span class="s">⛄ Snowmen <b>${tot("s")}</b></span><span class="e">🧝 Elves <b>${tot("e")}</b></span></div><div class="gvrd"></div></div>
           <div class="gvbar">${nav ? `<button type="button" class="btn" data-pvn="-1" aria-label="Previous question">◀</button>` : ""}<button type="button" class="btn" data-pvg>✕ Back to preview</button>${nav ? `<button type="button" class="btn" data-pvn="1" aria-label="Next question">▶</button>` : ""}</div>`;
         const mk = document.createElement("i"); mk.className = "pvmark"; mk.hidden = true; pp.before(mk); box.prepend(h); }
@@ -4419,7 +4428,7 @@ setInterval(() => {
     el.textContent = waiting ? (farOff(S.nextAt) ? `⏰ Round 1 is ${dayOf(S.nextAt)} at ${clk(S.nextAt)}` : S.nextAt > Date.now() ? `⏰ ${nl} at ${new Date(S.nextAt).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"})} · ${mmss(S.nextAt - Date.now())}` : `⏰ ${nl} coming up!`) : "";
   });
   if (waiting && Date.now() >= S.nextAt && view === "tv" && S.autoNext !== false && Q[upNext()] && !sentFor[S.nextAt]) { sentFor[S.nextAt] = true; sendNext(); }
-  const pMe = view === "play" && pid === (S.pAs || "chel01");
+  const pMe = view === "play" && pid === (S.pAs || TSTC);
   if (S.practice && S.phase === "question" && (view === "tv" || view === "host" || pMe)) for (const qi of [S.q, S.q2, S.q3]) {
     const me = S.pAs || "chel01", key = "pa" + (S.lr ? "lr" + S.lr.at : S.asked) + "-" + qi, item = Q[qi];
     if (!item || allIn_t[key]) continue;
@@ -4542,7 +4551,7 @@ document.addEventListener("click", async e => {
   if (act === "invcopy") { const p = P.find(x => x.id === b.dataset.id); if (!p) return; try { await navigator.clipboard.writeText(linkFor(p.id)); toast(`Copied ${p.name}'s link`); } catch(err) { toast(linkFor(p.id)); } return; }
   if (act === "invreset") { if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Tap again to replace your message"; setTimeout(() => { b.dataset.sure = ""; b.textContent = "↺ Use the original message"; }, 4000); return; }
     b.dataset.sure = ""; b.textContent = "↺ Use the original message"; document.getElementById("invm").value = INVMSG; invDirty = true; renderInv(); await invSave(); return; }
-  if (act === "arrive") { const id = b.dataset.id, p = P.find(x => x.id === id); if (!p) return;
+  if (act === "arrive") { const id = b.dataset.id, p = P.find(x => x.id === id); if (!p) return; if (realLocked(p)) { e.preventDefault(); toast("Real guests can only arrive on Christmas Day. Practice with Matt (practice) or Chelsea (practice)."); return; }
     if (!partyDay() && !testing()) toast("Nothing is marked before Dec 25. To try it now, switch to Testing Mode at the top. Careful, this link does show their team!"); else if (!arrd(p)) write("players/" + id, {arr: testing() ? "test" : true}, "upd"); return; }
   if (act === "left") { const p = P.find(x => x.id === b.dataset.id), on = b.dataset.v === "1"; if (!p) return; b.disabled = true;
     if (await write("players/" + p.id, {left: on}, "upd")) toast(on ? `${p.name} left early. Their points still count.` : `${p.name} is back in the game`); else b.disabled = false; return; }
@@ -4565,7 +4574,7 @@ document.addEventListener("click", async e => {
       if (!n) { toast("No numbers found. Paste the list you copied."); return; }
       try { localStorage.setItem("svPh", JSON.stringify(m)); } catch(err) { toast("This device wouldn't save them"); return; }
       closeModal(); render(); toast(`Saved ${n} numbers on this device` + (bad.length ? `. Skipped: ${bad.join(", ")}` : "")); }; return; }
-  if (act === "arrcopy") { const p = P.find(x => x.id === b.dataset.id); if (!p) return; try { await navigator.clipboard.writeText(xfLinkFor(p.id)); toast(`Copied ${p.name}'s link`); } catch(err) { toast(xfLinkFor(p.id)); } return; }
+  if (act === "arrcopy") { const p = P.find(x => x.id === b.dataset.id); if (!p) return; if (realLocked(p)) { toast("Arrival links only work on Christmas Day, so no one sees their team early"); return; } try { await navigator.clipboard.writeText(xfLinkFor(p.id)); toast(`Copied ${p.name}'s link`); } catch(err) { toast(xfLinkFor(p.id)); } return; }
   if (act === "xfnow") { xfLink = true; rvFor = ""; render(); return; }
   if (act === "allans") { allAns(); return; }
   if (act === "flock") { await setState({fUnl: !S.fUnl}); flockUI(); toast(S.fUnl ? "Answers unlocked" : (Date.now() >= FLOCK_AT ? "Answers locked" : "Answers will lock Christmas Day at 3:30 PM")); return; }
@@ -4662,14 +4671,14 @@ document.addEventListener("click", async e => {
       const keep = {}; for (const k of ["fa","goal","showAns","popT","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","mPick","qEd","fOrd","fOff","qOff","lane","ordA","invMsg2","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
       const pool = [...Array(BASEQ.length).keys()].filter(i => i !== 0 && i !== 5), startQ = pool[Math.floor(Math.random() * pool.length)];
       S = {...DEF, ...keep, sq: [], practice: true, nextQ: startQ, ordW, ordA: []}; await write("game/state", S);
-      await sendNext(); toast(`Practice started. Play as ${(P.find(p => p.id === (S.pAs || "chel01")) || {}).name || "your guest"}.`);
+      await sendNext(); toast(`Practice started. Play as ${(P.find(p => p.id === (S.pAs || TSTC)) || {}).name || "your guest"}.`);
     } else if (act === "psim") {
       const k = Number(b.dataset.k), qi = QK(k);
       if (S.phase !== "question" || !Q[qi]) { b.dataset.fail = "1"; toast(k === 2 ? "No Who question in this round" : "Start a practice game first"); }
       else {
         const item = Q[qi]; let n = 0;
         for (const p of P) {
-          if (p.id === (S.pAs || "chel01") || p.tst || arrd(p) || A.some(a => a.q === qi && a.pid === p.id)) continue;
+          if (p.id === (S.pAs || TSTC) || p.tst || arrd(p) || A.some(a => a.q === qi && a.pid === p.id)) continue;
           await write(`answers/${qi}-${p.id}`, {pid: p.id, q: qi, ...botAns(item, Math.floor(Math.random() * 1e9), p)}); n++;
         }
         toast(n ? `${n} guests answered` : "Everyone already answered");

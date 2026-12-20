@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1219111500</div>
 <script>
-(function(){const BUILD="1219193000";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1219193500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -3061,7 +3061,7 @@ const numIn = id => `<input class="numin" id="${id}" type="text" inputmode="nume
 document.addEventListener("input", e => { if (e.target.id !== "gnum") return; const v = e.target.value.replace(/\D/g, ""); if (v !== e.target.value) e.target.value = v; pick = {q: curTarget(), i: -1, cs: [], g: v}; });
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 128: resend the arrival link anytime</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 129: guests marked Arrived answer for themselves in practice</p>
   <div class="host">
     <div class="card" id="modec" style="order:-9"><div class="mseg" role="group" aria-label="Game mode"><button type="button" data-act="mode" data-v="party" id="mdP">🎉 Party Mode</button><button type="button" data-act="mode" data-v="test" id="mdT">🧪 Testing Mode</button></div><p class="info" id="modet" style="margin:10px 0 0"></p></div>
     <div class="card" id="guestc"><h2>👥 Guests <span id="gsn" class="gnow"></span></h2>
@@ -3126,7 +3126,7 @@ function buildHost() {
         <p class="info">2. Click the TV screen once. Browsers won't play sound until someone clicks.</p>
         <p class="info">3. Leave it open all party. It does the scoring and sends questions on schedule, so this page will warn you if it disconnects.</p>
         <a class="btn ghost" href="#tv" style="text-align:center;text-decoration:none">Preview the TV screen here</a></details></div>
-    <div class="card"><h2 class="testonly">Practice run</h2><h2 class="partyonly">Reset</h2><div class="testonly"><p class="info">Pick who you're playing as. Everyone else answers for you automatically, so you're always the last one to answer and can watch the TV react.</p>
+    <div class="card"><h2 class="testonly">Practice run</h2><h2 class="partyonly">Reset</h2><div class="testonly"><p class="info">Anyone marked <b>Arrived</b> or Here plays for real on their own screen. Everyone else answers automatically as soon as a question goes up.</p>
       <div class="pasrow"><label class="info" for="pas">Play as</label><select id="pas" aria-label="Play as"></select><a class="btn sm" id="pasgo" href="#">Play</a></div>
       <button class="btn" data-act="pstart" style="background:#2e7d32">Start a fresh practice game</button><p class="info" style="margin:-4px 0 10px">Scores reset to 0. As soon as a question goes up, everyone else answers it, and you answer last. When you're done, tap <b>Reset game to 0</b> below to clear it all.</p></div>
       <button class="btn ghost danger" data-act="reset" id="hreset">Reset game to 0</button></div>
@@ -4319,7 +4319,7 @@ setInterval(() => {
     const me = S.pAs || "chel01", key = "pa" + (S.lr ? "lr" + S.lr.at : S.asked) + "-" + qi, item = Q[qi];
     if (!item || allIn_t[key]) continue;
     allIn_t[key] = true;
-    (async () => { for (const p of inGame()) { if (p.id === me || p.tst || A.some(a => a.q === qi && a.pid === p.id)) continue;
+    (async () => { for (const p of inGame()) { if (p.id === me || p.tst || arrd(p) || A.some(a => a.q === qi && a.pid === p.id)) continue;
       await asleep(40 + Math.random() * 60); if (S.phase !== "question" || A.some(a => a.q === qi && a.pid === p.id)) continue;
       let h = 7; for (const ch of p.id + ":" + qi + ":" + S.asked) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
       await write(`answers/${qi}-${p.id}`, {pid: p.id, q: qi, ...botAns(item, h, p)}); } })();
@@ -4536,7 +4536,7 @@ document.addEventListener("click", async e => {
       else {
         const item = Q[qi]; let n = 0;
         for (const p of P) {
-          if (p.id === (S.pAs || "chel01") || p.tst || A.some(a => a.q === qi && a.pid === p.id)) continue;
+          if (p.id === (S.pAs || "chel01") || p.tst || arrd(p) || A.some(a => a.q === qi && a.pid === p.id)) continue;
           await write(`answers/${qi}-${p.id}`, {pid: p.id, q: qi, ...botAns(item, Math.floor(Math.random() * 1e9), p)}); n++;
         }
         toast(n ? `${n} guests answered` : "Everyone already answered");

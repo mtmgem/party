@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1220121500</div>
 <script>
-(function(){const BUILD="1220121200";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1220131500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -3137,6 +3137,8 @@ function buildHost() {
       <button class="btn" data-act="close">Close round and score now</button>
       <button class="btn sm ghost" data-act="rsround" id="rsround" style="display:block;margin:0 auto 14px">↺ Restart round</button>
       <button class="btn ghost danger" data-act="rsgame" id="rsgame">↺ Restart game</button>
+      <!-- Matt (Dec 20 2026): End game. The team ahead wins now, TV shows the winner with the final score -->
+      <button class="btn" data-act="endgame" id="endgame" style="background:#6a1b9a">🏁 End game</button>
       <div class="partyonly"><a class="btn" id="txtall" href="shortcuts://run-shortcut?name=Party%20Text" style="border-radius:14px;display:block;text-align:center;text-decoration:none;background:#1565c0">📱 Text everyone the link</a>
       <p class="info" style="margin:-4px 0 10px">Runs the <b>Party Text</b> shortcut on your iPhone. One tap sends one text to each guest, so don't tap it twice.</p></div>
       <label class="info" style="display:none;align-items:center;gap:10px;margin-bottom:10px"><span style="flex:1">Points per right answer<small style="display:block;opacity:.75;font-size:14px">same for both questions</small></span>
@@ -4223,7 +4225,7 @@ const lrOn = () => !!(S.lr && (S.phase === "question" || S.phase === "reveal") &
 const lrOther = t => t === "s" ? "e" : "s", ONE = {s:"Snowman", e:"Elf"};
 const lrStakes = () => { const l = lrLead(); if (!l) return "It's tied! Only a team that's 100% right gets the bonus."; const b = lrOther(l);
   return `${TEAM[l]} lead by ${lrBonus() - LREXTRA}. ${TEAM[b]} can steal the win if every ${ONE[b]} is right and at least one ${ONE[l]} misses!`; };
-const winLine = () => S.lr && S.lr.win && !winPrev ? (S.lr.lead && S.lr.lead !== S.lr.win ? "Comeback in the lightning round! ⚡" : "Final score: " + tot(S.lr.win) + " to " + tot(lrOther(S.lr.win)) + " 🏆") : `First to ${GOAL()}! 🏆`;
+const winLine = () => S.ended ? "Final score: " + tot(S.win) + " to " + tot(S.win === "s" ? "e" : "s") + " 🏆" : S.lr && S.lr.win && !winPrev ? (S.lr.lead && S.lr.lead !== S.lr.win ? "Comeback in the lightning round! ⚡" : "Final score: " + tot(S.lr.win) + " to " + tot(lrOther(S.lr.win)) + " 🏆") : `First to ${GOAL()}! 🏆`;
 async function lrStart() {
   const qi = lrIdx();
   if (qi < 0) { toast("Add the lightning question first"); return; }
@@ -4824,6 +4826,16 @@ document.addEventListener("click", async e => {
       if (!testing()) { b.dataset.fail = "1"; toast("End game is for Testing Mode"); return; }
       if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Tap again to end"; busy = false; return; }
       b.dataset.sure = ""; await resetGame(); toast("Game ended. Scores are back to 0.");
+    } else if (act === "endgame") {
+      /* Matt (Dec 20 2026): End game. Whichever team is ahead wins right now; TV and phones show the winner screen with the final score */
+      if (S.phase === "win") { b.dataset.fail = "1"; toast("The game is already over"); busy = false; return; }
+      if (S.phase === "question") { b.dataset.fail = "1"; toast("A round is still open. Tap Close round and score now first."); busy = false; return; }
+      const fs = tot("s"), fe = tot("e"), w = fs > fe ? "s" : fe > fs ? "e" : "";
+      if (!w) { b.dataset.fail = "1"; toast(`It's tied ${fs} to ${fe}. Play one more question first.`); busy = false; return; }
+      if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = `Tap again: ${TEAM[w]} win`; clearTimeout(b.sT); b.sT = setTimeout(() => { b.dataset.sure = ""; b.textContent = "🏁 End game"; }, 5000); busy = false; return; }
+      clearTimeout(b.sT); b.dataset.sure = ""; b.textContent = "🏁 End game";
+      const ok = await setState({phase: "win", win: w, ended: true, nextAt: 0, endsAt: 0, paused: null});
+      toast(ok === false ? "That didn't end the game. Try again." : `Game over. ${TEAM[w]} win ${Math.max(fs, fe)} to ${Math.min(fs, fe)}!`);
     } else if (act === "rsgame") {
       /* Matt (Dec 20 2026): Restart game button under Restart round. Scores back to 0 and all answers erased; guests, questions, settings and schedule kept (same as Reset game to 0) */
       if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Tap again to restart the game at 0"; clearTimeout(b.sT); b.sT = setTimeout(() => { b.dataset.sure = ""; b.textContent = "↺ Restart game"; }, 5000); busy = false; return; }

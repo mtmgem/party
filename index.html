@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1219111500</div>
 <script>
-(function(){const BUILD="1219190000";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1219190500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -3061,7 +3061,7 @@ const numIn = id => `<input class="numin" id="${id}" type="text" inputmode="nume
 document.addEventListener("input", e => { if (e.target.id !== "gnum") return; const v = e.target.value.replace(/\D/g, ""); if (v !== e.target.value) e.target.value = v; pick = {q: curTarget(), i: -1, cs: [], g: v}; });
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 122: Matt (practice) guest for Testing Mode</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 123: practice is 10 rounds, a guest question every round</p>
   <div class="host">
     <div class="card" id="modec" style="order:-9"><div class="mseg" role="group" aria-label="Game mode"><button type="button" data-act="mode" data-v="party" id="mdP">🎉 Party Mode</button><button type="button" data-act="mode" data-v="test" id="mdT">🧪 Testing Mode</button></div><p class="info" id="modet" style="margin:10px 0 0"></p></div>
     <div class="card" id="guestc"><h2>👥 Guests <span id="gsn" class="gnow"></span></h2>
@@ -3502,7 +3502,7 @@ setInterval(async () => { if (dayFix || !partyDay() || S.mode === "party" || !lo
    but with made-up questions that are NOT the real ones, and answers that never change. In Testing Mode they load on their own. */
 const PSG = {
   xmovie: {k: "px-cookie", top: "You can only have one Christmas cookie...", ask: "{w} picked {o} as their one Christmas cookie?", pop: "{w} picked {o} as their one cookie", opt: "Gingerbread", g: {"Sugar cookie":["jeff01","stev01","chel01","gary01"],"Gingerbread":["lulu01","coop01","nick01"],"Snickerdoodle":["sand01","andr01","came01"],"Peanut butter blossom":["brit01","cono01","aj0001","kayt01","ali001","tomm01"]}},
-  show: {k: "px-season", top: "One season stays, three go. Which are you keeping?", ask: "{w} picked {o} as the one season to keep?", pop: "{w} would keep {o}", opt: "Winter", g: {"Spring":["kayt01","ali001","brit01","sand01"],"Summer":["stev01","gary01","andr01"],"Winter":["chel01","cono01","tomm01"],"Fall":["aj0001","jeff01","coop01","nick01","lulu01","came01"]}},
+  show: {k: "px-season", top: "What's your favorite season?", ask: "{w} said {o} is their favorite season?", pop: "{w} said {o} is their favorite season", opt: "Winter", g: {"Spring":["kayt01","ali001","brit01","sand01"],"Summer":["stev01","gary01","andr01"],"Winter":["chel01","cono01","tomm01"],"Fall":["aj0001","jeff01","coop01","nick01","lulu01","came01"]}},
   food: {k: "px-drink", top: "If you could only drink one thing for the rest of your life...", ask: "{w} picked {lo} as the one drink they'd have forever?", pop: "{w} would drink {lo} forever", opt: "Iced tea", g: {"Coffee":["aj0001","cono01","jeff01","tomm01"],"Lemonade":["kayt01","stev01","ali001"],"Root beer":["coop01","nick01","came01"],"Iced tea":["gary01","lulu01","chel01"],"Hot cocoa":["sand01","andr01","brit01"]}},
   time: {k: "px-trip", top: "Free trip! Where are you going?", ask: "{w} picked this for their free trip: “{o}”?", pop: "{w} picked “{o}”", opt: "A cruise to Alaska", g: {"A beach in Mexico":["jeff01","coop01","came01","kayt01"],"Shopping in New York City":["lulu01","brit01","andr01","ali001","chel01"],"A cruise to Alaska":["stev01","gary01","nick01"],"A castle tour in Scotland":["sand01","aj0001","cono01","tomm01"]}},
   toon: {k: "px-pet", top: "Which animal are you most like?", ask: "{w} said they're most like a {lo}?", pop: "{w} said they're most like a {lo}", opt: "Golden retriever", g: {"Golden retriever":["gary01","jeff01","stev01"],"House cat":["lulu01","kayt01"],"Owl":["coop01","came01","tomm01"],"Dolphin":["nick01","aj0001"],"Sloth":["cono01"],"Squirrel":["sand01","andr01","brit01","ali001","chel01"]}},
@@ -3515,11 +3515,13 @@ const PSM = {car: {k: "px-pet1", lbl: "first pet", lbl1: "pet", lblT: "Their fir
   album: {k: "px-job", lbl: "first job", lbl1: "job", lblT: "Their first jobs", m: [{p: "brit01", t: "Lifeguard"}, {p: "cono01", t: "Paper route"}, {p: "kayt01", t: "Movie theater usher"}, {p: "aj0001", t: "Bagging groceries"}]}};
 /* Fills a practice question's wording: {w} who, {o} the answer, {lo} the answer in lower case, {have}/{hate}/{is} agree with one guest or several */
 const fillAsk = (s, w, o, lo, n) => String(s).replace(/\{w\}/g, w).replace(/\{o\}/g, o).replace(/\{lo\}/g, lo).replace(/\{have\}/g, n === 1 ? "has" : "have").replace(/\{hate\}/g, n === 1 ? "hates" : "hate").replace(/\{is\}/g, n === 1 ? "is" : "are");
-const sampleDoc = (k, n, t0) => { const m = PSM[k], g = PSG[k], base = {q: "", who: true, multi: true, at: t0 + n, src: "sample:" + k, sample: true};
+/* Matt (Dec 19 2026): practice is 10 rounds, one "Who at this party?" question each. PV changes when the practice questions change, so old copies get replaced */
+const PKEYS = ["xmovie", "car", "show", "album", "food", "time", "toon", "meal", "power", "santa"], PV = 2, PROUNDS = 10;
+const sampleDoc = (k, n, t0) => { const m = PSM[k], g = PSG[k], base = {q: "", who: true, multi: true, at: t0 + n, src: "sample:" + k, sample: true, pv: PV};
   return m ? {...base, match: true, k: m.k, lbl: m.lbl, lbl1: m.lbl1, lblT: m.lblT, snap: {m: m.m}} : g ? {...base, k: g.k, top: g.top, ask: g.ask, pop: g.pop, opt: g.opt, snap: {g: g.g, opts: Object.keys(g.g)}} : null; };
 async function seedPractice(fresh) {
-  const keys = AUTO.filter(k => !fOff(k) && (PSM[k] || PSG[k])), t0 = Date.now(), add = [];
-  const old = CQ.filter(c => c.sample && (fresh || !keys.some(k => c.id === "samplex-" + k) || !(c.ask || c.lbl)));
+  const keys = PKEYS, t0 = Date.now(), add = [];
+  const old = CQ.filter(c => c.sample && (fresh || !keys.some(k => c.id === "samplex-" + k) || c.pv !== PV));
   for (const c of old) await write("cq/" + c.id, null, "del");
   if (old.length) CQ = CQ.filter(c => !old.includes(c));
   keys.forEach((k, n) => { const id = "samplex-" + k; if (fresh || !CQ.some(c => c.id === id)) add.push({id, ...sampleDoc(k, n, t0)}); });
@@ -3530,8 +3532,8 @@ async function ensurePractice() {
   if (!pracBusy && view === "host" && loaded.s && loaded.p && gmode() === "test" && !PR.some(p => p.id === TSTID)) { pracBusy = true; const ch = PR.find(p => p.id === "chel01");
     await write("players/" + TSTID, {name: "Matt (practice)", team: ch && ch.team === "s" ? "e" : "s", tst: true, pts: 0, look: 1}); setTimeout(() => { pracBusy = false; }, 4000); return; }
   if (pracBusy || view !== "host" || !loaded.s || !loaded.c || gmode() !== "test" || (S.practice && S.phase === "question")) return;
-  const keys = AUTO.filter(k => !fOff(k) && (PSM[k] || PSG[k]));
-  if (keys.every(k => CQ.some(c => c.id === "samplex-" + k)) && !CQ.some(c => c.sample && (!/^samplex-/.test(c.id) || !(c.ask || c.lbl)))) return;
+  const keys = PKEYS;
+  if (keys.every(k => CQ.some(c => c.id === "samplex-" + k)) && !CQ.some(c => c.sample && (!/^samplex-/.test(c.id) || c.pv !== PV))) return;
   pracBusy = true; try { await seedPractice(false); } catch (e) { console.warn(e); } setTimeout(() => { pracBusy = false; }, 4000); }
 setInterval(ensurePractice, 1500);
 let autoBusy = false;
@@ -4238,6 +4240,7 @@ function ordered(kind, gone = false) { const all = []; const cq = i => CQ[i - BL
   const late = all.filter(i => !out.includes(i)); out.push(...late);
   /* A saved order from before the real questions were loaded must not keep the built-in trivia on top */
   if (!test && kind === "t" && late.some(i => i >= BL())) return [...out.filter(i => i >= BL()), ...out.filter(i => i < BL())];
+  if (test && !gone) { const u = S.used || [], ui = out.filter(i => u.includes(i)), nu = out.filter(i => !u.includes(i)); return [...ui, ...nu].slice(0, Math.max(PROUNDS, ui.length)); }
   return out; }
 const nextW = () => { const used = S.used || []; const f = ordered("w").find(i => !used.includes(i) && !waitQ(i)); return f === undefined ? -1 : f; };
 const waitQ = i => !!(Q[i].num ? !Q[i].n : Q[i].multi && !Q[i].need), waitNote = i => Q[i].num ? "Needs the real count. Tap to add it." : ansCnt(Q[i].k);

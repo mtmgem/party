@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1219111500</div>
 <script>
-(function(){const BUILD="1219185500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1219190000";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1822,7 +1822,7 @@ const DEF = {phase:"idle", q:-1, q2:-1, res2:[], c1:false, c2:false, bonus:{s:0,
 
 let pick = {q:-1, i:-1, cs:[]};
 let winPrev = "", revPrev = "";
-let db = null, S = {...DEF}, P = [], A = [], view = "home", pid = null, loaded = {s:false,p:false,a:false,i:false}, audioReady = false, lastPhaseKey = "";
+let db = null, S = {...DEF}, PR = [], P = [], A = [], view = "home", pid = null, loaded = {s:false,p:false,a:false,i:false}, audioReady = false, lastPhaseKey = "";
 const app = document.getElementById("app");
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const toast = m => { toast.last = m; const t = document.getElementById("toast"); t.textContent = m; t.style.display = "block"; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = "none", 2600); };
@@ -1839,6 +1839,8 @@ let xfLink = false;
 /* Matt (Dec 15 2026): one switch, two modes. Party Mode = the real questions; Testing Mode = practice questions and arrivals that work early.
    Switching always sets the scores to 0. Christmas Day is always Party Mode. Test arrivals are marked arr:"test", which never counts on the real day. */
 const gmode = () => partyDay() ? "party" : S.mode === "party" ? "party" : "test";
+/* Matt (Dec 19 2026): "Matt (practice)" is a guest that only exists in Testing Mode, so Matt can practice the arrival link and play. Never in Party Mode */
+const TSTID = "mtst01", visP = () => PR.filter(p => !p.tst || gmode() === "test");
 const testing = () => gmode() === "test", arrd = p => partyDay() ? p.arr === true : testing() && !!p.arr;
 const unlocked = p => xfLink || (testing() && arrd(p)) || (partyDay() && (arrd(p) || (!S.practice && ["question", "reveal", "win"].includes(S.phase))));
 const formedIn = p => I.some(x => x.pid === p.id);
@@ -3059,7 +3061,7 @@ const numIn = id => `<input class="numin" id="${id}" type="text" inputmode="nume
 document.addEventListener("input", e => { if (e.target.id !== "gnum") return; const v = e.target.value.replace(/\D/g, ""); if (v !== e.target.value) e.target.value = v; pick = {q: curTarget(), i: -1, cs: [], g: v}; });
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 121: Start game and End game buttons</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 122: Matt (practice) guest for Testing Mode</p>
   <div class="host">
     <div class="card" id="modec" style="order:-9"><div class="mseg" role="group" aria-label="Game mode"><button type="button" data-act="mode" data-v="party" id="mdP">🎉 Party Mode</button><button type="button" data-act="mode" data-v="test" id="mdT">🧪 Testing Mode</button></div><p class="info" id="modet" style="margin:10px 0 0"></p></div>
     <div class="card" id="guestc"><h2>👥 Guests <span id="gsn" class="gnow"></span></h2>
@@ -3480,6 +3482,7 @@ let modeSure = {v: "", t: 0};
 /* Each mode keeps its own question order and schedule. Leaving Testing Mode also undoes test arrivals, so every team is secret again.
    Guests' names, characters and answers are never touched. */
 async function switchMode(to) {
+  if (to === "party") { for (const p of PR.filter(p => p.tst)) await write("players/" + p.id, null, "del"); P = PR.filter(p => !p.tst); }
   const from = S.mode === "party" ? "party" : "test", ordS = {...(S.ordS || {}), [from]: {t: S.ordT || [], w: S.ordW || [], sq: S.sq || []}}, o = ordS[to] || {};
   let ok = true;
   for (const p of P.slice()) { const d = {}; if (p.pts) d.pts = 0; if (p.left) d.left = false; if (to === "party" && !(partyDay() && p.arr === true)) { if (p.rv) d.rv = false; if (p.arr) d.arr = false; }
@@ -3524,6 +3527,8 @@ async function seedPractice(fresh) {
   return fresh ? keys.map(k => ({id: "samplex-" + k})).map(x => add.find(y => y.id === x.id) || x) : add; }
 let pracBusy = false;
 async function ensurePractice() {
+  if (!pracBusy && view === "host" && loaded.s && loaded.p && gmode() === "test" && !PR.some(p => p.id === TSTID)) { pracBusy = true; const ch = PR.find(p => p.id === "chel01");
+    await write("players/" + TSTID, {name: "Matt (practice)", team: ch && ch.team === "s" ? "e" : "s", tst: true, pts: 0, look: 1}); setTimeout(() => { pracBusy = false; }, 4000); return; }
   if (pracBusy || view !== "host" || !loaded.s || !loaded.c || gmode() !== "test" || (S.practice && S.phase === "question")) return;
   const keys = AUTO.filter(k => !fOff(k) && (PSM[k] || PSG[k]));
   if (keys.every(k => CQ.some(c => c.id === "samplex-" + k)) && !CQ.some(c => c.sample && (!/^samplex-/.test(c.id) || !(c.ask || c.lbl)))) return;
@@ -4309,7 +4314,7 @@ setInterval(() => {
     const me = S.pAs || "chel01", key = "pa" + (S.lr ? "lr" + S.lr.at : S.asked) + "-" + qi, item = Q[qi];
     if (!item || allIn_t[key]) continue;
     allIn_t[key] = true;
-    (async () => { for (const p of inGame()) { if (p.id === me || A.some(a => a.q === qi && a.pid === p.id)) continue;
+    (async () => { for (const p of inGame()) { if (p.id === me || p.tst || A.some(a => a.q === qi && a.pid === p.id)) continue;
       await asleep(40 + Math.random() * 60); if (S.phase !== "question" || A.some(a => a.q === qi && a.pid === p.id)) continue;
       let h = 7; for (const ch of p.id + ":" + qi + ":" + S.asked) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
       await write(`answers/${qi}-${p.id}`, {pid: p.id, q: qi, ...botAns(item, h, p)}); } })();
@@ -4530,7 +4535,7 @@ document.addEventListener("click", async e => {
       else {
         const item = Q[qi]; let n = 0;
         for (const p of P) {
-          if (p.id === (S.pAs || "chel01") || A.some(a => a.q === qi && a.pid === p.id)) continue;
+          if (p.id === (S.pAs || "chel01") || p.tst || A.some(a => a.q === qi && a.pid === p.id)) continue;
           await write(`answers/${qi}-${p.id}`, {pid: p.id, q: qi, ...botAns(item, Math.floor(Math.random() * 1e9), p)}); n++;
         }
         toast(n ? `${n} guests answered` : "Everyone already answered");
@@ -4680,14 +4685,14 @@ addEventListener("dblclick", () => { if (view !== "tv") return; try { if (docume
   clearTimeout(fail);
   let seenLive = null, seenPing = 0;
   db.doc("game/state").onSnapshot(s => {
-    S = s.exists ? {...DEF, ...s.data()} : {...DEF}; freshRound(); rebuildQ();
+    S = s.exists ? {...DEF, ...s.data()} : {...DEF}; P = visP(); freshRound(); rebuildQ();
     const at = S.live && S.live.at;
     if (loaded.s && at && at !== seenLive && view === "tv") boom(S.live);
     if (loaded.s && S.ping && S.ping !== seenPing) chime();
     if (view === "tv" && S.reloadAt && S.reloadAt > BOOT && !window.__rl) { window.__rl = 1; setTimeout(() => location.reload(), 300); }
     seenLive = at; seenPing = S.ping; loaded.s = true; render(); tryLoad();
   }, () => toast("Lost connection"));
-  db.collection("players").onSnapshot(s => { P = s.docs.map(d => ({...d.data(), id: d.id})); rebuildQ(); loaded.p = true; render(); });
+  db.collection("players").onSnapshot(s => { PR = s.docs.map(d => ({...d.data(), id: d.id})); P = visP(); rebuildQ(); loaded.p = true; render(); });
   db.collection("answers").onSnapshot(s => { A = s.docs.map(d => d.data()); loaded.a = true; render(); });
   db.collection("intake").onSnapshot(s => { I = s.docs.map(d => { const x = d.data(); if (x.a) for (const k of ["time", "toon"]) if (x.a[k]) x.a = {...x.a, [k]: reword(x.a[k])}; return x; }); rebuildQ(); loaded.i = true; render(); });
   setInterval(() => { if (view === "tv") db.doc("backup/_tv").set({at: Date.now(), snd: !!(chime.ac && chime.ac.state === "running")}).catch(() => {}); }, 15000);

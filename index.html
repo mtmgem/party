@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1220121500</div>
 <script>
-(function(){const BUILD="1220141500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1220141900";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -3199,7 +3199,7 @@ function buildHost() {
     <div class="card" id="rtcard"><h2>🕒 Round times</h2>
       <h3 class="hsub" style="margin-top:0">First answers revealed at</h3>
       <div class="rtset"><input type="time" id="rt1" aria-label="Time the first answers are revealed"><button class="btn" data-act="rtset" style="background:#2e7d32">Save</button></div>
-      <p class="info" style="margin:6px 0 0">Every round is counted from this. Show answers early and the rounds after it move up too.</p><div id="rtl"></div></div>
+      <p class="info" style="margin:6px 0 0">Every round is counted from this. If answers come out early, they stay up until the next round starts on schedule.</p><div id="rtl"></div></div>
     <div class="card" id="lrcard"><h2>⚡ Lightning round</h2><div id="lrbox"></div></div>
   </div><button class="btn ghost" data-act="secorder" style="margin-top:16px">☰ Reorder sections</button>`;
   document.getElementById("addf").addEventListener("submit", addPlayer);

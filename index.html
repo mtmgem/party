@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1219111500</div>
 <script>
-(function(){const BUILD="1219190500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1219191000";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -3061,7 +3061,7 @@ const numIn = id => `<input class="numin" id="${id}" type="text" inputmode="nume
 document.addEventListener("input", e => { if (e.target.id !== "gnum") return; const v = e.target.value.replace(/\D/g, ""); if (v !== e.target.value) e.target.value = v; pick = {q: curTarget(), i: -1, cs: [], g: v}; });
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 123: practice is 10 rounds, a guest question every round</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 124: party answers wait the full 20 minutes</p>
   <div class="host">
     <div class="card" id="modec" style="order:-9"><div class="mseg" role="group" aria-label="Game mode"><button type="button" data-act="mode" data-v="party" id="mdP">🎉 Party Mode</button><button type="button" data-act="mode" data-v="test" id="mdT">🧪 Testing Mode</button></div><p class="info" id="modet" style="margin:10px 0 0"></p></div>
     <div class="card" id="guestc"><h2>👥 Guests <span id="gsn" class="gnow"></span></h2>
@@ -3146,7 +3146,7 @@ function buildHost() {
       
       <label class="info" style="display:none">Time to answer
         <select id="dur" aria-label="Time to answer"><option value="0">Until the next question</option><option value="20">20 seconds</option><option value="30">30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option><option value="90">90 seconds</option></select></label>
-      <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><input type="checkbox" id="auto" style="min-height:0;width:22px;height:22px"> Score automatically when time runs out or everyone has answered</label>
+      <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><input type="checkbox" id="auto" style="min-height:0;width:22px;height:22px"> Score automatically when time runs out</label>
       
       <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px">Time to answer
         <select id="gap" aria-label="Minutes between questions">${[5,10,15,20,25,30].map(v=>`<option value="${v}">${v} minutes</option>`).join("")}</select></label>
@@ -4325,7 +4325,8 @@ setInterval(() => {
   if (S.lr && S.lr.done && S.lr.win && S.phase === "reveal" && view === "tv" && Date.now() >= S.lr.winAt && !sentFor["lr" + S.lr.at]) { sentFor["lr" + S.lr.at] = true; lrWin(); }
   if (S.lr && !S.lr.done && S.phase === "question" && (view === "tv" || pMe) && S.auto !== false && Q[S.q] && !allIn_t["lr" + S.lr.at] && [...lrPl("s"), ...lrPl("e")].every(p => A.some(a => a.q === S.q && a.pid === p.id))) { const at = S.lr.at; allIn_t["lr" + at] = true;
     setTimeout(() => { allIn_t["lr" + at] = false; if (S.lr && S.lr.at === at && [...lrPl("s"), ...lrPl("e")].every(p => A.some(a => a.q === S.q && a.pid === p.id))) lrClose(); }, 2000); }
-  if (S.phase === "question" && !S.lr && (S.practice ? pMe : view === "tv") && S.auto !== false && inGame().length > 0 && !r1Hold()) for (const k of [1, 2]) {
+  /* Matt (Dec 19 2026): at the party every question stays open the full 20 minutes, even if everyone has answered. Only Testing Mode reveals early */
+  if (S.phase === "question" && !S.lr && gmode() === "test" && (S.practice ? pMe : view === "tv") && S.auto !== false && inGame().length > 0 && !r1Hold()) for (const k of [1, 2]) {
     const qi = k === 1 ? S.q : S.q2, key = `${S.asked}-${qi}-${k}`;
     if (!Q[qi] || (k === 1 ? S.c1 : S.c2) || allIn_t[key]) continue;
     if (inGame().every(p => A.some(a => a.q === qi && a.pid === p.id))) { allIn_t[key] = true; const rs = S.rs, rn = S.asked; setTimeout(() => { if (S.rs === rs && S.asked === rn) closeOne(k); }, 2000); }

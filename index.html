@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1219111500</div>
 <script>
-(function(){const BUILD="1219184500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1219185500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -3059,7 +3059,7 @@ const numIn = id => `<input class="numin" id="${id}" type="text" inputmode="nume
 document.addEventListener("input", e => { if (e.target.id !== "gnum") return; const v = e.target.value.replace(/\D/g, ""); if (v !== e.target.value) e.target.value = v; pick = {q: curTarget(), i: -1, cs: [], g: v}; });
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 120: practice guest questions are made up, not the real ones</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 121: Start game and End game buttons</p>
   <div class="host">
     <div class="card" id="modec" style="order:-9"><div class="mseg" role="group" aria-label="Game mode"><button type="button" data-act="mode" data-v="party" id="mdP">🎉 Party Mode</button><button type="button" data-act="mode" data-v="test" id="mdT">🧪 Testing Mode</button></div><p class="info" id="modet" style="margin:10px 0 0"></p></div>
     <div class="card" id="guestc"><h2>👥 Guests <span id="gsn" class="gnow"></span></h2>
@@ -3082,6 +3082,7 @@ function buildHost() {
       <p class="info">The first team to reach this wins. <b>Round times</b> shows which round will probably be the last.</p>
       <div class="rtset"><input type="text" inputmode="numeric" id="goal" maxlength="4" autocomplete="off" aria-label="Points to win"><button class="btn" data-act="goal" style="background:#2e7d32">Save</button></div></div>
     <div class="card"><h2>Round controls</h2><div class="rstat" id="hstat"></div>
+      <div class="row2 testonly" style="margin:10px 0 4px"><button class="btn" data-act="pstart" style="background:#2e7d32">▶ Start game</button><button class="btn ghost danger" data-act="pend">■ End game</button></div>
       <a class="btn" id="tvopen" href="#tv" target="_blank" rel="noopener" style="border-radius:14px;display:block;text-align:center;text-decoration:none;background:#1565c0;margin:10px 0 14px">📺 Open the TV scoreboard</a>
       <div class="cdbox"><h3 class="hsub" style="margin-top:0">Countdown</h3><div class="hclock"></div><p class="info" id="adjl" style="margin-top:8px"></p>
       <div class="adj">${[-300,-60,-30,30,60,300].map(v=>`<button class="btn sm ${v<0?"minus":"plus"}" data-act="adj" data-v="${v}">${v<0?"−":"+"}${Math.abs(v)>=60?Math.abs(v)/60+" min":Math.abs(v)+" sec"}</button>`).join("")}</div>
@@ -4650,6 +4651,11 @@ document.addEventListener("click", async e => {
       else { await setState({phase:"idle", paused:null}); toast("Round canceled. No points given."); }
     } else if (act === "del") {
       await write("players/" + b.dataset.id, null, "del");
+    } else if (act === "pend") {
+      /* Matt (Dec 19 2026): End game for practice, next to Start game in Round controls. Same as Reset game to 0, Testing Mode only */
+      if (!testing()) { b.dataset.fail = "1"; toast("End game is for Testing Mode"); return; }
+      if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Tap again to end"; busy = false; return; }
+      b.dataset.sure = ""; await resetGame(); toast("Game ended. Scores are back to 0.");
     } else if (act === "reset") {
       if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Tap again to reset everything to 0"; busy = false; return; }
       await resetGame();

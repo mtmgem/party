@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1220121500</div>
 <script>
-(function(){const BUILD="1220141900";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1220155500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -3096,7 +3096,7 @@ const numIn = id => `<input class="numin" id="${id}" type="text" inputmode="nume
 document.addEventListener("input", e => { if (e.target.id !== "gnum") return; const v = e.target.value.replace(/\D/g, ""); if (v !== e.target.value) e.target.value = v; pick = {q: curTarget(), i: -1, cs: [], g: v}; });
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 159: 650 points to win</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 160: 750 points to win</p>
   <div class="host">
     <div class="card" id="modec" style="order:-9"><div class="mseg" role="group" aria-label="Game mode"><button type="button" data-act="mode" data-v="party" id="mdP">🎉 Party Mode</button><button type="button" data-act="mode" data-v="test" id="mdT">🧪 Testing Mode</button></div><p class="info" id="modet" style="margin:10px 0 0"></p></div>
     <div class="card" id="guestc"><h2>👥 Guests <span id="gsn" class="gnow"></span></h2>
@@ -3612,6 +3612,12 @@ setInterval(async () => { if (voteAdd || view !== "host" || !loaded.s || !loaded
   } catch (e) { voteAdd = false; } }, 3000);
 /* Matt (Dec 20 2026): 8 vs 7 teams, points to win 650 (replaces 725). Applied once (backup/_set1220g) */
 /* Matt (Dec 20 2026, 2 pm): points to win 700 (replaces 650). Applied once (backup/_set1220h) */
+/* Matt (Dec 20 2026, 3:54 pm): points to win 750 so Round 5 is the most likely last round (est. 685 after Round 4, 800 after Round 5). Applied once (backup/_set1220j) */
+let goal750Once = false;
+setInterval(async () => { if (goal750Once || view !== "host" || !loaded.s || !db) return; goal750Once = true;
+  try { const d = await db.doc("backup/_set1220j").get(); if (d.exists) return;
+    if (!(S.asked > 0) || S.practice) { if (await setState({goal: 750}) !== false) { for (const k of ["_set1220j", "_set1220i", "_set1220h", "_set1220g", "_set1220f", "_set1220e", "_set1220d", "_set1220c"]) await db.doc("backup/" + k).set({at: Date.now()}); } } else goal750Once = false;
+  } catch (e) { goal750Once = false; } }, 5000);
 /* Matt (Dec 20 2026, 2:13 pm): back to 650. Applied once (backup/_set1220i) */
 let goal650bOnce = false;
 setInterval(async () => { if (goal650bOnce || view !== "host" || !loaded.s || !db) return; goal650bOnce = true;

@@ -51,7 +51,7 @@ body.hostv.mtest .pvp{--gold:#fac775}body.hostv.mparty .qmbox{background:#0a1c11
 .tvsetup{margin:16px 0 8px;padding:10px 12px;border:1px dashed #555;border-radius:12px}.tvsetup summary{cursor:pointer;font-weight:700;color:var(--gold)}.tvsetup p{margin:8px 0}
 .btn.danger{border-color:#ef5350!important;color:#ef9a9a!important;margin-top:10px}
 .rstat{background:#1a1a1a;border:2px solid #444;border-radius:12px;padding:12px 14px;margin:6px 0 14px}.rstat.live{border-color:#4caf50;background:#13260f}.rstat.done{border-color:var(--gold)}.rstat .rt{font-weight:700;font-size:21px;margin-bottom:4px}.rstat .rt .tmr{font-weight:600;font-size:17px;opacity:.9;margin-left:6px}.rstat .rq{display:flex;justify-content:space-between;gap:10px;font-size:17px;padding:4px 0;border-top:1px solid rgba(255,255,255,.08)}.rstat .rq b{white-space:nowrap}
-.closen{color:#ffcf5a!important;font-weight:700!important;animation:clp 1.4s ease-in-out infinite}@keyframes clp{50%{opacity:.6}}.tvnote{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:.4vh 2.5vw;margin:.6vh 0 0;padding:.7vh 1.5vw;border-radius:14px;background:#14213d;border:3px solid #C9A45C;color:#f5efe2;font-weight:700;font-size:clamp(14px,2.8vh,52px);line-height:1.2;text-align:center}.scorep{margin:0 0 10px;padding:8px 10px;border-radius:12px;background:#14213d;border:2px solid #C9A45C;color:#f5efe2;font-weight:700;text-align:center;font-size:16px}.closep{margin:0 0 10px;padding:8px 10px;border-radius:12px;background:#5c1a0e;border:2px solid #ff8a3d;color:#ffd9a8;font-weight:700;text-align:center;font-size:16px}.nqflash{position:fixed;inset:0;z-index:999999;display:flex;align-items:center;justify-content:center;pointer-events:none;animation:nqbg .9s steps(1,end) infinite;transition:opacity .8s}.nqflash.out{opacity:0}
+.closen{color:#ffcf5a!important;font-weight:700!important;animation:clp 1.4s ease-in-out infinite}@keyframes clp{50%{opacity:.6}}.tvnote{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:.4vh 2.5vw;margin:.6vh 0 0;padding:.7vh 1.5vw;border-radius:14px;background:#14213d;border:3px solid #C9A45C;color:#f5efe2;font-weight:700;font-size:clamp(14px,2.8vh,52px);line-height:1.2;text-align:center}.scorep{margin:0 0 10px;padding:8px 10px;border-radius:12px;background:#14213d;border:2px solid #C9A45C;color:#f5efe2;font-weight:700;text-align:center;font-size:16px}.rbtn3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0 8px}.rbtn3 .btn{padding:12px 4px;font-size:16px}.closep{margin:0 0 10px;padding:8px 10px;border-radius:12px;background:#5c1a0e;border:2px solid #ff8a3d;color:#ffd9a8;font-weight:700;text-align:center;font-size:16px}.nqflash{position:fixed;inset:0;z-index:999999;display:flex;align-items:center;justify-content:center;pointer-events:none;animation:nqbg .9s steps(1,end) infinite;transition:opacity .8s}.nqflash.out{opacity:0}
 .nqflash .nqin{text-align:center;font-family:"Luckiest Guy",Fredoka,sans-serif;line-height:1;animation:nqpop .45s ease-in-out infinite alternate}
 .nqflash b{display:block;font-size:22vh;font-weight:400;letter-spacing:.02em;-webkit-text-stroke:.6vh #000;paint-order:stroke fill;animation:nqtx .9s steps(1,end) infinite}
 .nqflash span{display:block;font-size:11vh;margin-top:2vh;-webkit-text-stroke:.4vh #000;paint-order:stroke fill;animation:nqtx .9s steps(1,end) infinite}
@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1219111500</div>
 <script>
-(function(){const BUILD="1220114500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1220115500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -3096,7 +3096,7 @@ const numIn = id => `<input class="numin" id="${id}" type="text" inputmode="nume
 document.addEventListener("input", e => { if (e.target.id !== "gnum") return; const v = e.target.value.replace(/\D/g, ""); if (v !== e.target.value) e.target.value = v; pick = {q: curTarget(), i: -1, cs: [], g: v}; });
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 153: answer pop-ups show once</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 154: Start, Stop and Reset round buttons</p>
   <div class="host">
     <div class="card" id="modec" style="order:-9"><div class="mseg" role="group" aria-label="Game mode"><button type="button" data-act="mode" data-v="party" id="mdP">🎉 Party Mode</button><button type="button" data-act="mode" data-v="test" id="mdT">🧪 Testing Mode</button></div><p class="info" id="modet" style="margin:10px 0 0"></p></div>
     <div class="card" id="guestc"><h2>👥 Guests <span id="gsn" class="gnow"></span></h2>
@@ -3119,6 +3119,8 @@ function buildHost() {
       <p class="info">The first team to reach this wins. <b>Round times</b> shows which round will probably be the last.</p>
       <div class="rtset"><input type="text" inputmode="numeric" id="goal" maxlength="4" autocomplete="off" aria-label="Points to win"><button class="btn" data-act="goal" style="background:#2e7d32">Save</button></div></div>
     <div class="card"><h2>Round controls</h2><div class="rstat" id="hstat"></div>
+      <!-- Matt (Dec 20 2026): the three round buttons, right under the status -->
+      <div class="rbtn3"><button class="btn" data-act="next" style="background:#2e7d32">▶ Start round</button><button class="btn" data-act="close" style="background:#c62828">■ Stop round</button><button class="btn ghost" data-act="rsround">↺ Reset round</button></div>
       <div class="row2 testonly" style="margin:10px 0 4px"><button class="btn" data-act="pstart" style="background:#2e7d32">▶ Start game</button><button class="btn ghost danger" data-act="pend">■ End game</button></div>
       ${partyDay() ? "" : `<button class="btn" data-act="playme" style="width:100%;margin:0 0 8px;background:#1565c0">🎮 Play as a guest</button>`}
       <a class="btn" id="tvopen" href="#tv" target="_blank" rel="noopener" style="border-radius:14px;display:block;text-align:center;text-decoration:none;background:#1565c0;margin:10px 0 14px">📺 Open the TV scoreboard</a>
@@ -4719,6 +4721,7 @@ document.addEventListener("click", async e => {
     } else if (act === "lrundo") { if (S.lr) { const d = S.lr.done; await lrUndo(); toast(d ? "Undone. The score is back to what it was." : "Canceled. No points given."); render(); }
     } else if (act === "next") {
       const n = upNext();
+      if (b.closest(".rbtn3") && S.phase === "question" && !S.lr) { toast(`Round ${S.asked} is still going. Tap Stop round first.`); return; }
       if (S.lr) { toast("The lightning round is the last question"); return; }
       if (S.phase === "win") toast("Game over. Reset to play again.");
       else if (n >= Q.length) toast("No more questions");
@@ -4738,7 +4741,7 @@ document.addEventListener("click", async e => {
       toast(ok === false ? "That didn't save. Try again." : `First answers at ${clk(t)}${farOff(t) ? ` on ${dayOf(t)}` : ""}. Every round moved with it.`);
     } else if (act === "sanow") {
       if (S.phase !== "reveal" || S.lr) toast("This works while the answers are showing"); else { await setState({paused: null, nextAt: Date.now() + showMs()}); toast(`Next round in ${mmss(showMs())}`); }
-    } else if (act === "rsround") { busy = false; openRestart(); return;
+    } else if (act === "rsround") { busy = false; if (!canRestart()) { toast("No round to reset yet"); return; } openRestart(); return;
     } else if (act === "goal") {
       const el = document.getElementById("goal"), v = Number(el.value.replace(/[,\s]/g, "")), top = Math.max(tot("s"), tot("e"));
       if (!Number.isInteger(v) || v < 50 || v > 9999) { toast("Type a number from 50 to 9999"); return; }

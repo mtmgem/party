@@ -853,9 +853,9 @@ V.push(
 window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?{...o,snow:1}:team==="e"?{...o,elf:1}:{...o});}};
 })();
 </script>
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1219111500</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1220121000</div>
 <script>
-(function(){const BUILD="1220120500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1220121000";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1246,7 +1246,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 .psb{display:grid;gap:10px;margin-top:14px}.psbt{text-align:center;font-family:"Mountains of Christmas",serif;color:var(--gold);font-size:34px;line-height:1}
 .psb .team{padding:10px 12px!important;display:block!important}.psb .tlogo{display:none!important}.psb .th{justify-content:flex-start!important;gap:10px!important}.psb .th>svg{display:block!important;width:44px!important;height:44px!important}.psb .th .nm{display:block!important;font-size:22px!important}.psb .th .sc{display:block!important}.psb .th .sc b{font-size:40px!important;line-height:1!important}.psb .th .sc span{font-size:18px!important}
 .psb .bar{--t:18px!important;margin:6px 0 10px!important}.psb .flag{font-size:20px!important}.psb .pl{grid-template-columns:repeat(auto-fill,minmax(56px,1fr))!important;gap:8px 4px!important}.psb .pl .av svg{width:48px!important;height:48px!important}.psb .pl b{font-size:16px!important}.psb .pl div{font-size:14px!important}
-.mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:-2px 0 12px}.mini span{border-radius:12px;padding:6px 8px;text-align:center;font-weight:600;font-size:18px;border:2px solid var(--gold)}.mini b{font-size:26px;display:block;line-height:1.1}.mini span{font-size:16px;line-height:1.2}.mini .s{background:#185fa5;color:#e6f1fb}.mini .e{background:#3b6d11;color:#eaf3de}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:-2px 0 12px}.mini span{border-radius:12px;padding:6px 8px;text-align:center;font-weight:600;font-size:18px;border:2px solid var(--gold)}.mini b{font-size:26px;display:block;line-height:1.1}.mini span{font-size:16px;line-height:1.2}.mini b small{font-size:.6em;opacity:.8;font-weight:600}.mini .s{background:#185fa5;color:#e6f1fb}.mini .e{background:#3b6d11;color:#eaf3de}
 .chip{display:inline-block;margin-top:6px;padding:5px 14px;border-radius:20px;font-weight:600;font-size:17px}
 .qc{background:#fcebeb;border-radius:16px;padding:14px 16px;margin-bottom:14px;color:#501313}
 .peekbar{position:fixed;left:0;right:0;bottom:0;z-index:99;background:#1565c0;color:#fff;font-weight:700;font-size:17px;text-align:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}.peekbar a{color:#ffd666;margin-left:12px}
@@ -2837,7 +2837,7 @@ function renderTV() {
 /* Matt (Dec 20 2026): a notice when a team is close to winning, within CLOSE points of the goal (about one round), on the TV header and every phone */
 const CLOSE = 150, closeNote = () => { if (S.phase === "win" || S.phase === "idle" || S.lr) return ""; const g = GOAL(), ts = ["s", "e"].filter(t => tot(t) < g && g - tot(t) <= CLOSE).sort((a, b) => tot(b) - tot(a));
   if (!ts.length) return ""; return ts.length === 2 ? `🔥 Both teams are close! ${TEAM.s} need ${g - tot("s")}, ${TEAM.e} need ${g - tot("e")} to win` : `🔥 The ${TEAM[ts[0]]} are close! Only ${g - tot(ts[0])} points to win`; };
-/* Matt (Dec 20 2026): after each round, a reminder of the score and who's ahead, on the TV answer screen and every phone */
+/* Matt (Dec 20 2026): score reminder after each round (no longer shown anywhere; phones show each team's score out of the goal instead) */
 const scoreNote = () => { if (S.phase !== "reveal" || S.lr || !(S.asked > 0)) return ""; const a = tot("s"), b = tot("e"), d = Math.abs(a - b);
   return `After Round ${S.asked}: ⛄ ${TEAM.s} ${a} · 🧝 ${TEAM.e} ${b} · ${d === 0 ? "Tied!" : `${TEAM[a > b ? "s" : "e"]} lead by ${d}`}`; };
 const psb = () => `<div class="psb"><div class="psbt">Scoreboard</div>${teamCard("s")}${teamCard("e")}</div>`;
@@ -3084,7 +3084,7 @@ function renderPlay() {
     body = `<div class="qc ${ok ? "rok" : "rno"}"><div style="margin:0 0 8px;font-weight:600;font-size:24px;color:${ok ? "#2e7d32" : "#a32d2d"}">${ok ? `Correct! 🎉 +${tpts(me.team)} for the ${TEAM[me.team]}` : (mine ? "❌ Wrong" : "You missed this one")}</div><div>${mine ? `Your answer: <b>${cChip(item, item.c[mine.c] ?? "")}</b><br>` : ""}Correct answer: <b>${cChip(item, item.c[item.a])}</b></div>${picHtml(S.q)}${item.x ? `<div class="qx">${xLines(item.x)}</div>` : ""}</div>
       ${S.phase === "reveal" ? `<div class="pnxt"></div>` : ""}${S.phase === "reveal" && S.practice && me.id === (S.pAs || TSTC) ? `<button class="confirm lockin" data-act="pnext">Next question ➜</button>` : ""}${psb()}`;
   } else body = `<div class="big"><b>You're in!</b>Hang tight. When it's quiz time, the question will show up right here.</div>`;
-  const ph = `<div class="phone">${WIFI}<div class="me">${charFor(me,76)}<div><div class="n">${esc(dn(me))}</div><span class="chip" style="${chip}">Team ${TEAM[me.team]}</span></div></div><div class="mini"><span class="s">⛄ Snowmen <b>${tot("s")}</b></span><span class="e">🧝 Elves <b>${tot("e")}</b></span></div>${scoreNote() ? `<div class="scorep">📊 ${scoreNote()}</div>` : ""}${closeNote() ? `<div class="closep">${closeNote()}</div>` : ""}${body}</div>`;
+  const ph = `<div class="phone">${WIFI}<div class="me">${charFor(me,76)}<div><div class="n">${esc(dn(me))}</div><span class="chip" style="${chip}">Team ${TEAM[me.team]}</span></div></div><div class="mini"><span class="s">⛄ Snowmen <b>${tot("s")}<small>/${GOAL()}</small></b></span><span class="e">🧝 Elves <b>${tot("e")}<small>/${GOAL()}</small></b></span></div>${closeNote() ? `<div class="closep">${closeNote()}</div>` : ""}${body}</div>`;
   /* Only redraw when something on this guest's screen actually changed, so other guests' answers don't make it jump */
   if (ph === playHtml && playNode && app.contains(playNode)) return;
   const y = window.scrollY, gf = document.activeElement && document.activeElement.id === "gnum"; app.innerHTML = ph; playHtml = ph; playNode = app.firstElementChild;

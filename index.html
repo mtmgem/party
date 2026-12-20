@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1219111500</div>
 <script>
-(function(){const BUILD="1220082900";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1220083100";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -2989,7 +2989,7 @@ function renderPlay() {
     write("players/" + id, {sn: "", av: null, rv: false, arr: false}, "upd"); try { db.doc("backup/" + id).update({sn: "", av: null, rv: false, arr: false}).catch(() => {}); } catch(e) {} }
   if (revPrev) { const pv = P.filter(p => p.team === revPrev).sort((a,b) => a.name.localeCompare(b.name))[0]; if (pv) { renderReveal(pv); return; } }
   const me = P.find(p => p.id === pid);
-  if (onboarding(me)) { renderReveal(me); return; }
+  if (onboarding(me) && !/[?&]peek=1/.test(location.search)) { renderReveal(me); return; } /* View as guest skips sign-up and goes straight to the game screen (Matt, Dec 20 2026) */
   rvFor = "";
   if (!me) {
     if (!loaded.p) { app.innerHTML = `<div class="phone">${WIFI}<div class="big"><b>Connecting...</b></div></div>`; return; }
@@ -4376,7 +4376,7 @@ document.addEventListener("input", e => { const k = e.target.dataset && e.target
 document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.dataset && e.target.dataset.fk) { e.preventDefault(); const nx = document.getElementById("fnx"); if (nx && !nx.disabled) nx.click(); } });
 /* Look-only guest view (peek=1): every tap that would answer or change something is blocked, with a banner so it's clear (Matt, Dec 20 2026) */
 const PEEK = /[?&]peek=1/.test(location.search);
-if (PEEK) { document.addEventListener("click", e => { const b = e.target.closest("[data-act],button,a[href]"); if (!b || b.closest(".peekbar")) return; e.preventDefault(); e.stopImmediatePropagation(); try { toast("👀 Viewing only. Taps don't count."); } catch(x) {} }, true);
+if (PEEK) { document.addEventListener("click", e => { const b = e.target.closest("[data-act],button,a[href]"); if (!b || b.closest(".peekbar") || (b.matches("a[href]") && !b.dataset.act && !/^#?$/.test(b.getAttribute("href")))) return; e.preventDefault(); e.stopImmediatePropagation(); try { toast("👀 Viewing only. Taps don't count."); } catch(x) {} }, true);
   const pb = () => { if (document.querySelector(".peekbar")) return; const d = document.createElement("div"); d.className = "peekbar"; d.innerHTML = `👀 Viewing as guest · taps don't count <a href="#" onclick="history.length > 1 ? history.back() : close(); return false">Done</a>`; document.body.appendChild(d); }; document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", pb) : pb(); }
 let busy = false;
 document.addEventListener("click", async e => {

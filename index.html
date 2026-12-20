@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1219111500</div>
 <script>
-(function(){const BUILD="1219183500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1219184500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1492,7 +1492,7 @@ const qCut = q => { const [a, ...b] = String(q || "").split(/[•●]/); return 
 const qBul = it => { const l = qCut(it.q)[1]; return l.length ? `<div class="qbl">${l.map(x => `<span>• ${esc(x)}</span>`).join("")}</div>` : ""; };
 const xLines = x => { if (/\n/.test(x)) return `<ul class="qxl">${String(x).split(/\n+/).map(l => l.trim()).filter(Boolean).map(l => `<li>${esc(l)}</li>`).join("")}</ul>`; const out = []; let cur = ""; for (const p of String(x).trim().replace(/\.$/, "").split(/,\s+(?![^(]*\))/)) { cur += (cur ? ", " : "") + p; if (/\d/.test(p)) { out.push(cur); cur = ""; } }
   return cur || out.length < 3 || out.some(l => l.length > 70) ? esc(x) : `<ul class="qxl">${out.map(l => `<li>${esc(l[0].toUpperCase() + l.slice(1))}</li>`).join("")}</ul>`; };
-const MATCH = {car: "first car", album: "first music album"}, pickOne = it => `Pick one person for each ${it.k === "album" ? "album" : "car"}`;
+const MATCH = {car: "first car", album: "first music album"}, pickOne = it => `Pick one person for each ${it.lbl1 || (it.k === "album" ? "album" : "car")}`;
 const AUTO = ["xmovie", "car", "show", "album", "food", "time", "toon", "meal", "power", "santa", "scare"];
 const aLbl = k => MATCH[k] ? (k === "car" ? "First car" : "First album") : (topic(k) || {}).l;
 /* Every guest in the first 6 "Who at this party?" questions (Matt, Dec 16 2026). Guest questions used to pick their people one at a time, so some guests came up
@@ -1559,7 +1559,7 @@ function matchQ(c, i) {
       if (t.length < 2 || /^(none|n\/?a|never|no|nothing|idk|i don'?t)\b/i.test(t) || seen.has(low) || (p !== MATT && !by[p.team])) continue; seen.add(low); (p === MATT ? mt : by[p.team]).push({p: p.id, t}); }
     m = pick4(by.s, by.e, mt); if (m.length < 4) m = []; }
   const gs = m.map(x => x.p).sort((a,b) => nmOf(a).localeCompare(nmOf(b))), things = m.map(x => x.t).sort((a,b) => hsh("t" + a) - hsh("t" + b)), ids = things.flatMap(t => gs.map(g => g + ">" + t));
-  return {q: m.length ? `Match these ${m.length} guests to their ${MATCH[c.k]}` : `${aLbl(c.k)}: waiting for guest answers`, multi: true, match: true, see: true, k: c.k, opt: "", top: "", opts: [], g: {}, m, gs, things, pids: m.map(x => x.p + ">" + x.t), need: m.length, ids, c: ids, a: -1};
+  return {q: m.length ? `Match these ${m.length} guests to their ${c.lbl || MATCH[c.k]}` : `${aLbl(c.k)}: waiting for guest answers`, multi: true, match: true, see: true, k: c.k, lbl1: c.lbl1, lblT: c.lblT, opt: "", top: "", opts: [], g: {}, m, gs, things, pids: m.map(x => x.p + ">" + x.t), need: m.length, ids, c: ids, a: -1};
 }
 /* Both movies are on the questionnaire (Matt, Dec 16 2026). The quiz has one movie question: Bad Santa, or Jingle All the Way if everyone gave the same answer about Bad Santa */
 const MOV = {santa: "Bad Santa", jingle: "Jingle All the Way"}, splitK = k => { const g = groupsOf(k); return optsOf(k).every(o => g[o].length); };
@@ -1598,7 +1598,7 @@ function multiQ(c, i) {
   const w = n === 1 ? "Which guest" : `Which ${n} guests`, o = c.opt, saw = /^yes/i.test(c.opt || "") ? "seen" : "NEVER seen", lo = MOV[c.k] ? `${n === 1 ? "has" : "have"} ${saw}` : String(o || "").replace(/^[A-Z](?=[a-z])/, x => x.toLowerCase());
   const askOf = (w, o, lo) => ({xmovie: `${w} picked ${o} as their one Christmas movie?`, show: `${w} picked ${o} as the one show to keep?`, food: `${w} picked ${o} as the one food they'd eat forever?`, time: `${w} picked this for their time machine trip: “${o}”?`,
     toon: `${w} said they're most like ${o}?`, meal: `${w} would “${lo}” if they got the wrong meal?`, power: `${w} picked “${o}” as their superpower?`, santa: `${w} ${lo} the movie Bad Santa?`, jingle: `${w} ${lo} the movie Jingle All the Way?`, scare: `${w} ${w === "Which guest" ? "is" : "are"} most scared of ${lo}?`})[c.k] || `${w} picked “${o}”?`;
-  return {q: askOf(w, o, lo), tpl: askOf("Which [number] guests", "[answer]", "[answer]"), fill: {n, o: ["meal", "santa", "jingle", "scare"].includes(c.k) ? lo : o}, multi: true, k: c.k, opt: c.opt, top: t.top, opts, g, pids, need: n, ids, c: ids.map(nmOf), a: -1};
+  return {q: c.ask ? fillAsk(c.ask, w, o, String(o || "").toLowerCase(), n) : askOf(w, o, lo), tpl: c.ask ? fillAsk(c.ask, "Which [number] guests", "[answer]", "[answer]", 2) : askOf("Which [number] guests", "[answer]", "[answer]"), pop: c.pop, fill: {n, o: ["meal", "santa", "jingle", "scare"].includes(c.k) ? lo : o}, multi: true, k: c.k, opt: c.opt, top: c.top || t.top, opts, g, pids, need: n, ids, c: ids.map(nmOf), a: -1};
 }
 /* The full "who picked what" list waits until no other question on the same topic is still to come */
 const fullList = qi => !CQ.some((c, j) => c.multi && c.k === Q[qi].k && BASEQ.length + j !== qi && !(S.used || []).includes(BASEQ.length + j) && Q[BASEQ.length + j].need);
@@ -2712,7 +2712,8 @@ const POPS = [[/Buddy.*(finds|find) his dad/i, a => `${a} hopes Buddy finds his 
   [/reindeer.*on the table/i, a => `${a} were on the table`], [/color.*envelope|envelope.*color/i, a => `The envelope was ${lowA(a)}`], [/\btie\b.*color|color.*\btie\b/i, a => `Matt was wearing ${/^[aeiou]/i.test(a) ? "an" : "a"} ${lowA(a)} tie`], [/cotton balls/i, a => `There are ${a} cotton balls in the jar`]];
 function popText(it) {
   const one = it.need === 1, w = one ? "Only one guest" : "They", o = it.opt, lo = lowA(String(o || ""));
-  if (it.match) return {t: it.k === "album" ? "Their first music albums" : "Their first cars"};
+  if (it.match) return {t: it.lblT || (it.k === "album" ? "Their first music albums" : "Their first cars")};
+  if (o && it.pop) return {t: fillAsk(it.pop, one ? "Only one guest" : "They", o, lo, it.need)};
   if (o && it.k) return {t: {santa: /^yes/i.test(o) ? `${one ? "Only one guest has" : "They've"} seen Bad Santa` : `${one ? "Only one guest has" : "They've"} never seen Bad Santa`, jingle: `${one ? "Only one guest has" : "They've"} ${/^yes/i.test(o) ? "" : "never "}seen Jingle All the Way`, xmovie: `${w} picked ${o} as ${one ? "the" : "their"} one Christmas movie`, show: `${w} picked ${o} as the one show to keep`,
     food: `${one ? w + " would" : "They'd"} eat ${lo} for the rest of ${one ? "their life" : "their lives"}`, time: `${one ? w + " would" : "They'd"} take a time machine to ${lo}`, toon: `${one ? "Only one guest is" : "They're"} most like ${o}`, meal: `Wrong meal? ${one ? w + " would" : "They'd"} ${lo}`, power: `${w} picked the power to ${lo}`, scare: `${one ? "Only one guest is" : "They're"} most scared of ${lo}`}[it.k] || `${w} picked ${o}`};
   const a = it.how ? "" : it.num ? numF(it.n) : it.multi ? listNm(it.pids.map(nmOf)) : it.c[it.a], q = `${it.q0 || ""} ${it.q}`, p = !it.how && POPS.find(x => x[0].test(q));
@@ -3058,7 +3059,7 @@ const numIn = id => `<input class="numin" id="${id}" type="text" inputmode="nume
 document.addEventListener("input", e => { if (e.target.id !== "gnum") return; const v = e.target.value.replace(/\D/g, ""); if (v !== e.target.value) e.target.value = v; pick = {q: curTarget(), i: -1, cs: [], g: v}; });
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 119: practice guest questions load on their own</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 120: practice guest questions are made up, not the real ones</p>
   <div class="host">
     <div class="card" id="modec" style="order:-9"><div class="mseg" role="group" aria-label="Game mode"><button type="button" data-act="mode" data-v="party" id="mdP">🎉 Party Mode</button><button type="button" data-act="mode" data-v="test" id="mdT">🧪 Testing Mode</button></div><p class="info" id="modet" style="margin:10px 0 0"></p></div>
     <div class="card" id="guestc"><h2>👥 Guests <span id="gsn" class="gnow"></span></h2>
@@ -3493,26 +3494,28 @@ async function switchMode(to) {
 let dayFix = false;
 setInterval(async () => { if (dayFix || !partyDay() || S.mode === "party" || !loaded.s || !loaded.p || !loaded.a || !(view === "host" || (view === "tv" && Date.now() - BOOT > 30000))) return; dayFix = true; if (!(await switchMode("party"))) dayFix = false; }, 2000);
 /* The real questions come from Matt's CC inside the link (#load-...), so they're never in this public code. */
-/* Matt (Dec 19 2026): practice guest questions copy the real party formats and order (pick-one groups, match-ups, Bad Santa), with made-up answers
-   that never change. In Testing Mode they load on their own, so "Who at this party?" is never empty; a fresh practice game starts them over. */
+/* Matt (Dec 19 2026): practice guest questions use the same formats and order as the party (pick-one groups, match-ups, a seen/never yes-no),
+   but with made-up questions that are NOT the real ones, and answers that never change. In Testing Mode they load on their own. */
 const PSG = {
-  xmovie: ["Elf", {"Christmas Vacation":["jeff01","stev01","chel01","gary01"],"Elf":["lulu01","coop01","nick01"],"Die Hard":["sand01","andr01","came01"],"Home Alone":["brit01","cono01","aj0001","kayt01","ali001","tomm01"]}],
-  show: ["The Office", {"Friends":["kayt01","ali001","brit01","sand01"],"Ted Lasso":["stev01","gary01","andr01"],"The Office":["chel01","cono01","tomm01"],"Game of Thrones":["aj0001","jeff01","coop01","nick01","lulu01","came01"]}],
-  food: ["Sushi", {"Pizza":["aj0001","cono01","jeff01","tomm01"],"Tacos":["kayt01","stev01","ali001"],"Steak":["coop01","nick01","came01"],"Sushi":["gary01","lulu01","chel01"],"Pasta":["sand01","andr01","brit01"]}],
-  time: ["Watch Babe Ruth at Yankee Stadium, 1927", {"Walk into a real saloon in the Wild West, 1880s":["jeff01","coop01","came01","kayt01"],"Dance at Gatsby's party, the Roaring 20s":["lulu01","brit01","andr01","ali001","chel01"],"Watch Babe Ruth at Yankee Stadium, 1927":["stev01","gary01","nick01"],"See how the pyramids were built in Ancient Egypt, 2500 BC":["sand01","aj0001","cono01","tomm01"]}],
-  toon: ["Hank Hill", {"Hank Hill":["gary01","jeff01","stev01"],"Phoebe from Friends":["lulu01","kayt01"],"Batman":["coop01","came01","tomm01"],"Jerry Seinfeld":["nick01","aj0001"],"The Dude from The Big Lebowski":["cono01"],"Marge Simpson":["sand01","andr01","brit01","ali001","chel01"]}],
-  meal: ["Eat it, then complain in the car", {"Eat it and say nothing":["sand01","stev01","andr01","gary01"],"Send it back":["jeff01","kayt01","nick01","ali001"],"Eat it, then complain in the car":["chel01","lulu01","cono01"],"Trade with someone at the table":["aj0001","coop01","brit01","tomm01","came01"]}],
-  power: ["Pause time", {"Read minds":["sand01","ali001","andr01","kayt01"],"Fly":["coop01","nick01","aj0001","came01","tomm01"],"Be invisible":["jeff01","brit01","lulu01"],"Pause time":["chel01","gary01","cono01","stev01"]}],
-  santa: ["No, never seen it", {"Yes, I've seen it":["aj0001","coop01","cono01","jeff01","stev01","gary01","nick01","tomm01","came01","lulu01","kayt01","ali001"],"No, never seen it":["chel01","sand01","andr01","brit01"]}],
-  scare: ["Public speaking", {"Spiders":["lulu01","kayt01","brit01","ali001"],"Snakes":["sand01","andr01","gary01"],"Heights":["jeff01","stev01","nick01","coop01","came01"],"Public speaking":["chel01","aj0001","cono01","tomm01"]}]
+  xmovie: {k: "px-cookie", top: "You can only have one Christmas cookie...", ask: "{w} picked {o} as their one Christmas cookie?", pop: "{w} picked {o} as their one cookie", opt: "Gingerbread", g: {"Sugar cookie":["jeff01","stev01","chel01","gary01"],"Gingerbread":["lulu01","coop01","nick01"],"Snickerdoodle":["sand01","andr01","came01"],"Peanut butter blossom":["brit01","cono01","aj0001","kayt01","ali001","tomm01"]}},
+  show: {k: "px-season", top: "One season stays, three go. Which are you keeping?", ask: "{w} picked {o} as the one season to keep?", pop: "{w} would keep {o}", opt: "Winter", g: {"Spring":["kayt01","ali001","brit01","sand01"],"Summer":["stev01","gary01","andr01"],"Winter":["chel01","cono01","tomm01"],"Fall":["aj0001","jeff01","coop01","nick01","lulu01","came01"]}},
+  food: {k: "px-drink", top: "If you could only drink one thing for the rest of your life...", ask: "{w} picked {lo} as the one drink they'd have forever?", pop: "{w} would drink {lo} forever", opt: "Iced tea", g: {"Coffee":["aj0001","cono01","jeff01","tomm01"],"Lemonade":["kayt01","stev01","ali001"],"Root beer":["coop01","nick01","came01"],"Iced tea":["gary01","lulu01","chel01"],"Hot cocoa":["sand01","andr01","brit01"]}},
+  time: {k: "px-trip", top: "Free trip! Where are you going?", ask: "{w} picked this for their free trip: “{o}”?", pop: "{w} picked “{o}”", opt: "A cruise to Alaska", g: {"A beach in Mexico":["jeff01","coop01","came01","kayt01"],"Shopping in New York City":["lulu01","brit01","andr01","ali001","chel01"],"A cruise to Alaska":["stev01","gary01","nick01"],"A castle tour in Scotland":["sand01","aj0001","cono01","tomm01"]}},
+  toon: {k: "px-pet", top: "Which animal are you most like?", ask: "{w} said they're most like a {lo}?", pop: "{w} said they're most like a {lo}", opt: "Golden retriever", g: {"Golden retriever":["gary01","jeff01","stev01"],"House cat":["lulu01","kayt01"],"Owl":["coop01","came01","tomm01"],"Dolphin":["nick01","aj0001"],"Sloth":["cono01"],"Squirrel":["sand01","andr01","brit01","ali001","chel01"]}},
+  meal: {k: "px-lost", top: "You're lost while driving. What do you do?", ask: "{w} would “{lo}” if they got lost?", pop: "Lost? {w} would {lo}", opt: "Keep driving and hope for the best", g: {"Pull over and check the map":["sand01","stev01","andr01","gary01"],"Ask someone for directions":["jeff01","kayt01","nick01","ali001"],"Keep driving and hope for the best":["chel01","lulu01","cono01"],"Hand the phone to a passenger":["aj0001","coop01","brit01","tomm01","came01"]}},
+  power: {k: "px-skill", top: "Pick a skill you could learn overnight", ask: "{w} picked “{o}” as the skill to learn overnight?", pop: "{w} picked “{o}”", opt: "Play the piano", g: {"Speak every language":["sand01","ali001","andr01","kayt01"],"Cook like a chef":["coop01","nick01","aj0001","came01","tomm01"],"Fix any car":["jeff01","brit01","lulu01"],"Play the piano":["chel01","gary01","cono01","stev01"]}},
+  santa: {k: "px-disney", top: "Have you ever been to Disneyland?", ask: "{w} {have} NEVER been to Disneyland?", pop: "{w} {have} never been to Disneyland", opt: "No, never been", g: {"Yes, I've been":["aj0001","coop01","cono01","jeff01","stev01","gary01","nick01","tomm01","came01","lulu01","kayt01","ali001"],"No, never been":["chel01","sand01","andr01","brit01"]}},
+  scare: {k: "px-chore", top: "Which chore do you hate the most?", ask: "{w} {hate} {lo} the most?", pop: "{w} {hate} {lo} the most", opt: "Folding laundry", g: {"Doing dishes":["lulu01","kayt01","brit01","ali001"],"Vacuuming":["sand01","andr01","gary01"],"Taking out the trash":["jeff01","stev01","nick01","coop01","came01"],"Folding laundry":["chel01","aj0001","cono01","tomm01"]}}
 };
-const PSM = {car: [{p: "gary01", t: "1972 Chevy pickup"}, {p: "lulu01", t: "Red Geo Metro"}, {p: "sand01", t: "VW Beetle"}, {p: "jeff01", t: "1988 brown Ford Taurus"}],
-  album: [{p: "brit01", t: "Jagged Little Pill"}, {p: "cono01", t: "Nevermind"}, {p: "kayt01", t: "Thriller"}, {p: "aj0001", t: "The Sign"}]};
-const sampleDoc = (k, n, t0) => PSM[k] ? {q: "", who: true, multi: true, match: true, k, snap: {m: PSM[k]}, at: t0 + n, src: "sample:" + k, sample: true}
-  : PSG[k] ? {q: "", who: true, multi: true, k, opt: PSG[k][0], snap: {g: PSG[k][1], opts: Object.keys(PSG[k][1])}, at: t0 + n, src: "sample:" + k, sample: true} : null;
+const PSM = {car: {k: "px-pet1", lbl: "first pet", lbl1: "pet", lblT: "Their first pets", m: [{p: "gary01", t: "A beagle named Rex"}, {p: "lulu01", t: "A goldfish named Bubbles"}, {p: "sand01", t: "A cat named Mittens"}, {p: "jeff01", t: "A hamster named Peanut"}]},
+  album: {k: "px-job", lbl: "first job", lbl1: "job", lblT: "Their first jobs", m: [{p: "brit01", t: "Lifeguard"}, {p: "cono01", t: "Paper route"}, {p: "kayt01", t: "Movie theater usher"}, {p: "aj0001", t: "Bagging groceries"}]}};
+/* Fills a practice question's wording: {w} who, {o} the answer, {lo} the answer in lower case, {have}/{hate}/{is} agree with one guest or several */
+const fillAsk = (s, w, o, lo, n) => String(s).replace(/\{w\}/g, w).replace(/\{o\}/g, o).replace(/\{lo\}/g, lo).replace(/\{have\}/g, n === 1 ? "has" : "have").replace(/\{hate\}/g, n === 1 ? "hates" : "hate").replace(/\{is\}/g, n === 1 ? "is" : "are");
+const sampleDoc = (k, n, t0) => { const m = PSM[k], g = PSG[k], base = {q: "", who: true, multi: true, at: t0 + n, src: "sample:" + k, sample: true};
+  return m ? {...base, match: true, k: m.k, lbl: m.lbl, lbl1: m.lbl1, lblT: m.lblT, snap: {m: m.m}} : g ? {...base, k: g.k, top: g.top, ask: g.ask, pop: g.pop, opt: g.opt, snap: {g: g.g, opts: Object.keys(g.g)}} : null; };
 async function seedPractice(fresh) {
   const keys = AUTO.filter(k => !fOff(k) && (PSM[k] || PSG[k])), t0 = Date.now(), add = [];
-  const old = CQ.filter(c => c.sample && (fresh || !keys.some(k => c.id === "samplex-" + k)));
+  const old = CQ.filter(c => c.sample && (fresh || !keys.some(k => c.id === "samplex-" + k) || !(c.ask || c.lbl)));
   for (const c of old) await write("cq/" + c.id, null, "del");
   if (old.length) CQ = CQ.filter(c => !old.includes(c));
   keys.forEach((k, n) => { const id = "samplex-" + k; if (fresh || !CQ.some(c => c.id === id)) add.push({id, ...sampleDoc(k, n, t0)}); });
@@ -3522,7 +3525,7 @@ let pracBusy = false;
 async function ensurePractice() {
   if (pracBusy || view !== "host" || !loaded.s || !loaded.c || gmode() !== "test" || (S.practice && S.phase === "question")) return;
   const keys = AUTO.filter(k => !fOff(k) && (PSM[k] || PSG[k]));
-  if (keys.every(k => CQ.some(c => c.id === "samplex-" + k)) && !CQ.some(c => c.sample && !/^samplex-/.test(c.id))) return;
+  if (keys.every(k => CQ.some(c => c.id === "samplex-" + k)) && !CQ.some(c => c.sample && (!/^samplex-/.test(c.id) || !(c.ask || c.lbl)))) return;
   pracBusy = true; try { await seedPractice(false); } catch (e) { console.warn(e); } setTimeout(() => { pracBusy = false; }, 4000); }
 setInterval(ensurePractice, 1500);
 let autoBusy = false;

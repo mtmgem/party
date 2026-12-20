@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1219111500</div>
 <script>
-(function(){const BUILD="1220105500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1220110600";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1562,7 +1562,7 @@ function matchQ(c, i) {
       if (t.length < 2 || /^(none|n\/?a|never|no|nothing|idk|i don'?t)\b/i.test(t) || seen.has(low) || (p !== MATT && !by[p.team])) continue; seen.add(low); (p === MATT ? mt : by[p.team]).push({p: p.id, t}); }
     m = pick4(by.s, by.e, mt); if (m.length < 4) m = []; }
   const gs = m.map(x => x.p).sort((a,b) => nmOf(a).localeCompare(nmOf(b))), things = m.map(x => x.t).sort((a,b) => hsh("t" + a) - hsh("t" + b)), ids = things.flatMap(t => gs.map(g => g + ">" + t));
-  return {q: m.length ? `Match these ${m.length} guests to their ${c.lbl || MATCH[c.k]}` : `${aLbl(c.k)}: waiting for guest answers`, multi: true, match: true, see: true, k: c.k, lbl1: c.lbl1, lblT: c.lblT, opt: "", top: "", opts: [], g: {}, m, gs, things, pids: m.map(x => x.p + ">" + x.t), need: m.length, ids, c: ids, a: -1};
+  return {q: m.length ? (c.k === "album" && !c.lbl ? `Match these ${m.length} guests to the first music album they bought` /* Matt, Dec 20 2026 */ : `Match these ${m.length} guests to their ${c.lbl || MATCH[c.k]}`) : `${aLbl(c.k)}: waiting for guest answers`, multi: true, match: true, see: true, k: c.k, lbl1: c.lbl1, lblT: c.lblT, opt: "", top: "", opts: [], g: {}, m, gs, things, pids: m.map(x => x.p + ">" + x.t), need: m.length, ids, c: ids, a: -1};
 }
 /* Both movies are on the questionnaire (Matt, Dec 16 2026). The quiz has one movie question: Bad Santa, or Jingle All the Way if everyone gave the same answer about Bad Santa */
 const MOV = {santa: "Bad Santa", jingle: "Jingle All the Way"}, splitK = k => { const g = groupsOf(k); return optsOf(k).every(o => g[o].length); };

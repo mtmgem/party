@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1219111500</div>
 <script>
-(function(){const BUILD="1220073500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1220074000";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -3060,7 +3060,7 @@ const numIn = id => `<input class="numin" id="${id}" type="text" inputmode="nume
 document.addEventListener("input", e => { if (e.target.id !== "gnum") return; const v = e.target.value.replace(/\D/g, ""); if (v !== e.target.value) e.target.value = v; pick = {q: curTarget(), i: -1, cs: [], g: v}; });
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 135: a round every 30 minutes, 4 rounds</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 136: first answers at 4:45</p>
   <div class="host">
     <div class="card" id="modec" style="order:-9"><div class="mseg" role="group" aria-label="Game mode"><button type="button" data-act="mode" data-v="party" id="mdP">🎉 Party Mode</button><button type="button" data-act="mode" data-v="test" id="mdT">🧪 Testing Mode</button></div><p class="info" id="modet" style="margin:10px 0 0"></p></div>
     <div class="card" id="guestc"><h2>👥 Guests <span id="gsn" class="gnow"></span></h2>
@@ -3214,7 +3214,7 @@ let planSet = false, planUp = false;
 function planInit() { if (!db || !loaded.s) return;
   if (S.fa !== undefined) { if (planUp) return; const w = planOf(S); // a plan saved when Round 1 was only 20 minutes
     if (w.nextAt && !(S.asked > 0) && S.phase === "idle" && !S.paused && !S.practice && farOff(S.fa) && (S.nextAt !== w.nextAt || (S.sq || [])[0] !== w.sq[0])) { planUp = true; setState(w); } return; }
-  if (planSet) return; const d = PDAY(); d.setHours(17, 0, 0, 0); if (d.getTime() < Date.now()) return; planSet = true;
+  if (planSet) return; const d = PDAY(); d.setHours(16, 45, 0, 0); if (d.getTime() < Date.now()) return; planSet = true;
   const fa = d.getTime(), t = fa - R1LEAD; setState({fa, ...(S.practice ? {} : {sq: [t]}), ...(!(S.asked > 0) && S.phase === "idle" && !S.paused && !S.practice && t > Date.now() ? {nextAt: t} : {})}); }
 function renderTimes() {
   const box = document.getElementById("rtl"); if (!box) return; planInit(); const now = Date.now(), gap = gapMin() * 60000, step = gap + showMs(), tr = ordered("t").length, fa = S.fa > now ? S.fa : 0, going = S.asked > 0, MAXR = 10;
@@ -3539,6 +3539,12 @@ async function ensurePractice() {
 setInterval(ensurePractice, 1500);
 /* Matt (Dec 20 2026): a round (trivia + guest question) every 30 minutes: answers at 5:00, 5:30, 6:00 and 6:30. 25 minutes to answer +
    5 minutes of answers. Points to win 500 so a team most likely wins in Round 4 (replaces the 45-minute / 375 plan). Applied once (backup/_set1220) */
+/* Matt (Dec 20 2026): first answers revealed at 4:45 on party day (was 5:00), so rounds reveal 4:45, 5:15, 5:45, 6:15. Applied once (backup/_set1220fa) */
+let faOnce = false;
+setInterval(async () => { if (faOnce || view !== "host" || !loaded.s || !db || S.asked > 0) return; faOnce = true;
+  try { const d = await db.doc("backup/_set1220fa").get(); if (d.exists) return; const x = PDAY(); x.setHours(16, 45, 0, 0); const fa = x.getTime();
+    if (await setState({fa, ...(S.practice ? {} : planOf({...S, fa}))}) !== false) await db.doc("backup/_set1220fa").set({at: Date.now()});
+  } catch (e) { faOnce = false; } }, 2500);
 let setOnce = false;
 setInterval(async () => { if (setOnce || view !== "host" || !loaded.s || !db) return; setOnce = true;
   try { const d = await db.doc("backup/_set1220").get(); if (d.exists) return;
@@ -4223,7 +4229,7 @@ const showMs = () => (Number(S.showAns) || 2) * 60000;
 /* Matt, Dec 16 2026: the plan is built from when the FIRST ANSWERS go up (S.fa, 5:00 PM on party day unless he changes it). Round 1's questions go out R1LEAD before
    that; every later round is counted from when the answers really go up. If he shows answers early himself, the rounds after it move up too. */
 /* Round 1 is open longer than the others, so guests can answer as they arrive: questions go out 90 minutes before its answers, 3:30 for 5:00 (Matt, Dec 16 2026) */
-const R1LEAD = 90 * 60000;
+const R1LEAD = 75 * 60000; /* Round 1 still goes out at 3:30 with first answers at 4:45 (Matt, Dec 20 2026) */
 /* Round 1's answers wait for their time even if everyone has answered. He can still close it himself */
 const r1Hold = () => S.asked === 1 && !S.lr && !S.practice && S.fa > Date.now() && S.fa - Date.now() < 3 * 3600000;
 const planOf = o => { if (!o.fa) return {}; const t = o.fa - R1LEAD; return t > Date.now() ? {sq: [t], nextAt: t} : {sq: []}; };

@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1219111500</div>
 <script>
-(function(){const BUILD="1219182500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1219183500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -3058,7 +3058,7 @@ const numIn = id => `<input class="numin" id="${id}" type="text" inputmode="nume
 document.addEventListener("input", e => { if (e.target.id !== "gnum") return; const v = e.target.value.replace(/\D/g, ""); if (v !== e.target.value) e.target.value = v; pick = {q: curTarget(), i: -1, cs: [], g: v}; });
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 118: practice guest questions match the party</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 119: practice guest questions load on their own</p>
   <div class="host">
     <div class="card" id="modec" style="order:-9"><div class="mseg" role="group" aria-label="Game mode"><button type="button" data-act="mode" data-v="party" id="mdP">🎉 Party Mode</button><button type="button" data-act="mode" data-v="test" id="mdT">🧪 Testing Mode</button></div><p class="info" id="modet" style="margin:10px 0 0"></p></div>
     <div class="card" id="guestc"><h2>👥 Guests <span id="gsn" class="gnow"></span></h2>
@@ -3493,6 +3493,38 @@ async function switchMode(to) {
 let dayFix = false;
 setInterval(async () => { if (dayFix || !partyDay() || S.mode === "party" || !loaded.s || !loaded.p || !loaded.a || !(view === "host" || (view === "tv" && Date.now() - BOOT > 30000))) return; dayFix = true; if (!(await switchMode("party"))) dayFix = false; }, 2000);
 /* The real questions come from Matt's CC inside the link (#load-...), so they're never in this public code. */
+/* Matt (Dec 19 2026): practice guest questions copy the real party formats and order (pick-one groups, match-ups, Bad Santa), with made-up answers
+   that never change. In Testing Mode they load on their own, so "Who at this party?" is never empty; a fresh practice game starts them over. */
+const PSG = {
+  xmovie: ["Elf", {"Christmas Vacation":["jeff01","stev01","chel01","gary01"],"Elf":["lulu01","coop01","nick01"],"Die Hard":["sand01","andr01","came01"],"Home Alone":["brit01","cono01","aj0001","kayt01","ali001","tomm01"]}],
+  show: ["The Office", {"Friends":["kayt01","ali001","brit01","sand01"],"Ted Lasso":["stev01","gary01","andr01"],"The Office":["chel01","cono01","tomm01"],"Game of Thrones":["aj0001","jeff01","coop01","nick01","lulu01","came01"]}],
+  food: ["Sushi", {"Pizza":["aj0001","cono01","jeff01","tomm01"],"Tacos":["kayt01","stev01","ali001"],"Steak":["coop01","nick01","came01"],"Sushi":["gary01","lulu01","chel01"],"Pasta":["sand01","andr01","brit01"]}],
+  time: ["Watch Babe Ruth at Yankee Stadium, 1927", {"Walk into a real saloon in the Wild West, 1880s":["jeff01","coop01","came01","kayt01"],"Dance at Gatsby's party, the Roaring 20s":["lulu01","brit01","andr01","ali001","chel01"],"Watch Babe Ruth at Yankee Stadium, 1927":["stev01","gary01","nick01"],"See how the pyramids were built in Ancient Egypt, 2500 BC":["sand01","aj0001","cono01","tomm01"]}],
+  toon: ["Hank Hill", {"Hank Hill":["gary01","jeff01","stev01"],"Phoebe from Friends":["lulu01","kayt01"],"Batman":["coop01","came01","tomm01"],"Jerry Seinfeld":["nick01","aj0001"],"The Dude from The Big Lebowski":["cono01"],"Marge Simpson":["sand01","andr01","brit01","ali001","chel01"]}],
+  meal: ["Eat it, then complain in the car", {"Eat it and say nothing":["sand01","stev01","andr01","gary01"],"Send it back":["jeff01","kayt01","nick01","ali001"],"Eat it, then complain in the car":["chel01","lulu01","cono01"],"Trade with someone at the table":["aj0001","coop01","brit01","tomm01","came01"]}],
+  power: ["Pause time", {"Read minds":["sand01","ali001","andr01","kayt01"],"Fly":["coop01","nick01","aj0001","came01","tomm01"],"Be invisible":["jeff01","brit01","lulu01"],"Pause time":["chel01","gary01","cono01","stev01"]}],
+  santa: ["No, never seen it", {"Yes, I've seen it":["aj0001","coop01","cono01","jeff01","stev01","gary01","nick01","tomm01","came01","lulu01","kayt01","ali001"],"No, never seen it":["chel01","sand01","andr01","brit01"]}],
+  scare: ["Public speaking", {"Spiders":["lulu01","kayt01","brit01","ali001"],"Snakes":["sand01","andr01","gary01"],"Heights":["jeff01","stev01","nick01","coop01","came01"],"Public speaking":["chel01","aj0001","cono01","tomm01"]}]
+};
+const PSM = {car: [{p: "gary01", t: "1972 Chevy pickup"}, {p: "lulu01", t: "Red Geo Metro"}, {p: "sand01", t: "VW Beetle"}, {p: "jeff01", t: "1988 brown Ford Taurus"}],
+  album: [{p: "brit01", t: "Jagged Little Pill"}, {p: "cono01", t: "Nevermind"}, {p: "kayt01", t: "Thriller"}, {p: "aj0001", t: "The Sign"}]};
+const sampleDoc = (k, n, t0) => PSM[k] ? {q: "", who: true, multi: true, match: true, k, snap: {m: PSM[k]}, at: t0 + n, src: "sample:" + k, sample: true}
+  : PSG[k] ? {q: "", who: true, multi: true, k, opt: PSG[k][0], snap: {g: PSG[k][1], opts: Object.keys(PSG[k][1])}, at: t0 + n, src: "sample:" + k, sample: true} : null;
+async function seedPractice(fresh) {
+  const keys = AUTO.filter(k => !fOff(k) && (PSM[k] || PSG[k])), t0 = Date.now(), add = [];
+  const old = CQ.filter(c => c.sample && (fresh || !keys.some(k => c.id === "samplex-" + k)));
+  for (const c of old) await write("cq/" + c.id, null, "del");
+  if (old.length) CQ = CQ.filter(c => !old.includes(c));
+  keys.forEach((k, n) => { const id = "samplex-" + k; if (fresh || !CQ.some(c => c.id === id)) add.push({id, ...sampleDoc(k, n, t0)}); });
+  for (const x of add) { const {id, ...d} = x; await write("cq/" + id, d); }
+  return fresh ? keys.map(k => ({id: "samplex-" + k})).map(x => add.find(y => y.id === x.id) || x) : add; }
+let pracBusy = false;
+async function ensurePractice() {
+  if (pracBusy || view !== "host" || !loaded.s || !loaded.c || gmode() !== "test" || (S.practice && S.phase === "question")) return;
+  const keys = AUTO.filter(k => !fOff(k) && (PSM[k] || PSG[k]));
+  if (keys.every(k => CQ.some(c => c.id === "samplex-" + k)) && !CQ.some(c => c.sample && !/^samplex-/.test(c.id))) return;
+  pracBusy = true; try { await seedPractice(false); } catch (e) { console.warn(e); } setTimeout(() => { pracBusy = false; }, 4000); }
+setInterval(ensurePractice, 1500);
 let autoBusy = false;
 async function ensureAuto() {
   if (autoBusy || view !== "host" || !loaded.s || !loaded.c || gmode() !== "party") return; const miss = AUTO.filter(k => !CQ.some(c => c.id === autoId(k))), jar = !CQ.some(c => c.id === "auto-cotton"); if (!miss.length && !jar) return; autoBusy = true;
@@ -4477,29 +4509,7 @@ document.addEventListener("click", async e => {
       if (n >= 0) { await setState({ordW: [id, ...ordered("w").map(qKey).filter(k => k !== id)]}); toast("Up next: " + Q[n].q); }
     } else if (act === "pstart") {
       if (!testing()) { b.dataset.fail = "1"; toast("Switch to Testing Mode first"); return; }
-      /* Matt (Dec 19 2026): practice guest questions copy the real party formats and order (pick-one groups, match-ups, Bad Santa), with made-up answers
-         that stay the same every practice. Old practice questions are cleared first, so every practice starts from this same set. */
-      const SG = {
-        xmovie: ["Elf", {"Christmas Vacation":["jeff01","stev01","chel01","gary01"],"Elf":["lulu01","coop01","nick01"],"Die Hard":["sand01","andr01","came01"],"Home Alone":["brit01","cono01","aj0001","kayt01","ali001","tomm01"]}],
-        show: ["The Office", {"Friends":["kayt01","ali001","brit01","sand01"],"Ted Lasso":["stev01","gary01","andr01"],"The Office":["chel01","cono01","tomm01"],"Game of Thrones":["aj0001","jeff01","coop01","nick01","lulu01","came01"]}],
-        food: ["Sushi", {"Pizza":["aj0001","cono01","jeff01","tomm01"],"Tacos":["kayt01","stev01","ali001"],"Steak":["coop01","nick01","came01"],"Sushi":["gary01","lulu01","chel01"],"Pasta":["sand01","andr01","brit01"]}],
-        time: ["Watch Babe Ruth at Yankee Stadium, 1927", {"Walk into a real saloon in the Wild West, 1880s":["jeff01","coop01","came01","kayt01"],"Dance at Gatsby's party, the Roaring 20s":["lulu01","brit01","andr01","ali001","chel01"],"Watch Babe Ruth at Yankee Stadium, 1927":["stev01","gary01","nick01"],"See how the pyramids were built in Ancient Egypt, 2500 BC":["sand01","aj0001","cono01","tomm01"]}],
-        toon: ["Hank Hill", {"Hank Hill":["gary01","jeff01","stev01"],"Phoebe from Friends":["lulu01","kayt01"],"Batman":["coop01","came01","tomm01"],"Jerry Seinfeld":["nick01","aj0001"],"The Dude from The Big Lebowski":["cono01"],"Marge Simpson":["sand01","andr01","brit01","ali001","chel01"]}],
-        meal: ["Eat it, then complain in the car", {"Eat it and say nothing":["sand01","stev01","andr01","gary01"],"Send it back":["jeff01","kayt01","nick01","ali001"],"Eat it, then complain in the car":["chel01","lulu01","cono01"],"Trade with someone at the table":["aj0001","coop01","brit01","tomm01","came01"]}],
-        power: ["Pause time", {"Read minds":["sand01","ali001","andr01","kayt01"],"Fly":["coop01","nick01","aj0001","came01","tomm01"],"Be invisible":["jeff01","brit01","lulu01"],"Pause time":["chel01","gary01","cono01","stev01"]}],
-        santa: ["No, never seen it", {"Yes, I've seen it":["aj0001","coop01","cono01","jeff01","stev01","gary01","nick01","tomm01","came01","lulu01","kayt01","ali001"],"No, never seen it":["chel01","sand01","andr01","brit01"]}],
-        scare: ["Public speaking", {"Spiders":["lulu01","kayt01","brit01","ali001"],"Snakes":["sand01","andr01","gary01"],"Heights":["jeff01","stev01","nick01","coop01","came01"],"Public speaking":["chel01","aj0001","cono01","tomm01"]}]
-      };
-      const SM = {car: [{p: "gary01", t: "1972 Chevy pickup"}, {p: "lulu01", t: "Red Geo Metro"}, {p: "sand01", t: "VW Beetle"}, {p: "jeff01", t: "1988 brown Ford Taurus"}],
-        album: [{p: "brit01", t: "Jagged Little Pill"}, {p: "cono01", t: "Nevermind"}, {p: "kayt01", t: "Thriller"}, {p: "aj0001", t: "The Sign"}]};
-      for (const c of CQ.filter(c => c.sample)) await write("cq/" + c.id, null, "del");
-      CQ = CQ.filter(c => !c.sample);
-      const t0 = Date.now(), add = [], ordW = [];
-      AUTO.filter(k => !fOff(k)).forEach((k, n) => { const id = "samplex-" + k; let d;
-        if (SM[k]) d = {q: "", who: true, multi: true, match: true, k, snap: {m: SM[k]}, at: t0 + n, src: "sample:" + k, sample: true};
-        else if (SG[k]) d = {q: "", who: true, multi: true, k, opt: SG[k][0], snap: {g: SG[k][1], opts: Object.keys(SG[k][1])}, at: t0 + n, src: "sample:" + k, sample: true};
-        if (d) { add.push({id, ...d}); ordW.push(id); } });
-      for (const a of add) { const {id, ...d} = a; await write("cq/" + id, d); }
+      const add = await seedPractice(true), ordW = add.map(a => a.id);
       for (let t = 0; t < 20 && add.length && !add.every(a => CQ.some(c => c.id === a.id)); t++) await new Promise(r => setTimeout(r, 250));
       const miss = add.filter(a => !CQ.some(c => c.id === a.id)); if (miss.length) { CQ = CQ.concat(miss); rebuildQ(); }
       for (const p of P) if (p.pts || p.left) await write("players/" + p.id, {pts:0, left:false}, "upd");

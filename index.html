@@ -2538,6 +2538,8 @@ const q2ok = () => Number.isInteger(S.q2) && S.q2 >= 0 && !!Q[S.q2];
 const RQN = 3, q3ok = () => Number.isInteger(S.q3) && S.q3 >= 0 && !!Q[S.q3], QK = k => k === 1 ? S.q : k === 2 ? S.q2 : S.q3, CK = k => k === 1 ? !!S.c1 : k === 2 ? !!S.c2 : !!S.c3,
   RK = k => (k === 1 ? S.res : k === 2 ? S.res2 : S.res3) || [], slots = () => [1, 2, 3].filter(k => k === 1 ? !!Q[S.q] : k === 2 ? q2ok() : q3ok()), multiSlot = () => q2ok() || q3ok(),
   /* the tag over a question: trivia, a guest question, or "Did you notice?" */
+  /* Matt (Dec 20 2026): 👤 for a question whose answer is guests (pick guests, match guests, who has/hasn't), 🎄 trivia, ⭐ "Did you notice?" */
+  qIcon = qi => { const it = Q[qi] || {}; return it.match || it.nob || (it.multi && !it.see) ? "👤" : sLabel(qi) === "Trivia" ? "🎄" : "⭐"; },
   sLabel = qi => { const it = Q[qi] || {}; return it.see && !it.match && !it.nob ? "Did you notice?" : isWho(qi) || it.multi || it.nob ? "Who at this party?" : "Trivia"; };
 /* No "Who at this party?" line above guest questions on the phones, TV and preview (Matt, Dec 16 2026). The host lists still use the name */
 const tagH = (l, a) => l === "Who at this party?" || /^Question \d+$/.test(l) /* no question numbers (Matt, Dec 16 2026) */ ? (a ? `<div class="tag">★ Answer</div>` : "") : `<div class="tag">★ ${l}${a ? " · Answer" : ""}</div>`;
@@ -3070,7 +3072,7 @@ const numIn = id => `<input class="numin" id="${id}" type="text" inputmode="nume
 document.addEventListener("input", e => { if (e.target.id !== "gnum") return; const v = e.target.value.replace(/\D/g, ""); if (v !== e.target.value) e.target.value = v; pick = {q: curTarget(), i: -1, cs: [], g: v}; });
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 141: no Get Ready screen for Round 1</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 142: 👤 marks questions answered with guests</p>
   <div class="host">
     <div class="card" id="modec" style="order:-9"><div class="mseg" role="group" aria-label="Game mode"><button type="button" data-act="mode" data-v="party" id="mdP">🎉 Party Mode</button><button type="button" data-act="mode" data-v="test" id="mdT">🧪 Testing Mode</button></div><p class="info" id="modet" style="margin:10px 0 0"></p></div>
     <div class="card" id="guestc"><h2>👥 Guests <span id="gsn" class="gnow"></span></h2>
@@ -3291,7 +3293,7 @@ function renderHost() {
   const rnd = S.asked || 0, nA = k => A.filter(x => x.q === k && inGame().some(p => p.id === x.pid)).length, NP = inGame().length;
   const line = (ic, lbl, k, done) => `<div class="rq"><span>${ic} ${lbl}</span><b>${done ? "✅ Scored" : `${nA(k)} of ${NP} answered${nA(k) >= NP && NP ? " ✓" : ""}`}</b></div>`;
   st.className = "rstat " + (S.phase === "question" ? "live" : S.phase === "reveal" ? "done" : "");
-  st.innerHTML = lrOn() ? `<div class="rt">⚡ Lightning round ${S.lr.done ? "is scored" : "is live"}</div><div class="rq"><span>See the Lightning round section</span></div>` : S.phase === "question" ? `<div class="rt">🟢 Round ${rnd} is live <span class="tmr"></span></div>${slots().map(k => line(sLabel(QK(k)) === "Trivia" ? "🎄" : "⭐", sLabel(QK(k)) === "Trivia" ? "Trivia" : "Who", QK(k), CK(k))).join("")}`
+  st.innerHTML = lrOn() ? `<div class="rt">⚡ Lightning round ${S.lr.done ? "is scored" : "is live"}</div><div class="rq"><span>See the Lightning round section</span></div>` : S.phase === "question" ? `<div class="rt">🟢 Round ${rnd} is live <span class="tmr"></span></div>${slots().map(k => line(qIcon(QK(k)), sLabel(QK(k)) === "Trivia" ? "Trivia" : "Who", QK(k), CK(k))).join("")}`
     : S.phase === "reveal" ? `<div class="rt">✅ Round ${rnd} is scored</div><div class="rq"><span>Answers are showing on the TV</span></div>`
     : S.phase === "win" ? `<div class="rt">🏆 ${TEAM[S.win]} won!</div><div class="rq"><span>Reset the game to play again</span></div>`
     : "";
@@ -3300,7 +3302,7 @@ function renderHost() {
   /* The arrows only look ahead through the rounds (rvw = how many rounds ahead). They never change the order or send anything; Reorder does that. */
   { const pr = planRounds(), key = rnd + gmode(); if (rvw.k !== key) rvw = {k: key, n: 0}; const top = pr.length; rvw.n = Math.max(0, Math.min(rvw.n, top - 1));
     const r = rnd + 1 + rvw.n, qs = pr[rvw.n] || [], skip = !rvw.n ? planA().slice(0, planA().indexOf(qs[qs.length - 1]) + 1).filter(i => waitQ(i)) : [];
-    const one = i => { const lb = sLabel(i), cl = lb === "Trivia" ? "qt" : lb === "Did you notice?" ? "qw" : "qp", /* "Who at this party?" cards are blue so they stand apart from the red "Did you notice?" ones (Matt, Dec 20 2026) */ wt = waitQ(i); return `<div class="unq ${cl}" role="button" tabindex="0" data-act="qprev" data-i="${i}" data-r="${r}"><i>${lb === "Trivia" ? "🎄" : "⭐"} ${lb}<em>Preview ›</em></i>${wt ? `${esc(waitName(i))}<small>⏳ ${waitNote(i)}</small>` : esc(Q[i].q) + choiceLine(i)}</div>`; };
+    const one = i => { const lb = sLabel(i), cl = lb === "Trivia" ? "qt" : lb === "Did you notice?" ? "qw" : "qp", /* "Who at this party?" cards are blue so they stand apart from the red "Did you notice?" ones (Matt, Dec 20 2026) */ wt = waitQ(i); return `<div class="unq ${cl}" role="button" tabindex="0" data-act="qprev" data-i="${i}" data-r="${r}"><i>${qIcon(i)} ${lb}<em>Preview ›</em></i>${wt ? `${esc(waitName(i))}<small>⏳ ${waitNote(i)}</small>` : esc(Q[i].q) + choiceLine(i)}</div>`; };
     const uh = !top ? `<p class="info">No questions left</p>` : `<div class="unr">Round ${r}${rvw.n ? " <small>looking ahead</small>" : ""}</div>${qs.map(one).join("")}${qs.length < RQN ? `<p class="info" style="margin:6px 0 0">Only ${qs.length} question${qs.length === 1 ? "" : "s"} left for this round</p>` : ""}${skip.length ? `<p class="info" style="margin:6px 0 0">⏳ Skipped for now, still waiting on guest answers: ${skip.map(i => esc(waitName(i))).join(", ")}</p>` : ""}`;
     const ue = document.getElementById("upn"); if (ue.dataset.h !== uh) { ue.innerHTML = uh; ue.dataset.h = uh; }
     const pb = document.querySelector('[data-act="prevq"]'), nb = document.querySelector('[data-act="nextq"]'); pb.disabled = !rvw.n; nb.disabled = rvw.n >= top - 1; }
@@ -3944,9 +3946,9 @@ function openTVLook(i, r, ph) {
 /* Matt (Dec 20 2026): one combined list for every question. Rounds are RQN at a time straight down the list; drag to move a question to any round */
 function openOrder() {
   const used = S.used || [], all = ordA(), up = all.filter(i => !used.includes(i)), done = all.filter(i => used.includes(i)), gone = ordA(true), r0 = (S.asked || 0) + 1;
-  const sub = choiceLine, kindTag = i => sLabel(i) === "Trivia" ? "🎄" : "⭐";
+  const sub = choiceLine, kindTag = qIcon;
   const m = modal(`<div class="qmh"><b>Question order</b><button class="btn sm" data-x style="background:#2e7d32;color:#fff;border-color:#2e7d32">Done</button></div>
-    <p class="info" style="margin:6px 0 10px">Every ${RQN} questions is one round, straight down the list. Drag ☰ to move a question to any round. Tap a question to preview it or add a photo. Tap 🗑 to delete one.${up.some(waitQ) ? " ⏳ means it's still waiting on guest answers. If it's still waiting when its round goes out, the next ready question takes its place." : ""}</p>
+    <p class="info" style="margin:6px 0 10px">Every ${RQN} questions is one round, straight down the list. Drag ☰ to move a question to any round. Tap a question to preview it or add a photo. Tap 🗑 to delete one. 🎄 trivia · 👤 answer is guests · ⭐ did you notice?${up.some(waitQ) ? " ⏳ means it's still waiting on guest answers. If it's still waiting when its round goes out, the next ready question takes its place." : ""}</p>
     <div class="qol" id="qol">${up.map(i => `<div class="qoi${waitQ(i) ? " wt" : ""}" data-k="${esc(qKey(i))}"><span class="qoh" aria-label="Drag">☰</span><span class="qon"></span><span class="qot">${kindTag(i)} ${esc(waitQ(i) ? waitName(i) : Q[i].q)}${waitQ(i) ? `<small>⏳ ${waitNote(i)}</small>` : ""}${CQ[i - BL()] && CQ[i - BL()].src === "host" ? ' <em>(yours)</em>' : ""}${sub(i)}</span><button type="button" class="qdel" data-qdel aria-label="Delete this question">🗑</button></div>`).join("") || '<p class="info">None left</p>'}</div>
     ${gone.length ? `<div class="qgone"><b>Deleted</b>${gone.map(i => `<div><span>${esc(waitQ(i) ? waitName(i) : Q[i].q)}${sub(i)}</span><button type="button" class="btn sm ghost" data-qback="${esc(qKey(i))}">↩ Put back</button></div>`).join("")}</div>` : ""}
     ${done.length ? `<div class="qodone"><b>Already asked</b>${done.map(i => `<div>${esc(Q[i].q)}${sub(i)}</div>`).join("")}</div>` : ""}`);

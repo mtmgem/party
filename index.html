@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1219111500</div>
 <script>
-(function(){const BUILD="1220094200";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1220102500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1665,7 +1665,10 @@ const pickedList = (it, qi) => it.opts.length && fullList(qi) ? `<div class="pwh
 /* Every guest has one color for good, in every question and answer (Matt, Dec 16 2026). 0 black, 1 gold, 2 red, 3 cream. Set up so that in the full
    two-column guest list no box matches its neighbors, and each team has some of every color. A new guest gets one from their id. */
 const CNM = ["Black", "Gold", "Red", "Cream"]; // the color names shown in Guest photos
-const GCOL = {aj0001: 2, ali001: 0, andr01: 0, brit01: 3, came01: 2, chel01: 2, cono01: 1, coop01: 3, gary01: 2, jeff01: 1, kayt01: 0, lulu01: 3, matt00: 2, nick01: 1, sand01: 3, stev01: 0, tomm01: 1}, gCol = id => GCOL[id] ?? hsh("col" + id) % 4, gSt = x => { const id = gidOf(x); return id ? csN(gCol(id)) : ""; };
+const GCOL = {aj0001: 2, ali001: 0, andr01: 0, brit01: 3, came01: 2, chel01: 2, cono01: 1, coop01: 3, gary01: 2, jeff01: 1, kayt01: 0, lulu01: 3, matt00: 2, nick01: 1, sand01: 3, stev01: 0, tomm01: 1}, gCol = id => GCOL[id] ?? hsh("col" + id) % 4, gSt = x => { const id = gidOf(x); if (!id) return ""; const k = GPID.indexOf(id), c = k >= 0 ? GPAL[k] : GPAL[GPID.length + hsh("col" + id) % (GPAL.length - GPID.length)]; return `background:${c[0]};color:${c[1]}`; };
+/* Matt (Dec 20 2026): more colors for the guest name buttons. Every guest has a color of their own, so no two guests on a question ever match. [background, text] */
+const GPID = ["aj0001","ali001","andr01","brit01","came01","chel01","cono01","coop01","gary01","jeff01","kayt01","lulu01","matt00","nick01","sand01","stev01","tomm01"];
+const GPAL = [["#5c0b16","#ead9b0"],["#C9A45C","#111111"],["#1e5631","#f1ead2"],["#1f3b73","#f1ead2"],["#b5452a","#fff4e0"],["#f5efe2","#14213d"],["#4a2a6b","#f1e4ff"],["#0f6e6e","#e8fbf8"],["#111111","#C9A45C"],["#c2185b","#fff0f5"],["#7a8c2e","#111111"],["#8fc1e3","#0d2236"],["#6d4c41","#f5e6d8"],["#e8892e","#1a1208"],["#d4b5a0","#2b1a10"],["#b39ddb","#1d0f33"],["#455a64","#eef4f7"],["#2e7d32","#f1ffe8"],["#9e1b1b","#fff0e8"],["#00897b","#effffc"]];
 const gChip = (x, txt) => gidOf(x) ? `<span class="gch" style="${gSt(x)}">${esc(txt ?? nmOf(x))}</span>` : esc(txt ?? nmOf(x));
 const gList = ids => ids.some(gidOf) ? ids.map(x => gChip(x)).join(" ") : esc(listNm(ids.map(nmOf)));
 /* Match-ups: of the guests who answered, take the first 4 (2 per team when possible) who all have different colors */

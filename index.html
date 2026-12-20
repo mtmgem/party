@@ -853,9 +853,9 @@ V.push(
 window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?{...o,snow:1}:team==="e"?{...o,elf:1}:{...o});}};
 })();
 </script>
-<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1220121000</div>
+<div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1220121500</div>
 <script>
-(function(){const BUILD="1220120900";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1220121500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -3136,6 +3136,7 @@ function buildHost() {
       <button class="btn" data-act="next" id="hnext" style="background:#2e7d32">Send next round now</button>
       <button class="btn" data-act="close">Close round and score now</button>
       <button class="btn sm ghost" data-act="rsround" id="rsround" style="display:block;margin:0 auto 14px">↺ Restart round</button>
+      <button class="btn ghost danger" data-act="rsgame" id="rsgame">↺ Restart game</button>
       <div class="partyonly"><a class="btn" id="txtall" href="shortcuts://run-shortcut?name=Party%20Text" style="border-radius:14px;display:block;text-align:center;text-decoration:none;background:#1565c0">📱 Text everyone the link</a>
       <p class="info" style="margin:-4px 0 10px">Runs the <b>Party Text</b> shortcut on your iPhone. One tap sends one text to each guest, so don't tap it twice.</p></div>
       <label class="info" style="display:none;align-items:center;gap:10px;margin-bottom:10px"><span style="flex:1">Points per right answer<small style="display:block;opacity:.75;font-size:14px">same for both questions</small></span>
@@ -4817,6 +4818,11 @@ document.addEventListener("click", async e => {
       if (!testing()) { b.dataset.fail = "1"; toast("End game is for Testing Mode"); return; }
       if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Tap again to end"; busy = false; return; }
       b.dataset.sure = ""; await resetGame(); toast("Game ended. Scores are back to 0.");
+    } else if (act === "rsgame") {
+      /* Matt (Dec 20 2026): Restart game button under Restart round. Scores back to 0 and all answers erased; guests, questions, settings and schedule kept (same as Reset game to 0) */
+      if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Tap again to restart the game at 0"; clearTimeout(b.sT); b.sT = setTimeout(() => { b.dataset.sure = ""; b.textContent = "↺ Restart game"; }, 5000); busy = false; return; }
+      clearTimeout(b.sT); b.dataset.sure = ""; b.textContent = "↺ Restart game";
+      const ok = await resetGame(); toast(ok === false ? "That didn't restart. Try again." : "Game restarted. Scores are back to 0.");
     } else if (act === "reset") {
       if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Tap again to reset everything to 0"; busy = false; return; }
       await resetGame();

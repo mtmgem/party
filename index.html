@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1219111500</div>
 <script>
-(function(){const BUILD="1220111800";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1220112500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1584,7 +1584,14 @@ function howQ(c, i) {
   const nob = asked ? c.snap.nob : yes ? "seen" : "never", right = "o:" + (nob === "seen" ? "Nobody, everyone's seen it" : "Nobody's seen it"), ids = [...everyone().slice().sort((a,b) => a.name.localeCompare(b.name)).map(p => p.id), right];
   return {q: `Which guests have ${nob === "seen" ? "NEVER seen" : "seen"} the movie Bad Santa?`, multi: true, see: true, nob, opt: "", top: "", opts: [], g: {}, pids: [right], need: 1, ids, c: ids.map(nmOf), a: -1};
 }
+/* Matt (Dec 20 2026): vote questions ("Who is the best dressed at the party?"). Everyone picks one guest (not themselves). Whoever gets the most votes wins:
+   everyone who voted for them scores, and the winner scores too. A tie for most votes: all of them count. */
+const voteWin = qi => { const n = {}; A.filter(a => a.q === qi && P.some(p => p.id === a.pid)).forEach(a => { const v = (a.cs || [])[0]; if (v && v !== a.pid) n[v] = (n[v] || 0) + 1; });
+  const top = Math.max(0, ...Object.values(n)); return {top, ids: top ? Object.keys(n).filter(k => n[k] === top) : [], n}; };
+function voteQ(c, i) { const ids = everyone().map(p => p.id).sort((a, b) => nmOf(a).localeCompare(nmOf(b))), w = voteWin(i);
+  return {q: c.q, multi: true, vote: true, opt: "", top: "", opts: [], g: {}, pids: w.ids, votes: w.n, need: 1, ids, c: ids.map(nmOf), a: -1}; }
 function multiQ(c, i) {
+  if (c.vote) return voteQ(c, i);
   if (c.match) return matchQ(c, i);
   if (c.auto && c.k === "santa") { const asked = (S.used || []).includes(i) && c.snap, k = asked ? c.snap.mk || "santa" : movK("santa"); if (k !== "santa") c = {...c, k}; }
   const how = howQ(c, i); if (how) return how;
@@ -1650,7 +1657,7 @@ const rankG = (l, n, win) => { const r = l.map(x => ({...x, d: Math.abs(x.g - n)
 const closest = qi => { const it = Q[qi]; return it && it.num && it.n > 0 ? rankG(A.filter(a => a.q === qi && Number.isFinite(a.g) && P.some(p => p.id === a.pid)).map(a => ({pid: a.pid, g: a.g})), it.n, it.win) : []; };
 const numF = n => Number(n).toLocaleString("en-US"), gRow = l => `<div class="gchs">${l.map(x => gChip(x.pid, nmOf(x.pid) + " " + numF(x.g))).join("")}</div>`;
 const nHit = a => { const it = a && Q[a.q]; if (!it) return 0; if (it.num) return closest(a.q).some(x => x.pid === a.pid) ? 1 : 0; return it.multi ? [...new Set(a.cs || [])].slice(0, it.need).filter(id => it.pids.includes(id)).length : (a.c === it.a ? 1 : 0); };
-const hitOf = (qi, id) => { const n = nHit(A.find(a => a.q === qi && a.pid === id)); return Q[qi] && Q[qi].multi ? n : 1; };
+const hitOf = (qi, id) => { const n = nHit(A.find(a => a.q === qi && a.pid === id)); return Q[qi] && Q[qi].vote ? n + (Q[qi].pids.includes(id) ? 1 : 0) : Q[qi] && Q[qi].multi ? n : 1; };
 const ptsIn = (qi, right, t) => right.filter(p => p.team === t).reduce((n, p) => n + hitOf(qi, p.id), 0) * tpts(t);
 /* Made-up answer for practice guests */
 function botAns(it, h, p) {
@@ -2563,12 +2570,12 @@ function tvBox(qi, k) {
     const c = t => here.filter(a => (inGame().find(p => p.id === a.pid)||{}).team === t).length, n = t => tsize(t);
     const tp = tvPic(qi); // Steve's photo: beside the question in its own column, not floated (Matt, Dec 17 2026)
     return `<div class="qbox${tp ? " bigpic" : ""}">${tp}${tp ? `<div class="qmain">` : ""}${tagH(label)}${qh}${qBul(item)}${matchTop(item)}
-      ${item.num ? `<div class="whoask">Type your guess on your phone 📱 The ${item.win} closest win points!</div>` : item.nob ? `<div class="whoask">Pick a guest on your phone 📱 or “${esc(nmOf(item.pids[0]))}”</div>${tvGuests(item)}` : item.multi ? `<div class="whoask">${item.match ? "Match them" : "Choose " + tapWhat(item, item.need)} on your phone 📱 Points for each one you get right!</div>${item.match ? `<div class="mtv">${item.things.map(t => `<div>${esc(t)}</div>`).join("")}</div>` : tvGuests(item)}` : many ? `<div class="whoask">Answer on your phone 📱</div>` : `<div class="ch">${item.c.map((x,i) => `<div style="${cs(i,item)}">${withFace(item, x, esc(x))}</div>`).join("")}</div>`}
+      ${item.num ? `<div class="whoask">Type your guess on your phone 📱 The ${item.win} closest win points!</div>` : item.nob ? `<div class="whoask">Pick a guest on your phone 📱 or “${esc(nmOf(item.pids[0]))}”</div>${tvGuests(item)}` : item.vote ? `<div class="whoask">Vote on your phone 📱 Vote for the winner and you score. The winner scores too!</div>` : item.multi ? `<div class="whoask">${item.match ? "Match them" : "Choose " + tapWhat(item, item.need)} on your phone 📱 Points for each one you get right!</div>${item.match ? `<div class="mtv">${item.things.map(t => `<div>${esc(t)}</div>`).join("")}</div>` : tvGuests(item)}` : many ? `<div class="whoask">Answer on your phone 📱</div>` : `<div class="ch">${item.c.map((x,i) => `<div style="${cs(i,item)}">${withFace(item, x, esc(x))}</div>`).join("")}</div>`}
       <div class="cnt"><span>${MINI("s")} ${c("s")} of ${n("s")} answered</span><span>${MINI("e")} ${c("e")} of ${n("e")} answered</span></div>${tp ? "</div>" : ""}</div>`;
   }
   const right = list.map(id => P.find(p => p.id === id)).filter(Boolean), v = S.won || qpts();
   return `<div class="qbox">${picHtml(qi)}${tagH(label, true)}${item.multi && !item.see ? `<div class="q">${qT(item)}</div>` : qh}
-    ${item.num ? `<div class="whoans">It's <b>${numF(item.n)}</b>! 🎉</div>${gRow(closest(qi))}` : item.match ? `<div class="mtv a">${item.pids.map(x => `<div style="${gSt(x)}">${qGuests(item).some(hasFace) ? faceImg(gidOf(x)) : ""}<b>${esc(nmOf(x.split(">")[0]))}</b>${esc(x.slice(x.indexOf(">") + 1))}</div>`).join("")}</div>` : item.multi ? `<div class="whoans">${item.opt ? esc(item.opt) + ": " : ""}<b>${gList(item.pids)}</b> 🎉</div>${faceRow(aGuests(item), "an")}${pickedList(item, qi)}` : many ? `<div class="whoans">It's <b>${esc(item.c[item.a])}</b>! 🎉</div>` : `<div class="ch">${item.c.map((x,i) => `<div class="${i===item.a?"yes":"no"}" style="${cs(i,item)}">${withFace(item, x, esc(x))}</div>`).join("")}</div>`}
+    ${item.num ? `<div class="whoans">It's <b>${numF(item.n)}</b>! 🎉</div>${gRow(closest(qi))}` : item.match ? `<div class="mtv a">${item.pids.map(x => `<div style="${gSt(x)}">${qGuests(item).some(hasFace) ? faceImg(gidOf(x)) : ""}<b>${esc(nmOf(x.split(">")[0]))}</b>${esc(x.slice(x.indexOf(">") + 1))}</div>`).join("")}</div>` : item.vote ? `<div class="whoans">${item.pids.length ? `🏆 <b>${gList(item.pids)}</b> with ${(item.votes || {})[item.pids[0]]} vote${(item.votes || {})[item.pids[0]] === 1 ? "" : "s"}! 🎉` : "No votes"}</div>${faceRow(item.pids, "an")}` : item.multi ? `<div class="whoans">${item.opt ? esc(item.opt) + ": " : ""}<b>${gList(item.pids)}</b> 🎉</div>${faceRow(aGuests(item), "an")}${pickedList(item, qi)}` : many ? `<div class="whoans">It's <b>${esc(item.c[item.a])}</b>! 🎉</div>` : `<div class="ch">${item.c.map((x,i) => `<div class="${i===item.a?"yes":"no"}" style="${cs(i,item)}">${withFace(item, x, esc(x))}</div>`).join("")}</div>`}
     <div class="cnt"><span>${MINI("s")} +${ptsIn(qi, right, "s")}</span><span>${MINI("e")} +${ptsIn(qi, right, "e")}</span>${item.num ? "" : `<span class="got">Correct: ${right.slice().sort((a,b) => hitOf(qi, b.id) - hitOf(qi, a.id)).map(p => esc(dn(p)) + (item.multi && hitOf(qi, p.id) > 1 ? ` (${hitOf(qi, p.id)})` : "")).join(", ") || "nobody"}</span>`}</div></div>`;
 }
 /* Answer photos (Matt, Dec 15 2026: him in the light blue tie). One per question, saved as backup/_pic_<question id>, so game resets and
@@ -3044,7 +3051,7 @@ function renderPlay() {
       else if (it.multi) { const sel = pick.q === cur ? pick.cs : [], left = it.need - sel.length;
         body = `${rDots(cur)}<div class="qc">${tagH(label)}<div class="q">${qT(it)}</div>${matchTop(it)}${qPic(cur)}${qBul(it)}</div><div class="tmr ph"></div>
         <div class="st" style="margin:0 0 8px">${tup ? "⏰ Time's up! Watch the TV for the answer." : `${it.match ? pickOne(it) : "Choose " + tapWhat(it, it.need)}.`}</div>
-        ${it.match ? it.things.map(t => `<div class="mt"><b>${esc(t)}</b><div class="mtg">${it.gs.map((g, k) => { const id = g + ">" + t, on = sel.includes(id), gone = !on && sel.some(x => x.split(">")[0] === g || x.slice(x.indexOf(">") + 1) === t); return `<button class="${on ? "on" : gone ? "dim" : ""}" style="${gSt(g)}" data-act="ans" data-id="${esc(id)}" aria-pressed="${on}" ${tup ? "disabled" : ""}>${withFace(it, g, (on ? "✓ " : "") + esc(nmOf(g)))}</button>`; }).join("")}</div></div>`).join("") : `<div class="ngrid">${it.ids.map((id, k) => `<button class="ans ${sel.includes(id) ? "sel" : left ? "" : "dim"}" style="${gSt(id) || csG(k)}" data-act="ans" data-id="${esc(id)}" aria-pressed="${sel.includes(id)}" ${tup ? "disabled" : ""}>${withFace(it, id, (sel.includes(id) ? "✓ " : "") + esc(nmOf(id)))}</button>`).join("")}</div>`}
+        ${it.match ? it.things.map(t => `<div class="mt"><b>${esc(t)}</b><div class="mtg">${it.gs.map((g, k) => { const id = g + ">" + t, on = sel.includes(id), gone = !on && sel.some(x => x.split(">")[0] === g || x.slice(x.indexOf(">") + 1) === t); return `<button class="${on ? "on" : gone ? "dim" : ""}" style="${gSt(g)}" data-act="ans" data-id="${esc(id)}" aria-pressed="${on}" ${tup ? "disabled" : ""}>${withFace(it, g, (on ? "✓ " : "") + esc(nmOf(g)))}</button>`; }).join("")}</div></div>`).join("") : `<div class="ngrid">${(it.vote ? it.ids.filter(x => x !== pid) : it.ids).map((id, k) => `<button class="ans ${sel.includes(id) ? "sel" : left ? "" : "dim"}" style="${gSt(id) || csG(k)}" data-act="ans" data-id="${esc(id)}" aria-pressed="${sel.includes(id)}" ${tup ? "disabled" : ""}>${withFace(it, id, (sel.includes(id) ? "✓ " : "") + esc(nmOf(id)))}</button>`).join("")}</div>`}
         ${tup ? "" : left ? `<div class="st mleft">${sel.length ? `${left} more to pick` : "&nbsp;"}</div>` : `<div class="st">✓ Got it!</div>`}`;
       } else body = `${rDots(cur)}<div class="qc">${tagH(label)}<div class="q">${qT(it)}</div>${qPic(cur)}${qBul(it)}</div><div class="tmr ph"></div>
         <div class="${it.c.length > 4 ? "ngrid" : ""}">${it.c.map((x,i) => `<button class="ans ${chosen < 0 ? "" : (chosen===i?"sel":"dim")}" style="${cs(i,it)}" data-act="ans" data-i="${i}" ${tup ? "disabled" : ""}>${withFace(it, x, esc(x))}</button>`).join("")}</div>
@@ -3084,7 +3091,7 @@ const numIn = id => `<input class="numin" id="${id}" type="text" inputmode="nume
 document.addEventListener("input", e => { if (e.target.id !== "gnum") return; const v = e.target.value.replace(/\D/g, ""); if (v !== e.target.value) e.target.value = v; pick = {q: curTarget(), i: -1, cs: [], g: v}; });
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 149: one-answer questions show as Trivia</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 150: Best dressed vote question</p>
   <div class="host">
     <div class="card" id="modec" style="order:-9"><div class="mseg" role="group" aria-label="Game mode"><button type="button" data-act="mode" data-v="party" id="mdP">🎉 Party Mode</button><button type="button" data-act="mode" data-v="test" id="mdT">🧪 Testing Mode</button></div><p class="info" id="modet" style="margin:10px 0 0"></p></div>
     <div class="card" id="guestc"><h2>👥 Guests <span id="gsn" class="gnow"></span></h2>
@@ -3579,6 +3586,12 @@ setInterval(async () => { if (faOnce || view !== "host" || !loaded.s || !db || S
 /* Matt (Dec 20 2026): 5 rounds (4:45 to 6:45), points to win 800. Applied once (backup/_set1220d) */
 /* Matt (Dec 20 2026): points to win 700 (replaces 800). Applied once (backup/_set1220e) */
 /* Matt (Dec 20 2026): points to win 725 (replaces 700). Applied once (backup/_set1220f) */
+/* Matt (Dec 20 2026): add "Who is the best dressed at the party?" as a vote question, once (cq/vbest) */
+let voteAdd = false;
+setInterval(async () => { if (voteAdd || view !== "host" || !loaded.s || !loaded.c || !db) return; voteAdd = true;
+  try { const d = await db.doc("backup/_vbest").get(); if (d.exists || CQ.some(c => c.id === "vbest")) return;
+    if (await write("cq/vbest", {q: "Who is the best dressed at the party?", who: true, multi: true, vote: true, at: Date.now(), src: "host"})) await db.doc("backup/_vbest").set({at: Date.now()}); else voteAdd = false;
+  } catch (e) { voteAdd = false; } }, 3000);
 let goal725Once = false;
 setInterval(async () => { if (goal725Once || view !== "host" || !loaded.s || !db) return; goal725Once = true;
   try { const d = await db.doc("backup/_set1220f").get(); if (d.exists) return;
@@ -4101,7 +4114,7 @@ async function closeOne(k, man) {
   const qi = QK(k), key = `${S.asked}-${qi}-${k}`;
   if (S.phase !== "question" || !Q[qi] || CK(k) || closing[key]) return;
   closing[key] = true;
-  const item = Q[qi], right = A.filter(a => a.q === qi && nHit(a) > 0).map(a => a.pid).filter(id => P.some(p => p.id === id));
+  const item = Q[qi], right = [...new Set([...A.filter(a => a.q === qi && nHit(a) > 0).map(a => a.pid), ...(item.vote ? item.pids : [])])].filter(id => P.some(p => p.id === id));
   const adj = {s:0,e:0}, gave = {};
   const v = qpts();
   for (const id of right) { const p = P.find(x => x.id === id); adj[p.team] += tpts(p.team) * hitOf(qi, id); }
@@ -4820,7 +4833,7 @@ addEventListener("dblclick", () => { if (view !== "tv") return; try { if (docume
     seenLive = at; seenPing = S.ping; loaded.s = true; render(); tryLoad();
   }, () => toast("Lost connection"));
   db.collection("players").onSnapshot(s => { PR = s.docs.map(d => ({...d.data(), id: d.id})); P = visP(); rebuildQ(); loaded.p = true; render(); });
-  db.collection("answers").onSnapshot(s => { A = s.docs.map(d => d.data()); loaded.a = true; render(); });
+  db.collection("answers").onSnapshot(s => { A = s.docs.map(d => d.data()); loaded.a = true; if (CQ.some(c => c.vote)) rebuildQ(); render(); });
   db.collection("intake").onSnapshot(s => { I = s.docs.map(d => { const x = d.data(); if (x.a) for (const k of ["time", "toon"]) if (x.a[k]) x.a = {...x.a, [k]: reword(x.a[k])}; return x; }); rebuildQ(); loaded.i = true; render(); });
   /* Matt (Dec 19 2026): a phone sometimes stopped getting new questions until it was refreshed (seen on his iPhone in practice). Guest phones now
      double-check the game every 15 seconds and whenever the screen comes back on, and reload themselves if they've fallen behind */

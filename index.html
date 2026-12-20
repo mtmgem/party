@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1219111500</div>
 <script>
-(function(){const BUILD="1220090100";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1220090500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1233,6 +1233,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
  .bigq .bar{--t:3vh}.bigq .flag{font-size:min(4vh,1.8vw)}
  .bigq .pl{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4vh .2vw}.bigq .pl .av svg{width:min(13vh,5.2vw);height:min(13vh,5.2vw)}.bigq .pl b{font-size:min(5.2vh,2.2vw)}.bigq .pl div{font-size:min(4.8vh,2vw)}
 }
+.tv .hclock.nxbig{display:flex;flex-direction:column;align-items:center;line-height:1;padding:.5vh 2vw .7vh;border-radius:2.2vh;background:#2e7d32;font-size:min(3.4vh,1.7vw)!important;white-space:nowrap;animation:none!important;box-shadow:0 0 0 3px rgba(125,255,106,.5),0 0 30px rgba(125,255,106,.45)}.tv .hclock.nxbig small{font-size:1em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#eaffe0}.tv .hclock.nxbig b{font-size:2.9em;font-weight:800;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
 @keyframes clkglow{0%,100%{box-shadow:0 0 0 2px rgba(255,90,90,.7),0 0 12px rgba(255,70,70,.6)}50%{box-shadow:0 0 0 5px rgba(255,110,110,.95),0 0 34px rgba(255,70,70,1),0 0 70px rgba(255,60,60,.7)}}
 @media (prefers-reduced-motion:reduce){.bigq .hclock:not(:empty){animation:none;box-shadow:0 0 24px rgba(255,70,70,.9)}}
 </style>
@@ -4357,6 +4358,10 @@ setInterval(() => {
     if (S.paused) el.textContent = view === "host" ? `⏸ Paused at ${mmss(S.paused.e || S.paused.n)}` : `⏸ Paused ${mmss(S.paused.e || S.paused.n)}`;
     el.classList.toggle("low", q !== null && q > 0 && q <= 10);
     el.classList.toggle("nx", q === null && !!el.textContent);
+    /* Matt (Dec 20 2026): on the TV while the answers are up, the countdown to the next round sits big at the top, next to ANSWERS, instead of the small pill at the bottom */
+    const big = view === "tv" && S.phase === "reveal" && waiting && !S.paused && !farOff(S.nextAt) && q === null;
+    el.classList.toggle("nxbig", big);
+    if (big) { const h = `<small>${S.nextAt > Date.now() ? nl : nl + " coming up!"}</small>${S.nextAt > Date.now() ? `<b>${mmss(S.nextAt - Date.now())}</b>` : ""}`; if (el.innerHTML !== h) el.innerHTML = h; }
   });
   document.querySelectorAll(".pnxt").forEach(el => {
     const t = S.nextAt, left = t ? t - Date.now() : 0;
@@ -4364,6 +4369,7 @@ setInterval(() => {
     if (el.innerHTML !== h) el.innerHTML = h;
   });
   document.querySelectorAll(".nxt").forEach(el => {
+    if (view === "tv" && S.phase === "reveal" && !S.paused && !farOff(S.nextAt) && document.querySelector(".hclock.nxbig")) { if (el.textContent) { el.textContent = ""; requestAnimationFrame(fitTV); } return; } /* shown big in the header instead */
     if (!el.textContent && waiting && view === "tv") requestAnimationFrame(fitTV);
     el.textContent = waiting ? (farOff(S.nextAt) ? `⏰ Round 1 is ${dayOf(S.nextAt)} at ${clk(S.nextAt)}` : S.nextAt > Date.now() ? `⏰ ${nl} at ${new Date(S.nextAt).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"})} · ${mmss(S.nextAt - Date.now())}` : `⏰ ${nl} coming up!`) : "";
   });

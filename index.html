@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1219111500</div>
 <script>
-(function(){const BUILD="1220083900";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1220084500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -3862,6 +3862,11 @@ function openPreview(i, r, back) {
   const gvRd = () => { const el = m.querySelector(".gvrd"); if (!el || at < 0) return; if (step === "answer" || (it.multi ? sel.length >= it.need : !it.num && sel.length)) pvDone.add(i); /* no Lock in: a full pick counts as answered (Matt, Dec 20 2026) */ const rq = run.filter(x => x.r === run[at].r);
     el.innerHTML = rq.length < 2 ? "" : `<div class="rdots" style="margin:12px 0 4px"><div class="rdh">${rq.length} QUESTIONS THIS ROUND</div><div class="rdr">${rq.map((x, j) => { const done = pvDone.has(x.i); return (j ? `<span class="rdl${done ? " d" : ""}"></span>` : "") + `<span class="rd${done ? " d" : x.i === i ? " c" : ""}">${done ? "✓" : j + 1}</span>`; }).join("")}</div></div>`; };
   { const d0 = draw; draw = () => { d0(); gvRd(); }; }
+  /* Guest view acts like a real phone (Matt, Dec 20 2026): a full answer moves on by itself to the round's next question, and after the last one shows the same "Answered!" screen guests see. ▶ then goes to the next round */
+  const pvAdv = now => { if (!pvG || at < 0 || !(now || (it.multi ? sel.length >= it.need : !it.num && sel.length))) return; const s0 = sel.join("|");
+    setTimeout(() => { if (!document.body.contains(m) || !pvG || sel.join("|") !== s0 && !now) return; pvDone.add(i); const nx = run[at + 1];
+      if (nx && nx.r === run[at].r) { removeEventListener("keydown", key2); to(1); return; }
+      const rq = run.filter(x => x.r === run[at].r); gvRd(); m.querySelector(".pvp").innerHTML = `<div class="st" style="margin-bottom:10px">✓ Answered! The answers come out when time is up.</div>${rq.map(x => `<div class="qc"><div class="q" style="font-size:19px">${qT(Q[x.i])}</div><div style="margin-top:6px;font-weight:600">✓ Answered</div></div>`).join("")}`; m.querySelector(".pvf").innerHTML = ""; m.querySelector(".qmbox").scrollTop = 0; }, now ? 0 : it.multi ? 450 : 250); };
   draw(); drawPics(); if (pvG && ready) gv(true);
   const key2 = e => { if (!document.body.contains(m)) return removeEventListener("keydown", key2); if (!nav || step === "edit" || step === "order" || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || "") || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); removeEventListener("keydown", key2); to(e.key === "ArrowLeft" ? -1 : 1); } };
@@ -3876,7 +3881,7 @@ function openPreview(i, r, back) {
     if (e.target.closest("[data-pvtv]")) { openTVLook(i, r, step === "answer" ? "reveal" : "question"); return; }
     const go = e.target.closest("[data-pvgo]"), b = e.target.closest("[data-pv]");
     const ed = e.target.closest("[data-pved]"); if (ed) { ed.disabled = true; try { if (ed.dataset.pved === "save") await saveEd(); else { const all = {...(S.qEd || {})}; delete all[key]; const ok = await setState({qEd: all}); it = fresh(); sel = []; step = "pick"; draw(); toast(ok === false ? "That didn't save. Try again." : "Back to the original"); } } finally { ed.disabled = false; } return; }
-    if (e.target.closest("[data-pvnum]")) { const g = numOf(m.querySelector("#pvnum").value); if (!g) { toast("Type a number first"); return; } sel = [String(g)]; step = "answer"; draw(); m.querySelector(".qmbox").scrollTop = 0; return; }
+    if (e.target.closest("[data-pvnum]")) { const g = numOf(m.querySelector("#pvnum").value); if (!g) { toast("Type a number first"); return; } sel = [String(g)]; if (pvG) { pvDone.add(i); pvAdv(true); return; } step = "answer"; draw(); m.querySelector(".qmbox").scrollTop = 0; return; }
     const pc = e.target.closest("[data-pvcount]"); if (pc) { const g = numOf(m.querySelector("#pvcount").value), c = CQ[i - BL()]; if (!g) { toast("Type the count first"); return; } if ((S.used || []).includes(i)) { toast("This question was already asked"); return; }
       pc.disabled = true; pc.textContent = "Saving..."; if (await write("cq/" + c.id, {n: g}, "upd")) { c.n = g; rebuildQ(); render(); toast(`Saved: ${numF(g)}`); openPreview(i, r, back); } else { pc.disabled = false; pc.textContent = "Save"; } return; }
     if (go) { step = go.dataset.pvgo; if (step === "pick") sel = []; draw(); m.querySelector(".qmbox").scrollTop = 0; return; }
@@ -3888,7 +3893,7 @@ function openPreview(i, r, back) {
     else if (it.need === 1) sel = [v];
     else if (sel.length >= it.need) { toast(`That's ${it.need} already. Tap one to take it off first.`); return; }
     else sel = [...sel, v];
-    draw(); });
+    draw(); pvAdv(); });
 }
 /* "See it on the TV" in a question's preview (Matt, Dec 17 2026): the round's two questions drawn by the TV's own code, in a 1920×1080 frame
    shrunk to fit, with made-up answers from guests so the counts and the answer screen look real. Nothing is saved or sent */

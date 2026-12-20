@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1219111500</div>
 <script>
-(function(){const BUILD="1220083100";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1220083600";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -3112,7 +3112,7 @@ function buildHost() {
         <span class="stp"><button type="button" class="btn sm ghost" data-act="pts" data-k="pts" data-v="-1" aria-label="Fewer points">−</button><input type="number" id="qp" min="1" max="100" inputmode="numeric" aria-label="Points per right answer"><button type="button" class="btn sm ghost" data-act="pts" data-k="pts" data-v="1" aria-label="More points">+</button></span></label>
       <button class="btn ghost" data-act="copytext">Copy the quiz link for the group chat</button>
     </div>
-    <div class="card" id="qcard" style="order:-8"><h2>Questions</h2><h3 class="hsub" style="margin-top:0">Up next</h3><div id="upn"></div><div class="upnav"><button class="btn sm ghost" data-act="prevq" aria-label="Earlier round">◀</button><span></span><button class="btn sm ghost" data-act="nextq" aria-label="Later round">▶</button></div><div class="row2" style="margin-top:10px"><button class="btn ghost" data-act="qadd">＋ Add a question</button><button class="btn ghost" data-act="qorder">☰ Reorder</button></div><div class="pasrow" style="margin:12px 0 0"><label class="info" for="pasp">👀 View as guest</label><select id="pasp" aria-label="View as guest"></select><a class="btn sm" id="paspgo" href="#">View</a></div>
+    <div class="card" id="qcard" style="order:-8"><h2>Questions</h2><h3 class="hsub" style="margin-top:0">Up next</h3><div id="upn"></div><div class="upnav"><button class="btn sm ghost" data-act="prevq" aria-label="Earlier round">◀</button><span></span><button class="btn sm ghost" data-act="nextq" aria-label="Later round">▶</button></div><div class="row2" style="margin-top:10px"><button class="btn ghost" data-act="qadd">＋ Add a question</button><button class="btn ghost" data-act="qorder">☰ Reorder</button></div><button class="btn" data-act="rguest" style="width:100%;margin-top:10px;background:#6a1b9a;border-color:#6a1b9a;color:#fff">📱 View this round as a guest</button>
     </div>
     <div class="card" hidden><h2>Live challenge winner</h2><p class="info">Ornament toss, wrapping race and other live challenges.</p>
       <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px">Points for winning
@@ -3778,7 +3778,7 @@ function simQ(i) {
   return multiQ({...c, auto: false, sample: true, opt: main, snap: {g, opts}}, i);
 }
 function previewRun() { const r0 = (S.asked || 0) + 1, l = []; planRounds().forEach((qs, n) => qs.forEach(i => { if (Q[i]) l.push({i, r: r0 + n}); })); return l; }
-let pvG = false;
+let pvG = false, pvDone = new Set(); /* questions locked in during this guest-view walk-through, for the round tracker */
 function openPreview(i, r, back) {
   let it = Q[i]; if (!it) return;
   const key = edKey(i), isLr = !!(CQ[i - BL()] || {}).lr, fresh = () => (waitQ(i) ? applyEd(simQ(i), key) : null) || Q[i], sim = waitQ(i) ? simQ(i) : Q[i].pretend ? Q[i] : null; it = fresh();
@@ -3825,7 +3825,7 @@ function openPreview(i, r, back) {
     if (xe) { const x = tidyL(xe.value); if (x && x !== (it.x0 || it.x)) e.x = x; }
     const all = {...(S.qEd || {})}; if (Object.keys(e).length) all[key] = e; else delete all[key];
     const ok = await setState({qEd: all}); it = fresh(); sel = []; step = "pick"; draw(); m.querySelector(".qmbox").scrollTop = 0; toast(ok === false ? "That didn't save. Try again." : "Question saved"); };
-  const draw = () => {
+  let draw = () => {
     const tb = m.querySelector(".pvtop"), busyEd = step === "order" || step === "edit"; tb.style.display = busyEd || !edOk ? "none" : ""; { const nv = m.querySelector(".pvnav"); if (nv) nv.style.display = busyEd ? "none" : ""; }
     tb.innerHTML = `<button type="button" class="btn ghost" data-pvgo="edit">✏️ Edit question</button>${ordOk ? `<button type="button" class="btn ghost" data-pvgo="order">☰ Reorder answers</button>` : ""}`;
     { const tv = m.querySelector(".pvtvb"); tv.style.display = busyEd || !ready ? "none" : ""; tv.innerHTML = `<button type="button" class="btn" data-pvg style="width:100%;margin:8px 0 0;background:#6a1b9a;border-color:#6a1b9a;color:#fff">📱 See it as a guest</button><button type="button" class="btn" data-pvtv style="width:100%;margin:8px 0 0;background:#1565c0;border-color:#1565c0;color:#fff">📺 See it on the TV</button>`; }
@@ -3853,11 +3853,15 @@ function openPreview(i, r, back) {
   /* "See it as a guest" (Matt, Dec 17 2026): the same question full screen, inside the guest page's own frame, with none of his controls. Still tappable; ◀ ▶ stay in this view */
   const gv = on => { pvG = on; m.classList.toggle("gview", on); const box = m.querySelector(".qmbox"), pp = m.querySelector(".pvp"), pf = m.querySelector(".pvf");
     if (on) { if (!m.querySelector(".gvh")) { const gp = P.find(p => p.id === (S.pAs || "chel01")) || P.find(p => p.id !== "matt00"), h = document.createElement("div"); h.className = "gvh";
-        h.innerHTML = `<div class="lights">${(document.getElementById("lights") || {}).innerHTML || ""}</div><img src="logo.png" alt="" class="gvlogo"><div class="phone gvp">${WIFI}${gp ? `<div class="me">${charFor(gp, 76)}<div><div class="n">${esc(dn(gp))}</div><span class="chip" style="${gp.team === "s" ? "background:#185fa5;color:#e6f1fb" : "background:#3b6d11;color:#eaf3de"}">Team ${TEAM[gp.team] || ""}</span></div></div>` : ""}<div class="mini"><span class="s">⛄ Snowmen <b>${tot("s")}</b></span><span class="e">🧝 Elves <b>${tot("e")}</b></span></div></div>
+        h.innerHTML = `<div class="lights">${(document.getElementById("lights") || {}).innerHTML || ""}</div><img src="logo.png" alt="" class="gvlogo"><div class="phone gvp">${WIFI}${gp ? `<div class="me">${charFor(gp, 76)}<div><div class="n">${esc(dn(gp))}</div><span class="chip" style="${gp.team === "s" ? "background:#185fa5;color:#e6f1fb" : "background:#3b6d11;color:#eaf3de"}">Team ${TEAM[gp.team] || ""}</span></div></div>` : ""}<div class="mini"><span class="s">⛄ Snowmen <b>${tot("s")}</b></span><span class="e">🧝 Elves <b>${tot("e")}</b></span></div><div class="gvrd"></div></div>
           <div class="gvbar">${nav ? `<button type="button" class="btn" data-pvn="-1" aria-label="Previous question">◀</button>` : ""}<button type="button" class="btn" data-pvg>✕ Back to preview</button>${nav ? `<button type="button" class="btn" data-pvn="1" aria-label="Next question">▶</button>` : ""}</div>`;
         const mk = document.createElement("i"); mk.className = "pvmark"; mk.hidden = true; pp.before(mk); box.prepend(h); }
-      m.querySelector(".gvp").append(pp, pf); box.scrollTop = 0; }
+      m.querySelector(".gvp").append(pp, pf); gvRd(); box.scrollTop = 0; }
     else { const mk = m.querySelector(".pvmark"); if (mk) mk.after(pp, pf); const h = m.querySelector(".gvh"); if (h) h.remove(); if (mk) mk.remove(); } };
+  /* Round tracker in the guest view, same circles guests see (Matt, Dec 20 2026) */
+  const gvRd = () => { const el = m.querySelector(".gvrd"); if (!el || at < 0) return; if (step === "answer") pvDone.add(i); const rq = run.filter(x => x.r === run[at].r);
+    el.innerHTML = rq.length < 2 ? "" : `<div class="rdots" style="margin:12px 0 4px"><div class="rdh">${rq.length} QUESTIONS THIS ROUND</div><div class="rdr">${rq.map((x, j) => { const done = pvDone.has(x.i); return (j ? `<span class="rdl${done ? " d" : ""}"></span>` : "") + `<span class="rd${done ? " d" : x.i === i ? " c" : ""}">${done ? "✓" : j + 1}</span>`; }).join("")}</div></div>`; };
+  { const d0 = draw; draw = () => { d0(); gvRd(); }; }
   draw(); drawPics(); if (pvG && ready) gv(true);
   const key2 = e => { if (!document.body.contains(m)) return removeEventListener("keydown", key2); if (!nav || step === "edit" || step === "order" || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || "") || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); removeEventListener("keydown", key2); to(e.key === "ArrowLeft" ? -1 : 1); } };
@@ -4401,7 +4405,9 @@ document.addEventListener("click", async e => {
   }
   if (act === "guest") { openGuest(b.dataset.id); return; }
   if (act === "gtab") { gTab = b.dataset.v; renderInv(); return; }
-  if (act === "qprev") { openPreview(Number(b.dataset.i), Number(b.dataset.r)); return; }
+  if (act === "qprev") { pvDone = new Set(); openPreview(Number(b.dataset.i), Number(b.dataset.r)); return; }
+  /* Matt (Dec 20 2026): "View this round as a guest" opens the round shown under Up next, full screen as a guest sees it, starting at its first question. ▶ goes to the next one */
+  if (act === "rguest") { const el = document.querySelector("#upn [data-act=qprev]"); if (!el) { toast("No questions left"); return; } pvDone = new Set(); pvG = true; openPreview(Number(el.dataset.i), Number(el.dataset.r)); return; }
   if (act === "prevq" || act === "nextq") { rvw.n += act === "nextq" ? 1 : -1; renderHost(); return; }
   if (act === "ksel") { kidSel = b.dataset.k; kidPick = (S.kids || {})[kidSel]; if (!Number.isInteger(kidPick)) kidPick = null; render(); window.scrollTo(0, 0); return; }
   if (act === "kback") { kidRev = null; kidSel = null; kidPick = null; render(); window.scrollTo(0, 0); return; }

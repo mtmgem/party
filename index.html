@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1219111500</div>
 <script>
-(function(){const BUILD="1220110600";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1220111800";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -2545,7 +2545,8 @@ const RQN = 3, q3ok = () => Number.isInteger(S.q3) && S.q3 >= 0 && !!Q[S.q3], QK
   /* Matt (Dec 20 2026): the same colors as Up next in Reorder: green trivia, red "Did you notice?", blue "Who at this party?" */
   qCls = qi => { const lb = sLabel(qi); return lb === "Trivia" ? "qct" : lb === "Did you notice?" ? "qcw" : "qcp"; },
   qIcon = qi => { const it = Q[qi] || {}; return it.match || it.nob || (it.multi && !it.see) ? "👤" : sLabel(qi) === "Trivia" ? "🎄" : "⭐"; },
-  sLabel = qi => { const it = Q[qi] || {}; return it.see && !it.match && !it.nob ? "Did you notice?" : isWho(qi) || it.multi || it.nob ? "Who at this party?" : "Trivia"; };
+  /* the label goes by what the question is, not which list it came from: a plain one-answer question is Trivia (Matt, Dec 20 2026) */
+  sLabel = qi => { const it = Q[qi] || {}; return it.see && !it.match && !it.nob ? "Did you notice?" : it.multi || it.match || it.nob || waitQ(qi) ? "Who at this party?" : "Trivia"; };
 /* No "Who at this party?" line above guest questions on the phones, TV and preview (Matt, Dec 16 2026). The host lists still use the name */
 const tagH = (l, a) => l === "Who at this party?" || /^Question \d+$/.test(l) /* no question numbers (Matt, Dec 16 2026) */ ? (a ? `<div class="tag">★ Answer</div>` : "") : `<div class="tag">★ ${l}${a ? " · Answer" : ""}</div>`;
 /* Round tracker on guests' phones (Matt, Dec 20 2026): big numbered circles so it's obvious each round has 3 questions, no sentence. Green ✓ = answered, gold = the one on screen, dim = still to come */
@@ -3083,7 +3084,7 @@ const numIn = id => `<input class="numin" id="${id}" type="text" inputmode="nume
 document.addEventListener("input", e => { if (e.target.id !== "gnum") return; const v = e.target.value.replace(/\D/g, ""); if (v !== e.target.value) e.target.value = v; pick = {q: curTarget(), i: -1, cs: [], g: v}; });
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 148: score after each round, notice when a team is close to winning</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 149: one-answer questions show as Trivia</p>
   <div class="host">
     <div class="card" id="modec" style="order:-9"><div class="mseg" role="group" aria-label="Game mode"><button type="button" data-act="mode" data-v="party" id="mdP">🎉 Party Mode</button><button type="button" data-act="mode" data-v="test" id="mdT">🧪 Testing Mode</button></div><p class="info" id="modet" style="margin:10px 0 0"></p></div>
     <div class="card" id="guestc"><h2>👥 Guests <span id="gsn" class="gnow"></span></h2>

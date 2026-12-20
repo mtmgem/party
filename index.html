@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1219111500</div>
 <script>
-(function(){const BUILD="1220115500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1220120500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -2825,7 +2825,7 @@ const fairNote = () => { const a = tsize("s"), b = tsize("e"); if (!a || !b || a
   const big = a > b ? "s" : "e", sm = big === "s" ? "e" : "s";
   return `<div class="fairnote">⚖️ ${TEAM[big]} have ${tsize(big)} players and ${TEAM[sm]} have ${tsize(sm)}, so ${TEAM[sm]} get ${tpts(sm)} points per right answer and ${TEAM[big]} get ${tpts(big)}. ${tsize(big)} × ${tsize(sm)} = ${tsize(big) * tsize(sm)} points for both teams. Keeps it fair!</div>`; };
 const tvHtml = (stg, clk = "") => `<div class="tv${stg.startsWith('<div class="stagebox">') ? " bigq" : ""}">
-    <header class="hd">${LOGO("s")}<div>${S.phase === "reveal" ? `<h1 class="ansh">ANSWERS</h1>` : `<h1>Snowmen vs Elves</h1><p class="sub${closeNote() ? " closen" : ""}">${closeNote() || `★ Race to ${GOAL()} ★`}</p>`}<div class="hclock">${clk}</div></div>${S.phase === "reveal" && scoreNote() ? `<div class="tvnote"><span>${scoreNote()}</span>${closeNote() ? `<span class="closen">${closeNote()}</span>` : ""}</div>` : ""}${LOGO("e")}</header>
+    <header class="hd">${LOGO("s")}<div>${S.phase === "reveal" ? `<h1 class="ansh">ANSWERS</h1>` : `<h1>Snowmen vs Elves</h1><p class="sub${closeNote() ? " closen" : ""}">${closeNote() || `★ Race to ${GOAL()} ★`}</p>`}<div class="hclock">${clk}</div></div>${S.phase === "reveal" && closeNote() ? `<div class="tvnote"><span class="closen">${closeNote()}</span></div>` : ""}${LOGO("e")}</header>
     ${stg}
     <div class="teams">${teamCard("s")}${teamCard("e")}</div></div><div id="tvend"></div>${fairNote()}`;
 function renderTV() {
@@ -3096,7 +3096,7 @@ const numIn = id => `<input class="numin" id="${id}" type="text" inputmode="nume
 document.addEventListener("input", e => { if (e.target.id !== "gnum") return; const v = e.target.value.replace(/\D/g, ""); if (v !== e.target.value) e.target.value = v; pick = {q: curTarget(), i: -1, cs: [], g: v}; });
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 154: Start, Stop and Reset round buttons</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 155: no score line on the TV</p>
   <div class="host">
     <div class="card" id="modec" style="order:-9"><div class="mseg" role="group" aria-label="Game mode"><button type="button" data-act="mode" data-v="party" id="mdP">🎉 Party Mode</button><button type="button" data-act="mode" data-v="test" id="mdT">🧪 Testing Mode</button></div><p class="info" id="modet" style="margin:10px 0 0"></p></div>
     <div class="card" id="guestc"><h2>👥 Guests <span id="gsn" class="gnow"></span></h2>

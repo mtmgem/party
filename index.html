@@ -2546,7 +2546,7 @@ const RQN = 3, q3ok = () => Number.isInteger(S.q3) && S.q3 >= 0 && !!Q[S.q3], QK
   qCls = qi => { const lb = sLabel(qi); return lb === "Trivia" ? "qct" : lb === "Did you notice?" ? "qcw" : "qcp"; },
   qIcon = qi => { const it = Q[qi] || {}; return it.match || it.nob || (it.multi && !it.see) ? "👤" : sLabel(qi) === "Trivia" ? "🎄" : "⭐"; },
   /* the label goes by what the question is, not which list it came from: a plain one-answer question is Trivia (Matt, Dec 20 2026) */
-  sLabel = qi => { const it = Q[qi] || {}; return it.see && !it.match && !it.nob ? "Did you notice?" : it.multi || it.match || it.nob || waitQ(qi) ? "Who at this party?" : "Trivia"; };
+  sLabel = qi => { const it = Q[qi] || {}; return it.see && !it.match && !it.nob ? "Did you notice?" : it.multi || it.match || it.nob || (Q[qi] && waitQ(qi)) ? "Who at this party?" : "Trivia"; };
 /* No "Who at this party?" line above guest questions on the phones, TV and preview (Matt, Dec 16 2026). The host lists still use the name */
 const tagH = (l, a) => l === "Who at this party?" || /^Question \d+$/.test(l) /* no question numbers (Matt, Dec 16 2026) */ ? (a ? `<div class="tag">★ Answer</div>` : "") : `<div class="tag">★ ${l}${a ? " · Answer" : ""}</div>`;
 /* Round tracker on guests' phones (Matt, Dec 20 2026): big numbered circles so it's obvious each round has 3 questions, no sentence. Green ✓ = answered, gold = the one on screen, dim = still to come */

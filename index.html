@@ -3069,7 +3069,7 @@ const numIn = id => `<input class="numin" id="${id}" type="text" inputmode="nume
 document.addEventListener("input", e => { if (e.target.id !== "gnum") return; const v = e.target.value.replace(/\D/g, ""); if (v !== e.target.value) e.target.value = v; pick = {q: curTarget(), i: -1, cs: [], g: v}; });
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 138: one question list, rounds of 3</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 139: answers come out when everyone has answered</p>
   <div class="host">
     <div class="card" id="modec" style="order:-9"><div class="mseg" role="group" aria-label="Game mode"><button type="button" data-act="mode" data-v="party" id="mdP">🎉 Party Mode</button><button type="button" data-act="mode" data-v="test" id="mdT">🧪 Testing Mode</button></div><p class="info" id="modet" style="margin:10px 0 0"></p></div>
     <div class="card" id="guestc"><h2>👥 Guests <span id="gsn" class="gnow"></span></h2>
@@ -3154,7 +3154,7 @@ function buildHost() {
       
       <label class="info" style="display:none">Time to answer
         <select id="dur" aria-label="Time to answer"><option value="0">Until the next question</option><option value="20">20 seconds</option><option value="30">30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option><option value="90">90 seconds</option></select></label>
-      <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><input type="checkbox" id="auto" style="min-height:0;width:22px;height:22px"> Score automatically when time runs out</label>
+      <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><input type="checkbox" id="auto" style="min-height:0;width:22px;height:22px"> Score automatically when time runs out or everyone has answered</label>
       
       <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px">Time to answer
         <select id="gap" aria-label="Minutes between questions">${[5,10,15,20,25,30,35,40,45].map(v=>`<option value="${v}">${v} minutes</option>`).join("")}</select></label>
@@ -3180,7 +3180,7 @@ function buildHost() {
     ta.addEventListener("focus", () => soon(400)); ta.addEventListener("input", () => soon(60)); document.addEventListener("selectionchange", () => { if (document.activeElement === ta) soon(250); }); if (window.visualViewport) visualViewport.addEventListener("resize", () => { if (document.activeElement === ta) soon(150); });
     const dt = ta.closest("details"); if (dt) dt.addEventListener("toggle", fit); }
   TOPICS.forEach(t => document.getElementById("op-" + t.k).addEventListener("input", e => { e.target.dataset.dirty = "1"; }));
-  document.getElementById("pasp").addEventListener("change", e => { const g = document.getElementById("paspgo"); if (g) g.href = linkFor(e.target.value).replace("#", "?host=1&peek=1#"); });
+  document.getElementById("pasp")?.addEventListener("change", e => { const g = document.getElementById("paspgo"); if (g) g.href = linkFor(e.target.value).replace("#", "?host=1&peek=1#"); });
   document.getElementById("pas").addEventListener("change", e => { setState({pAs: e.target.value}); const pg = document.getElementById("pasgo"); if (pg) pg.href = linkFor(e.target.value).replace("#", "?host=1#"); toast("Playing as " + e.target.selectedOptions[0].textContent); });
   document.getElementById("dur").addEventListener("change", e => setState({dur: Number(e.target.value)}));
   document.getElementById("qp").addEventListener("change", e => { const v = Math.max(1, Math.min(100, Math.round(Number(e.target.value)) || 1)); setState({pts: v}); toast(`Right answers now worth ${v} points`); });
@@ -4378,7 +4378,13 @@ setInterval(() => {
   if (S.lr && S.lr.done && S.lr.win && S.phase === "reveal" && view === "tv" && Date.now() >= S.lr.winAt && !sentFor["lr" + S.lr.at]) { sentFor["lr" + S.lr.at] = true; lrWin(); }
   if (S.lr && !S.lr.done && S.phase === "question" && (view === "tv" || pMe) && S.auto !== false && Q[S.q] && !allIn_t["lr" + S.lr.at] && [...lrPl("s"), ...lrPl("e")].every(p => A.some(a => a.q === S.q && a.pid === p.id))) { const at = S.lr.at; allIn_t["lr" + at] = true;
     setTimeout(() => { allIn_t["lr" + at] = false; if (S.lr && S.lr.at === at && [...lrPl("s"), ...lrPl("e")].every(p => A.some(a => a.q === S.q && a.pid === p.id))) lrClose(); }, 2000); }
-  /* Matt (Dec 19 2026): every question stays open the full 20 minutes, even if everyone has answered, in practice too. To reveal early he taps Close round and score both now */
+  /* Matt (Dec 20 2026, turned back on): once every player has answered every question in the round, the answers come out about 2 seconds later,
+     all together. Round 1 still waits for its reveal time (r1Hold). Run by the TV, or by the practice player's phone in practice */
+  if (S.phase === "question" && !S.lr && (S.practice ? pMe : view === "tv") && S.auto !== false && inGame().length > 0 && !r1Hold()) {
+    const ks = slots(), key = `all-${S.asked}-${S.rs || 0}`;
+    if (ks.length && !allIn_t[key] && ks.some(k => !CK(k)) && ks.every(k => inGame().every(p => A.some(a => a.q === QK(k) && a.pid === p.id)))) {
+      allIn_t[key] = true; const rs = S.rs, rn = S.asked; setTimeout(() => { if (S.rs === rs && S.asked === rn && S.phase === "question") closeRound(); }, 2000); }
+  }
 }, 250);
 
 document.addEventListener("input", e => { const k = e.target.dataset && e.target.dataset.fk; if (!k) return; fdraft.a[k] = e.target.value; fKeep(); const nx = document.getElementById("fnx"); if (nx) nx.disabled = !e.target.value.trim(); });

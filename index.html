@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1219111500</div>
 <script>
-(function(){const BUILD="1219201500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1219221500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -3007,29 +3007,28 @@ function renderPlay() {
         const vd = closed ? `<div style="margin:0 0 8px;font-weight:600;font-size:24px;color:${ok ? "#2e7d32" : "#a32d2d"}">${ok ? `${h} of ${it.need} right! 🎉 +${h * v} for the ${TEAM[me.team]}` : (mine ? "❌ None right this time" : "You missed this one")}</div>` : ""; // the result goes first (Matt, Dec 16 2026)
         return `<div class="qc${closed ? (ok ? " rok" : " rno") : ""}">${vd}${closed ? "" : `<div class="q" style="font-size:19px">${qT(it)}</div>`}` + (closed
           ? it.match ? matchRows(it, mine && mine.cs) + picHtml(qi) : `<div style="margin-top:6px">${mine ? `You picked: ${(mine.cs || []).map(id => `<b style="white-space:nowrap">${gChip(id)} ${it.pids.includes(id) ? "✅" : "❌"}</b>`).join(", ")}<br>` : ""}${`${it.opt ? esc(it.opt) : "Correct answer"}: <b>${gList(it.pids)}</b>`}</div>${faceAns(it)}${picHtml(qi)}${pickedList(it, qi)}`
-          : `<div style="margin-top:6px;font-weight:600">${mine ? "🔒 Locked in" : "⏰ No answer"}</div>`) + `</div>`; }
+          : `<div style="margin-top:6px;font-weight:600">${mine ? "✓ Answered" : "⏰ No answer"}</div>`) + `</div>`; }
       return `<div class="qc${closed ? (ok ? " rok" : " rno") : ""}">${closed ? "" : `<div class="q" style="font-size:19px">${qT(it)}</div>`}` + (closed
         ? `<div style="margin:0 0 8px;font-weight:600;font-size:24px;color:${ok ? "#2e7d32" : "#a32d2d"}">${ok ? `Correct! 🎉 +${v} for the ${TEAM[me.team]}` : (mine ? "❌ Wrong" : "You missed this one")}</div><div style="margin-top:6px">${mine ? `Your answer: <b>${cChip(it, it.c[mine.c] ?? "")}</b><br>` : ""}Correct answer: <b>${cChip(it, it.c[it.a])}</b></div>${faceAns(it)}${picHtml(qi)}${it.x ? `<div class="qx">${xLines(it.x)}</div>` : ""}`
-        : `<div style="margin-top:6px;font-weight:600">${mine ? "🔒 Locked in" : "⏰ No answer"}</div>`) + `</div>`; };
+        : `<div style="margin-top:6px;font-weight:600">${mine ? "✓ Answered" : "⏰ No answer"}</div>`) + `</div>`; };
     const cur = S.phase === "question" ? curTarget() : -1;
     if (cur >= 0) {
       const it = Q[cur], two = cur === S.q2, label = two ? wLabel(cur) : qLabel();
       const chosen = pick.q === cur ? pick.i : -1, tup = timeLeft() === 0;
-      if (it.num) body = `${two ? `<div class="st" style="margin:-4px 0 8px">✓ Trivia locked in. One more!</div>` : ""}<div class="qc">${tagH(label)}<div class="q">${qT(it)}</div>${qPic(cur)}${qBul(it)}</div><div class="tmr ph"></div>
-        ${tup ? `<div class="st">⏰ Time's up! Watch the TV for the answer.</div>` : `<div class="st" style="margin:0 0 8px">Type your best guess. The ${it.win} closest win!</div>${numIn("gnum")}<button class="confirm lockin" data-act="confirm">Lock in my guess</button>`}`;
+      if (it.num) body = `${two ? `<div class="st" style="margin:-4px 0 8px">✓ Trivia answered. One more!</div>` : ""}<div class="qc">${tagH(label)}<div class="q">${qT(it)}</div>${qPic(cur)}${qBul(it)}</div><div class="tmr ph"></div>
+        ${tup ? `<div class="st">⏰ Time's up! Watch the TV for the answer.</div>` : `<div class="st" style="margin:0 0 8px">Type your best guess. The ${it.win} closest win!</div>${numIn("gnum")}<button class="confirm lockin" data-act="confirm">Send my guess</button>`}`;
       else if (it.multi) { const sel = pick.q === cur ? pick.cs : [], left = it.need - sel.length;
-        body = `${two ? `<div class="st" style="margin:-4px 0 8px">✓ Trivia locked in. One more!</div>` : ""}<div class="qc">${tagH(label)}<div class="q">${qT(it)}</div>${matchTop(it)}${qPic(cur)}${qBul(it)}</div><div class="tmr ph"></div>
+        body = `${two ? `<div class="st" style="margin:-4px 0 8px">✓ Trivia answered. One more!</div>` : ""}<div class="qc">${tagH(label)}<div class="q">${qT(it)}</div>${matchTop(it)}${qPic(cur)}${qBul(it)}</div><div class="tmr ph"></div>
         <div class="st" style="margin:0 0 8px">${tup ? "⏰ Time's up! Watch the TV for the answer." : `${it.match ? pickOne(it) : "Choose " + tapWhat(it, it.need)}.`}</div>
         ${it.match ? it.things.map(t => `<div class="mt"><b>${esc(t)}</b><div class="mtg">${it.gs.map((g, k) => { const id = g + ">" + t, on = sel.includes(id), gone = !on && sel.some(x => x.split(">")[0] === g || x.slice(x.indexOf(">") + 1) === t); return `<button class="${on ? "on" : gone ? "dim" : ""}" style="${gSt(g)}" data-act="ans" data-id="${esc(id)}" aria-pressed="${on}" ${tup ? "disabled" : ""}>${withFace(it, g, (on ? "✓ " : "") + esc(nmOf(g)))}</button>`; }).join("")}</div></div>`).join("") : `<div class="ngrid">${it.ids.map((id, k) => `<button class="ans ${sel.includes(id) ? "sel" : left ? "" : "dim"}" style="${gSt(id) || csG(k)}" data-act="ans" data-id="${esc(id)}" aria-pressed="${sel.includes(id)}" ${tup ? "disabled" : ""}>${withFace(it, id, (sel.includes(id) ? "✓ " : "") + esc(nmOf(id)))}</button>`).join("")}</div>`}
-        ${tup ? "" : left ? `<div class="st mleft">${sel.length ? `${left} more to pick` : "&nbsp;"}</div>` : `<button class="confirm lockin mlock" data-act="confirm">${it.match ? "Lock in my matches" : `Lock in: ${esc(sel.map(nmOf).join(", "))}`}</button><div class="st" style="font-size:14px">${it.match ? "Tap a different name to change one" : "Tap one again to take it off"}</div>`}`;
-      } else body = `${two ? `<div class="st" style="margin:-4px 0 8px">✓ Trivia locked in. One more!</div>` : ""}<div class="qc">${tagH(label)}<div class="q">${qT(it)}</div>${qPic(cur)}${qBul(it)}</div><div class="tmr ph"></div>
+        ${tup ? "" : left ? `<div class="st mleft">${sel.length ? `${left} more to pick` : "&nbsp;"}</div>` : `<div class="st">✓ Got it!</div>`}`;
+      } else body = `${two ? `<div class="st" style="margin:-4px 0 8px">✓ Trivia answered. One more!</div>` : ""}<div class="qc">${tagH(label)}<div class="q">${qT(it)}</div>${qPic(cur)}${qBul(it)}</div><div class="tmr ph"></div>
         <div class="${it.c.length > 4 ? "ngrid" : ""}">${it.c.map((x,i) => `<button class="ans ${chosen < 0 ? "" : (chosen===i?"sel":"dim")}" style="${cs(i,it)}" data-act="ans" data-i="${i}" ${tup ? "disabled" : ""}>${withFace(it, x, esc(x))}</button>`).join("")}</div>
         ${tup ? `<div class="st">⏰ Time's up! Watch the TV for the answer.</div>`
-          : chosen < 0 ? `<div class="st">Tap your answer</div>`
-          : `<button class="confirm lockin" data-act="confirm">Lock in: ${esc(it.c[chosen])}</button><div class="st" style="font-size:14px">Tap a different one to change it</div>`}`;
+          : chosen < 0 ? `<div class="st">Tap your answer</div>` : `<div class="st">✓ Got it!</div>`}`;
     } else {
       const open = S.phase === "question" && (!S.c1 || !S.c2);
-      body = `${open ? `<div class="st" style="margin-bottom:10px">🔒 Locked in! Waiting for all players to answer...</div>` : ""}${result(1)}${result(2)}${S.phase === "reveal" ? `<div class="pnxt"></div>` : ""}${S.phase === "reveal" && S.practice && me.id === (S.pAs || "chel01") ? `<button class="confirm lockin" data-act="pnext">Next question ➜</button>` : ""}${psb()}`;
+      body = `${open ? `<div class="st" style="margin-bottom:10px">✓ Answered! The answers come out when time is up.</div>` : ""}${result(1)}${result(2)}${S.phase === "reveal" ? `<div class="pnxt"></div>` : ""}${S.phase === "reveal" && S.practice && me.id === (S.pAs || "chel01") ? `<button class="confirm lockin" data-act="pnext">Next question ➜</button>` : ""}${psb()}`;
     }
   }
   else if (S.phase === "question" && item) {
@@ -3039,7 +3038,7 @@ function renderPlay() {
     const tup = timeLeft() === 0;
     body = `<div class="qc">${tagH(num)}<div class="q">${qT(item)}</div>${qPic(S.q)}${qBul(item)}</div><div class="tmr ph"></div>
       <div class="${item.c.length > 4 ? "ngrid" : ""}">${item.c.map((x,i) => `<button class="ans ${chosen < 0 ? "" : (chosen===i?"sel":"dim")}" style="${cs(i,item)}" data-act="ans" data-i="${i}" ${mine || tup ? "disabled" : ""}>${withFace(item, x, esc(x))}</button>`).join("")}</div>
-      ${mine ? `<div class="st">🔒 Locked in! Waiting for all players to answer...</div>${psb()}`
+      ${mine ? `<div class="st">✓ Answered! The answers come out when time is up.</div>${psb()}`
         : tup ? `<div class="st">⏰ Time's up! Watch the TV for the answer.</div>`
         : chosen < 0 ? `<div class="st">Tap your answer</div>`
         : `<button class="confirm lockin" data-act="confirm">Lock in: ${esc(item.c[chosen])}</button><div class="st" style="font-size:14px">Tap a different color to change it</div>`}`;
@@ -3061,7 +3060,7 @@ const numIn = id => `<input class="numin" id="${id}" type="text" inputmode="nume
 document.addEventListener("input", e => { if (e.target.id !== "gnum") return; const v = e.target.value.replace(/\D/g, ""); if (v !== e.target.value) e.target.value = v; pick = {q: curTarget(), i: -1, cs: [], g: v}; });
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 132: 7 rounds ending 6:45</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 133: no Lock in button, tapping an answer counts</p>
   <div class="host">
     <div class="card" id="modec" style="order:-9"><div class="mseg" role="group" aria-label="Game mode"><button type="button" data-act="mode" data-v="party" id="mdP">🎉 Party Mode</button><button type="button" data-act="mode" data-v="test" id="mdT">🧪 Testing Mode</button></div><p class="info" id="modet" style="margin:10px 0 0"></p></div>
     <div class="card" id="guestc"><h2>👥 Guests <span id="gsn" class="gnow"></span></h2>
@@ -4175,8 +4174,8 @@ function lrPhone(me) {
   const chosen = mine ? mine.c : (pick.q === S.q ? pick.i : -1), tup = timeLeft() === 0;
   return head + `<div class="tmr ph"></div><div class="st" style="margin:0 0 8px">All or nothing: every one of the ${TEAM[me.team]} has to get it right for <b>+${lrBonus()}</b>!</div>
     ${it.c.map((x,i) => `<button class="ans ${chosen < 0 ? "" : (chosen === i ? "sel" : "dim")}" style="${cs(i,it)}" data-act="ans" data-i="${i}" ${mine || tup ? "disabled" : ""}>${withFace(it, x, esc(x))}</button>`).join("")}
-    ${mine ? `<div class="st">🔒 Locked in! Waiting for all players to answer...</div>` : tup ? `<div class="st">⏰ Time's up! Watch the TV for the answer.</div>` : chosen < 0 ? `<div class="st">Tap your answer</div>`
-      : `<button class="confirm lockin" data-act="confirm">Lock in: ${esc(it.c[chosen])}</button><div class="st" style="font-size:14px">Tap a different one to change it</div>`}`;
+    ${mine ? `<div class="st">✓ Answered! The answers come out when time is up.</div>` : tup ? `<div class="st">⏰ Time's up! Watch the TV for the answer.</div>` : chosen < 0 ? `<div class="st">Tap your answer</div>`
+      : `<div class="st">✓ Got it!</div>`}`;
 }
 let lrSure = 0;
 function renderLR() {
@@ -4353,6 +4352,10 @@ document.addEventListener("click", async e => {
       else pick = {q:tq, i:-1, cs:[...cur, id]};
     } else pick = {q:tq, i:Number(b.dataset.i), cs:[]};
     render();
+    /* Matt (Dec 19 2026): no more "Lock in" button. The answer counts as soon as it's chosen: one tap for a normal question, and the last pick or match for a pick-several or match-up question */
+    { const it = Q[tq], done = it.multi ? pick.cs.length === it.need : pick.i >= 0;
+      if (done && timeLeft() !== 0 && !A.some(a => a.q === tq && a.pid === pid)) { setTimeout(async () => { if (pick.q !== tq || curTarget() !== tq) return;
+        const ok = await write(`answers/${tq}-${pid}`, it.multi ? {pid, q: tq, cs: pick.cs} : {pid, q: tq, c: pick.i}); if (!ok) { toast("That didn't go through. Tap your answer again."); render(); } }, it.multi ? 450 : 250); } }
     try { if (navigator.wakeLock && !window.__wl) window.__wl = await navigator.wakeLock.request("screen"); } catch(err) {}
     return;
   }

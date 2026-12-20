@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1219111500</div>
 <script>
-(function(){const BUILD="1220090000";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1220090100";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -4387,6 +4387,18 @@ setInterval(() => {
     const ks = slots(), key = `all-${S.asked}-${S.rs || 0}`;
     if (ks.length && !allIn_t[key] && ks.some(k => !CK(k)) && ks.every(k => inGame().every(p => A.some(a => a.q === QK(k) && a.pid === p.id)))) {
       allIn_t[key] = true; const rs = S.rs, rn = S.asked; setTimeout(() => { if (S.rs === rs && S.asked === rn && S.phase === "question") closeRound(); }, 2000); }
+  }
+  /* Matt (Dec 20 2026): in Testing Mode, whoever he's playing as is always the last to answer. Once that phone has answered every question in the round,
+     everyone still missing gets a made-up answer and the answers come out about 2 seconds later. Testing Mode only; the party itself never does this */
+  if (testing() && view === "play" && pid && S.phase === "question" && !S.lr && S.auto !== false) {
+    const ks = slots(), key = `last-${S.asked}-${S.rs || 0}-${pid}`;
+    if (ks.length && !allIn_t[key] && ks.some(k => !CK(k)) && ks.every(k => A.some(a => a.q === QK(k) && a.pid === pid))) {
+      allIn_t[key] = true; const rs = S.rs, rn = S.asked;
+      (async () => { for (const k of ks) { const qi = QK(k), item = Q[qi]; if (!item) continue;
+          for (const p of inGame()) { if (p.id === pid || A.some(a => a.q === qi && a.pid === p.id)) continue; if (S.rs !== rs || S.asked !== rn || S.phase !== "question") return;
+            let h = 7; for (const ch of p.id + ":" + qi + ":" + S.asked) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+            await write(`answers/${qi}-${p.id}`, {pid: p.id, q: qi, ...botAns(item, h, p)}); } }
+        setTimeout(() => { if (S.rs === rs && S.asked === rn && S.phase === "question") closeRound(); }, 2000); })(); }
   }
 }, 250);
 

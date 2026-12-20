@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1219111500</div>
 <script>
-(function(){const BUILD="1220114100";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1220114500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -2730,7 +2730,9 @@ async function cropPhoto(f, id, done) {
     catch(x) { sv.disabled = false; say("⚠️ The photo didn't save. Check your connection and try again."); } };
 }
 /* On the TV, each answer photo pops up big (9 seconds unless Matt picks another time in Round controls) when the answers come out, then stays small beside its question */
-const bigPics = {}, popMs = () => (Number(S.popT) || 9) * 1000;
+/* Matt (Dec 20 2026): each answer pop-up shows once. Remembered on the TV's browser, so a refresh or an update doesn't play them again */
+const bigPics = (() => { try { return JSON.parse(localStorage.getItem("bigPics") || "{}"); } catch (e) { return {}; } })(), seenPic = k => { bigPics[k] = Date.now();
+  try { const ks = Object.keys(bigPics).sort((a, b) => bigPics[b] - bigPics[a]).slice(0, 60), o = {}; ks.forEach(x => { o[x] = bigPics[x]; }); localStorage.setItem("bigPics", JSON.stringify(o)); } catch (e) {} }, popMs = () => (Number(S.popT) || 9) * 1000;
 /* A date under the big answer (Matt, Dec 16 2026): Super Bowl XXXVI, Patriots 20, Rams 17 */
 const BIGDATE = [[/Brady.*first Super Bowl/i, "February 3, 2002"]], bigDate = t => { const d = BIGDATE.find(x => x[0].test(t || "")); return d ? `<small>${d[1]}</small>` : ""; };
 /* The big pop-up says the whole thing, so it makes sense without the question: "They've never seen Bad Santa!", not "No, never seen it!" (Matt, Dec 16 2026).
@@ -2755,8 +2757,8 @@ const popB = it => { const p = popText(it), n = p.t.length + 1; return `${p.q ? 
 function tvBigPic() {
   if (view !== "tv" || S.phase !== "reveal") { document.querySelectorAll(".tvpic").forEach(e => e.remove()); return; }
   if (document.querySelector(".tvpic")) return;
-  for (const qi of [S.q, q2ok() ? S.q2 : -1, q3ok() ? S.q3 : -1]) { const it = Q[qi], p = it && pics[picId(qi)], k = (S.asked || 0) + ":" + qi, fr = it && !(p && p.url) ? faceAns(it) : ""; if (!(p && p.url) && !fr || bigPics[k]) continue;
-    bigPics[k] = 1; const e = document.createElement("div"); e.className = "tvpic";
+  for (const qi of [S.q, q2ok() ? S.q2 : -1, q3ok() ? S.q3 : -1]) { const it = Q[qi], p = it && pics[picId(qi)], k = (S.ra || {})[S.asked] + ":" + (S.asked || 0) + ":" + qi, fr = it && !(p && p.url) ? faceAns(it) : ""; if (!(p && p.url) && !fr || bigPics[k]) continue;
+    seenPic(k); const e = document.createElement("div"); e.className = "tvpic";
     e.innerHTML = fr ? `<div class="tvfc">${popB(it)}${fr}</div>` : `<div><img src="${p.url}" width="${p.w}" height="${p.h}" alt="Answer photo">${popB(it)}${it.multi || it.num ? "" : bigDate((it.c0 || {})[it.c[it.a]] || it.c[it.a])}</div>`;
     document.body.appendChild(e); const t0 = Date.now(), tick = setInterval(() => { // it fades in after 2.5 seconds, then stays for the time Matt picked, also if he changes it while it's up
       if (!e.isConnected) { clearInterval(tick); return; } if (Date.now() - t0 < 2500 + popMs()) return; clearInterval(tick); e.classList.add("out"); setTimeout(() => { e.remove(); tvBigPic(); }, 600); }, 200); return; }
@@ -3094,7 +3096,7 @@ const numIn = id => `<input class="numin" id="${id}" type="text" inputmode="nume
 document.addEventListener("input", e => { if (e.target.id !== "gnum") return; const v = e.target.value.replace(/\D/g, ""); if (v !== e.target.value) e.target.value = v; pick = {q: curTarget(), i: -1, cs: [], g: v}; });
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 152: TV numbers the questions</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 153: answer pop-ups show once</p>
   <div class="host">
     <div class="card" id="modec" style="order:-9"><div class="mseg" role="group" aria-label="Game mode"><button type="button" data-act="mode" data-v="party" id="mdP">🎉 Party Mode</button><button type="button" data-act="mode" data-v="test" id="mdT">🧪 Testing Mode</button></div><p class="info" id="modet" style="margin:10px 0 0"></p></div>
     <div class="card" id="guestc"><h2>👥 Guests <span id="gsn" class="gnow"></span></h2>

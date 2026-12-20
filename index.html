@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1219111500</div>
 <script>
-(function(){const BUILD="1220082600";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1220082900";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1248,6 +1248,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 .mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:-2px 0 12px}.mini span{border-radius:12px;padding:6px 8px;text-align:center;font-weight:600;font-size:18px;border:2px solid var(--gold)}.mini b{font-size:26px;display:block;line-height:1.1}.mini span{font-size:16px;line-height:1.2}.mini .s{background:#185fa5;color:#e6f1fb}.mini .e{background:#3b6d11;color:#eaf3de}
 .chip{display:inline-block;margin-top:6px;padding:5px 14px;border-radius:20px;font-weight:600;font-size:17px}
 .qc{background:#fcebeb;border-radius:16px;padding:14px 16px;margin-bottom:14px;color:#501313}
+.peekbar{position:fixed;left:0;right:0;bottom:0;z-index:99;background:#1565c0;color:#fff;font-weight:700;font-size:17px;text-align:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}.peekbar a{color:#ffd666;margin-left:12px}
 .rdots{margin:0 0 14px;text-align:center}.rdh{color:var(--gold);font-weight:800;font-size:17px;letter-spacing:.08em;margin-bottom:8px}.rdr{display:flex;align-items:center;justify-content:center}.rd{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;border:3px solid #6b6b6b;color:#8a8a8a;background:#1a1a1a;flex:none}.rd.c{background:var(--gold);border-color:#fff3c4;color:#1c1712;width:68px;height:68px;font-size:34px;box-shadow:0 0 14px rgba(255,214,102,.7)}.rd.d{background:#2e9e3a;border-color:#7dff6a;color:#fff}.rdl{flex:0 1 34px;height:4px;background:#4a4a4a;margin:0 4px}.rdl.d{background:#2e9e3a}
 .qc .tag{font-size:17px;color:var(--r);font-weight:600}
 .qc .q{font-size:26px;font-weight:600;line-height:1.35}
@@ -3111,7 +3112,7 @@ function buildHost() {
         <span class="stp"><button type="button" class="btn sm ghost" data-act="pts" data-k="pts" data-v="-1" aria-label="Fewer points">−</button><input type="number" id="qp" min="1" max="100" inputmode="numeric" aria-label="Points per right answer"><button type="button" class="btn sm ghost" data-act="pts" data-k="pts" data-v="1" aria-label="More points">+</button></span></label>
       <button class="btn ghost" data-act="copytext">Copy the quiz link for the group chat</button>
     </div>
-    <div class="card" id="qcard" style="order:-8"><h2>Questions</h2><h3 class="hsub" style="margin-top:0">Up next</h3><div id="upn"></div><div class="upnav"><button class="btn sm ghost" data-act="prevq" aria-label="Earlier round">◀</button><span></span><button class="btn sm ghost" data-act="nextq" aria-label="Later round">▶</button></div><div class="row2" style="margin-top:10px"><button class="btn ghost" data-act="qadd">＋ Add a question</button><button class="btn ghost" data-act="qorder">☰ Reorder</button></div>
+    <div class="card" id="qcard" style="order:-8"><h2>Questions</h2><h3 class="hsub" style="margin-top:0">Up next</h3><div id="upn"></div><div class="upnav"><button class="btn sm ghost" data-act="prevq" aria-label="Earlier round">◀</button><span></span><button class="btn sm ghost" data-act="nextq" aria-label="Later round">▶</button></div><div class="row2" style="margin-top:10px"><button class="btn ghost" data-act="qadd">＋ Add a question</button><button class="btn ghost" data-act="qorder">☰ Reorder</button></div><div class="pasrow" style="margin:12px 0 0"><label class="info" for="pasp">👀 View as guest</label><select id="pasp" aria-label="View as guest"></select><a class="btn sm" id="paspgo" href="#">View</a></div>
     </div>
     <div class="card" hidden><h2>Live challenge winner</h2><p class="info">Ornament toss, wrapping race and other live challenges.</p>
       <label class="info" style="display:flex;align-items:center;gap:10px;margin-bottom:10px">Points for winning
@@ -3179,6 +3180,7 @@ function buildHost() {
     ta.addEventListener("focus", () => soon(400)); ta.addEventListener("input", () => soon(60)); document.addEventListener("selectionchange", () => { if (document.activeElement === ta) soon(250); }); if (window.visualViewport) visualViewport.addEventListener("resize", () => { if (document.activeElement === ta) soon(150); });
     const dt = ta.closest("details"); if (dt) dt.addEventListener("toggle", fit); }
   TOPICS.forEach(t => document.getElementById("op-" + t.k).addEventListener("input", e => { e.target.dataset.dirty = "1"; }));
+  document.getElementById("pasp").addEventListener("change", e => { const g = document.getElementById("paspgo"); if (g) g.href = linkFor(e.target.value).replace("#", "?host=1&peek=1#"); });
   document.getElementById("pas").addEventListener("change", e => { setState({pAs: e.target.value}); const pg = document.getElementById("pasgo"); if (pg) pg.href = linkFor(e.target.value).replace("#", "?host=1#"); toast("Playing as " + e.target.selectedOptions[0].textContent); });
   document.getElementById("dur").addEventListener("change", e => setState({dur: Number(e.target.value)}));
   document.getElementById("qp").addEventListener("change", e => { const v = Math.max(1, Math.min(100, Math.round(Number(e.target.value)) || 1)); setState({pts: v}); toast(`Right answers now worth ${v} points`); });
@@ -3327,6 +3329,9 @@ function renderHost() {
   const pas = document.getElementById("pas"), me = S.pAs || "chel01";
   if (pas && document.activeElement !== pas) { pas.innerHTML = P.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(p => `<option value="${esc(p.id)}"${p.id === me ? " selected" : ""}>${esc(p.name)} (${p.team === "s" ? "Snowmen" : "Elves"})</option>`).join(""); }
   const pg = document.getElementById("pasgo"); if (pg) pg.href = linkFor(me).replace("#", "?host=1#");
+  /* Party Mode "View as guest" (Matt, Dec 20 2026): look-only link (peek=1), doesn't touch practice's Play as */
+  const pp = document.getElementById("pasp"); if (pp && document.activeElement !== pp) { const cur = pp.value || me; pp.innerHTML = P.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(p => `<option value="${esc(p.id)}"${p.id === cur ? " selected" : ""}>${esc(p.name)} (${p.team === "s" ? "Snowmen" : "Elves"})</option>`).join(""); }
+  const ppg = document.getElementById("paspgo"); if (ppg && pp && pp.value) ppg.href = linkFor(pp.value).replace("#", "?host=1&peek=1#");
   const hk = document.getElementById("hkids"); if (hk) document.getElementById("kidn").textContent = `${kidAll().filter(k => k.av != null).length} of ${kidAll().length} picked`; if (hk) hk.innerHTML = kidAll().map(k => `<div class="prow"><div class="ptop"><span class="dot" style="background:${k.team==="s"?"#378add":k.team==="e"?"#97c459":"#888"}"></span><span class="nm">${esc(k.name)} <small>(with ${esc(k.parName)}${k.team ? ", " + TEAM[k.team] : ", parent not found"})</small></span><span class="pp">${k.av != null ? "✓ picked" : "not picked"}</span></div>${k.av != null ? `<div class="pbtns"><button class="btn sm ghost" data-act="kredo" data-k="${k.k}">Redo</button></div>` : ""}</div>`).join("");
   { const t = testing(), rl = CQ.filter((c, j) => c.src === "real" && !qGone(BL() + j)), rw = rl.filter(c => c.who).length, a = document.getElementById("mdP"), b = document.getElementById("mdT");
     a.className = t ? "" : "on p"; b.className = t ? "on t" : ""; a.setAttribute("aria-pressed", !t); b.setAttribute("aria-pressed", t);
@@ -4369,6 +4374,10 @@ setInterval(() => {
 
 document.addEventListener("input", e => { const k = e.target.dataset && e.target.dataset.fk; if (!k) return; fdraft.a[k] = e.target.value; fKeep(); const nx = document.getElementById("fnx"); if (nx) nx.disabled = !e.target.value.trim(); });
 document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.dataset && e.target.dataset.fk) { e.preventDefault(); const nx = document.getElementById("fnx"); if (nx && !nx.disabled) nx.click(); } });
+/* Look-only guest view (peek=1): every tap that would answer or change something is blocked, with a banner so it's clear (Matt, Dec 20 2026) */
+const PEEK = /[?&]peek=1/.test(location.search);
+if (PEEK) { document.addEventListener("click", e => { const b = e.target.closest("[data-act],button,a[href]"); if (!b || b.closest(".peekbar")) return; e.preventDefault(); e.stopImmediatePropagation(); try { toast("👀 Viewing only. Taps don't count."); } catch(x) {} }, true);
+  const pb = () => { if (document.querySelector(".peekbar")) return; const d = document.createElement("div"); d.className = "peekbar"; d.innerHTML = `👀 Viewing as guest · taps don't count <a href="#" onclick="history.length > 1 ? history.back() : close(); return false">Done</a>`; document.body.appendChild(d); }; document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", pb) : pb(); }
 let busy = false;
 document.addEventListener("click", async e => {
   const b = e.target.closest("[data-act]"); if (!b || busy) return;

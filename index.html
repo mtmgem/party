@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1219111500</div>
 <script>
-(function(){const BUILD="1220083600";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1220083900";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -3788,13 +3788,13 @@ function openPreview(i, r, back) {
   const choice = (v, x, st, dim) => { const on = sel.includes(v); return `<button type="button" class="ans ${on ? "sel" : dim ? "dim" : ""}" style="${st}" data-pv="${esc(v)}" aria-pressed="${on}">${withFace(it, it.multi ? v : x, (on && it.multi ? "✓ " : "") + esc(x))}</button>`; };
   const fakeG = () => P.filter(p => p.id !== "matt00").map(p => ({pid: p.id, g: Math.round(it.n * (0.5 + (hsh("jar" + p.id) % 1000) / 900))}));
   const pickView = () => { const left = it.need - sel.length;
-    if (it.num) return `<div class="qc">${tag}<div class="q">${qT(it)}</div>${qPic(i)}${qBul(it)}</div><div class="st pvs">Type your best guess. The ${it.win} closest win!</div>${numIn("pvnum")}<button type="button" class="confirm lockin" data-pvnum>Lock in my guess</button>`;
+    if (it.num) return `<div class="qc">${tag}<div class="q">${qT(it)}</div>${qPic(i)}${qBul(it)}</div><div class="st pvs">Type your best guess. The ${it.win} closest win!</div>${numIn("pvnum")}<button type="button" class="confirm lockin" data-pvnum>Send my guess</button>`;
     return `<div class="qc">${tag}<div class="q">${qT(it)}</div>${matchTop(it)}${qPic(i)}${qBul(it)}</div>` + (!ready ? `<p class="info">This one fills in by itself as guests answer their questions.</p>`
       : it.match ? `<div class="st pvs">${pickOne(it)}.</div>` + it.things.map(t => `<div class="mt"><b>${esc(t)}</b><div class="mtg">${it.gs.map((g, k) => { const v = g + ">" + t, on = sel.includes(v), gone = !on && sel.some(x => x.split(">")[0] === g || thing(x) === t); return `<button type="button" class="${on ? "on" : gone ? "dim" : ""}" style="${gSt(g)}" data-pv="${esc(v)}" aria-pressed="${on}">${withFace(it, g, (on ? "✓ " : "") + esc(nmOf(g)))}</button>`; }).join("")}</div></div>`).join("")
       : it.multi ? `<div class="st pvs">Choose ${tapWhat(it, it.need)}.</div><div class="ngrid">${it.ids.map((id, k) => choice(id, nmOf(id), gSt(id) || csG(k), !left)).join("")}</div>`
       : `<div class="${it.c.length > 4 ? "ngrid" : ""}">${it.c.map((x, k) => choice(String(k), x, cs(k, it), sel.length)).join("")}</div>`)
-      + (!ready ? "" : it.multi ? (left ? `<div class="st mleft">${sel.length ? `${left} more to pick` : "&nbsp;"}</div>` : `<button type="button" class="confirm lockin mlock" data-pvgo="answer" data-pvlk>${it.match ? "Lock in my matches" : `Lock in: ${esc(sel.map(nmOf).join(", "))}`}</button><div class="st" style="font-size:14px">${it.match ? "Tap a different name to change one" : "Tap one again to take it off"}</div>`)
-        : !sel.length ? `<div class="st">Tap your answer</div>` : `<button type="button" class="confirm lockin" data-pvgo="answer" data-pvlk>Lock in: ${esc(it.c[sel[0]])}</button><div class="st" style="font-size:14px">Tap a different one to change it</div>`); };
+      + (!ready ? "" : it.multi ? (left ? `<div class="st mleft">${sel.length ? `${left} more to pick` : "&nbsp;"}</div>` : `<div class="st">✓ Got it!</div>`)
+        : !sel.length ? `<div class="st">Tap your answer</div>` : `<div class="st">✓ Got it!</div>`); };
   const ansView = () => { if (it.num) { const g = numOf(sel[0] || ""), l = rankG(fakeG(), it.n, g ? it.win - 1 : it.win), cut = l.length ? l[l.length - 1].d : 0, win = g && (Math.abs(g - it.n) <= cut || l.length < it.win - 1);
       return `<div class="qc ${!g || win ? "rok" : "rno"}">${g ? `<div style="margin:0 0 8px;font-weight:600;font-size:24px;color:${win ? "#2e7d32" : "#a32d2d"}">${win ? "One of the closest! 🎉" : "❌ Not close enough this time"}</div>` : ""}<div style="margin-top:6px">${g ? `Your guess: <b>${numF(g)}</b><br>` : ""}The real count: <b>${numF(it.n)}</b></div><div style="margin-top:8px">Closest guesses (made up for this preview):</div>${gRow(l)}${picHtml(i)}</div>`; }
     const h = sel.filter(x => it.multi ? it.pids.includes(x) : Number(x) === it.a).length, did = sel.length > 0, verd = !did ? "" : it.multi ? (h ? `${h} of ${it.need} right! 🎉` : "❌ None right this time") : h ? "Correct! 🎉" : "❌ Wrong";
@@ -3859,7 +3859,7 @@ function openPreview(i, r, back) {
       m.querySelector(".gvp").append(pp, pf); gvRd(); box.scrollTop = 0; }
     else { const mk = m.querySelector(".pvmark"); if (mk) mk.after(pp, pf); const h = m.querySelector(".gvh"); if (h) h.remove(); if (mk) mk.remove(); } };
   /* Round tracker in the guest view, same circles guests see (Matt, Dec 20 2026) */
-  const gvRd = () => { const el = m.querySelector(".gvrd"); if (!el || at < 0) return; if (step === "answer") pvDone.add(i); const rq = run.filter(x => x.r === run[at].r);
+  const gvRd = () => { const el = m.querySelector(".gvrd"); if (!el || at < 0) return; if (step === "answer" || (it.multi ? sel.length >= it.need : !it.num && sel.length)) pvDone.add(i); /* no Lock in: a full pick counts as answered (Matt, Dec 20 2026) */ const rq = run.filter(x => x.r === run[at].r);
     el.innerHTML = rq.length < 2 ? "" : `<div class="rdots" style="margin:12px 0 4px"><div class="rdh">${rq.length} QUESTIONS THIS ROUND</div><div class="rdr">${rq.map((x, j) => { const done = pvDone.has(x.i); return (j ? `<span class="rdl${done ? " d" : ""}"></span>` : "") + `<span class="rd${done ? " d" : x.i === i ? " c" : ""}">${done ? "✓" : j + 1}</span>`; }).join("")}</div></div>`; };
   { const d0 = draw; draw = () => { d0(); gvRd(); }; }
   draw(); drawPics(); if (pvG && ready) gv(true);

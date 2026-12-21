@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1220121500</div>
 <script>
-(function(){const BUILD="1221063000";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1221063500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1493,8 +1493,10 @@ const tidyL = v => String(v || "").replace(/\r/g, "").split("\n").map(l => l.rep
 /* Choices he typed after a • in a question come off the question and go under its photo in small print (Matt, Dec 16 2026) */
 const qCut = q => { const [a, ...b] = String(q || "").split(/[•●]/); return [a.trim() || String(q || ""), a.trim() ? b.map(x => x.trim().replace(/Game of Throwns?/i, "Game of Thrones")).filter(Boolean) : []]; };
 const qBul = it => { const l = qCut(it.q)[1];
-  /* Time machine question: the 4 trip choices listed under its photo in small print (Matt, Dec 21 2026) */
-  if (!l.length && it.multi && it.k === "time" && Array.isArray(it.opts) && it.opts.length) return `<div class="qbl qbll">${it.opts.map(x => `<span>• ${esc(x)}</span>`).join("")}</div>`;
+  /* Pick-one guest questions (time machine, movie, show, food...): the choices everyone had, listed under the photo in small print (Matt, Dec 21 2026).
+     Not the seen / not seen movie questions or the match-ups */
+  if (!l.length && it.multi && !it.match && it.k && !MOV[it.k] && Array.isArray(it.opts) && it.opts.length > 1) { const lg = it.opts.some(x => String(x).length > 24);
+    return `<div class="qbl${lg ? " qbll" : ""}">${it.opts.map(x => `<span>• ${esc(x)}</span>`).join("")}</div>`; }
   return l.length ? `<div class="qbl">${l.map(x => `<span>• ${esc(x)}</span>`).join("")}</div>` : ""; };
 const xLines = x => { if (/\n/.test(x)) return `<ul class="qxl">${String(x).split(/\n+/).map(l => l.trim()).filter(Boolean).map(l => `<li>${esc(l)}</li>`).join("")}</ul>`; const out = []; let cur = ""; for (const p of String(x).trim().replace(/\.$/, "").split(/,\s+(?![^(]*\))/)) { cur += (cur ? ", " : "") + p; if (/\d/.test(p)) { out.push(cur); cur = ""; } }
   return cur || out.length < 3 || out.some(l => l.length > 70) ? esc(x) : `<ul class="qxl">${out.map(l => `<li>${esc(l[0].toUpperCase() + l.slice(1))}</li>`).join("")}</ul>`; };
@@ -3100,7 +3102,7 @@ const numIn = id => `<input class="numin" id="${id}" type="text" inputmode="nume
 document.addEventListener("input", e => { if (e.target.id !== "gnum") return; const v = e.target.value.replace(/\D/g, ""); if (v !== e.target.value) e.target.value = v; pick = {q: curTarget(), i: -1, cs: [], g: v}; });
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 161: 750 points to win</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 162: 750 points to win</p>
   <div class="host">
     <div class="card" id="modec" style="order:-9"><div class="mseg" role="group" aria-label="Game mode"><button type="button" data-act="mode" data-v="party" id="mdP">🎉 Party Mode</button><button type="button" data-act="mode" data-v="test" id="mdT">🧪 Testing Mode</button></div><p class="info" id="modet" style="margin:10px 0 0"></p></div>
     <div class="card" id="guestc"><h2>👥 Guests <span id="gsn" class="gnow"></span></h2>

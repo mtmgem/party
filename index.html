@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1220121500</div>
 <script>
-(function(){const BUILD="1222141500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1222142000";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1899,7 +1899,7 @@ const realLocked = p => !!p && !p.tst && !partyDay();
 const unlocked = p => realLocked(p) ? false : p && p.tst ? xfLink || ((testing() || !partyDay()) && !!p.arr) : xfLink || (partyDay() && (arrd(p) || (!S.practice && ["question", "reveal", "win"].includes(S.phase))));
 const formedIn = p => I.some(x => x.pid === p.id);
 /* Questionnaire lock (Matt, Dec 19 2026): guests can't change or send answers from Christmas Day 3:30 PM on; Matt can unlock from host controls. Matt's own answers never lock */
-const FLOCK_AT = new Date(2026, 11, 25, 15, 30).getTime();
+const FLOCK_AT = new Date(2026, 11, 25, 15, 0).getTime(); /* 3:00, when Round 1 goes out (Matt, Dec 22 2026) */
 const fLocked = p => !(p && p.id === MATT.id) && !S.fUnl && Date.now() >= FLOCK_AT;
 const xfText = p => `Welcome to the party, ${p.name}! 🎄 Your transformation awaits. Tap here: ${xfLinkFor(p.id)}`;
 const phGet = () => { try { return JSON.parse(localStorage.getItem("svPh") || "{}") || {}; } catch(e) { return {}; } };
@@ -3138,7 +3138,7 @@ const numIn = id => `<input class="numin" id="${id}" type="text" inputmode="nume
 document.addEventListener("input", e => { if (e.target.id !== "gnum") return; const v = e.target.value.replace(/\D/g, ""); if (v !== e.target.value) e.target.value = v; pick = {q: curTarget(), i: -1, cs: [], g: v}; });
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 168: 750 points to win</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 169: 750 points to win</p>
   <div class="host">
     <div class="card" id="modec" style="order:-9"><div class="mseg" role="group" aria-label="Game mode"><button type="button" data-act="mode" data-v="party" id="mdP">🎉 Party Mode</button><button type="button" data-act="mode" data-v="test" id="mdT">🧪 Testing Mode</button></div><p class="info" id="modet" style="margin:10px 0 0"></p></div>
     <div class="card" id="guestc"><h2>👥 Guests <span id="gsn" class="gnow"></span></h2>
@@ -3489,8 +3489,8 @@ const FSHORT = {xmovie:"Christmas movie", toon:"TV or movie character", car:"Fir
 
 function flockUI() { const b = document.getElementById("flockb"), t = document.getElementById("flocki"); if (!b || !t) return;
   const past = Date.now() >= FLOCK_AT;
-  b.textContent = S.fUnl ? "🔓 Unlocked. Tap to lock answers" : past ? "🔒 Locked. Tap to unlock answers" : "🔓 Keep answers open past 3:30";
-  t.textContent = S.fUnl ? `Guests can change their answers${past ? "" : ", even after Christmas Day 3:30 PM"}.` : past ? "Guests can't change their answers." : "Guests' answers lock Christmas Day at 3:30 PM."; }
+  b.textContent = S.fUnl ? "🔓 Unlocked. Tap to lock answers" : past ? "🔒 Locked. Tap to unlock answers" : "🔓 Keep answers open past 3:00";
+  t.textContent = S.fUnl ? `Guests can change their answers${past ? "" : ", even after Christmas Day 3:00 PM"}.` : past ? "Guests can't change their answers." : "Guests' answers lock Christmas Day at 3:00 PM."; }
 /* All answers viewer (Matt, Dec 19 2026): every guest's answers in one place, by question or by guest */
 let allView = "q";
 function allAns() {
@@ -4431,7 +4431,12 @@ const showMs = () => (Number(S.showAns) || 2) * 60000;
 /* Matt, Dec 16 2026: the plan is built from when the FIRST ANSWERS go up (S.fa, 5:00 PM on party day unless he changes it). Round 1's questions go out R1LEAD before
    that; every later round is counted from when the answers really go up. If he shows answers early himself, the rounds after it move up too. */
 /* Round 1 is open longer than the others, so guests can answer as they arrive: questions go out 90 minutes before its answers, 3:30 for 5:00 (Matt, Dec 16 2026) */
-const R1LEAD = 75 * 60000; /* Round 1 still goes out at 3:30 with first answers at 4:45 (Matt, Dec 20 2026) */
+const R1LEAD = 105 * 60000; /* Round 1 goes out at 3:00 with first answers still at 4:45 (Matt, Dec 22 2026; was 3:30) */
+/* One time (Dec 22 2026): a party plan saved with the old 3:30 start moves to 3:00. Runs from Host controls, only before the game has started */
+let r1Moved = false;
+setInterval(async () => { if (r1Moved || view !== "host" || !loaded.s || !db || S.practice || S.asked > 0 || S.phase !== "idle" || !S.fa) return;
+  const old = S.fa - 75 * 60000, nu = S.fa - R1LEAD; if (S.nextAt !== old && !((S.sq || [])[0] === old)) { r1Moved = true; return; } r1Moved = true;
+  if (nu > Date.now()) await setState({nextAt: S.nextAt === old ? nu : S.nextAt, sq: [nu]}); }, 3000);
 /* Round 1's answers wait for their time even if everyone has answered. He can still close it himself */
 const r1Hold = () => S.asked === 1 && !S.lr && !S.practice && S.fa > Date.now() && S.fa - Date.now() < 3 * 3600000;
 const planOf = o => { if (!o.fa) return {}; const t = o.fa - R1LEAD; return t > Date.now() ? {sq: [t], nextAt: t} : {sq: []}; };
@@ -4703,7 +4708,7 @@ document.addEventListener("click", async e => {
   if (act === "arrcopy") { const p = P.find(x => x.id === b.dataset.id); if (!p) return; if (realLocked(p)) { toast("Arrival links only work on Christmas Day, so no one sees their team early"); return; } try { await navigator.clipboard.writeText(xfLinkFor(p.id)); toast(`Copied ${p.name}'s link`); } catch(err) { toast(xfLinkFor(p.id)); } return; }
   if (act === "xfnow") { xfLink = true; rvFor = ""; render(); return; }
   if (act === "allans") { allAns(); return; }
-  if (act === "flock") { await setState({fUnl: !S.fUnl}); flockUI(); toast(S.fUnl ? "Answers unlocked" : (Date.now() >= FLOCK_AT ? "Answers locked" : "Answers will lock Christmas Day at 3:30 PM")); return; }
+  if (act === "flock") { await setState({fUnl: !S.fUnl}); flockUI(); toast(S.fUnl ? "Answers unlocked" : (Date.now() >= FLOCK_AT ? "Answers locked" : "Answers will lock Christmas Day at 3:00 PM")); return; }
   if (act === "welgo") { const me = P.find(p => p.id === pid); if (!revPrev && me && loaded.i && !formedIn(me) && !fLocked(me)) { location.hash = "#f-" + me.id; return; } welcomed = true; rvFor = ""; render(); return; }
   if (act === "avpick") {
     pickSel = Number(b.dataset.i);

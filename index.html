@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1220121500</div>
 <script>
-(function(){const BUILD="1222134500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1222141500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1891,7 +1891,7 @@ let xfLink = false;
    Switching always sets the scores to 0. Christmas Day is always Party Mode. Test arrivals are marked arr:"test", which never counts on the real day. */
 const gmode = () => partyDay() ? "party" : S.mode === "party" ? "party" : "test";
 /* Matt (Dec 19 2026): "Matt (practice)" is a guest that only exists in Testing Mode, so Matt can practice the arrival link and play. Never in Party Mode */
-const TSTID = "mtst01", TSTC = "ctst01", visP = () => PR.filter(p => !p.tst || gmode() === "test" || (!partyDay() && !!p.arr)); /* Matt (Dec 20 2026): Play as a guest works in Party Mode too, until Christmas Day */
+const TSTID = "mtst01", TSTC = "ctst01", visP = () => PR.filter(p => !p.out /* "Not coming": off the scoreboard and out of the game, profile kept (Matt, Dec 22 2026) */ && (!p.tst || gmode() === "test" || (!partyDay() && !!p.arr))); /* Matt (Dec 20 2026): Play as a guest works in Party Mode too, until Christmas Day */
 const testing = () => gmode() === "test", arrd = p => partyDay() ? p.arr === true : testing() && !!p.arr;
 /* Matt (Dec 20 2026): NO real guest sees their team before they arrive at the party on Christmas Day, in any mode. Only the practice guests
    (Matt (practice), Chelsea (practice)) can be revealed in Testing Mode */
@@ -1928,6 +1928,8 @@ const gStat = (p, arr) => { const k = gStep(p);
   if (arr || p.rv || arrd(p)) return p.rv ? G_G("✓ Here") : arrd(p) ? G_Y("Hasn't tapped the link yet") : k === "done" ? "Ready to go" : k === "form" ? "Questions not done" : G_Y("Hasn't signed up");
   return k === "done" ? G_G("✓ All set") : k === "form" ? G_Y("Questions not done") : k === "wait" ? `Texted ${gDay(p)}, hasn't signed up` : "Not texted yet"; };
 const gFace = p => `<span class="gfc ${p.team || ""}">${hasFace(p.id) ? faceImg(p.id) : `<span class="fc in">${esc(nmOf(p.id).slice(0, 1))}</span>`}</span>`;
+/* Guests marked "Not coming": listed at the bottom of Guests, with a button to bring them back (Matt, Dec 22 2026) */
+const outRows = () => { const o = PR.filter(p => p.out && !p.tst).sort(byName); return o.length ? `<h3 class="igh">Not coming <span>${o.length}</span></h3>${o.map(p => `<div class="grow"><span class="gwho" style="cursor:default">${gFace(p)}<span class="gtx"><b>${esc(p.name)}</b><small>Off the scoreboard. Profile and answers kept.</small></span></span><button type="button" class="btn sm" data-act="out" data-v="0" data-id="${esc(p.id)}" style="background:#2e7d32">↩ Coming after all</button></div>`).join("")}` : ""; };
 function renderInv() {
   const box = document.getElementById("gl"), ta = document.getElementById("invm"); if (!box) return;
   if (!invDirty && document.activeElement !== ta && ta.value !== invMsg()) ta.value = invMsg();
@@ -1940,7 +1942,7 @@ function renderInv() {
   const me = `<h3 class="igh">You</h3><div class="grow"><button type="button" class="gwho" data-act="guest" data-id="${MATT.id}">${gFace(MATT)}<span class="gtx"><b>Matt</b><small>${I.some(x => x.pid === MATT.id) ? G_G("✓ Questions done") : G_Y("Questions not done")}</small></span></button>${gMe("sm", "💬 Text")}<button type="button" class="gmo" data-act="guest" data-id="${MATT.id}" aria-label="More for Matt">›</button></div>`;
   const here = p => !p.left && p.rv;
   put(box, (!l.length ? `<p class="info">No guests yet. Add one below.</p>` : arr ? grp("Not here yet", p => !p.left && !p.rv && !arrd(p)) + grp("Waiting for them to tap the link", p => !p.left && !p.rv && arrd(p)) + grp("Here", here) + grp("Left early", p => p.left)
-    : grp("Not texted yet", p => gStep(p) === "new") + grp("Waiting on them", p => ["form", "wait"].includes(gStep(p))) + grp("All set", p => gStep(p) === "done")) + (arr ? "" : me));
+    : grp("Not texted yet", p => gStep(p) === "new") + grp("Waiting on them", p => ["form", "wait"].includes(gStep(p))) + grp("All set", p => gStep(p) === "done")) + (arr ? "" : me) + outRows());
   const todo = l.filter(p => gStep(p) === "new"), late = l.filter(p => gStep(p) === "form").length, done = l.filter(p => gStep(p) === "done").length, say = t => `<p class="info" style="margin:0 0 8px;color:#7dff6a">${t}</p>`;
   put(document.getElementById("gtop"), arr ? `<p class="info" style="margin:0 0 8px">${partyDay() || testing() ? "When someone walks in, tap <b>Arrived</b> and hit send. They tap the link and their character transforms." : "For party day. <b>Arrived</b> won't mark anyone before December 25 unless you're in Testing Mode."}</p>`
     : todo.length ? gSend(todo[0], "inx", `💬 Text ${esc(todo[0].name)} next`) : !l.length ? "" : say(done === l.length ? "✅ Everyone's all set!" : `✅ Everyone's been texted.${late ? ` ${late} still ${late === 1 ? "needs" : "need"} to answer the questions.` : ""}`));
@@ -1957,7 +1959,7 @@ function drawGuest() {
     + (mt ? sec("Questionnaire", `<a class="btn ghost" href="#f-matt00">${f ? "✅ Change my answers" : "✍️ Fill out my answers"}</a>${gMe("ghost", "💬 Text myself")}${b("greset", "↺ Reset Matt", `danger data-sure2="Tap again: erases your answers"`)}`)
     : `<h3 class="hsub">Cell number</h3><div class="rtset"><input type="tel" id="gnum" autocomplete="off" placeholder="No number yet" aria-label="Cell number for ${esc(p.name)}" value="${esc(phGet()[p.id] || "")}"><button type="button" class="btn" data-gnum style="background:#2e7d32">Save</button></div>`
     + sec("Invite", (k === "done" ? "" : gSend(p, "", k === "new" ? "💬 Text invite" : k === "wait" ? "💬 Send a reminder" : "💬 Text questions")) + b("invcopy", "🔗 Copy invite link") + ((S.inv || {})[p.id] && k !== "done" ? b("invundo", "Mark as not texted") : ""))
-    + sec("At the party", (p.left ? "" : gGo(p, "", arrd(p) || p.rv ? "📲 Text arrival link again" : "🚪 Arrived")) + b("arrcopy", "🔗 Copy arrival link") + (p.left ? b("left", "They're back", `data-v="0"`) : p.rv || arrd(p) ? b("left", "👋 Left early", `data-v="1"`) : ""))
+    + sec("At the party", (p.left ? "" : gGo(p, "", arrd(p) || p.rv ? "📲 Text arrival link again" : "🚪 Arrived")) + b("arrcopy", "🔗 Copy arrival link") + (p.left ? b("left", "They're back", `data-v="0"`) : p.rv || arrd(p) ? b("left", "👋 Left early", `data-v="1"`) : "") + (p.tst ? "" : b("out", "🚫 Not coming", `data-v="1" data-sure2="Tap again: ${esc(p.name)} comes off the scoreboard (profile kept)"`)))
     + sec("Fix something", `<a class="btn ghost" href="${esc(linkFor(p.id).replace("#", "?host=1#"))}">👀 See their screen</a>` + (p.sn ? b("snclear", "↺ Redo name and character", `data-sure2="Tap again: they start over"`) : "") + (f ? b("iclr", "Clear answers", `danger data-n="${esc(p.name)}"`) : "") + b("greset", `↺ Reset ${esc(p.name)}`, `danger data-sure2="Tap again: erases sign-up and answers"`) + b("del", "✕ Remove guest", `danger data-sure2="Tap again to remove ${esc(p.name)}"`)));
   const bd = m.querySelector(".gbody"), nu = m.querySelector("#gnum"); if (bd.dataset.h === h || (nu && document.activeElement === nu)) return; bd.innerHTML = h; bd.dataset.h = h;
 }
@@ -3136,7 +3138,7 @@ const numIn = id => `<input class="numin" id="${id}" type="text" inputmode="nume
 document.addEventListener("input", e => { if (e.target.id !== "gnum") return; const v = e.target.value.replace(/\D/g, ""); if (v !== e.target.value) e.target.value = v; pick = {q: curTarget(), i: -1, cs: [], g: v}; });
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 167: 750 points to win</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 168: 750 points to win</p>
   <div class="host">
     <div class="card" id="modec" style="order:-9"><div class="mseg" role="group" aria-label="Game mode"><button type="button" data-act="mode" data-v="party" id="mdP">🎉 Party Mode</button><button type="button" data-act="mode" data-v="test" id="mdT">🧪 Testing Mode</button></div><p class="info" id="modet" style="margin:10px 0 0"></p></div>
     <div class="card" id="guestc"><h2>👥 Guests <span id="gsn" class="gnow"></span></h2>
@@ -3570,7 +3572,7 @@ let modeSure = {v: "", t: 0};
 /* Each mode keeps its own question order and schedule. Leaving Testing Mode also undoes test arrivals, so every team is secret again.
    Guests' names, characters and answers are never touched. */
 async function switchMode(to) {
-  if (to === "party") { for (const p of PR.filter(p => p.tst)) await write("players/" + p.id, null, "del"); P = PR.filter(p => !p.tst); }
+  if (to === "party") { for (const p of PR.filter(p => p.tst)) await write("players/" + p.id, null, "del"); P = PR.filter(p => !p.tst && !p.out); }
   const from = S.mode === "party" ? "party" : "test", ordS = {...(S.ordS || {}), [from]: {t: S.ordT || [], w: S.ordW || [], a: S.ordA || [], sq: S.sq || []}}, o = ordS[to] || {};
   let ok = true;
   for (const p of P.slice()) { const d = {}; if (p.pts) d.pts = 0; if (p.left) d.left = false; if (to === "party" && !(partyDay() && p.arr === true)) { if (p.rv) d.rv = false; if (p.arr) d.arr = false; }
@@ -4674,6 +4676,9 @@ document.addEventListener("click", async e => {
     b.dataset.sure = ""; b.textContent = "↺ Use the original message"; document.getElementById("invm").value = INVMSG; invDirty = true; renderInv(); await invSave(); return; }
   if (act === "arrive") { const id = b.dataset.id, p = P.find(x => x.id === id); if (!p) return; if (realLocked(p)) { e.preventDefault(); toast("Real guests can only arrive on Christmas Day. Practice with Matt (practice) or Chelsea (practice)."); return; }
     if (!partyDay() && !testing()) toast("Nothing is marked before Dec 25. To try it now, switch to Testing Mode at the top. Careful, this link does show their team!"); else if (!arrd(p)) write("players/" + id, {arr: testing() ? "test" : true}, "upd"); return; }
+  if (act === "out") { const p = PR.find(x => x.id === b.dataset.id), on = b.dataset.v === "1"; if (!p) return;
+    if (on && b.dataset.sure2 && b.dataset.sure !== "1") { const t0 = b.textContent; b.dataset.sure = "1"; b.textContent = b.dataset.sure2; setTimeout(() => { b.dataset.sure = ""; b.textContent = t0; }, 4000); return; } b.disabled = true;
+    if (await write("players/" + p.id, {out: on}, "upd")) { if (on) closeModal(); toast(on ? `${p.name} is off the scoreboard. Find them under Not coming in Guests.` : `${p.name} is back in the game`); } else b.disabled = false; return; }
   if (act === "left") { const p = P.find(x => x.id === b.dataset.id), on = b.dataset.v === "1"; if (!p) return; b.disabled = true;
     if (await write("players/" + p.id, {left: on}, "upd")) toast(on ? `${p.name} left early. Their points still count.` : `${p.name} is back in the game`); else b.disabled = false; return; }
   if (act === "mode") { const v = b.dataset.v; if (v === gmode()) return;

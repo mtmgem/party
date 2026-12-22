@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1220121500</div>
 <script>
-(function(){const BUILD="1222121500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1222122500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1579,6 +1579,10 @@ const autoOpt = k => (GP[k === "jingle" ? "santa" : k] || {}).opt || (autoOpts(k
 /* Which answer a pick-one guest question asks about, chosen by Matt in the preview (Dec 22 2026): S.aPick = {topic key: choice}. Ignored if nobody
    picked that choice on the questionnaire or the choice was removed; the right guests still come from the questionnaires. Kept in the game state */
 const aPin = k => { const o = (S.aPick || {})[k]; return o && !(topic(k) || {}).fixed && optsOf(k).includes(o) && (groupsOf(k)[o] || []).length ? o : ""; };
+/* Guests Matt chose himself for a pick-one guest question (Dec 22 2026): S.gPick = {topic key: {o: the answer, right: [guest ids], show: [guest ids]}}.
+   right = who counts as right, show = the names guests tap from (the right ones always show). Only used while the question asks about that same answer */
+const gPin = c => { const x = c && c.auto && !c.sample && (S.gPick || {})[c.k]; if (!x || x.o !== c.opt) return null; const right = (x.right || []).filter(whoP); if (!right.length) return null;
+  return {right, show: [...new Set([...(x.show || []), ...right])].filter(whoP)}; };
 function autoOpts(k) {
   if (topic(k).fixed) { const g = groupsOf(k), all = optsOf(k).flatMap(o => g[o]).length; // yes or no. If everyone gave the same answer, howQ() asks it another way
     return !optsOf(k).every(o => g[o].length) ? [] : optsOf(k).slice().reverse().sort((a,b) => g[a].length - g[b].length).slice(0, 1).map(o => ({o, sc: 0, l: g[o]})); } // always the answer the fewest guests gave; a tie asks who has NEVER seen it (Matt, Dec 16 2026)
@@ -1613,8 +1617,8 @@ function multiQ(c, i) {
     return {q: c.q, multi: true, see: true, opt: "", top: "", opts: [], g: {}, pids: c.right.map(x => "o:" + x), need: c.right.length, ids, c: ids.map(nmOf), a: -1}; }
   const t = topic(c.k) || TOPICS[0], asked = (S.used || []).includes(i), sn = c.snap && (c.sample || asked) ? c.snap : null;
   const g = sn ? sn.g : groupsOf(c.k), opts = sn ? sn.opts : optsOf(c.k);
-  const pids = (g[c.opt] || []).filter(whoP), n = pids.length;
-  const ids = everyone().filter(p => inTopic(c.k, p.id)).sort((a,b) => a.name.localeCompare(b.name)).map(p => p.id);
+  const gp = gPin(c), pids = gp ? gp.right : (g[c.opt] || []).filter(whoP), n = pids.length;
+  const ids = everyone().filter(p => gp ? gp.show.includes(p.id) : inTopic(c.k, p.id)).sort((a,b) => a.name.localeCompare(b.name)).map(p => p.id);
   /* One full question that makes sense on its own; what everyone was asked goes under it (Matt, Dec 16 2026) */
   const w = n === 1 ? "Which guest" : `Which ${n} guests`, o = c.opt, saw = /^yes/i.test(c.opt || "") ? "seen" : "NEVER seen", lo = MOV[c.k] ? `${n === 1 ? "has" : "have"} ${saw}` : String(o || "").replace(/^[A-Z](?=[a-z])/, x => x.toLowerCase());
   const askOf = (w, o, lo) => ({xmovie: `${w} picked ${o} as their one Christmas movie?`, show: `${w} picked ${o} as the one show to keep?`, food: `${w} picked ${o} as the one food they'd eat forever?`, time: `${w} picked this for their time machine trip: “${o}”?`,
@@ -1640,7 +1644,7 @@ function applyEd(it, key) {
   if (typeof e.x === "string") { n.x0 = it.x; n.x = e.x; }
   return n; }
 function rebuildQ() {
-  const sig = JSON.stringify([I, S.used, S.ordW, S.qOff, S.fOff, S.opts, S.fOrd, S.mPick, S.aPick, gmode(), CQ, P.map(p => [p.id, p.team, p.left])]);
+  const sig = JSON.stringify([I, S.used, S.ordW, S.qOff, S.fOff, S.opts, S.fOrd, S.mPick, S.aPick, S.gPick, gmode(), CQ, P.map(p => [p.id, p.team, p.left])]);
   if (sig !== gpSig) { gpSig = sig; GP = {}; buildQ(); try { GP = planG(); } catch (e) { GP = {}; console.warn(e); } }
   buildQ(); pretend();
 }
@@ -3125,7 +3129,7 @@ const numIn = id => `<input class="numin" id="${id}" type="text" inputmode="nume
 document.addEventListener("input", e => { if (e.target.id !== "gnum") return; const v = e.target.value.replace(/\D/g, ""); if (v !== e.target.value) e.target.value = v; pick = {q: curTarget(), i: -1, cs: [], g: v}; });
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 163: 750 points to win</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 164: 750 points to win</p>
   <div class="host">
     <div class="card" id="modec" style="order:-9"><div class="mseg" role="group" aria-label="Game mode"><button type="button" data-act="mode" data-v="party" id="mdP">🎉 Party Mode</button><button type="button" data-act="mode" data-v="test" id="mdT">🧪 Testing Mode</button></div><p class="info" id="modet" style="margin:10px 0 0"></p></div>
     <div class="card" id="guestc"><h2>👥 Guests <span id="gsn" class="gnow"></span></h2>
@@ -3506,7 +3510,7 @@ function renderIntake() {
   const ob = document.getElementById("fqoff"), off = FQ.filter(f => fOff(f.k)), os = off.map(f => f.k).join();
   if (ob && (ob.dataset.sig || "") !== os) { ob.dataset.sig = os; ob.innerHTML = !off.length ? "" : `<h3 class="hsub">Deleted questions</h3>${off.map(f => `<div class="fqh"><span>${esc(fName(f.k))}</span><button type="button" class="btn sm ghost" data-act="fqback" data-k="${f.k}">↩ Put back</button></div>`).join("")}`; }
   if (box.contains(document.activeElement)) return;
-  const sig = JSON.stringify([I, S.opts, S.fOrd, S.aPick, S.fOff, S.used, S.asked, S.ordW, CQ.map(c => c.src), P.map(p => p.id + p.name + p.team)]);
+  const sig = JSON.stringify([I, S.opts, S.fOrd, S.aPick, S.gPick, S.fOff, S.used, S.asked, S.ordW, CQ.map(c => c.src), P.map(p => p.id + p.name + p.team)]);
   if (box.dataset.sig === sig) return; box.dataset.sig = sig;
   for (const t of TOPICS) { const el = document.getElementById("op-" + t.k); if (el && document.activeElement !== el && !el.dataset.dirty) el.value = optsOf(t.k).join("\n"); }
   const used = S.used || [], up = nextW(), inQ = ci => { const n = BASEQ.length + ci;
@@ -3567,7 +3571,7 @@ async function switchMode(to) {
     if ("rv" in d || "arr" in d) try { await db.doc("backup/" + p.id).update({rv: false, arr: false}); } catch(e) {} }
   for (const a of A.slice()) if (!(await write(`answers/${a.q}-${a.pid}`, null, "del"))) ok = false;
   if (!ok) return false;
-  const keep = {}; for (const k of ["fa","goal","showAns","popT","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","mPick","aPick","qEd","lastQ","fOrd","fOff","qOff","lane","ordA","invMsg2","inv","lrMin"]) if (S[k] !== undefined) keep[k] = S[k];
+  const keep = {}; for (const k of ["fa","goal","showAns","popT","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","mPick","aPick","gPick","qEd","lastQ","fOrd","fOff","qOff","lane","ordA","invMsg2","inv","lrMin"]) if (S[k] !== undefined) keep[k] = S[k];
   const sq = o.sq || [], n = {...DEF, ...keep, mode: to, ordS, ordT: o.t || [], ordW: o.w || [], ordA: o.a || [], sq}; if (sq[0] > Date.now()) n.nextAt = sq[0]; Object.assign(n, planOf(n));
   if (!(await write("game/state", n))) return false; S = n; A = []; rebuildQ(); return true;
 }
@@ -3727,7 +3731,7 @@ async function resetGame() {
   for (const p of P) if (p.pts || p.left) await write("players/" + p.id, {pts:0, left:false}, "upd");
   for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del");
   for (const c of CQ.filter(c => c.sample)) await write("cq/" + c.id, null, "del");
-  const keep = {}; for (const k of ["sq","fa","goal","showAns","popT","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","ordT","ordW","kids","opts","optOrd","mPick","aPick","qEd","lastQ","fOrd","fOff","qOff","lane","ordA","invMsg2","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
+  const keep = {}; for (const k of ["sq","fa","goal","showAns","popT","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","ordT","ordW","kids","opts","optOrd","mPick","aPick","gPick","qEd","lastQ","fOrd","fOff","qOff","lane","ordA","invMsg2","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
   const s0 = (keep.sq || [])[0]; if (s0 && s0 > Date.now()) keep.nextAt = s0; Object.assign(keep, planOf(keep));
   return write("game/state", {...DEF, ...keep});
 }
@@ -3950,7 +3954,8 @@ function openPreview(i, r, back) {
     tb.innerHTML = `<button type="button" class="btn ghost" data-pvgo="edit">✏️ Edit question</button>${ordOk ? `<button type="button" class="btn ghost" data-pvgo="order">☰ Reorder answers</button>` : ""}`;
     { const tv = m.querySelector(".pvtvb"); tv.style.display = busyEd || !ready ? "none" : ""; tv.innerHTML = `<button type="button" class="btn" data-pvg style="width:100%;margin:8px 0 0;background:#6a1b9a;border-color:#6a1b9a;color:#fff">📱 See it as a guest</button><button type="button" class="btn" data-pvtv style="width:100%;margin:8px 0 0;background:#1565c0;border-color:#1565c0;color:#fff">📺 See it on the TV</button>`; }
     const ca = m.querySelector(".pvca"); if (ca) { const k = cqD.k, g = groupsOf(k), has = optsOf(k).some(o => (g[o] || []).length), pin = aPin(k);
-      ca.style.display = busyEd ? "none" : ""; ca.innerHTML = `<button type="button" class="btn" data-ca style="width:100%">🎯 Choose the answer</button><p class="info" style="margin:6px 0 0">${pin ? `✅ You chose: <b>${esc(pin)}</b>` : !has ? "You can choose it once guests fill out the questionnaire." : it.opt && !sim ? `The game picked <b>${esc(it.opt)}</b>. Tap to choose a different one.` : "The game picks one. Tap to choose it yourself."}</p>`; }
+      const gx = !sim && gPin({...cqD, opt: it.opt});
+      ca.style.display = busyEd ? "none" : ""; ca.innerHTML = `<button type="button" class="btn" data-ca style="width:100%">🎯 Choose the answer</button><p class="info" style="margin:6px 0 0">${pin ? `✅ You chose: <b>${esc(pin)}</b>` : !has ? "You can choose it once guests fill out the questionnaire." : it.opt && !sim ? `The game picked <b>${esc(it.opt)}</b>. Tap to choose a different one.` : "The game picks one. Tap to choose it yourself."}</p>${has && it.opt && !sim ? `<button type="button" class="btn" data-cgp style="width:100%;margin-top:10px">👥 Choose the guests</button><p class="info" style="margin:6px 0 0">${gx ? `✅ You chose <b>${gx.right.length} right</b> out of <b>${gx.show.length}</b> names on phones.` : "Right now: whoever picked it on the questionnaire is right, and every guest shows on phones."}</p>` : ""}`; }
     const cg = m.querySelector(".pvcg"); if (cg) { const k = cqD.k, mine = !!mPin(k), n = matchPool(k).length; cg.style.display = busyEd ? "none" : ""; cg.innerHTML = `<button type="button" class="btn" data-cg style="width:100%">👥 Choose the guests</button><p class="info" style="margin:6px 0 0">${mine ? `✅ You chose: <b>${esc(it.gs.map(nmOf).join(", "))}</b>` : n < 4 ? "You can choose them once guests fill out the questionnaire." : "The game picked these 4. Tap to choose your own, as many as you want."}</p>`; }
     if (step === "edit") { m.querySelector(".pvp").innerHTML = edView(); m.querySelector(".pvf").innerHTML = `<div class="pvb"><button type="button" class="btn" data-pved="save" style="background:#2e7d32">✓ Save</button><button type="button" class="btn ghost" data-pvgo="pick">Cancel</button></div>${(S.qEd || {})[key] ? `<button type="button" class="btn ghost" data-pved="orig">↩ Use the original wording</button>` : ""}`; return; }
     if (step === "order") { m.querySelector(".pvp").innerHTML = ordView(); m.querySelector(".pvf").innerHTML = `<button type="button" class="btn" data-pvgo="pick" style="background:#2e7d32">✓ Done with the order</button>`;
@@ -4000,6 +4005,7 @@ function openPreview(i, r, back) {
     const rm = e.target.closest("[data-pvrm]"); if (rm) { if (!rm.dataset.sure) { rm.dataset.sure = "1"; rm.textContent = "Tap again to remove"; return; } rm.disabled = true; const k = rm.closest("[data-pk]").dataset.pk; try { await inTime(db.doc("backup/_pic_" + k + pid0).delete()); drawPic(k); } catch(x) { drawPic(k); say(k, "⚠️ That didn't work. Try again."); } return; }
     if (e.target.closest("[data-cg]")) { openMPick(i, r, back); return; }
     if (e.target.closest("[data-ca]")) { openAPick(i, r, back); return; }
+    if (e.target.closest("[data-cgp]")) { openGPick(i, r, back, it.opt); return; }
     if (e.target.closest("[data-pvg]")) { gv(!pvG); return; }
     if (e.target.closest("[data-pvtv]")) { openTVLook(i, r, step === "answer" ? "reveal" : "question"); return; }
     const go = e.target.closest("[data-pvgo]"), b = e.target.closest("[data-pv]");
@@ -4098,6 +4104,30 @@ function openAPick(i, r, back) {
   m.querySelectorAll("[data-ap]").forEach(b => b.onclick = () => { m.querySelectorAll("[data-ap]").forEach(x => x.disabled = true); save(b.dataset.ap, "Answer saved"); });
   const a = m.querySelector("[data-apa]"); if (a) a.onclick = () => { a.disabled = true; save(null, "The game will choose"); };
 }
+/* Choose the guests for a pick-one guest question (Matt, Dec 22 2026): who counts as right and which names show on phones. Saving also locks in the answer */
+function openGPick(i, r, back, opt) {
+  const c = CQ[i - BL()] || {}, k = c.k, g = groupsOf(k), pickOf = id => optsOf(k).find(o => (g[o] || []).includes(id)) || "", cur = Q[i] || {};
+  const all = [...inGame().sort((a,b) => a.name.localeCompare(b.name)), ...(pickOf(MATT.id) ? [MATT] : [])];
+  let right = (cur.pids || []).filter(whoP), show = [...new Set([...(cur.ids || []), ...right])]; const had = !!((S.gPick || {})[k]);
+  const m = modal(`<div class="qmh"><b>Choose the guests</b><button class="btn sm ghost" data-x>Cancel</button></div>
+    <p class="info" style="margin:6px 0 10px">Answer: <b>${esc(opt)}</b><br>📱 = their name shows on phones. ✅ = they count as right (right ones always show).</p><div class="gpl"></div>
+    <div style="position:sticky;bottom:0;padding:10px 0 2px;background:inherit"><button type="button" class="btn" data-gps style="width:100%;background:#2e7d32"></button></div>${had ? `<button type="button" class="btn ghost" data-gpa style="width:100%;margin-top:8px">↩ Let the game choose</button>` : ""}`);
+  const out = () => openPreview(i, r, back), box = m.querySelector(".gpl"), sv = m.querySelector("[data-gps]");
+  const pill = (on, a, id, t) => `<button type="button" data-${a}="${esc(id)}" aria-pressed="${on}" style="flex:none;min-width:64px;min-height:48px;border-radius:12px;font:600 20px inherit;font-family:inherit;cursor:pointer;color:#fff;border:2px solid ${on ? "#7dff6a" : "#555"};background:${on ? "#1d4a22" : "transparent"};opacity:${on ? 1 : .6}">${t}</button>`;
+  const draw = () => { box.innerHTML = all.map(p => { const pk = pickOf(p.id), sh = show.includes(p.id), rt = right.includes(p.id);
+      return `<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #2a3a2a"><span style="flex:1;min-width:0"><b>${esc(nmOf(p.id))}</b><br><small style="opacity:.8">${pk ? `Picked: ${esc(pk)}${pk === opt ? " ⭐" : ""}` : "No answer yet"}</small></span>${pill(sh, "gsh", p.id, "📱")}${pill(rt, "grt", p.id, "✅")}</div>`; }).join("");
+    const ok = right.length >= 1 && show.length > right.length; sv.disabled = !ok; sv.style.opacity = ok ? 1 : .55;
+    sv.textContent = !right.length ? "Pick at least 1 right guest" : show.length <= right.length ? "Show at least 1 more name" : `✓ Save: ${right.length} right, ${show.length} on phones`;
+    box.querySelectorAll("[data-gsh]").forEach(b => b.onclick = () => { const id = b.dataset.gsh; if (show.includes(id)) { show = show.filter(x => x !== id); right = right.filter(x => x !== id); } else show = [...show, id]; keep(); });
+    box.querySelectorAll("[data-grt]").forEach(b => b.onclick = () => { const id = b.dataset.grt; if (right.includes(id)) right = right.filter(x => x !== id); else { right = [...right, id]; if (!show.includes(id)) show = [...show, id]; } keep(); }); };
+  const keep = () => { const q = m.querySelector(".qmbox"), y = q.scrollTop; draw(); q.scrollTop = y; };
+  const save = async (val, msg) => { if ((S.used || []).includes(i)) { toast("This question was already asked, so its guests can't change"); out(); return; }
+    const gp = {...(S.gPick || {})}; if (val) gp[k] = val; else delete gp[k]; const o = val ? {gPick: gp, aPick: {...(S.aPick || {}), [k]: opt}} : {gPick: gp};
+    const ok = await setState(o); render(); out(); toast(ok === false ? "That didn't save. Try again." : msg); };
+  m.querySelector("[data-x]").onclick = out; sv.onclick = () => { sv.disabled = true; save({o: opt, right, show}, "Guests saved"); };
+  const a = m.querySelector("[data-gpa]"); if (a) a.onclick = () => { a.disabled = true; save(null, "The game will choose"); };
+  draw();
+}
 /* Choose which 4 guests go in a match-up (Matt, Dec 16 2026) */
 function openMPick(i, r, back) {
   const c = CQ[i - BL()] || {}, k = c.k, pool = matchPool(k), by = new Map(pool.map(x => [x.p, x.t])), all = [...inGame().sort((a,b) => a.name.localeCompare(b.name)), ...(by.has(MATT.id) ? [MATT] : [])];
@@ -4172,7 +4202,7 @@ async function tvCheck() { const el = document.getElementById("tvstat"); if (!el
     if (age < 45000) { el.className = "tvstat ok"; el.innerHTML = t.snd ? "✅ TV is connected and sound is on" : "✅ TV is connected<br><small>🔇 Sound is off until someone clicks the TV screen once</small>"; }
     else { el.className = "tvstat bad"; el.innerHTML = "⚠️ The TV isn't connected<br><small>Check the TV computer, or tap Reload TV screen</small>"; }
   } catch(e) { el.className = "tvstat"; el.textContent = "Couldn't check the TV"; } }
-const setState = o => { S = {...DEF, ...S, ...o}; if (o.mPick || o.aPick || o.used || o.opts || o.optOrd || o.qEd || o.fOrd || o.ordW || o.ordA || o.qOff || o.fOff) rebuildQ(); return write("game/state", S); };
+const setState = o => { S = {...DEF, ...S, ...o}; if (o.mPick || o.aPick || o.gPick || o.used || o.opts || o.optOrd || o.qEd || o.fOrd || o.ordW || o.ordA || o.qOff || o.fOff) rebuildQ(); return write("game/state", S); };
 
 function winner(adj) {
   for (const t of ["s","e"]) if (tot(t) + (adj?.[t]||0) >= GOAL()) return t;
@@ -4749,7 +4779,7 @@ document.addEventListener("click", async e => {
       try { const all = await db.collection("answers").get(); for (const d of all.docs) await d.ref.delete(); } catch(err) { for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del"); }
       try { const ps = await db.collection("players").get(); for (const d of ps.docs) if (d.data().pts) await d.ref.update({pts: 0}); } catch(err) {}
       A = []; pick = {q:-1, i:-1, cs:[]};
-      const keep = {}; for (const k of ["fa","goal","showAns","popT","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","mPick","aPick","qEd","fOrd","fOff","qOff","lane","ordA","invMsg2","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
+      const keep = {}; for (const k of ["fa","goal","showAns","popT","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","mPick","aPick","gPick","qEd","fOrd","fOff","qOff","lane","ordA","invMsg2","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
       const pool = [...Array(BASEQ.length).keys()].filter(i => i !== 0 && i !== 5), startQ = pool[Math.floor(Math.random() * pool.length)];
       S = {...DEF, ...keep, sq: [], practice: true, nextQ: startQ, ordW, ordA: []}; await write("game/state", S);
       await sendNext(); toast(`Practice started. Play as ${(P.find(p => p.id === (S.pAs || TSTC)) || {}).name || "your guest"}.`);
@@ -4769,7 +4799,7 @@ document.addEventListener("click", async e => {
       for (const c of CQ.filter(c => c.sample)) await write("cq/" + c.id, null, "del");
       for (const p of P) if (p.pts || p.left) await write("players/" + p.id, {pts:0, left:false}, "upd");
       for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del");
-      const keep = {}; for (const k of ["sq","fa","goal","showAns","popT","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","mPick","aPick","qEd","fOrd","fOff","qOff","lane","ordA","invMsg2","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
+      const keep = {}; for (const k of ["sq","fa","goal","showAns","popT","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","mPick","aPick","gPick","qEd","fOrd","fOff","qOff","lane","ordA","invMsg2","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
       S = {...DEF, ...keep, ...planOf(keep)}; await write("game/state", S);
       b.dataset.sure = ""; b.textContent = "Done practicing: clear it all"; toast("Practice cleared. Scores are back to 0.");
     } else if (act === "iclr") {

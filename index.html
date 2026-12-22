@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1220121500</div>
 <script>
-(function(){const BUILD="1222133500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1222134500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1701,6 +1701,11 @@ function guessList(it, qi, me, as) {
   if (it.match) return `<div class="gsl">${hd}${it.things.map(t => `<div class="gsr"><em>${esc(t)}</em>${gsMatch(it, by, t, me)}</div>`).join("")}</div>`;
   const ok = x => it.multi ? it.pids.includes(x) : x === it.c[it.a], l = [...new Set([...(it.multi ? it.pids : [it.c[it.a]]), ...Object.keys(by)])].sort((a, b) => ok(b) - ok(a) || (by[b] || []).length - (by[a] || []).length);
   return `<div class="gsl">${hd}${l.map(x => `<div class="gsr${ok(x) ? " on" : ""}"><span class="${ok(x) ? "ok" : ""}">${ok(x) ? "✅" : "❌"} <b>${esc(it.multi ? nmOf(x) : x)}:</b> ${by[x] ? gsNm(by[x], me) : "nobody"}</span></div>`).join("")}</div>`; }
+/* Match-ups: what every guest put on the questionnaire (their first car or album), shown with the answer in place of everyone's guesses (Matt, Dec 22 2026).
+   The guests in the match-up are in bold. Held back while another match-up on the same topic is still to come */
+const formList = (it, qi) => { if (!it.match || CQ.some((c, j) => c.match && c.k === it.k && BL() + j !== qi && !(S.used || []).includes(BL() + j))) return "";
+  const l = [...inGame(), MATT].map(p => ({id: p.id, t: String(((I.find(x => x.pid === p.id) || {}).a || {})[it.k] || "").trim()})).filter(x => x.t).sort((a, b) => nmOf(a.id).localeCompare(nmOf(b.id))), on = new Set(it.gs.map(gidOf));
+  return l.length ? `<div class="gsl"><div class="gsh">What everyone put on the questionnaire</div>${l.map(x => `<div class="gsr${on.has(x.id) ? " on" : ""}"><span>${on.has(x.id) ? `<b>${esc(nmOf(x.id))}: ${esc(x.t)}</b>` : `<b>${esc(nmOf(x.id))}:</b> ${esc(x.t)}`}</span></div>`).join("")}</div>` : ""; };
 const pickedList = (it, qi) => it.opts.length && fullList(qi) ? `<div class="pwho">${it.opts.map(o => { const l = (it.g[o] || []).map(nmOf); return `<div class="${o === it.opt ? "on" : ""}"><b>${esc(o)}</b>${l.length ? esc(l.join(", ")) : "nobody"}</div>`; }).join("")}</div>` : "";
 /* Every guest has one color for good, in every question and answer (Matt, Dec 16 2026). 0 black, 1 gold, 2 red, 3 cream. Set up so that in the full
    two-column guest list no box matches its neighbors, and each team has some of every color. A new guest gets one from their id. */
@@ -3077,10 +3082,10 @@ function renderPlay() {
       if (it.multi) { const h = nHit(mine);
         const vd = closed ? `<div style="margin:0 0 8px;font-weight:600;font-size:24px;color:${ok ? "#2e7d32" : "#a32d2d"}">${ok ? `${h} of ${it.need} right! 🎉 +${h * v} for the ${TEAM[me.team]}` : (mine ? "❌ None right this time" : "You missed this one")}</div>` : ""; // the result goes first (Matt, Dec 16 2026)
         return `<div class="qc${closed ? (ok ? " rok" : " rno") : ""}">${vd}${closed ? "" : `<div class="q" style="font-size:19px">${qT(it)}</div>`}` + (closed
-          ? it.match ? matchRows(it, mine && mine.cs) + picHtml(qi) + guessList(it, qi, me.id) : `<div style="margin-top:6px">${mine ? `You picked: ${(mine.cs || []).map(id => `<b style="white-space:nowrap">${gChip(id)} ${it.pids.includes(id) ? "✅" : "❌"}</b>`).join(", ")}<br>` : ""}${`${it.opt ? esc(it.opt) : "Correct answer"}: <b>${gList(it.pids)}</b>`}</div>${faceAns(it)}${picHtml(qi)}${pickedList(it, qi)}${guessList(it, qi, me.id)}`
+          ? it.match ? matchRows(it, mine && mine.cs) + picHtml(qi) + formList(it, qi) : `<div style="margin-top:6px">${mine ? `You picked: ${(mine.cs || []).map(id => `<b style="white-space:nowrap">${gChip(id)} ${it.pids.includes(id) ? "✅" : "❌"}</b>`).join(", ")}<br>` : ""}${`${it.opt ? esc(it.opt) : "Correct answer"}: <b>${gList(it.pids)}</b>`}</div>${faceAns(it)}${picHtml(qi)}${pickedList(it, qi)}`
           : `<div style="margin-top:6px;font-weight:600">${mine ? "✓ Answered" : "⏰ No answer"}</div>`) + `</div>`; }
       return `<div class="qc${closed ? (ok ? " rok" : " rno") : ""}">${closed ? "" : `<div class="q" style="font-size:19px">${qT(it)}</div>`}` + (closed
-        ? `<div style="margin:0 0 8px;font-weight:600;font-size:24px;color:${ok ? "#2e7d32" : "#a32d2d"}">${ok ? `Correct! 🎉 +${v} for the ${TEAM[me.team]}` : (mine ? "❌ Wrong" : "You missed this one")}</div><div style="margin-top:6px">${mine ? `Your answer: <b>${cChip(it, it.c[mine.c] ?? "")}</b><br>` : ""}Correct answer: <b>${cChip(it, it.c[it.a])}</b></div>${faceAns(it)}${picHtml(qi)}${it.x ? `<div class="qx">${xLines(it.x)}</div>` : ""}${guessList(it, qi, me.id)}`
+        ? `<div style="margin:0 0 8px;font-weight:600;font-size:24px;color:${ok ? "#2e7d32" : "#a32d2d"}">${ok ? `Correct! 🎉 +${v} for the ${TEAM[me.team]}` : (mine ? "❌ Wrong" : "You missed this one")}</div><div style="margin-top:6px">${mine ? `Your answer: <b>${cChip(it, it.c[mine.c] ?? "")}</b><br>` : ""}Correct answer: <b>${cChip(it, it.c[it.a])}</b></div>${faceAns(it)}${picHtml(qi)}${it.x ? `<div class="qx">${xLines(it.x)}</div>` : ""}`
         : `<div style="margin-top:6px;font-weight:600">${mine ? "✓ Answered" : "⏰ No answer"}</div>`) + `</div>`; };
     const cur = S.phase === "question" ? curTarget() : -1;
     if (cur >= 0) {
@@ -3131,7 +3136,7 @@ const numIn = id => `<input class="numin" id="${id}" type="text" inputmode="nume
 document.addEventListener("input", e => { if (e.target.id !== "gnum") return; const v = e.target.value.replace(/\D/g, ""); if (v !== e.target.value) e.target.value = v; pick = {q: curTarget(), i: -1, cs: [], g: v}; });
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 166: 750 points to win</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 167: 750 points to win</p>
   <div class="host">
     <div class="card" id="modec" style="order:-9"><div class="mseg" role="group" aria-label="Game mode"><button type="button" data-act="mode" data-v="party" id="mdP">🎉 Party Mode</button><button type="button" data-act="mode" data-v="test" id="mdT">🧪 Testing Mode</button></div><p class="info" id="modet" style="margin:10px 0 0"></p></div>
     <div class="card" id="guestc"><h2>👥 Guests <span id="gsn" class="gnow"></span></h2>
@@ -3912,7 +3917,7 @@ function openPreview(i, r, back) {
   const choice = (v, x, st, dim) => { const on = sel.includes(v); return `<button type="button" class="ans ${on ? "sel" : dim ? "dim" : ""}" style="${st}" data-pv="${esc(v)}" aria-pressed="${on}">${withFace(it, it.multi ? v : x, (on && it.multi ? "✓ " : "") + esc(x))}</button>`; };
   const fakeG = () => P.filter(p => p.id !== "matt00").map(p => ({pid: p.id, g: Math.round(it.n * (0.5 + (hsh("jar" + p.id) % 1000) / 900))}));
   /* Made-up guesses for the preview, plus a note saying so */
-  const pvGs = () => { const h = guessList(it, i, "", inGame().filter(p => p.id !== MATT.id).map(p => ({pid: p.id, q: i, ...botAns(it, hsh("pv" + p.id + ":" + i), p)}))); return h && h + `<p style="margin:6px 0 0;font-size:15px;opacity:.8">These guesses are made up for the preview.</p>`; };
+  const pvGs = () => { const h = it.match ? formList(it, i) : ""; return h && h + `<p style="margin:6px 0 0;font-size:15px;opacity:.8">These are the guests' real questionnaire answers.</p>`; };
   const pickView = () => { const left = it.need - sel.length;
     if (it.num) return `<div class="qc">${tag}<div class="q">${qT(it)}</div>${qPic(i)}${qBul(it)}</div><div class="st pvs">Type your best guess. The ${it.win} closest win!</div>${numIn("pvnum")}<button type="button" class="confirm lockin" data-pvnum>Send my guess</button>`;
     return `<div class="qc">${tag}<div class="q">${qT(it)}</div>${matchTop(it)}${qPic(i)}${qBul(it)}</div>` + (!ready ? `<p class="info">This one fills in by itself as guests answer their questions.</p>`

@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1220121500</div>
 <script>
-(function(){const BUILD="1222123500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1222133500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -3131,7 +3131,7 @@ const numIn = id => `<input class="numin" id="${id}" type="text" inputmode="nume
 document.addEventListener("input", e => { if (e.target.id !== "gnum") return; const v = e.target.value.replace(/\D/g, ""); if (v !== e.target.value) e.target.value = v; pick = {q: curTarget(), i: -1, cs: [], g: v}; });
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 165: 750 points to win</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 166: 750 points to win</p>
   <div class="host">
     <div class="card" id="modec" style="order:-9"><div class="mseg" role="group" aria-label="Game mode"><button type="button" data-act="mode" data-v="party" id="mdP">🎉 Party Mode</button><button type="button" data-act="mode" data-v="test" id="mdT">🧪 Testing Mode</button></div><p class="info" id="modet" style="margin:10px 0 0"></p></div>
     <div class="card" id="guestc"><h2>👥 Guests <span id="gsn" class="gnow"></span></h2>
@@ -4435,7 +4435,10 @@ const firstEnd = t => S.fa && !S.practice && S.fa - t >= 5 * 60000 && S.fa - t <
 const slotNext = () => { const now = Date.now(), e = S.paused && S.paused.s ? now + S.paused.s : S.slotEnd || 0; return e > now + 30000 ? e : now + showMs(); };
 const BL = () => BASEQ.length;
 /* Matt (Dec 20 2026): any question can be moved between the Trivia side and the "Who at this party?" side of a round (S.lane: question key -> "t" or "w") */
-const isWho = i => { const o = S.lane && S.lane[qKey(i)]; return o ? o === "w" : i >= BL() && !!(CQ[i - BL()] || {}).who; };
+const isWho = i => { const o = S.lane && S.lane[qKey(i)]; return (o ? o === "w" : i >= BL() && !!(CQ[i - BL()] || {}).who) && guesty(Q[i]); };
+/* Only a question that's really about the guests counts as a guest question, even if it was marked as one or moved to that side. A plain trivia question
+   like "Which came first?" stays Trivia (Matt, Dec 22 2026) */
+const guesty = it => !it || !!(it.multi || it.match || it.vote || it.nob || it.how || it.num || it.see || qGuests(it).length);
 const qKey = i => i < BL() ? "b" + i : (CQ[i - BL()] || {}).id;
 const qIdx = k => { if (!k) return -1; if (/^b\d+$/.test(k)) { const i = +k.slice(1); return i < BL() ? i : -1; } const j = CQ.findIndex(c => c.id === k); return j < 0 ? -1 : BL() + j; };
 /* Questions Matt deleted from the quiz in the Question order list (Dec 16 2026): S.qOff = [question keys]. Kept in the game state, so resets and sending the questions

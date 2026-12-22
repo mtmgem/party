@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1220121500</div>
 <script>
-(function(){const BUILD="1222122500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1222123500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -2611,7 +2611,7 @@ function tvBox(qi, k) {
   }
   const right = list.map(id => P.find(p => p.id === id)).filter(Boolean), v = S.won || qpts();
   return `<div class="qbox">${picHtml(qi)}${tagH(label, true)}${item.multi && !item.see ? `<div class="q">${qT(item)}</div>` : qh}
-    ${item.num ? `<div class="whoans">It's <b>${numF(item.n)}</b>! 🎉</div>${gRow(closest(qi))}` : item.match ? `<div class="mtv a">${item.pids.map(x => `<div style="${gSt(x)}">${qGuests(item).some(hasFace) ? faceImg(gidOf(x)) : ""}<b>${esc(nmOf(x.split(">")[0]))}</b>${esc(x.slice(x.indexOf(">") + 1))}</div>`).join("")}</div>` : item.vote ? `<div class="whoans">${item.pids.length ? `🏆 <b>${gList(item.pids)}</b> with ${(item.votes || {})[item.pids[0]]} vote${(item.votes || {})[item.pids[0]] === 1 ? "" : "s"}! 🎉` : "No votes"}</div>${faceRow(item.pids, "an")}` : item.multi ? `<div class="whoans">${item.opt ? esc(item.opt) + ": " : ""}<b>${gList(item.pids)}</b> 🎉</div>${faceRow(aGuests(item), "an")}${pickedList(item, qi)}` : many ? `<div class="whoans">It's <b>${esc(item.c[item.a])}</b>! 🎉</div>` : `<div class="ch">${item.c.map((x,i) => `<div class="${i===item.a?"yes":"no"}" style="${cs(i,item)}">${withFace(item, x, esc(x))}</div>`).join("")}</div>`}
+    ${item.num ? `<div class="whoans">It's <b>${numF(item.n)}</b>! 🎉</div>${gRow(closest(qi))}` : item.match ? `<div class="mtv a">${item.pids.map(x => `<div style="${gSt(x)}">${qGuests(item).some(hasFace) ? faceImg(gidOf(x)) : ""}<b>${esc(nmOf(x.split(">")[0]))}</b>${esc(x.slice(x.indexOf(">") + 1))}</div>`).join("")}</div>` : item.vote ? `<div class="whoans">${item.pids.length ? `🏆 <b>${gList(item.pids)}</b> with ${(item.votes || {})[item.pids[0]]} vote${(item.votes || {})[item.pids[0]] === 1 ? "" : "s"}! 🎉` : "No votes"}</div>${voteFaces(item)}` : item.multi ? `<div class="whoans">${item.opt ? esc(item.opt) + ": " : ""}<b>${gList(item.pids)}</b> 🎉</div>${faceRow(aGuests(item), "an")}${pickedList(item, qi)}` : many ? `<div class="whoans">It's <b>${esc(item.c[item.a])}</b>! 🎉</div>` : `<div class="ch">${item.c.map((x,i) => `<div class="${i===item.a?"yes":"no"}" style="${cs(i,item)}">${withFace(item, x, esc(x))}</div>`).join("")}</div>`}
     <div class="cnt"><span>${MINI("s")} +${ptsIn(qi, right, "s")}</span><span>${MINI("e")} +${ptsIn(qi, right, "e")}</span>${item.num ? "" : `<span class="got">Correct: ${right.slice().sort((a,b) => hitOf(qi, b.id) - hitOf(qi, a.id)).map(p => esc(dn(p)) + (item.multi && hitOf(qi, p.id) > 1 ? ` (${hitOf(qi, p.id)})` : "")).join(", ") || "nobody"}</span>`}</div></div>`;
 }
 /* Answer photos (Matt, Dec 15 2026: him in the light blue tie). One per question, saved as backup/_pic_<question id>, so game resets and
@@ -2652,7 +2652,7 @@ const qPic = i => Q[i] && Q[i].k === "jingle" ? "" /* his picture there is of Ba
 const guestAns = i => { const c = CQ[i - BASEQ.length]; return !!c && (isAbout(c) && !(Q[i] && (Q[i].how || Q[i].nob)) || !!(Q[i] && aGuests(Q[i]).length)); };
 /* The TV leaves question photos out while a question is open (Matt, Dec 16 2026). Phones still show them. The one exception is Steve's, which the question needs */
 const tvPic = i => /younger than Cowboy Steve/i.test(`${Q[i].q0 || ""} ${Q[i].q}`) ? qPic(i).replace('class="apic', 'class="apic big') : ""; // bigger Steve photo on the TV (Matt, Dec 17 2026)
-const picHtml = i => picTag(watchPic(i), "", "Answer photo") || (guestAns(i) ? "" : qPic(i)); // with the answer: the answer photo, or the question's own photo if there isn't one
+const picHtml = i => Q[i] && Q[i].vote ? "" /* the winners show instead (Matt, Dec 22 2026) */ : picTag(watchPic(i), "", "Answer photo") || (guestAns(i) ? "" : qPic(i)); // with the answer: the answer photo, or the question's own photo if there isn't one
 /* ---- Guest photos (Matt, Dec 16 2026): one headshot per guest, saved as backup/_face_<guest id>, so resets keep them.
    Every guest who is a choice in a question shows with their headshot, and the right guests' headshots show with the answer. ---- */
 const watchFace = id => watchKey("_face_" + id, "backup/_face_" + id);
@@ -2740,7 +2740,9 @@ const matchTop = it => it.match ? `<div class="facs mtop">${qGuests(it).map(id =
 /* A match-up's answer: one row per car or album, in the order guests saw them, with the right guest and, if missed, who they picked (Matt, Dec 16 2026) */
 const matchRows = (it, cs) => `<div class="mrs">${it.things.map(t => { const who = x => x.split(">")[0], th = x => x.slice(x.indexOf(">") + 1), r = it.pids.find(x => th(x) === t), p = (cs || []).find(x => th(x) === t), ok = p && p === r, g = who(r);
   return `<div class="mr">${it.gs.some(hasFace) ? faceImg(g) : ""}<div class="mrb"><b>${esc(t)}</b><div>${gChip(g)}</div>${p ? `<small class="${ok ? "y" : ""}">${ok ? "✅ You got it" : `❌ You picked ${esc(nmOf(who(p)))}`}</small>` : ""}</div></div>`; }).join("")}</div>`;
-const faceAns = it => { const car = id => { const t = it.match && it.pids.find(x => gidOf(x) === id); return t ? `${nmOf(id)}: ${t.slice(t.indexOf(">") + 1)}` : nmOf(id); }; return faceRow(aGuests(it), "an", car); };
+/* Vote questions: the answer photo is the winner, or every winner in a tie, with or without a photo on file (Matt, Dec 22 2026) */
+const voteFaces = it => it.pids.length ? `<div class="facs an">${it.pids.map(id => `<figure>${faceImg(id)}<figcaption>${gChip(id)}</figcaption></figure>`).join("")}</div>` : "";
+const faceAns = it => { if (it.vote) return voteFaces(it); const car = id => { const t = it.match && it.pids.find(x => gidOf(x) === id); return t ? `${nmOf(id)}: ${t.slice(t.indexOf(">") + 1)}` : nmOf(id); }; return faceRow(aGuests(it), "an", car); };
 /* Photos are added from each guest's card in Guests */
 const slowNo = pr => Promise.race([pr, new Promise((_, no) => setTimeout(() => no(new Error("slow")), 25000))]);
 async function cropPhoto(f, id, done) {
@@ -2790,7 +2792,7 @@ const popB = it => { const p = popText(it), n = p.t.length + 1; return `${p.q ? 
 function tvBigPic() {
   if (view !== "tv" || S.phase !== "reveal") { document.querySelectorAll(".tvpic").forEach(e => e.remove()); return; }
   if (document.querySelector(".tvpic")) return;
-  for (const qi of [S.q, q2ok() ? S.q2 : -1, q3ok() ? S.q3 : -1]) { const it = Q[qi], p = it && pics[picId(qi)], k = (S.ra || {})[S.asked] + ":" + (S.asked || 0) + ":" + qi, fr = it && !(p && p.url) ? faceAns(it) : ""; if (!(p && p.url) && !fr || bigPics[k]) continue;
+  for (const qi of [S.q, q2ok() ? S.q2 : -1, q3ok() ? S.q3 : -1]) { const it = Q[qi], p = it && !it.vote && pics[picId(qi)], k = (S.ra || {})[S.asked] + ":" + (S.asked || 0) + ":" + qi, fr = it && !(p && p.url) ? faceAns(it) : ""; if (!(p && p.url) && !fr || bigPics[k]) continue;
     seenPic(k); const e = document.createElement("div"); e.className = "tvpic";
     e.innerHTML = fr ? `<div class="tvfc">${popB(it)}${fr}</div>` : `<div><img src="${p.url}" width="${p.w}" height="${p.h}" alt="Answer photo">${popB(it)}${it.multi || it.num ? "" : bigDate((it.c0 || {})[it.c[it.a]] || it.c[it.a])}</div>`;
     document.body.appendChild(e); const t0 = Date.now(), tick = setInterval(() => { // it fades in after 2.5 seconds, then stays for the time Matt picked, also if he changes it while it's up
@@ -3129,7 +3131,7 @@ const numIn = id => `<input class="numin" id="${id}" type="text" inputmode="nume
 document.addEventListener("input", e => { if (e.target.id !== "gnum") return; const v = e.target.value.replace(/\D/g, ""); if (v !== e.target.value) e.target.value = v; pick = {q: curTarget(), i: -1, cs: [], g: v}; });
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 164: 750 points to win</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 165: 750 points to win</p>
   <div class="host">
     <div class="card" id="modec" style="order:-9"><div class="mseg" role="group" aria-label="Game mode"><button type="button" data-act="mode" data-v="party" id="mdP">🎉 Party Mode</button><button type="button" data-act="mode" data-v="test" id="mdT">🧪 Testing Mode</button></div><p class="info" id="modet" style="margin:10px 0 0"></p></div>
     <div class="card" id="guestc"><h2>👥 Guests <span id="gsn" class="gnow"></span></h2>
@@ -3964,8 +3966,8 @@ function openPreview(i, r, back) {
     m.querySelector(".pvp").innerHTML = step === "pick" ? pickView() : ansView();
     m.querySelector(".pvf").innerHTML = !ready ? "" : step === "answer" ? `<button type="button" class="btn ghost" data-pvgo="pick">↺ Try it again</button>` : `<button type="button" class="btn ghost" data-pvgo="answer">Show the answer</button>`; };
   /* Photos: one that shows with the question, one that shows with the answer */
-  const pid0 = picId(i), PK = {"q_": ["🖼️ Question photo", "with the question"], "": ["📷 Answer photo", "with the answer"]}, sec = k => m.querySelector(`[data-pk="${k}"]`), say = (k, t) => { const e = sec(k) && sec(k).querySelector(".pvst"); if (e) e.textContent = t; };
-  if (pid0) m.querySelector(".pvc").innerHTML = Object.keys(PK).map(k => `<div data-pk="${k}"></div>`).join("");
+  const pid0 = picId(i), PK = Q[i].vote ? {"q_": ["🖼️ Question photo", "with the question"]} : {"q_": ["🖼️ Question photo", "with the question"], "": ["📷 Answer photo", "with the answer"]}, sec = k => m.querySelector(`[data-pk="${k}"]`), say = (k, t) => { const e = sec(k) && sec(k).querySelector(".pvst"); if (e) e.textContent = t; };
+  if (pid0) m.querySelector(".pvc").innerHTML = Object.keys(PK).map(k => `<div data-pk="${k}"></div>`).join("") + (Q[i].vote ? `<div>${big("📷 Answer photo")}<p class="info" style="margin:0">The winner's photo shows on the TV and on phones with the answer. If there's a tie, all of them show.</p></div>` : "");
   const saving = {}, drawPic = k => { if (!pid0 || saving[k]) return; const p = watchPic(i, k), has = p && p.url;
     if (!k && !has && guestAns(i)) { const l = aGuests(it); sec(k).innerHTML = `${big(PK[k][0])}${faceRow(l, "an") || (l.length ? `<div class="gchs">${l.map(x => gChip(x)).join("")}</div>` : "")}<p class="info pvst" style="margin:0 0 8px" aria-live="polite">✅ The guests who are the answer show here by themselves, on the TV and on phones.${sim ? " These ones are made up for now." : ""}</p><div class="pvb"><label class="btn ghost">Use a different photo instead<input type="file" accept="image/*" hidden></label></div>`; return; }
     sec(k).innerHTML = `${big(PK[k][0])}${picTag(p, "", PK[k][0].slice(3))}<p class="info pvst" style="margin:0 0 8px" aria-live="polite">${has ? "Shows" : "Add a photo to show"} ${k ? "on phones" : "on the TV and on phones"} ${PK[k][1]}.</p>

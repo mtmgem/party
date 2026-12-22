@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1220121500</div>
 <script>
-(function(){const BUILD="1221190500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1222121500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1576,9 +1576,13 @@ const MOV = {santa: "Bad Santa", jingle: "Jingle All the Way"}, splitK = k => { 
 const movK = k => k === "santa" && !fOff("jingle") && optsOf("santa").some(o => groupsOf("santa")[o].length) && !splitK("santa") && splitK("jingle") ? "jingle" : k;
 /* The best answer to ask about: about 3 people picked it, from both teams */
 const autoOpt = k => (GP[k === "jingle" ? "santa" : k] || {}).opt || (autoOpts(k)[0] || {}).o || "";
+/* Which answer a pick-one guest question asks about, chosen by Matt in the preview (Dec 22 2026): S.aPick = {topic key: choice}. Ignored if nobody
+   picked that choice on the questionnaire or the choice was removed; the right guests still come from the questionnaires. Kept in the game state */
+const aPin = k => { const o = (S.aPick || {})[k]; return o && !(topic(k) || {}).fixed && optsOf(k).includes(o) && (groupsOf(k)[o] || []).length ? o : ""; };
 function autoOpts(k) {
   if (topic(k).fixed) { const g = groupsOf(k), all = optsOf(k).flatMap(o => g[o]).length; // yes or no. If everyone gave the same answer, howQ() asks it another way
     return !optsOf(k).every(o => g[o].length) ? [] : optsOf(k).slice().reverse().sort((a,b) => g[a].length - g[b].length).slice(0, 1).map(o => ({o, sc: 0, l: g[o]})); } // always the answer the fewest guests gave; a tie asks who has NEVER seen it (Matt, Dec 16 2026)
+  const pin = aPin(k); if (pin) return [{o: pin, sc: 0, l: groupsOf(k)[pin]}]; // the answer Matt chose himself
   const g = groupsOf(k), sc = o => { const l = g[o], n = l.length, tm = new Set(l.map(id => (P.find(p => p.id === id) || {}).team).filter(Boolean)).size; return (n < 2 ? 50 : 0) + (n > 5 ? 20 : 0) + Math.abs(n - 3) * 2 + (tm < 2 ? 5 : 0); };
   return optsOf(k).filter(o => g[o].length > 1 && g[o].length < 7).sort((a,b) => sc(a) - sc(b)).map(o => ({o, sc: sc(o), l: g[o]}));
 }
@@ -1636,7 +1640,7 @@ function applyEd(it, key) {
   if (typeof e.x === "string") { n.x0 = it.x; n.x = e.x; }
   return n; }
 function rebuildQ() {
-  const sig = JSON.stringify([I, S.used, S.ordW, S.qOff, S.fOff, S.opts, S.fOrd, S.mPick, gmode(), CQ, P.map(p => [p.id, p.team, p.left])]);
+  const sig = JSON.stringify([I, S.used, S.ordW, S.qOff, S.fOff, S.opts, S.fOrd, S.mPick, S.aPick, gmode(), CQ, P.map(p => [p.id, p.team, p.left])]);
   if (sig !== gpSig) { gpSig = sig; GP = {}; buildQ(); try { GP = planG(); } catch (e) { GP = {}; console.warn(e); } }
   buildQ(); pretend();
 }
@@ -3121,7 +3125,7 @@ const numIn = id => `<input class="numin" id="${id}" type="text" inputmode="nume
 document.addEventListener("input", e => { if (e.target.id !== "gnum") return; const v = e.target.value.replace(/\D/g, ""); if (v !== e.target.value) e.target.value = v; pick = {q: curTarget(), i: -1, cs: [], g: v}; });
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 162: 750 points to win</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 163: 750 points to win</p>
   <div class="host">
     <div class="card" id="modec" style="order:-9"><div class="mseg" role="group" aria-label="Game mode"><button type="button" data-act="mode" data-v="party" id="mdP">🎉 Party Mode</button><button type="button" data-act="mode" data-v="test" id="mdT">🧪 Testing Mode</button></div><p class="info" id="modet" style="margin:10px 0 0"></p></div>
     <div class="card" id="guestc"><h2>👥 Guests <span id="gsn" class="gnow"></span></h2>
@@ -3502,7 +3506,7 @@ function renderIntake() {
   const ob = document.getElementById("fqoff"), off = FQ.filter(f => fOff(f.k)), os = off.map(f => f.k).join();
   if (ob && (ob.dataset.sig || "") !== os) { ob.dataset.sig = os; ob.innerHTML = !off.length ? "" : `<h3 class="hsub">Deleted questions</h3>${off.map(f => `<div class="fqh"><span>${esc(fName(f.k))}</span><button type="button" class="btn sm ghost" data-act="fqback" data-k="${f.k}">↩ Put back</button></div>`).join("")}`; }
   if (box.contains(document.activeElement)) return;
-  const sig = JSON.stringify([I, S.opts, S.fOrd, S.fOff, S.used, S.asked, S.ordW, CQ.map(c => c.src), P.map(p => p.id + p.name + p.team)]);
+  const sig = JSON.stringify([I, S.opts, S.fOrd, S.aPick, S.fOff, S.used, S.asked, S.ordW, CQ.map(c => c.src), P.map(p => p.id + p.name + p.team)]);
   if (box.dataset.sig === sig) return; box.dataset.sig = sig;
   for (const t of TOPICS) { const el = document.getElementById("op-" + t.k); if (el && document.activeElement !== el && !el.dataset.dirty) el.value = optsOf(t.k).join("\n"); }
   const used = S.used || [], up = nextW(), inQ = ci => { const n = BASEQ.length + ci;
@@ -3563,7 +3567,7 @@ async function switchMode(to) {
     if ("rv" in d || "arr" in d) try { await db.doc("backup/" + p.id).update({rv: false, arr: false}); } catch(e) {} }
   for (const a of A.slice()) if (!(await write(`answers/${a.q}-${a.pid}`, null, "del"))) ok = false;
   if (!ok) return false;
-  const keep = {}; for (const k of ["fa","goal","showAns","popT","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","mPick","qEd","lastQ","fOrd","fOff","qOff","lane","ordA","invMsg2","inv","lrMin"]) if (S[k] !== undefined) keep[k] = S[k];
+  const keep = {}; for (const k of ["fa","goal","showAns","popT","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","mPick","aPick","qEd","lastQ","fOrd","fOff","qOff","lane","ordA","invMsg2","inv","lrMin"]) if (S[k] !== undefined) keep[k] = S[k];
   const sq = o.sq || [], n = {...DEF, ...keep, mode: to, ordS, ordT: o.t || [], ordW: o.w || [], ordA: o.a || [], sq}; if (sq[0] > Date.now()) n.nextAt = sq[0]; Object.assign(n, planOf(n));
   if (!(await write("game/state", n))) return false; S = n; A = []; rebuildQ(); return true;
 }
@@ -3723,7 +3727,7 @@ async function resetGame() {
   for (const p of P) if (p.pts || p.left) await write("players/" + p.id, {pts:0, left:false}, "upd");
   for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del");
   for (const c of CQ.filter(c => c.sample)) await write("cq/" + c.id, null, "del");
-  const keep = {}; for (const k of ["sq","fa","goal","showAns","popT","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","ordT","ordW","kids","opts","optOrd","mPick","qEd","lastQ","fOrd","fOff","qOff","lane","ordA","invMsg2","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
+  const keep = {}; for (const k of ["sq","fa","goal","showAns","popT","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","ordT","ordW","kids","opts","optOrd","mPick","aPick","qEd","lastQ","fOrd","fOff","qOff","lane","ordA","invMsg2","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
   const s0 = (keep.sq || [])[0]; if (s0 && s0 > Date.now()) keep.nextAt = s0; Object.assign(keep, planOf(keep));
   return write("game/state", {...DEF, ...keep});
 }
@@ -3921,7 +3925,7 @@ function openPreview(i, r, back) {
   const run = previewRun(), at = run.findIndex(x => x.i === i), to = d => { const x = run[(at + d + run.length) % run.length]; openPreview(x.i, x.r, back ? "a" : back); };
   const nav = at < 0 || run.length < 2 ? "" : `<div class="pvnav"><button type="button" class="btn" data-pvn="-1" aria-label="Previous question">◀</button><span><b>Round ${run[at].r} · ${who ? "Guest question" : "Trivia"}</b><small>${at + 1} of ${run.length}</small></span><button type="button" class="btn" data-pvn="1" aria-label="Next question">▶</button></div>`;
   const lockN = (S.used || []).includes(i), cqD = CQ[i - BL()] || {};
-  const m = modal(`<div class="qmh"><b>Preview</b><button class="btn sm" data-x style="background:#2e7d32;color:#fff;border-color:#2e7d32">Done</button></div>${nav}<p class="info" style="margin:0">Try it like a guest. Nothing here counts or gets sent.</p><div class="pvtop pvb"></div><div class="pvtvb"></div>${cqD.auto && cqD.match && !(S.used || []).includes(i) ? `<div class="pvcg" style="margin:10px 0"></div>` : ""}${sim ? `<div class="pvsim">🧪 ${it.num ? "Pretending the count is 500 until you add the real one below." : "Made-up answers, so you can see how it looks. The real ones fill in as guests answer their questions."}</div>` : ""}${big("📱 On guests' phones")}<div class="pvp"></div><div class="pvf"></div>${it.num ? `${big("🔢 The real count")}<p class="info" style="margin:0 0 8px">${lockN ? "This question was already asked, so the count can't change." : Q[i].n ? "Saved. Change it here if you recount." : "Add this once the jar is filled. The question is skipped until then."} Guests don't see it until the answer.</p>${lockN ? "" : `<div class="pvnr"><input id="pvcount" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="How many?" aria-label="The real count" value="${Q[i].n || ""}"><button type="button" class="btn" data-pvcount>Save</button></div>`}` : ""}<div class="pvc"></div>`);
+  const m = modal(`<div class="qmh"><b>Preview</b><button class="btn sm" data-x style="background:#2e7d32;color:#fff;border-color:#2e7d32">Done</button></div>${nav}<p class="info" style="margin:0">Try it like a guest. Nothing here counts or gets sent.</p><div class="pvtop pvb"></div><div class="pvtvb"></div>${cqD.auto && cqD.match && !(S.used || []).includes(i) ? `<div class="pvcg" style="margin:10px 0"></div>` : ""}${cqD.auto && !cqD.match && !cqD.vote && topic(cqD.k) && !topic(cqD.k).fixed && !(S.used || []).includes(i) ? `<div class="pvca" style="margin:10px 0"></div>` : ""}${sim ? `<div class="pvsim">🧪 ${it.num ? "Pretending the count is 500 until you add the real one below." : "Made-up answers, so you can see how it looks. The real ones fill in as guests answer their questions."}</div>` : ""}${big("📱 On guests' phones")}<div class="pvp"></div><div class="pvf"></div>${it.num ? `${big("🔢 The real count")}<p class="info" style="margin:0 0 8px">${lockN ? "This question was already asked, so the count can't change." : Q[i].n ? "Saved. Change it here if you recount." : "Add this once the jar is filled. The question is skipped until then."} Guests don't see it until the answer.</p>${lockN ? "" : `<div class="pvnr"><input id="pvcount" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="How many?" aria-label="The real count" value="${Q[i].n || ""}"><button type="button" class="btn" data-pvcount>Save</button></div>`}` : ""}<div class="pvc"></div>`);
   const lock = (S.used || []).includes(i) || isLr && !!S.lr, ordOk = !sim && ready && !lock && canOrd(it), edOk = ready && !it.how && !it.nob && it.k !== "jingle", many = it.c.length > 4;
   const ordView = () => `<div class="qc">${tag}<div class="q">${qT(it)}</div></div><div class="st pvs">Drag ☰ to change the order.</div><div class="qol pvo">${it.c.map(x => `<div class="qoi" data-c="${esc(x)}"><span class="qoh" aria-label="Drag">☰</span><span class="qot">${esc(x)}</span></div>`).join("")}</div>`;
   const saveOrd = async () => { if ((S.used || []).includes(i)) { toast("This question was already asked, so its order can't change"); step = "pick"; draw(); return; }
@@ -3945,6 +3949,8 @@ function openPreview(i, r, back) {
     const tb = m.querySelector(".pvtop"), busyEd = step === "order" || step === "edit"; tb.style.display = busyEd || !edOk ? "none" : ""; { const nv = m.querySelector(".pvnav"); if (nv) nv.style.display = busyEd ? "none" : ""; }
     tb.innerHTML = `<button type="button" class="btn ghost" data-pvgo="edit">✏️ Edit question</button>${ordOk ? `<button type="button" class="btn ghost" data-pvgo="order">☰ Reorder answers</button>` : ""}`;
     { const tv = m.querySelector(".pvtvb"); tv.style.display = busyEd || !ready ? "none" : ""; tv.innerHTML = `<button type="button" class="btn" data-pvg style="width:100%;margin:8px 0 0;background:#6a1b9a;border-color:#6a1b9a;color:#fff">📱 See it as a guest</button><button type="button" class="btn" data-pvtv style="width:100%;margin:8px 0 0;background:#1565c0;border-color:#1565c0;color:#fff">📺 See it on the TV</button>`; }
+    const ca = m.querySelector(".pvca"); if (ca) { const k = cqD.k, g = groupsOf(k), has = optsOf(k).some(o => (g[o] || []).length), pin = aPin(k);
+      ca.style.display = busyEd ? "none" : ""; ca.innerHTML = `<button type="button" class="btn" data-ca style="width:100%">🎯 Choose the answer</button><p class="info" style="margin:6px 0 0">${pin ? `✅ You chose: <b>${esc(pin)}</b>` : !has ? "You can choose it once guests fill out the questionnaire." : it.opt && !sim ? `The game picked <b>${esc(it.opt)}</b>. Tap to choose a different one.` : "The game picks one. Tap to choose it yourself."}</p>`; }
     const cg = m.querySelector(".pvcg"); if (cg) { const k = cqD.k, mine = !!mPin(k), n = matchPool(k).length; cg.style.display = busyEd ? "none" : ""; cg.innerHTML = `<button type="button" class="btn" data-cg style="width:100%">👥 Choose the guests</button><p class="info" style="margin:6px 0 0">${mine ? `✅ You chose: <b>${esc(it.gs.map(nmOf).join(", "))}</b>` : n < 4 ? "You can choose them once guests fill out the questionnaire." : "The game picked these 4. Tap to choose your own, as many as you want."}</p>`; }
     if (step === "edit") { m.querySelector(".pvp").innerHTML = edView(); m.querySelector(".pvf").innerHTML = `<div class="pvb"><button type="button" class="btn" data-pved="save" style="background:#2e7d32">✓ Save</button><button type="button" class="btn ghost" data-pvgo="pick">Cancel</button></div>${(S.qEd || {})[key] ? `<button type="button" class="btn ghost" data-pved="orig">↩ Use the original wording</button>` : ""}`; return; }
     if (step === "order") { m.querySelector(".pvp").innerHTML = ordView(); m.querySelector(".pvf").innerHTML = `<button type="button" class="btn" data-pvgo="pick" style="background:#2e7d32">✓ Done with the order</button>`;
@@ -3993,6 +3999,7 @@ function openPreview(i, r, back) {
     const nv = e.target.closest("[data-pvn]"); if (nv) { removeEventListener("keydown", key2); to(Number(nv.dataset.pvn)); return; }
     const rm = e.target.closest("[data-pvrm]"); if (rm) { if (!rm.dataset.sure) { rm.dataset.sure = "1"; rm.textContent = "Tap again to remove"; return; } rm.disabled = true; const k = rm.closest("[data-pk]").dataset.pk; try { await inTime(db.doc("backup/_pic_" + k + pid0).delete()); drawPic(k); } catch(x) { drawPic(k); say(k, "⚠️ That didn't work. Try again."); } return; }
     if (e.target.closest("[data-cg]")) { openMPick(i, r, back); return; }
+    if (e.target.closest("[data-ca]")) { openAPick(i, r, back); return; }
     if (e.target.closest("[data-pvg]")) { gv(!pvG); return; }
     if (e.target.closest("[data-pvtv]")) { openTVLook(i, r, step === "answer" ? "reveal" : "question"); return; }
     const go = e.target.closest("[data-pvgo]"), b = e.target.closest("[data-pv]");
@@ -4077,6 +4084,20 @@ function openOrder() {
     const k = b.closest(".qoi").dataset.k; if ((S.used || []).includes(qIdx(k))) { toast("That one was already asked"); return; } b.disabled = true; redo([...new Set([...(S.qOff || []), k])], "Question deleted"); });
   m.querySelectorAll("[data-qback]").forEach(b => b.onclick = () => { b.disabled = true; redo((S.qOff || []).filter(x => x !== b.dataset.qback), "Question is back"); });
 }
+/* Choose which answer a pick-one guest question asks about (Matt, Dec 22 2026). The right guests are whoever picked it on the questionnaire */
+function openAPick(i, r, back) {
+  const c = CQ[i - BL()] || {}, k = c.k, g = groupsOf(k), pin = aPin(k), cur = pin || autoOpt(k), had = !!(S.aPick || {})[k];
+  const m = modal(`<div class="qmh"><b>Choose the answer</b><button class="btn sm ghost" data-x>Cancel</button></div>
+    <p class="info" style="margin:6px 0 10px">Tap the answer this question asks about. The right guests are whoever picked it on the questionnaire.</p>
+    <div class="qol">${optsOf(k).map(o => { const l = (g[o] || []).filter(whoP), on = o === cur; return `<button type="button" class="qoi" data-ap="${esc(o)}" ${l.length ? "" : "disabled"} style="width:100%;min-height:56px;text-align:left;color:#fff;font-family:inherit;${on ? "border-color:#7dff6a;background:#1d4a22;" : ""}${l.length ? "cursor:pointer" : "opacity:.5"}"><span style="flex:none;width:26px;font-size:20px">${on ? "✅" : l.length ? "⬜" : ""}</span><span class="qot"><b>${esc(o)}</b><br><small style="opacity:.85">${l.length ? `${l.length} guest${l.length === 1 ? "" : "s"}: ${esc(l.map(nmOf).join(", "))}` : "Nobody picked this yet"}</small></span></button>`; }).join("")}</div>
+    ${had ? `<button type="button" class="btn ghost" data-apa style="width:100%;margin-top:10px">↩ Let the game choose</button>` : ""}`);
+  const out = () => openPreview(i, r, back);
+  const save = async (o, msg) => { if ((S.used || []).includes(i)) { toast("This question was already asked, so its answer can't change"); out(); return; }
+    const ap = {...(S.aPick || {})}; if (o) ap[k] = o; else delete ap[k]; const ok = await setState({aPick: ap}); render(); out(); toast(ok === false ? "That didn't save. Try again." : msg); };
+  m.querySelector("[data-x]").onclick = out;
+  m.querySelectorAll("[data-ap]").forEach(b => b.onclick = () => { m.querySelectorAll("[data-ap]").forEach(x => x.disabled = true); save(b.dataset.ap, "Answer saved"); });
+  const a = m.querySelector("[data-apa]"); if (a) a.onclick = () => { a.disabled = true; save(null, "The game will choose"); };
+}
 /* Choose which 4 guests go in a match-up (Matt, Dec 16 2026) */
 function openMPick(i, r, back) {
   const c = CQ[i - BL()] || {}, k = c.k, pool = matchPool(k), by = new Map(pool.map(x => [x.p, x.t])), all = [...inGame().sort((a,b) => a.name.localeCompare(b.name)), ...(by.has(MATT.id) ? [MATT] : [])];
@@ -4151,7 +4172,7 @@ async function tvCheck() { const el = document.getElementById("tvstat"); if (!el
     if (age < 45000) { el.className = "tvstat ok"; el.innerHTML = t.snd ? "✅ TV is connected and sound is on" : "✅ TV is connected<br><small>🔇 Sound is off until someone clicks the TV screen once</small>"; }
     else { el.className = "tvstat bad"; el.innerHTML = "⚠️ The TV isn't connected<br><small>Check the TV computer, or tap Reload TV screen</small>"; }
   } catch(e) { el.className = "tvstat"; el.textContent = "Couldn't check the TV"; } }
-const setState = o => { S = {...DEF, ...S, ...o}; if (o.mPick || o.used || o.opts || o.optOrd || o.qEd || o.fOrd || o.ordW || o.ordA || o.qOff || o.fOff) rebuildQ(); return write("game/state", S); };
+const setState = o => { S = {...DEF, ...S, ...o}; if (o.mPick || o.aPick || o.used || o.opts || o.optOrd || o.qEd || o.fOrd || o.ordW || o.ordA || o.qOff || o.fOff) rebuildQ(); return write("game/state", S); };
 
 function winner(adj) {
   for (const t of ["s","e"]) if (tot(t) + (adj?.[t]||0) >= GOAL()) return t;
@@ -4728,7 +4749,7 @@ document.addEventListener("click", async e => {
       try { const all = await db.collection("answers").get(); for (const d of all.docs) await d.ref.delete(); } catch(err) { for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del"); }
       try { const ps = await db.collection("players").get(); for (const d of ps.docs) if (d.data().pts) await d.ref.update({pts: 0}); } catch(err) {}
       A = []; pick = {q:-1, i:-1, cs:[]};
-      const keep = {}; for (const k of ["fa","goal","showAns","popT","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","mPick","qEd","fOrd","fOff","qOff","lane","ordA","invMsg2","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
+      const keep = {}; for (const k of ["fa","goal","showAns","popT","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","mPick","aPick","qEd","fOrd","fOff","qOff","lane","ordA","invMsg2","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
       const pool = [...Array(BASEQ.length).keys()].filter(i => i !== 0 && i !== 5), startQ = pool[Math.floor(Math.random() * pool.length)];
       S = {...DEF, ...keep, sq: [], practice: true, nextQ: startQ, ordW, ordA: []}; await write("game/state", S);
       await sendNext(); toast(`Practice started. Play as ${(P.find(p => p.id === (S.pAs || TSTC)) || {}).name || "your guest"}.`);
@@ -4748,7 +4769,7 @@ document.addEventListener("click", async e => {
       for (const c of CQ.filter(c => c.sample)) await write("cq/" + c.id, null, "del");
       for (const p of P) if (p.pts || p.left) await write("players/" + p.id, {pts:0, left:false}, "upd");
       for (const a of A) await write(`answers/${a.q}-${a.pid}`, null, "del");
-      const keep = {}; for (const k of ["sq","fa","goal","showAns","popT","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","mPick","qEd","fOrd","fOff","qOff","lane","ordA","invMsg2","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
+      const keep = {}; for (const k of ["sq","fa","goal","showAns","popT","pts","livePts","dur","gap","auto","autoNext","sound","gap20","samplesV1","pAs","kids","opts","optOrd","mPick","aPick","qEd","fOrd","fOff","qOff","lane","ordA","invMsg2","inv","lrMin","mode","ordS"]) if (S[k] !== undefined) keep[k] = S[k];
       S = {...DEF, ...keep, ...planOf(keep)}; await write("game/state", S);
       b.dataset.sure = ""; b.textContent = "Done practicing: clear it all"; toast("Practice cleared. Scores are back to 0.");
     } else if (act === "iclr") {

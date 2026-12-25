@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1220121500</div>
 <script>
-(function(){const BUILD="1225061500";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1225062200";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1882,8 +1882,8 @@ const formLink = id => (BASE || "") + "#f-" + id;
 const linkFor = id => (BASE || "") + "#p-" + id;
 const playLink = () => (BASE || "") + "#play";
 /* Matt (Dec 15 2026): teams stay secret until the party. Guests sign up days ahead (name, character, questions) and their character
-   stays a regular person. It only transforms from the #t- link Matt texts on arrival, once he marks them Arrived on party day,
-   or on party day if a round is already running (so nobody gets stuck). */
+   stays a regular person. It only transforms from the #t- link Matt texts on arrival, or once he marks them Arrived on party day.
+   A round already running does not transform anyone (Matt, Dec 25 2026). */
 const xfLinkFor = id => (BASE || "") + "#t-" + id;
 const partyDay = () => Date.now() >= new Date(2026, 11, 25).getTime();
 let xfLink = false;
@@ -1896,7 +1896,7 @@ const testing = () => gmode() === "test", arrd = p => partyDay() ? p.arr === tru
 /* Matt (Dec 20 2026): NO real guest sees their team before they arrive at the party on Christmas Day, in any mode. Only the practice guests
    (Matt (practice), Chelsea (practice)) can be revealed in Testing Mode */
 const realLocked = p => !!p && !p.tst && !partyDay();
-const unlocked = p => realLocked(p) ? false : p && p.tst ? xfLink || ((testing() || !partyDay()) && !!p.arr) : xfLink || (partyDay() && (arrd(p) || (!S.practice && ["question", "reveal", "win"].includes(S.phase))));
+const unlocked = p => realLocked(p) ? false : p && p.tst ? xfLink || ((testing() || !partyDay()) && !!p.arr) : xfLink || (partyDay() && arrd(p)); /* Matt (Dec 25 2026): a round running no longer shows anyone their team. Only Arrived or the arrival link does */
 const formedIn = p => I.some(x => x.pid === p.id);
 /* Questionnaire lock (Matt, Dec 19 2026): guests can't change or send answers from Christmas Day 3:30 PM on; Matt can unlock from host controls. Matt's own answers never lock */
 const FLOCK_AT = new Date(2026, 11, 25, 15, 0).getTime(); /* 3:00, when Round 1 goes out (Matt, Dec 22 2026) */
@@ -3138,7 +3138,7 @@ const numIn = id => `<input class="numin" id="${id}" type="text" inputmode="nume
 document.addEventListener("input", e => { if (e.target.id !== "gnum") return; const v = e.target.value.replace(/\D/g, ""); if (v !== e.target.value) e.target.value = v; pick = {q: curTarget(), i: -1, cs: [], g: v}; });
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 171: 750 points to win</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 172: 750 points to win</p>
   <div class="host">
     <div class="card" id="modec" style="order:-9"><div class="mseg" role="group" aria-label="Game mode"><button type="button" data-act="mode" data-v="party" id="mdP">🎉 Party Mode</button><button type="button" data-act="mode" data-v="test" id="mdT">🧪 Testing Mode</button></div><p class="info" id="modet" style="margin:10px 0 0"></p></div>
     <div class="card" id="guestc"><h2>👥 Guests <span id="gsn" class="gnow"></span></h2>
@@ -4214,8 +4214,9 @@ async function tvCheck() { const el = document.getElementById("tvstat"); if (!el
 const setState = o => { S = {...DEF, ...S, ...o}; if (o.mPick || o.aPick || o.gPick || o.used || o.opts || o.optOrd || o.qEd || o.fOrd || o.ordW || o.ordA || o.qOff || o.fOff) rebuildQ(); return write("game/state", S); };
 
 function winner(adj) {
-  for (const t of ["s","e"]) if (tot(t) + (adj?.[t]||0) >= GOAL()) return t;
-  return "";
+  /* Matt (Dec 25 2026): the higher score wins when both teams pass the goal. An exact tie plays another round */
+  const a = tot("s") + (adj?.s||0), b = tot("e") + (adj?.e||0);
+  return Math.max(a, b) < GOAL() || a === b ? "" : a > b ? "s" : "e";
 }
 
 async function addPlayer(e) {
@@ -4251,7 +4252,7 @@ async function closeOne(k, man) {
   for (const id of right) { const p = P.find(x => x.id === id), pv = tpts(p.team) * hitOf(qi, id), inc = incr(pv); gave[id] = pv; await write("players/" + id, {pts: inc || (p.pts||0) + pv}, "upd"); p.pts = (p.pts||0) + pv; }
   const both = slots().every(j => j === k || CK(j)), all = {...(S.gave || {})}; for (const id in gave) all[id] = (all[id] || 0) + gave[id];
   const patch = {...(k === 1 ? {c1:true, res:right, won:v} : k === 2 ? {c2:true, res2:right, won:v} : {c3:true, res3:right, won:v}), gave: all, sc}; // gave = points handed out this round, so a restart can take back exactly those
-  if (!w && !both) { await setState(patch); return; }
+  if (!both) { await setState(patch); return; } // every question in the round is scored before anyone can win (Matt, Dec 25 2026)
   await setState({...patch, paused: null, ra: {...(S.ra || {}), [S.asked]: Date.now()}, phase: w ? "win" : "reveal", win: w, nextAt: w ? 0 : ((S.sq || [])[S.asked || 0] ? Math.max(S.sq[S.asked || 0], Date.now() + 3000) : slotNext())});
 }
 /* Restart the round (Matt, Dec 16 2026): the same two questions again with a fresh timer. Everyone's answers to them are erased and the points they earned in

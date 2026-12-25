@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Christmas Party Game: Practice Round</title>
+<meta property="og:title" content="Christmas Party Game: Practice Round 🎄">
+<meta property="og:description" content="Try 3 quick practice questions so you know how it works.">
+<!-- Practice page for guests (Matt, Dec 24 2026). Stands alone on purpose: no database, no real guests, no real questions, no teams.
+     Nothing here can read or change the live game in index.html. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--r:#a32d2d;--r2:#e24b4a;--gold:#fac775}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#000;color:#fff;font:20px/1.5 Fredoka,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.lights{height:44px;display:flex;justify-content:space-around;background:linear-gradient(#2a2a2a,#2a2a2a) 0 7px/100% 2px no-repeat}
+.lights i{width:16px;height:24px;margin-top:9px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--c);box-shadow:0 0 5px 1px var(--c),0 0 12px 3px var(--c);animation:tw 1.8s infinite alternate}
+.lights i:nth-child(even){animation-delay:.9s}
+@keyframes tw{to{filter:brightness(.8);opacity:.7}}
+#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#snow b{position:absolute;top:-5vh;font-weight:400;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(2vw,112vh) rotate(360deg)}}
+main{position:relative;padding:10px 12px 40px}
+.phone{max-width:440px;margin:0 auto;background:rgba(14,14,14,.92);border:5px solid var(--r2);outline:3px solid var(--gold);border-radius:28px;padding:18px 16px 22px}
+.prac{text-align:center;font-size:16px;font-weight:600;padding:6px 8px;margin:-4px 0 14px;background:#141414;border:1px solid #C9A45C;border-radius:10px;color:#ead9b0}
+.big{text-align:center;padding:4px 4px 0}
+.big h1{font-family:"Mountains of Christmas",Fredoka,serif;font-weight:700;color:var(--gold);font-size:42px;line-height:1.1;margin:4px 0 12px}
+.big p{margin:0 0 14px}
+.how{list-style:none;margin:0 0 16px;padding:0;text-align:left}.how li{display:flex;gap:12px;padding:10px 0;border-top:1px solid #ffffff22;line-height:1.35}.how li span{font-size:26px;line-height:1.1;flex:none;width:32px;text-align:center}
+.rdots{margin:0 0 14px;text-align:center}.rdh{color:var(--gold);font-weight:600;font-size:20px;letter-spacing:.04em;margin-bottom:8px}
+.rdr{display:flex;align-items:center;justify-content:center;min-height:68px}.rdl{width:34px;height:5px;background:#6b6b6b}.rdl.d{background:#2e9e3a}
+.rd{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:600;border:3px solid #6b6b6b;color:#a5a5a5;background:#1a1a1a;flex:none}
+.rd.c{background:var(--gold);border-color:#fff3c4;color:#1c1712;width:68px;height:68px;font-size:34px;box-shadow:0 0 14px rgba(255,214,102,.7)}
+.rd.d{background:#2e7d32;border-color:#7dff6a;color:#fff}
+.qc{background:#fcebeb;border-radius:16px;padding:14px 16px;margin-bottom:14px;color:#501313}
+.tag{font-size:17px;color:var(--r);font-weight:600}.q{font-size:26px;font-weight:600;line-height:1.35;outline:0}
+.qc.rok{border:5px solid #2e9e3a;box-shadow:0 0 0 2px #7dff6a}.qc.rno{border:5px solid #d32f2f;box-shadow:0 0 0 2px #ff8a80}
+.vd{font-weight:600;font-size:24px;line-height:1.25;margin:0 0 6px;color:#a32d2d}.rok .vd{color:#2e7d32}.rq{font-size:18px;line-height:1.3;margin:0 0 8px}
+.gch{display:inline-block;padding:.12em .55em;margin:3px 0;border-radius:.5em;border:2px solid #C9A45C;font-weight:600;line-height:1.25}
+.ans{display:block;width:100%;text-align:left;font-size:24px;font-weight:600;padding:18px 16px;margin-bottom:10px;border:4px solid rgba(201,164,92,.55);min-height:56px}
+.sel{border-color:#3da9ff!important;transform:scale(1.02);animation:glow 1.6s ease-in-out infinite}.dim{opacity:.45}
+@keyframes glow{0%,100%{box-shadow:0 0 0 3px #3da9ff,0 0 16px rgba(61,169,255,.7)}50%{box-shadow:0 0 0 3px #3da9ff,0 0 28px #3da9ff}}
+.ngrid,.mtg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ngrid .ans{font-size:20px;padding:12px 10px;margin:0;min-height:56px}
+.mt{background:#1b1b1b;border:2px solid rgba(201,164,92,.55);border-radius:14px;padding:0 10px 10px;margin:0 0 10px;overflow:hidden}
+.mt>b{display:block;font-size:23px;font-weight:600;line-height:1.2;margin:0 -10px 10px;padding:10px 14px;text-align:center;background:var(--gold);color:#1c1712}
+.mtg{grid-template-columns:repeat(3,1fr)}.mtg button{min-height:52px;padding:10px 4px;text-align:center;border:4px solid rgba(201,164,92,.55);font-size:19px;font-weight:600}
+.st{text-align:center;color:var(--gold);font-weight:600;margin:8px 0;min-height:30px}
+.confirm{display:block;width:100%;margin-top:6px;padding:18px;font-size:25px;font-weight:600;background:#c62828;color:#fff;border:4px solid var(--gold);border-radius:16px}
+.ghost{background:none;border:2px solid #C9A45C;font-size:19px;padding:12px;margin-top:12px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}#snow{display:none}}
+</style>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+<div class="lights" id="lights" aria-hidden="true"></div>
+<main><div class="phone" id="app"></div></main>
+<script>
+const app = document.getElementById("app");
+const COL = [["#111111","#C9A45C"],["#C9A45C","#111111"],["#5c0b16","#ead9b0"],["#f5efe2","#14213d"]];
+const NAMES = {Bob: ["#1e5631","#f1ead2"], Dotty: ["#C9A45C","#111111"], Earl: ["#1f3b73","#f1ead2"], Fern: ["#b5452a","#fff4e0"], Gus: ["#f5efe2","#14213d"], Peggy: ["#4a2a6b","#f1e4ff"]};
+const st = c => `background:${c[0]};color:${c[1]}`, chip = n => `<span class="gch" style="${st(NAMES[n])}">${n}</span>`;
+/* Practice only: silly questions and invented people */
+const QS = [
+  {t: "one", tag: "★ Trivia", q: "What color is a school bus?", c: ["Purple", "Yellow", "Plaid", "Invisible"], a: "Yellow"},
+  {t: "pick", q: "Which 2 guests picked pancakes as their favorite breakfast?", c: Object.keys(NAMES), a: ["Dotty", "Gus"]},
+  {t: "match", q: "Match each guest to their first pet", things: ["A goldfish named Bubbles", "A beagle named Rex", "A hamster named Peanut"], c: ["Bob", "Fern", "Peggy"], a: ["Fern", "Peggy", "Bob"]}
+];
+let cur = -1, picks = [], timer = 0;
+const PRAC = `<div class="prac">🧪 Practice round. Nothing here counts.</div>`;
+const full = i => { const q = QS[i], p = picks[i]; return q.t === "one" ? !!p : q.t === "pick" ? p.length === q.a.length : p.filter(Boolean).length === q.a.length; };
+const dots = () => `<div class="rdots"><div class="rdh">3 QUESTIONS THIS ROUND</div><div class="rdr">${QS.map((_, j) => (j ? `<span class="rdl${j <= cur ? " d" : ""}"></span>` : "") + `<span class="rd${j < cur ? " d" : j === cur ? " c" : ""}">${j < cur ? "✓" : j + 1}</span>`).join("")}</div></div>`;
+const btn = (cls, style, i, j, on, txt) => `<button type="button" class="${cls}" style="${style}" data-i="${i}" data-j="${j}" aria-pressed="${on}">${on ? "✓ " : ""}${txt}</button>`;
+
+function intro() {
+  app.innerHTML = `<div class="big"><h1>Try the party game! 🎄</h1><p>Here's how it will look on your phone on Christmas Day. It takes about a minute.</p></div>
+    <ul class="how"><li><span>📱</span><div>Each round has <b>3 questions</b>. They pop up on your phone.</div></li>
+    <li><span>👆</span><div>Just <b>tap your answer</b>. Tap a different one to change it.</div></li>
+    <li><span>📺</span><div>When the round is over, the answers show on the TV and your phone.</div></li></ul>
+    <button type="button" class="confirm" data-go="0">Try it</button>`;
+}
+function ask() {
+  const q = QS[cur], p = picks[cur], ok = full(cur); let b, msg;
+  if (q.t === "one") { b = q.c.map((x, i) => btn("ans" + (p ? p === x ? " sel" : " dim" : ""), st(COL[i]), i, 0, p === x, x)).join(""); msg = "Tap your answer"; }
+  else if (q.t === "pick") { const l = q.a.length - p.length; b = `<div class="ngrid">${q.c.map((x, i) => btn("ans" + (p.includes(x) ? " sel" : l ? "" : " dim"), st(NAMES[x]), i, 0, p.includes(x), x)).join("")}</div>`; msg = p.length ? `${l} more to pick` : `Choose ${l} names`; }
+  else { const l = q.a.length - p.filter(Boolean).length; b = q.things.map((t, j) => `<div class="mt"><b>${t}</b><div class="mtg">${q.c.map((x, i) => btn(p[j] === x ? "sel" : p[j] || p.includes(x) ? "dim" : "", st(NAMES[x]), i, j, p[j] === x, x)).join("")}</div></div>`).join(""); msg = l < q.a.length ? `${l} more to match` : "Tap one name for each pet"; }
+  app.innerHTML = `${PRAC}${dots()}<div class="qc">${q.tag ? `<div class="tag">${q.tag}</div>` : ""}<div class="q" tabindex="-1">${q.q}</div></div>${b}<div class="st" role="status">${ok ? "✓ Got it!" : msg}</div>`;
+}
+function results() {
+  const r = QS.map((q, i) => { const p = picks[i]; let h, d;
+    if (q.t === "one") { h = p === q.a ? 1 : 0; d = `Your answer: <b>${p}</b><br>Correct answer: <b>${q.a}</b>`; }
+    else if (q.t === "pick") { h = p.filter(x => q.a.includes(x)).length; d = `You picked: ${p.map(x => chip(x) + (q.a.includes(x) ? " ✅" : " ❌")).join(" ")}<br>Correct answers: ${q.a.map(chip).join(" ")}`; }
+    else { h = p.filter((x, j) => x === q.a[j]).length; d = q.things.map((t, j) => `${t}: ${chip(q.a[j])} ${p[j] === q.a[j] ? "✅" : "❌"}`).join("<br>"); }
+    return `<div class="qc ${h ? "rok" : "rno"}"><div class="vd">${q.t === "one" ? h ? "Correct! 🎉" : "❌ Wrong" : h ? `${h} of ${q.a.length} right! 🎉` : "❌ None right this time"}</div><div class="rq">${q.q}</div><div>${d}</div></div>`; }).join("");
+  app.innerHTML = `${PRAC}<div class="big"><h1>That's it! 🎉</h1><p>At the party, every right answer earns points for your team. On the guest questions, you get points for each one you get right.</p></div>${r}
+    <div class="big"><p>These were made-up questions and made-up people. The real ones are a surprise, and so is your team. You'll find out when you arrive! 🤫</p></div>
+    <button type="button" class="confirm ghost" data-go="0">↺ Try it again</button>`;
+}
+function go(n) {
+  clearTimeout(timer); timer = 0;
+  if (n === 0) picks = QS.map(q => q.t === "one" ? "" : q.t === "pick" ? [] : q.a.map(() => ""));
+  cur = n; if (n >= QS.length) results(); else ask();
+  window.scrollTo(0, 0); const h = app.querySelector(".q"); if (h && n < QS.length) h.focus({preventScroll: true});
+}
+app.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.go) { go(Number(b.dataset.go)); return; }
+  const q = QS[cur], x = q.c[b.dataset.i], j = Number(b.dataset.j); let p = picks[cur];
+  if (q.t === "one") p = x;
+  else if (q.t === "pick") p = p.includes(x) ? p.filter(y => y !== x) : p.length < q.a.length ? [...p, x] : p;
+  else { const was = p[j] === x; p = p.map(y => y === x ? "" : y); p[j] = was ? "" : x; }
+  picks[cur] = p; ask();
+  const f = app.querySelector(`[data-i="${b.dataset.i}"][data-j="${b.dataset.j}"]`); if (f) f.focus({preventScroll: true});
+  clearTimeout(timer); if (full(cur)) { const n = cur + 1; timer = setTimeout(() => go(n), 1500); }
+});
+document.getElementById("lights").innerHTML = Array.from({length: 12}, (_, i) => `<i style="--c:${["#e53935","#43a047","#fdd835","#1e88e5"][i % 4]}"></i>`).join("");
+document.getElementById("snow").innerHTML = Array.from({length: 18}, (_, i) => `<b style="left:${(i * 37) % 100}%;font-size:${10 + i % 4 * 5}px;opacity:${.3 + i % 3 * .2};animation-duration:${9 + i % 6 * 2}s;animation-delay:-${i * 1.7}s">❄</b>`).join("");
+intro();
+</script>
+</body>
+</html>

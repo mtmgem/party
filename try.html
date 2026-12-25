@@ -70,7 +70,7 @@ const QS = [
   {t: "match", q: "Match each guest to their first pet", things: ["A goldfish named Bubbles", "A beagle named Rex"], c: ["Peggy", "Fern"], a: ["Fern", "Peggy"]}
 ];
 let cur = -1, picks = [], timer = 0;
-const PRAC = `<div class="prac">🧪 Practice round. Nothing here counts.</div>`;
+const PRAC = `<div class="prac">PRACTICE</div>`;
 const full = i => { const q = QS[i], p = picks[i]; return q.t === "one" ? !!p : q.t === "pick" ? p.length === q.a.length : p.filter(Boolean).length === q.a.length; };
 const dots = () => `<div class="rdots"><div class="rdh">3 QUESTIONS THIS ROUND</div><div class="rdr">${QS.map((_, j) => (j ? `<span class="rdl${j <= cur ? " d" : ""}"></span>` : "") + `<span class="rd${j < cur ? " d" : j === cur ? " c" : ""}">${j < cur ? "✓" : j + 1}</span>`).join("")}</div></div>`;
 const btn = (cls, style, i, j, on, txt) => `<button type="button" class="${cls}" style="${style}" data-i="${i}" data-j="${j}" aria-pressed="${on}">${on ? "✓ " : ""}${txt}</button>`;

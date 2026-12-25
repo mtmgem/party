@@ -65,9 +65,9 @@ const NAMES = {Elvis: ["#1e5631","#f1ead2"], Dolly: ["#C9A45C","#111111"], Madon
 const st = c => `background:${c[0]};color:${c[1]}`, chip = n => `<span class="gch" style="${st(NAMES[n])}">${n}</span>`;
 /* Practice only: silly questions, famous names, made-up answers */
 const QS = [
-  {t: "one", tag: "★ Trivia", q: "What color is a school bus?", c: ["Purple", "Yellow", "Plaid", "Invisible"], a: "Yellow"},
-  {t: "pick", q: "Which 2 guests picked pancakes as their favorite breakfast?", c: Object.keys(NAMES), a: ["Dolly", "Shaq"]},
-  {t: "match", q: "Match the guest to their first pet", things: ["A goldfish named Bubbles"], c: ["Beyoncé", "Cher"], a: ["Cher"]}
+  {t: "one", tag: "★ Trivia", q: "Where is the party?", c: ["Seattle", "Edmonds", "Lynnwood", "The North Pole"], a: "Edmonds"},
+  {t: "one", tag: "★ Trivia", q: "Where is the coat closet?", c: ["Under the Christmas tree", "Out in the garage", "Top of stairs, to the right", "Up on the roof"], a: "Top of stairs, to the right"},
+  {t: "pick", q: "Whose favorite food is candy corn?", c: Object.keys(NAMES), a: ["Elvis"]}
 ];
 let cur = -1, picks = [], timer = 0;
 const PRAC = `<div class="prac">PRACTICE</div>`;
@@ -85,14 +85,14 @@ function intro() {
 function ask() {
   const q = QS[cur], p = picks[cur], ok = full(cur); let b, msg;
   if (q.t === "one") { b = q.c.map((x, i) => btn("ans" + (p ? p === x ? " sel" : " dim" : ""), st(COL[i]), i, 0, p === x, x)).join(""); msg = "Tap your answer"; }
-  else if (q.t === "pick") { const l = q.a.length - p.length; b = `<div class="ngrid">${q.c.map((x, i) => btn("ans" + (p.includes(x) ? " sel" : l ? "" : " dim"), st(NAMES[x]), i, 0, p.includes(x), x)).join("")}</div>`; msg = p.length ? `${l} more to pick` : `Choose ${l} names`; }
+  else if (q.t === "pick") { const l = q.a.length - p.length; b = `<div class="ngrid">${q.c.map((x, i) => btn("ans" + (p.includes(x) ? " sel" : l ? "" : " dim"), st(NAMES[x]), i, 0, p.includes(x), x)).join("")}</div>`; msg = p.length ? `${l} more to pick` : l === 1 ? "Choose 1 name" : `Choose ${l} names`; }
   else { const l = q.a.length - p.filter(Boolean).length; b = q.things.map((t, j) => `<div class="mt"><b>${t}</b><div class="mtg">${q.c.map((x, i) => btn(p[j] === x ? "sel" : p[j] || p.includes(x) ? "dim" : "", st(NAMES[x]), i, j, p[j] === x, x)).join("")}</div></div>`).join(""); msg = l < q.a.length ? `${l} more to match` : "Tap one name"; }
   app.innerHTML = `${PRAC}${dots()}<div class="qc">${q.tag ? `<div class="tag">${q.tag}</div>` : ""}<div class="q" tabindex="-1">${q.q}</div></div>${b}<div class="st" role="status">${ok ? "✓ Got it!" : msg}</div>`;
 }
 function results() {
   const r = QS.map((q, i) => { const p = picks[i]; let h, d;
     if (q.t === "one") { h = p === q.a ? 1 : 0; d = `Your answer: <b>${p}</b><br>Correct answer: <b>${q.a}</b>`; }
-    else if (q.t === "pick") { h = p.filter(x => q.a.includes(x)).length; d = `You picked: ${p.map(x => chip(x) + (q.a.includes(x) ? " ✅" : " ❌")).join(" ")}<br>Correct answers: ${q.a.map(chip).join(" ")}`; }
+    else if (q.t === "pick") { h = p.filter(x => q.a.includes(x)).length; d = `You picked: ${p.map(x => chip(x) + (q.a.includes(x) ? " ✅" : " ❌")).join(" ")}<br>Correct answer${q.a.length > 1 ? "s" : ""}: ${q.a.map(chip).join(" ")}`; }
     else { h = p.filter((x, j) => x === q.a[j]).length; d = q.things.map((t, j) => `${t}: ${chip(q.a[j])} ${p[j] === q.a[j] ? "✅" : "❌"}`).join("<br>"); }
     return `<div class="qc ${h ? "rok" : "rno"}"><div class="vd">${q.t === "one" || q.a.length === 1 ? h ? "Correct! 🎉" : "❌ Wrong" : h ? `${h} of ${q.a.length} right! 🎉` : "❌ None right this time"}</div><div class="rq">${q.q}</div><div>${d}</div></div>`; }).join("");
   app.innerHTML = `${PRAC}<div class="big"><h1>That's it! 🎉</h1></div>${r}

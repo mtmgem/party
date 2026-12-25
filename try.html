@@ -61,13 +61,13 @@ main{position:relative;padding:10px 12px 40px}
 <script>
 const app = document.getElementById("app");
 const COL = [["#111111","#C9A45C"],["#C9A45C","#111111"],["#5c0b16","#ead9b0"],["#f5efe2","#14213d"]];
-const NAMES = {Bob: ["#1e5631","#f1ead2"], Dotty: ["#C9A45C","#111111"], Earl: ["#1f3b73","#f1ead2"], Fern: ["#b5452a","#fff4e0"], Gus: ["#f5efe2","#14213d"], Peggy: ["#4a2a6b","#f1e4ff"]};
+const NAMES = {Elvis: ["#1e5631","#f1ead2"], Dolly: ["#C9A45C","#111111"], Madonna: ["#1f3b73","#f1ead2"], Cher: ["#b5452a","#fff4e0"], Shaq: ["#f5efe2","#14213d"], Beyoncé: ["#4a2a6b","#f1e4ff"]};
 const st = c => `background:${c[0]};color:${c[1]}`, chip = n => `<span class="gch" style="${st(NAMES[n])}">${n}</span>`;
-/* Practice only: silly questions and invented people */
+/* Practice only: silly questions, famous names, made-up answers */
 const QS = [
   {t: "one", tag: "★ Trivia", q: "What color is a school bus?", c: ["Purple", "Yellow", "Plaid", "Invisible"], a: "Yellow"},
-  {t: "pick", q: "Which 2 guests picked pancakes as their favorite breakfast?", c: Object.keys(NAMES), a: ["Dotty", "Gus"]},
-  {t: "match", q: "Match each guest to their first pet", things: ["A goldfish named Bubbles", "A beagle named Rex"], c: ["Peggy", "Fern"], a: ["Fern", "Peggy"]}
+  {t: "pick", q: "Which 2 guests picked pancakes as their favorite breakfast?", c: Object.keys(NAMES), a: ["Dolly", "Shaq"]},
+  {t: "match", q: "Match each guest to their first pet", things: ["A goldfish named Bubbles", "A beagle named Rex"], c: ["Beyoncé", "Cher"], a: ["Cher", "Beyoncé"]}
 ];
 let cur = -1, picks = [], timer = 0;
 const PRAC = `<div class="prac">PRACTICE</div>`;

@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1220121500</div>
 <script>
-(function(){const BUILD="1222142000";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1224184000";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -3138,7 +3138,7 @@ const numIn = id => `<input class="numin" id="${id}" type="text" inputmode="nume
 document.addEventListener("input", e => { if (e.target.id !== "gnum") return; const v = e.target.value.replace(/\D/g, ""); if (v !== e.target.value) e.target.value = v; pick = {q: curTarget(), i: -1, cs: [], g: v}; });
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 169: 750 points to win</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 170: 750 points to win</p>
   <div class="host">
     <div class="card" id="modec" style="order:-9"><div class="mseg" role="group" aria-label="Game mode"><button type="button" data-act="mode" data-v="party" id="mdP">🎉 Party Mode</button><button type="button" data-act="mode" data-v="test" id="mdT">🧪 Testing Mode</button></div><p class="info" id="modet" style="margin:10px 0 0"></p></div>
     <div class="card" id="guestc"><h2>👥 Guests <span id="gsn" class="gnow"></span></h2>
@@ -4603,8 +4603,8 @@ document.addEventListener("click", async e => {
   if (act === "ans") {
     const tq = curTarget(); if (tq < 0) return;
     if (Q[tq].multi) { const id = b.dataset.id, cur = pick.q === tq ? pick.cs : [];
-      if (Q[tq].match && !cur.includes(id)) { const [g, t] = [id.split(">")[0], id.slice(id.indexOf(">"))]; pick = {q:tq, i:-1, cs:[...cur.filter(x => x.split(">")[0] !== g && x.slice(x.indexOf(">")) !== t), id]}; render(); return; }
-      if (cur.includes(id)) pick = {q:tq, i:-1, cs:cur.filter(x => x !== id)};
+      if (Q[tq].match && !cur.includes(id)) { const [g, t] = [id.split(">")[0], id.slice(id.indexOf(">"))]; pick = {q:tq, i:-1, cs:[...cur.filter(x => x.split(">")[0] !== g && x.slice(x.indexOf(">")) !== t), id]}; } /* falls through to the save below, so match-up answers count (Dec 24 2026) */
+      else if (cur.includes(id)) pick = {q:tq, i:-1, cs:cur.filter(x => x !== id)};
       else if (Q[tq].need === 1) pick = {q:tq, i:-1, cs:[id]};
       else if (cur.length >= Q[tq].need) { toast(`That's ${Q[tq].need} already. Tap one to take it off first.`); return; }
       else pick = {q:tq, i:-1, cs:[...cur, id]};

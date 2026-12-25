@@ -78,7 +78,7 @@ const btn = (cls, style, i, j, on, txt) => `<button type="button" class="${cls}"
 function intro() {
   app.innerHTML = `<div class="big"><h1>Try the party game! 🎄</h1><p>Here's how it will look on your phone on Christmas Day. It takes about a minute.</p></div>
     <ul class="how"><li><span>📱</span><div>Each round has <b>3 questions</b>. They pop up on your phone.</div></li>
-    <li><span>👆</span><div>Just <b>tap your answer</b>. Tap a different one to change it.</div></li>
+    <li><span>👆</span><div>Just <b>tap your answer</b> and it's in. You can't change it after.</div></li>
     <li><span>📺</span><div>When the round is over, the answers show on the TV and your phone.</div></li></ul>
     <button type="button" class="confirm" data-go="0">Try it</button>`;
 }
@@ -108,13 +108,14 @@ function go(n) {
 app.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.go) { go(Number(b.dataset.go)); return; }
+  if (timer) return; /* like the real game: a tap is the answer, no changing it */
   const q = QS[cur], x = q.c[b.dataset.i], j = Number(b.dataset.j); let p = picks[cur];
   if (q.t === "one") p = x;
   else if (q.t === "pick") p = p.includes(x) ? p.filter(y => y !== x) : p.length < q.a.length ? [...p, x] : p;
   else { const was = p[j] === x; p = p.map(y => y === x ? "" : y); p[j] = was ? "" : x; }
   picks[cur] = p; ask();
   const f = app.querySelector(`[data-i="${b.dataset.i}"][data-j="${b.dataset.j}"]`); if (f) f.focus({preventScroll: true});
-  clearTimeout(timer); if (full(cur)) { const n = cur + 1; timer = setTimeout(() => go(n), 1500); }
+  clearTimeout(timer); if (full(cur)) { const n = cur + 1; timer = setTimeout(() => go(n), q.t === "one" ? 250 : 450); }
 });
 document.getElementById("lights").innerHTML = Array.from({length: 12}, (_, i) => `<i style="--c:${["#e53935","#43a047","#fdd835","#1e88e5"][i % 4]}"></i>`).join("");
 document.getElementById("snow").innerHTML = Array.from({length: 18}, (_, i) => `<b style="left:${(i * 37) % 100}%;font-size:${10 + i % 4 * 5}px;opacity:${.3 + i % 3 * .2};animation-duration:${9 + i % 6 * 2}s;animation-delay:-${i * 1.7}s">❄</b>`).join("");

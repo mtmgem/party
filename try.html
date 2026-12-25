@@ -95,7 +95,7 @@ function results() {
     else if (q.t === "pick") { h = p.filter(x => q.a.includes(x)).length; d = `You picked: ${p.map(x => chip(x) + (q.a.includes(x) ? " ✅" : " ❌")).join(" ")}<br>Correct answers: ${q.a.map(chip).join(" ")}`; }
     else { h = p.filter((x, j) => x === q.a[j]).length; d = q.things.map((t, j) => `${t}: ${chip(q.a[j])} ${p[j] === q.a[j] ? "✅" : "❌"}`).join("<br>"); }
     return `<div class="qc ${h ? "rok" : "rno"}"><div class="vd">${q.t === "one" ? h ? "Correct! 🎉" : "❌ Wrong" : h ? `${h} of ${q.a.length} right! 🎉` : "❌ None right this time"}</div><div class="rq">${q.q}</div><div>${d}</div></div>`; }).join("");
-  app.innerHTML = `${PRAC}<div class="big"><h1>That's it! 🎉</h1><p>At the party, every right answer earns points for your team. On the guest questions, you get points for each one you get right.</p></div>${r}
+  app.innerHTML = `${PRAC}<div class="big"><h1>That's it! 🎉</h1></div>${r}
     <button type="button" class="confirm ghost" data-go="0">↺ Try it again</button>`;
 }
 function go(n) {

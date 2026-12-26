@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1220121500</div>
 <script>
-(function(){const BUILD="1225181000";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1225183800";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -1877,7 +1877,19 @@ let db = null, S = {...DEF}, PR = [], P = [], A = [], view = "home", pid = null,
 const app = document.getElementById("app");
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const toast = m => { toast.last = m; const t = document.getElementById("toast"); t.textContent = m; t.style.display = "block"; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = "none", 2600); };
-const tot = t => P.filter(p => p.team === t).reduce((s,p) => s + (p.pts||0), 0) + ((S.bonus||{})[t]||0);
+const totAll = t => P.filter(p => p.team === t).reduce((s,p) => s + (p.pts||0), 0) + ((S.bonus||{})[t]||0);
+/* Bonus game (Matt, Dec 25 2026): after a win, both teams start again from 0 with 3 of the unused questions. S.bg = {base: each team's points when it started, main: the
+   main game's final score and winner, winAt}. Nobody's points are erased: the bonus score is just the points earned since it started. */
+const BGMIN = 5, BGSHOW = 90000, BGTOP = 168;
+const tot = t => totAll(t) - (S.bg ? S.bg.base[t] || 0 : 0);
+async function bgStart() {
+  if (S.phase !== "win") { toast("The bonus game starts after a team has won"); return; }
+  if (!nextRound().length) { toast("No unused questions left"); return; }
+  const was = {...S}, main = S.bg ? S.bg.main : {s: tot("s"), e: tot("e"), win: S.win};
+  S = {...S, phase: "idle", win: "", ended: false, lr: null, paused: null, nextAt: 0, bg: {base: {s: totAll("s"), e: totAll("e")}, main, at: Date.now(), winAt: 0}};
+  await sendNext(); if (S.phase !== "question") { S = was; toast("That didn't start. Try again."); return; }
+  toast("Double or nothing is on! Both teams start at 0");
+}
 const formLink = id => (BASE || "") + "#f-" + id;
 const linkFor = id => (BASE || "") + "#p-" + id;
 const playLink = () => (BASE || "") + "#play";
@@ -2577,11 +2589,11 @@ const nRight = id => { const open = new Set(); if (S.phase === "question") { if 
   return A.filter(a => a.pid === id && !open.has(a.q)).reduce((n, a) => n + nHit(a), 0); };
 function teamCard(t) {
   const list = P.filter(p => p.team === t).sort((a,b) => nRight(b.id) - nRight(a.id) || (b.pts||0) - (a.pts||0));
-  const v = tot(t), pct = Math.min(100, Math.round(v / GOAL() * 100));
+  const v = tot(t), pct = Math.min(100, Math.round(v / (S.bg ? BGTOP : GOAL()) * 100));
   const fill = t === "s" ? "#185fa5" : "#3b6d11", trk = t === "s" ? "#b5d4f4" : "#c0dd97";
   return `<section class="team ${t}"><div class="tscene" aria-hidden="true">${TSCENE[t]}</div>
-    <div class="th">${icon(t,56)}<div class="tlogo">${LOGO(t)}</div><div class="nm">${TEAM[t]}</div><div class="sc"><b>${v}</b><span> / ${GOAL()}</span></div></div>
-    <div class="bar"><div class="cc"><i style="width:${pct}%"></i></div><span class="flag">${GOAL()}</span></div>
+    <div class="th">${icon(t,56)}<div class="tlogo">${LOGO(t)}</div><div class="nm">${TEAM[t]}</div><div class="sc"><b>${v}</b>${S.bg ? "" : `<span> / ${GOAL()}</span>`}</div></div>
+    <div class="bar"><div class="cc"><i style="width:${pct}%"></i></div>${S.bg ? "" : `<span class="flag">${GOAL()}</span>`}</div>
     <div class="pl">${list.map(p => `<div data-pid="${esc(p.id)}"${p.left ? ` style="opacity:.4"` : ""}><i class="av">${charFor(p,62)}</i><b class="${p.sn ? "snm" : ""}">${esc(p.sn || ini(p))}</b>${nRight(p.id)}</div>`).join("") || "<p>No players yet</p>"}${kidsTV().filter(k => k.team === t).map(k => `<div data-pid="${esc(k.id)}" class="kidc"><i class="av">${charFor(k,62)}</i><b class="snm">${esc(k.name)}</b>⭐</div>`).join("")}</div>
   </section>`;
 }
@@ -2867,7 +2879,7 @@ const fairNote = () => { const a = tsize("s"), b = tsize("e"); if (!a || !b || a
   const big = a > b ? "s" : "e", sm = big === "s" ? "e" : "s";
   return `<div class="fairnote">⚖️ ${TEAM[big]} have ${tsize(big)} players and ${TEAM[sm]} have ${tsize(sm)}, so ${TEAM[sm]} get ${tpts(sm)} points per right answer and ${TEAM[big]} get ${tpts(big)}. ${tsize(big)} × ${tsize(sm)} = ${tsize(big) * tsize(sm)} points for both teams. Keeps it fair!</div>`; };
 const tvHtml = (stg, clk = "") => `<div class="tv${stg.startsWith('<div class="stagebox">') ? " bigq" : ""}">
-    <header class="hd">${LOGO("s")}<div>${S.phase === "reveal" ? `<h1 class="ansh">ANSWERS</h1>` : `<h1>Snowmen vs Elves</h1><p class="sub${closeNote() ? " closen" : ""}">${closeNote() || `★ Race to ${GOAL()} ★`}</p>`}<div class="hclock">${clk}</div></div>${S.phase === "reveal" && closeNote() ? `<div class="tvnote"><span class="closen">${closeNote()}</span></div>` : ""}${LOGO("e")}</header>
+    <header class="hd">${LOGO("s")}<div>${S.phase === "reveal" ? `<h1 class="ansh">ANSWERS</h1>` : `<h1>Snowmen vs Elves</h1><p class="sub${closeNote() ? " closen" : ""}">${closeNote() || (S.bg ? "★ DOUBLE OR NOTHING ★ Winner takes it all" : `★ Race to ${GOAL()} ★`)}</p>`}<div class="hclock">${clk}</div></div>${S.phase === "reveal" && closeNote() ? `<div class="tvnote"><span class="closen">${closeNote()}</span></div>` : ""}${LOGO("e")}</header>
     ${stg}
     <div class="teams">${teamCard("s")}${teamCard("e")}</div></div><div id="tvend"></div>`; /* Matt (Dec 20 2026): no team-size points note on the TV */
 function renderTV() {
@@ -2877,7 +2889,7 @@ function renderTV() {
 }
 
 /* Matt (Dec 20 2026): a notice when a team is close to winning, within CLOSE points of the goal (about one round), on the TV header and every phone */
-const CLOSE = 150, closeNote = () => { if (S.phase === "win" || S.phase === "idle" || S.lr) return ""; const g = GOAL(), ts = ["s", "e"].filter(t => tot(t) < g && g - tot(t) <= CLOSE).sort((a, b) => tot(b) - tot(a));
+const CLOSE = 150, closeNote = () => { if (S.bg || S.phase === "win" || S.phase === "idle" || S.lr) return ""; const g = GOAL(), ts = ["s", "e"].filter(t => tot(t) < g && g - tot(t) <= CLOSE).sort((a, b) => tot(b) - tot(a));
   if (!ts.length) return ""; /* Matt (Dec 25 2026): no message when both teams are close */ return ts.length === 2 ? "" : `🔥 The ${TEAM[ts[0]]} are close! Only ${g - tot(ts[0])} points to win`; };
 /* Matt (Dec 20 2026): score reminder after each round (no longer shown anywhere; phones show each team's score out of the goal instead) */
 const scoreNote = () => { if (S.phase !== "reveal" || S.lr || !(S.asked > 0)) return ""; const a = tot("s"), b = tot("e"), d = Math.abs(a - b);
@@ -3126,7 +3138,7 @@ function renderPlay() {
     body = `<div class="qc ${ok ? "rok" : "rno"}"><div style="margin:0 0 8px;font-weight:600;font-size:24px;color:${ok ? "#2e7d32" : "#a32d2d"}">${ok ? `Correct! 🎉 +${tpts(me.team)} for the ${TEAM[me.team]}` : (mine ? "❌ Wrong" : "You missed this one")}</div><div>${mine ? `Your answer: <b>${cChip(item, item.c[mine.c] ?? "")}</b><br>` : ""}Correct answer: <b>${cChip(item, item.c[item.a])}</b></div>${picHtml(S.q)}${item.x ? `<div class="qx">${xLines(item.x)}</div>` : ""}</div>
       ${S.phase === "reveal" ? `<div class="pnxt"></div>` : ""}${S.phase === "reveal" && S.practice && me.id === (S.pAs || TSTC) ? `<button class="confirm lockin" data-act="pnext">Next question ➜</button>` : ""}${psb()}`;
   } else body = `<div class="big"><b>You're in!</b>Hang tight. When it's quiz time, the question will show up right here.</div>`;
-  const ph = `<div class="phone">${WIFI}<div class="me">${charFor(me,76)}<div><div class="n">${esc(dn(me))}</div><span class="chip" style="${chip}">Team ${TEAM[me.team]}</span></div></div><div class="mini"><span class="s">⛄ Snowmen <b>${tot("s")}<small>/${GOAL()}</small></b></span><span class="e">🧝 Elves <b>${tot("e")}<small>/${GOAL()}</small></b></span></div>${closeNote() ? `<div class="closep">${closeNote()}</div>` : ""}${body}</div>`;
+  const ph = `<div class="phone">${WIFI}<div class="me">${charFor(me,76)}<div><div class="n">${esc(dn(me))}</div><span class="chip" style="${chip}">Team ${TEAM[me.team]}</span></div></div><div class="mini"><span class="s">⛄ Snowmen <b>${tot("s")}${S.bg ? "" : `<small>/${GOAL()}</small>`}</b></span><span class="e">🧝 Elves <b>${tot("e")}${S.bg ? "" : `<small>/${GOAL()}</small>`}</b></span></div>${closeNote() ? `<div class="closep">${closeNote()}</div>` : ""}${body}</div>`;
   /* Only redraw when something on this guest's screen actually changed, so other guests' answers don't make it jump */
   if (ph === playHtml && playNode && app.contains(playNode)) return;
   const y = window.scrollY, gf = document.activeElement && document.activeElement.id === "gnum"; app.innerHTML = ph; playHtml = ph; playNode = app.firstElementChild;
@@ -3138,7 +3150,7 @@ const numIn = id => `<input class="numin" id="${id}" type="text" inputmode="nume
 document.addEventListener("input", e => { if (e.target.id !== "gnum") return; const v = e.target.value.replace(/\D/g, ""); if (v !== e.target.value) e.target.value = v; pick = {q: curTarget(), i: -1, cs: [], g: v}; });
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 173: "both teams are close" message removed</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 174: bonus game added</p>
   <div class="host">
     <div class="card" id="modec" style="order:-9"><div class="mseg" role="group" aria-label="Game mode"><button type="button" data-act="mode" data-v="party" id="mdP">🎉 Party Mode</button><button type="button" data-act="mode" data-v="test" id="mdT">🧪 Testing Mode</button></div><p class="info" id="modet" style="margin:10px 0 0"></p></div>
     <div class="card" id="guestc"><h2>👥 Guests <span id="gsn" class="gnow"></span></h2>
@@ -3161,6 +3173,8 @@ function buildHost() {
       <p class="info">The first team to reach this wins. <b>Round times</b> shows which round will probably be the last.</p>
       <div class="rtset"><input type="text" inputmode="numeric" id="goal" maxlength="4" autocomplete="off" aria-label="Points to win"><button class="btn" data-act="goal" style="background:#2e7d32">Save</button></div></div>
     <div class="card"><h2>Round controls</h2><div class="rstat" id="hstat"></div>
+      <button class="btn" data-act="bgstart" id="bgbtn" style="display:none;width:100%;margin:0 0 10px;background:#c9a45c;color:#111">🎁 Double or nothing: 3 questions</button>
+      <button class="btn" data-act="dblr" id="dbbtn" style="display:none;width:100%;margin:0 0 10px;background:#6a1b9a">⚡ Double or nothing: D.B. Cooper question</button>
       <!-- Matt (Dec 20 2026): the three round buttons, right under the status -->
       <div class="rbtn3"><button class="btn" data-act="next" style="background:#2e7d32">▶ Start round</button><button class="btn" data-act="close" style="background:#c62828">■ Stop round</button><button class="btn ghost" data-act="rsround">↺ Reset round</button></div>
       <div class="row2 testonly" style="margin:10px 0 4px"><button class="btn" data-act="pstart" style="background:#2e7d32">▶ Start game</button><button class="btn ghost danger" data-act="pend">■ End game</button></div>
@@ -3369,6 +3383,7 @@ function renderHost() {
     : S.phase === "win" ? `<div class="rt">🏆 ${TEAM[S.win]} won!</div><div class="rq" style="background:#b71c1c;color:#fff;border-radius:12px;padding:10px 12px;margin:8px 0;font-weight:700;display:block">📱 Turn off the Party Text timers now: Shortcuts › Party Text › turn off each Time of Day automation, so no more texts go out.</div><div class="rq"><span>Reset the game to play again</span></div>` /* Matt (Dec 20 2026): reminder to stop the scheduled round texts once a team wins */
     : "";
   st.style.display = st.innerHTML ? "" : "none"; // Matt, Dec 15 2026: no box between rounds, only while a round is live, scored or won
+  { const bb = document.getElementById("bgbtn"); bb.style.display = S.phase === "win" && n < Q.length ? "block" : "none"; document.getElementById("dbbtn").style.display = S.phase === "win" && !S.lr && !S.bg && lrQ() >= 0 ? "block" : "none"; }
   document.getElementById("hnext").textContent = n >= Q.length ? "No more rounds" : `Send round ${rnd + 1} now`;
   /* The arrows only look ahead through the rounds (rvw = how many rounds ahead). They never change the order or send anything; Reorder does that. */
   { const pr = planRounds(), key = rnd + gmode(); if (rvw.k !== key) rvw = {k: key, n: 0}; const top = pr.length; rvw.n = Math.max(0, Math.min(rvw.n, top - 1));
@@ -3759,7 +3774,7 @@ function winOverlay() {
   const crew = P.filter(p => p.team === W).sort((a,b) => a.name.localeCompare(b.name));
   const cols = ["#e3c27a","#e24b4a","#ffffff","#43a047","#2f86d6","#f2b632"];
   const conf = Array.from({length: 90}, (_, i) => `<i style="left:${(i*37)%100}%;background:${cols[i%6]};animation-duration:${2.2+((i*13)%20)/10}s;animation-delay:-${(i*7)%30/10}s;width:${8+(i%3)*4}px;height:${12+(i%4)*4}px"></i>`).join("");
-  el.innerHTML = `<div class="conf">${conf}</div><div class="wbox"><div class="wt">🎉 ${TEAM[W]} win! 🎉</div>
+  el.innerHTML = `<div class="conf">${conf}</div><div class="wbox"><div class="wt">🎉 ${TEAM[W]} win${S.bg && !winPrev ? " it all" : ""}! 🎉</div>
     <div class="crew">${crew.map((p,i) => `<div class="fb" style="animation-delay:${(i%4)*0.12}s"><div class="jmp" style="animation-delay:${(i%4)*0.12}s">${fullBody(p)}</div><div class="fn">${esc(dn(p))}</div></div>`).join("")}</div>
     <div class="ws">${winLine()}</div>${view === "play" ? `<button class="btn ghost" data-act="wshut" style="margin-top:12px">Close</button>` : `<button class="wback" type="button">Back to scoreboard</button>`}</div>`;
   const b = el.querySelector("[data-act=wshut]"); if (b) b.onclick = () => { winShut = key; winOverlay(); };
@@ -4215,6 +4230,7 @@ const setState = o => { S = {...DEF, ...S, ...o}; if (o.mPick || o.aPick || o.gP
 
 function winner(adj) {
   /* Matt (Dec 25 2026): the higher score wins when both teams pass the goal. An exact tie plays another round */
+  if (S.bg) return ""; // bonus game: the answers show first, then the TV names the winner
   const a = tot("s") + (adj?.s||0), b = tot("e") + (adj?.e||0);
   return Math.max(a, b) < GOAL() || a === b ? "" : a > b ? "s" : "e";
 }
@@ -4253,6 +4269,8 @@ async function closeOne(k, man) {
   const both = slots().every(j => j === k || CK(j)), all = {...(S.gave || {})}; for (const id in gave) all[id] = (all[id] || 0) + gave[id];
   const patch = {...(k === 1 ? {c1:true, res:right, won:v} : k === 2 ? {c2:true, res2:right, won:v} : {c3:true, res3:right, won:v}), gave: all, sc}; // gave = points handed out this round, so a restart can take back exactly those
   if (!both) { await setState(patch); return; } // every question in the round is scored before anyone can win (Matt, Dec 25 2026)
+  if (S.bg) { const f = sc[S.asked], tie = f.s === f.e, t = Date.now() + BGSHOW; // a tie plays another round if there are questions left
+    await setState({...patch, paused: null, ra: {...(S.ra || {}), [S.asked]: Date.now()}, phase: "reveal", win: "", nextAt: tie && nextRound().length ? t : 0, bg: {...S.bg, winAt: tie ? 0 : t}}); return; }
   await setState({...patch, paused: null, ra: {...(S.ra || {}), [S.asked]: Date.now()}, phase: w ? "win" : "reveal", win: w, nextAt: w ? 0 : ((S.sq || [])[S.asked || 0] ? Math.max(S.sq[S.asked || 0], Date.now() + 3000) : slotNext())});
 }
 /* Restart the round (Matt, Dec 16 2026): the same two questions again with a fresh timer. Everyone's answers to them are erased and the points they earned in
@@ -4266,7 +4284,7 @@ async function restartRound() {
     if ((await write("players/" + id, {pts: incr(-n) || Math.max(0, (p.pts || 0) - n)}, "upd")) === false) { await setState({gave: left}); toast("That didn't go through. Try again."); return false; } delete left[id]; p.pts = Math.max(0, (p.pts || 0) - n); }
   for (const a of A.filter(a => qs.includes(a.q))) await write(`answers/${a.q}-${a.pid}`, null, "del");
   A = A.filter(a => !qs.includes(a.q));
-  const fe = S.asked === 1 ? firstEnd(Date.now()) : 0, at = fe ? fe + showMs() : (S.sq || [])[S.asked], slot = at > Date.now() + 60000 ? at : Date.now() + gapMin() * 60000 + showMs();
+  const fe = S.asked === 1 ? firstEnd(Date.now()) : 0, at = fe ? fe + showMs() : (S.sq || [])[S.asked], slot = at > Date.now() + 60000 ? at : Date.now() + (S.bg ? BGMIN : gapMin()) * 60000 + showMs();
   const ok = await setState({paused: null, phase: "question", win: "", res: [], res2: [], res3: [], c1: false, c2: false, c3: false, gave: {}, nextAt: 0, slotEnd: slot, endsAt: Math.max(Date.now() + 60000, slot - showMs()), rs: (S.rs || 0) + 1, rt: {...(S.rt || {}), [S.asked]: Date.now()}});
   if (ok === false) { toast("That didn't go through. Try again."); return false; }
   freshRound(); return true;
@@ -4333,16 +4351,16 @@ const lrOn = () => !!(S.lr && (S.phase === "question" || S.phase === "reveal") &
 const lrOther = t => t === "s" ? "e" : "s", ONE = {s:"Snowman", e:"Elf"};
 const lrStakes = () => { const l = lrLead(); if (!l) return "It's tied! Only a team that's 100% right gets the bonus."; const b = lrOther(l);
   return `${TEAM[l]} lead by ${lrBonus() - LREXTRA}. ${TEAM[b]} can steal the win if every ${ONE[b]} is right and at least one ${ONE[l]} misses!`; };
-const winLine = () => S.ended ? "Final score: " + tot(S.win) + " to " + tot(S.win === "s" ? "e" : "s") + " 🏆" : S.lr && S.lr.win && !winPrev ? (S.lr.lead && S.lr.lead !== S.lr.win ? "Comeback in the lightning round! ⚡" : "Final score: " + tot(S.lr.win) + " to " + tot(lrOther(S.lr.win)) + " 🏆") : `First to ${GOAL()}! 🏆`;
-async function lrStart() {
+const winLine = () => S.bg && !winPrev ? "Double or nothing: " + tot(S.win) + " to " + tot(S.win === "s" ? "e" : "s") + " 🏆" : S.ended ? "Final score: " + tot(S.win) + " to " + tot(S.win === "s" ? "e" : "s") + " 🏆" : S.lr && S.lr.win && !winPrev ? (S.lr.lead && S.lr.lead !== S.lr.win ? "Comeback in the lightning round! ⚡" : "Final score: " + tot(S.lr.win) + " to " + tot(lrOther(S.lr.win)) + " 🏆") : `First to ${GOAL()}! 🏆`;
+async function lrStart(again) { // again = double or nothing after a team has already won (Matt, Dec 25 2026)
   const qi = lrIdx();
   if (qi < 0) { toast("Add the lightning question first"); return; }
   if (S.phase === "question") { toast("A round is still open. Close it first."); return; }
-  if (S.phase === "win") { toast("Game over. Reset to play again."); return; }
+  if (S.phase === "win" && !again) { toast("Game over. Reset to play again."); return; }
   if (!lrPl("s").length || !lrPl("e").length) { toast("Each team needs at least one player"); return; }
   for (const a of A.filter(a => a.q === qi)) await write(`answers/${a.q}-${a.pid}`, null, "del");
   const now = Date.now();
-  await setState({paused: null, phase: "question", q: qi, q2: -1, q3: -1, res: [], res2: [], res3: [], c1: false, c2: false, c3: false, nextAt: 0, endsAt: now + (Number(S.lrMin) || LRMIN) * 60000, lr: {at: now}});
+  await setState({paused: null, phase: "question", q: qi, q2: -1, q3: -1, res: [], res2: [], res3: [], c1: false, c2: false, c3: false, nextAt: 0, endsAt: now + (Number(S.lrMin) || LRMIN) * 60000, lr: {at: now}, ...(again ? {win: "", ended: false} : {})});
   toast("Lightning round is on the TV!");
 }
 /* Winner screen: 20 seconds after the answer, or longer if an answer photo fills the TV first, so the team results still get their moment */
@@ -4506,7 +4524,7 @@ async function sendNext() {
   const first = !(S.asked > 0);
   const untilNext = true;
   const sql = S.sq || [], k = S.asked || 0, nextSlot = sql[k + 1] && sql[k + 1] > Date.now() + 60000 ? sql[k + 1] : 0;
-  const due = S.nextAt && Math.abs(Date.now() - S.nextAt) < 60000 ? S.nextAt : Date.now(), slot = nextSlot || due + gapMin() * 60000 + showMs(), /* the full 20 minutes to answer, then the answers on top of that (Matt, Dec 16 2026) */ fe = first ? firstEnd(Date.now()) : 0, ends = fe || Math.max(Date.now() + 60000, slot - showMs());
+  const due = S.nextAt && Math.abs(Date.now() - S.nextAt) < 60000 ? S.nextAt : Date.now(), slot = S.bg ? Date.now() + BGMIN * 60000 + showMs() : nextSlot || due + gapMin() * 60000 + showMs(), /* the full 20 minutes to answer, then the answers on top of that (Matt, Dec 16 2026) */ fe = first ? firstEnd(Date.now()) : 0, ends = fe || Math.max(Date.now() + 60000, slot - showMs());
   for (const g of rq) { if (g < BL() || !CQ[g - BL()]) continue;
     if (Q[g].how) { const {q, c, a, x} = Q[g], sn = {how: {q, c, a, x}}; CQ[g - BL()].snap = sn; await write("cq/" + CQ[g - BL()].id, {snap: sn}, "upd"); }
     if (Q[g].nob) { const sn = {nob: Q[g].nob}; CQ[g - BL()].snap = sn; await write("cq/" + CQ[g - BL()].id, {snap: sn}, "upd"); }
@@ -4548,7 +4566,7 @@ setInterval(() => {
   });
   document.querySelectorAll(".pnxt").forEach(el => {
     const t = S.nextAt, left = t ? t - Date.now() : 0;
-    const h = !t ? `<b>${nl}</b> coming soon` : farOff(t) ? `<b>Round 1</b> is ${dayOf(t)} at ${clk(t)}` : left > 0 ? `<b>${nl}</b> at ${new Date(t).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"})}<div class="pnc">${mmss(left)}</div>` : `<b>${nl}</b> coming up!`;
+    const h = !t && S.bg ? `<b>The winner</b> is coming up on the TV!` : !t ? `<b>${nl}</b> coming soon` : farOff(t) ? `<b>Round 1</b> is ${dayOf(t)} at ${clk(t)}` : left > 0 ? `<b>${nl}</b> at ${new Date(t).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"})}<div class="pnc">${mmss(left)}</div>` : `<b>${nl}</b> coming up!`;
     if (el.innerHTML !== h) el.innerHTML = h;
   });
   document.querySelectorAll(".nxt").forEach(el => {
@@ -4557,6 +4575,7 @@ setInterval(() => {
     el.textContent = waiting ? (farOff(S.nextAt) ? `⏰ Round 1 is ${dayOf(S.nextAt)} at ${clk(S.nextAt)}` : S.nextAt > Date.now() ? `⏰ ${nl} at ${new Date(S.nextAt).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"})} · ${mmss(S.nextAt - Date.now())}` : `⏰ ${nl} coming up!`) : "";
   });
   if (waiting && Date.now() >= S.nextAt && view === "tv" && S.autoNext !== false && Q[upNext()] && !sentFor[S.nextAt]) { sentFor[S.nextAt] = true; sendNext(); }
+  if (S.bg && S.bg.winAt && S.phase === "reveal" && view === "tv" && Date.now() >= S.bg.winAt && tot("s") !== tot("e") && !sentFor["bg" + S.bg.winAt]) { sentFor["bg" + S.bg.winAt] = true; setState({phase: "win", win: tot("s") > tot("e") ? "s" : "e", nextAt: 0}); }
   const pMe = view === "play" && pid === (S.pAs || TSTC);
   if (S.practice && S.phase === "question" && (view === "tv" || view === "host" || pMe)) for (const qi of [S.q, S.q2, S.q3]) {
     const me = S.pAs || "chel01", key = "pa" + (S.lr ? "lr" + S.lr.at : S.asked) + "-" + qi, item = Q[qi];
@@ -4847,6 +4866,8 @@ document.addEventListener("click", async e => {
       else { lrSure = 0; await lrStart(); render(); }
     } else if (act === "lrwin") { if (S.lr && S.lr.win && S.phase === "reveal") await lrWin();
     } else if (act === "lrundo") { if (S.lr) { const d = S.lr.done; await lrUndo(); toast(d ? "Undone. The score is back to what it was." : "Canceled. No points given."); render(); }
+    } else if (act === "dblr") { if (S.phase === "win" && !S.lr && !S.bg) await lrStart(true); render();
+    } else if (act === "bgstart") { await bgStart(); render();
     } else if (act === "next") {
       const n = upNext();
       if (b.closest(".rbtn3") && S.phase === "question" && !S.lr) { toast(`Round ${S.asked} is still going. Tap Stop round first.`); return; }

@@ -855,7 +855,7 @@ window.AV={n:V.length,draw:(i,team)=>{const o=V[i][1];return avatar2(team==="s"?
 </script>
 <div id="ver" style="position:fixed;right:8px;bottom:4px;font:12px Fredoka,sans-serif;color:#666;z-index:3;pointer-events:none">v1220121500</div>
 <script>
-(function(){const BUILD="1225183800";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
+(function(){const BUILD="1225184900";let busy=0;async function chk(){if(busy||document.querySelector(".qol.dragging"))return;busy=1;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});const v=(await r.text()).trim();if(v&&v!==BUILD&&/^\d+$/.test(v)){const u=new URL(location.href);if(u.searchParams.get("v")===v)return;u.searchParams.set("v",v);location.replace(u.toString());}}catch(e){}finally{busy=0;}}window.__chkUpdate=chk;setTimeout(chk,1500);setInterval(chk,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk();});window.addEventListener("pageshow",chk);})();
 </script>
 <script>
 (function(){
@@ -3150,7 +3150,7 @@ const numIn = id => `<input class="numin" id="${id}" type="text" inputmode="nume
 document.addEventListener("input", e => { if (e.target.id !== "gnum") return; const v = e.target.value.replace(/\D/g, ""); if (v !== e.target.value) e.target.value = v; pick = {q: curTarget(), i: -1, cs: [], g: v}; });
 
 function buildHost() {
-  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 174: bonus game added</p>
+  app.innerHTML = `<h1 style="font-size:40px;text-align:center;margin-bottom:4px">Host controls</h1><p class="info" style="text-align:center;margin:0 0 12px">Version 175: Obama announces the bonus game</p>
   <div class="host">
     <div class="card" id="modec" style="order:-9"><div class="mseg" role="group" aria-label="Game mode"><button type="button" data-act="mode" data-v="party" id="mdP">🎉 Party Mode</button><button type="button" data-act="mode" data-v="test" id="mdT">🧪 Testing Mode</button></div><p class="info" id="modet" style="margin:10px 0 0"></p></div>
     <div class="card" id="guestc"><h2>👥 Guests <span id="gsn" class="gnow"></span></h2>
@@ -3845,7 +3845,7 @@ const VCLIPS = ["santa.mp3", "obama.mp3", "swift.mp3", "snoop.mp3", "fifty.mp3",
 VCLIPS.forEach(f => fetch(f + "?v=1").then(r => r.ok ? r.arrayBuffer() : null).then(b => { vRaw[f] = b; }).catch(() => {}));
 async function playSanta() {
   if (S.sound === false || view !== "tv") return;
-  const f = VCLIPS[Math.max(0, (S.asked || 1) - 1) % VCLIPS.length];
+  const f = S.bg ? "obama.mp3" : VCLIPS[Math.max(0, (S.asked || 1) - 1) % VCLIPS.length]; // Obama announces the bonus game (Matt, Dec 25 2026)
   try { const ac = chime.ac || (chime.ac = new (window.AudioContext || window.webkitAudioContext)()); if (ac.state === "suspended") await ac.resume();
     if (!vBuf[f] && vRaw[f]) vBuf[f] = await ac.decodeAudioData(vRaw[f].slice(0));
     if (!vBuf[f]) { sayAloud("Time for the next questions!"); return; }
